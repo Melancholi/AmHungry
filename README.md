@@ -1,16 +1,4 @@
-Estimate of portion and how long those will last you
-EX: ( portions of pizza will last you abt  a week)
-Allows you to scale amount of servings and ingredients
-Allow tags for categorization and filter by X thing (rating, total time (maybe prep time and cook time))
-Search feature:
-•	Exact ingredients inputed by user
-•	Total time
-•	Rating
-•	User’s favorite
-Allow user to create,edit, review and delete recipes
-History feature, allows to log recipes used and recipes used most often
-Sorting by X thing (category, ingredients)
-Money Conversion
+PART 1:
 
 Questions:
 •	How will we store the data? (Entity Framework)
@@ -21,3 +9,45 @@ Questions:
 •	How much data needs to be retrieved
 •	Should certain features be locked behind privileges?
 •	Should the user created recipes have validation? (Joke recipes, Single ingredient recipes, etc)
+•	How do we keep the pictures of the users.
+
+
+PART 2:
+
+Teamwork Agreements Answers:
+
+o	What will you do to ensure your code is readable? For example, will you share your code frequently with your partner? Setup Visual Studio Code’s auto formatter consistently across group members.
+-   Comments, good indentations, good variable names, good documentations.
+
+o	What procedure will you put in place to ensure committed code is functional?
+-   Before committing, we need to make sure the code runs perfectly and without errors.
+
+o	How do you plan to test your code?
+-   Using the debugger and the MS Testing.
+
+o	How do you plan to divide the work?
+-   For now, every member is assigned to a different class/part to work on, and then later on, we will give other tasks, for instance the database and the UI.
+
+o	How will you ensure that your application is robust and does not fail due to user errors?
+-   Data validation and exception handling, which can be done with helper methods.
+
+o	How will you ensure you have stand alone classes can be tested?
+-   We can use "Friend Assembly" so that the test class can see the internals.
+
+o	Are there any other guidelines or expectations that you would like to ask of one another?
+-   Commiting often, so we don't have to deal with big merge conflicts. We also should put about an hour and a half every week, but we may scale it as we go, depending on the workload. Attending lab times so we can have time to work together.
+
+Extra Features
+-   Estimate of portion and how long those will last you.
+EX: ( portions of pizza will last you abt a week). The scope is for the recipes only.
+-   Allows you to scale amount of servings and ingredients. For instance, I want to add more servings, this will increase the ingredients as well. The scope for this is also only for the recipes.
+-   History feature, allows to log recipes used and recipes used most often. For instance, if I am a user, every recipe I use will be logged, and there will be a table where it shows the recipes that I used the most often in the past. The scope is once again for the recipe only.
+-   Sorting by X thing. We can show all the recipes sorted by the name, by the category, by time added, etc. The scope of this is the main, or the main class that handles the logic.
+-   Money Conversion and ingredient conversion. For example, the user wants to see the weight as kgs rather than lbs, or the volume being in litters or cubic meters. The scope of this is again for the recipes.
+-   Having the option to log in as a user or an admin. So this way the admin account may have priviledges and options that the user does not have. The scope will be for the users.
+
+
+PART 3:
+
+o	An explanation of some of your design decisions inside the project’s README. 
+-   We will have a namespace for all the recipe related things, so for recipe, ingredient, etc. The user being an interface so we can potentially make an admin. Using Seperation of concerns, we can have a folder called Logic where all the different operations to fetch data like sorting and searching can be placed. We will have a different folder for the unit testing, another one for the database and finally one for the UI.
