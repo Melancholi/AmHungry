@@ -8,7 +8,7 @@ public class Food
     private string fat;
     private string sugar;
     private string carbs;
-    private string Unit;
+    private string amount;
 
 }
 private string Name
@@ -41,9 +41,9 @@ private string Carbs
     get { return carbs; }
     set { carbs = value; }
 }
-private string Unit
+private string Amount
 {
-    get { return unit; }
-    set { unit = value; }
+    get { return amount; }
+    set { amount = value; }
 }
 
