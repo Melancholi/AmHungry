@@ -17,22 +17,22 @@ PART 2:
 Teamwork Agreements Answers:
 
 o	What will you do to ensure your code is readable? For example, will you share your code frequently with your partner? Setup Visual Studio Code’s auto formatter consistently across group members.
--   Comments, good indentations, good variable names, good documentations.
+-   In order to make our code more readable, we will add comments, make sure to have good indentations, implement good variable names and finally having good documentations.
 
 o	What procedure will you put in place to ensure committed code is functional?
--   Before committing, we need to make sure the code runs perfectly and without errors.
+-   Before committing, we need to make sure the code runs perfectly and without errors. We will also communicate the changes we have done with methods or classes, so we will not be suprised if functionality changes.
 
 o	How do you plan to test your code?
--   Using the debugger and the MS Testing.
+-   In order to test our code, we will use the debugger and the MS Testing.
 
 o	How do you plan to divide the work?
 -   For now, every member is assigned to a different class/part to work on, and then later on, we will give other tasks, for instance the database and the UI.
 
 o	How will you ensure that your application is robust and does not fail due to user errors?
--   Data validation and exception handling, which can be done with helper methods.
+-   To ensure our application is robust, we will perform data validation and exception handling, which can be done with helper methods. THis will also prevent user errors.
 
 o	How will you ensure you have stand alone classes can be tested?
--   We can use "Friend Assembly" so that the test class can see the internals.
+-   We can use "Friend Assembly" so that the test class can see the internals, which will allow us to perform the testings. Also, we can try to design our methods and classes to have public and internal headers.
 
 o	Are there any other guidelines or expectations that you would like to ask of one another?
 -   Commiting often, so we don't have to deal with big merge conflicts. We also should put about an hour and a half every week, but we may scale it as we go, depending on the workload. Attending lab times so we can have time to work together.

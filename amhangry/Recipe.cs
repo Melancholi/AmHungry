@@ -69,7 +69,4 @@ public class Recipe
     {
         this.name = name;
     }
-
-
-
 }
