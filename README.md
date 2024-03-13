@@ -51,3 +51,5 @@ PART 3:
 
 o	An explanation of some of your design decisions inside the project’s README. 
 -   We will have a namespace for all the recipe related things, so for recipe, ingredient, etc. The user being an interface so we can potentially make an admin. Using Seperation of concerns, we can have a folder called Logic where all the different operations to fetch data like sorting and searching can be placed. We will have a different folder for the unit testing, another one for the database and finally one for the UI.
+
+-   We'll be using the MVC pattern to build our application. Our models for now are the 'Recipe','User', and 'Ingredient' classes, which will represent the data of our application. We'll have multiple controller classes that will manipulate the models and interact with the view (UI/main) application. Each controller class will use an interface to implements its own methods to retrieve and save specific data from/to the database. As we develop the application, we might add more models or controllers if needed as we encounter issues.
