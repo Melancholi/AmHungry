@@ -67,9 +67,17 @@ public class Recipe
         set { ingredients = value; }
     }
 
-    //constructor
-    public Recipe(string name, string owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags)
+    //basic constructor for now
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags, Ingredients[] ingredients)
     {
         this.name = name;
+        this.owner=Owner;
+        this.description=description;
+        this.preparationTime=preparationTime;
+        this.cookingTime=cookingTime;
+        this.totalTime=totalTime;
+        this.instructions=instructions;
+        this.tags=tags;
+        this.ingredients=ingredients;
     }
 }

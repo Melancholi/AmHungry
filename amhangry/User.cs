@@ -30,7 +30,7 @@ namespace UserNameSpace
         private String username;
         // private Glob profilePicture;
         private String userDescription;
-        private Hash? Password;
+        //private Hash? Password;
         private List<Recipe> ownedRecipes;
         private List<Recipe> favoriteRecipes;
         public string Username
