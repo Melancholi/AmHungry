@@ -1,4 +1,4 @@
-namespace User
+namespace UserNameSpace
 {
     // •	Unique username
     // •	Profile picture

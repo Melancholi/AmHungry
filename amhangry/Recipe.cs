@@ -1,3 +1,4 @@
+using UserNameSpace;
 using System.Reflection.Metadata;
 
 public class Recipe
@@ -12,7 +13,7 @@ public class Recipe
     private string instructions;
     private int ratings;
     private string[] tags;
-    private Food[] ingredients;
+    private Ingredients[] ingredients;
 
     //properties
     private string Name
@@ -20,9 +21,10 @@ public class Recipe
         get { return name; }
         set { name = value; }
     }
-    private User Owner{
-        get{return owner;}
-        set{owner=value;}
+    private User Owner
+    {
+        get { return owner; }
+        set { owner = value; }
     }
     private string Description
     {
@@ -59,9 +61,10 @@ public class Recipe
         get { return tags; }
         set { tags = value; }
     }
-    private Food[] Ingredients{
-        get{return ingredients;}
-        set{ingredients=value;}
+    private Ingredients[] Ingredients
+    {
+        get { return ingredients; }
+        set { ingredients = value; }
     }
 
     //constructor
@@ -69,7 +72,4 @@ public class Recipe
     {
         this.name = name;
     }
-
-
-
 }
