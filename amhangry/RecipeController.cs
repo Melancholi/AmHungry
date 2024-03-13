@@ -7,7 +7,7 @@ public class RecipeController
     //fields
     private List<Recipe> recipes;
     private List<Recipe> favoriteRecipes;
-    private Recipe currentUser;
+    private Recipe currentRecipe;
 
     //constructor
     public RecipeController()
