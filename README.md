@@ -22,6 +22,8 @@ o	What will you do to ensure your code is readable? For example, will you share 
 o	What procedure will you put in place to ensure committed code is functional?
 -   Before committing, we need to make sure the code runs perfectly and without errors. We will also communicate the changes we have done with methods or classes, so we will not be suprised if functionality changes.
 
+While working on certain branches with others, we will specify and be conscice on which part we are working on so things will be smoother while we commit to branches.
+
 o	How do you plan to test your code?
 -   In order to test our code, we will use the debugger and the MS Testing.
 
