@@ -4,80 +4,225 @@ using System.Reflection.Metadata;
 public class Recipe
 {
     //fields
-    private string name;
-    private User owner;
-    private string description;
-    private double preparationTime;
-    private double cookingTime;
-    private double totalTime;
-    private string instructions;
-    private int ratings;
-    private string[] tags;
-    private Ingredients[] ingredients;
+    private string _name;
+    private User _owner;
+    private string _description;
+    private double _preparationTime;
+    private double _cookingTime;
+    //private double _totalTime;
+    private List<string> _instructions;
+    private int _ratings;
+    private List<string> _tags;
+    private List<Ingredients> _ingredients;
 
-    //properties
-    private string Name
+    //properties with validations
+    public string Name
     {
-        get { return name; }
-        set { name = value; }
+        get { return _name; }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentException("Name cannot be empty or null!");
+            }
+
+            if (value.Length < 4)
+            {
+                throw new ArgumentException("Name can't be shorter than 4 characters");
+            }
+            if (value.Length > 30)
+            {
+                throw new ArgumentException("Name is too long");
+            }
+
+            _name = value;
+        }
     }
-    private User Owner
+    public User Owner
     {
-        get { return owner; }
-        set { owner = value; }
+        get { return _owner; }
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentException("Owner can't be null");
+            }
+
+            if (string.IsNullOrEmpty(value.Username))
+            {
+                throw new ArgumentException("Owner's name can't be null/empty!");
+            }
+            _owner = value;
+        }
     }
-    private string Description
+    public string Description
     {
-        get { return description; }
-        set { description = value; }
+        get { return _description; }
+        set
+        {
+            if (value==null){
+                throw new ArgumentException("Description can't be null");
+            }
+
+            if (value.Length < 4)
+            {
+                throw new ArgumentException("Description is too short");
+            }
+
+            if (value.Length > 50)
+            {
+                throw new ArgumentException("Description is too long!");
+            }
+
+            _description = value;
+        }
     }
-    private double PreparationTime
+    public double PreparationTime
     {
-        get { return preparationTime; }
-        set { preparationTime = value; }
+        get { return _preparationTime; }
+        set
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentException("Preparation time cannot be 0 or negative");
+            }
+
+            if (value > 60)
+            {
+                throw new ArgumentException("Preparation time is too long. It exceeds an hour!");
+            }
+            _preparationTime = value;
+        }
     }
-    private double CookingTime
+    public double CookingTime
     {
-        get { return cookingTime; }
-        set { cookingTime = value; }
+        get { return _cookingTime; }
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Cooking time can't be negative");
+            }
+
+            if (value > 90)
+            {
+                throw new ArgumentException("Cooking time is way too long! It exceeds 90 mins");
+            }
+
+            _cookingTime = value;
+        }
     }
-    private double TotalTime
+    public double TotalTime
     {
-        get { return preparationTime; }
-        set { preparationTime = value; }
+        get { return _preparationTime + _cookingTime; }
     }
-    private string Instructions
+    public List<string> Instructions
     {
-        get { return instructions; }
-        set { instructions = value; }
+        get { return _instructions; }
+        set
+        {
+            if (value == null || value.Count == 0)
+            {
+                throw new ArgumentException("Instructions can't be null or empty!");
+            }
+
+            //validate that each step isn't null/empty && isn't too short/long
+            foreach (string step in value)
+            {
+                if (string.IsNullOrEmpty(step))
+                {
+                    throw new ArgumentException("A step in the instructions can't be null or empty!");
+                }
+
+                if (step.Length < 4)
+                {
+                    throw new ArgumentException("A step in the instruction is too short!");
+                }
+                //maximum length can be changed later
+                if (step.Length > 300)
+                {
+                    throw new ArgumentException("A step in the instructions is too long!");
+                }
+            }
+            _instructions = value;
+        }
     }
-    private int Ratings
+    public int Ratings
     {
-        get { return ratings; }
-        set { ratings = value; }
+        get { return _ratings; }
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Rating cant be negative");
+            }
+
+            if (value > 5)
+            {
+                throw new ArgumentException("Rating cant be above 5 stars");
+            }
+            _ratings = value;
+        }
     }
-    private string[] Tags
+    public List<string> Tags
     {
-        get { return tags; }
-        set { tags = value; }
+        get { return _tags; }
+        set
+        {
+
+            if (value == null || value.Count() == 0)
+            {
+                throw new ArgumentException("The list of Tags can't be null or 0");
+            }
+
+            //check if there's a tag in the list that's null/empty && too short/long
+            foreach (string tag in value)
+            {
+                if (string.IsNullOrEmpty(tag))
+                {
+                    throw new ArgumentException("Tag can't be null or empty");
+                }
+
+                if (tag.Length < 3)
+                {
+                    throw new ArgumentException("Tag's name is too short");
+                }
+
+                if (tag.Length > 20)
+                {
+                    throw new ArgumentException("Tag's name is too long");
+                }
+            }
+
+            _tags = value;
+        }
     }
-    private Ingredients[] Ingredients
+    public List<Ingredients> Ingredients
     {
-        get { return ingredients; }
-        set { ingredients = value; }
+        get { return _ingredients; }
+        set { 
+            
+            if(value == null || value.Count==0){
+                throw new ArgumentException("The list of ingredients can't be null or empty");
+            }
+            //check if there's a null in the list.
+            foreach (Ingredients ingredient in value){
+                if (ingredient == null){
+                    throw new ArgumentException("The list contains a null");
+                }
+            }
+            _ingredients = value; }
     }
 
-    //basic constructor for now
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags, Ingredients[] ingredients)
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredients> ingredients)
     {
-        this.name = name;
-        this.owner=Owner;
-        this.description=description;
-        this.preparationTime=preparationTime;
-        this.cookingTime=cookingTime;
-        this.totalTime=totalTime;
-        this.instructions=instructions;
-        this.tags=tags;
-        this.ingredients=ingredients;
+        Name=name;
+        Owner=owner;
+        Description=description;
+        PreparationTime=preparationTime;
+        CookingTime=cookingTime;
+        Instructions=instructions;
+        Tags=tags;
+        Ingredients=ingredients;
     }
 }
