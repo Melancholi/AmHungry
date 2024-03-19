@@ -9,7 +9,7 @@ public class Recipe
     private string _description;
     private double _preparationTime;
     private double _cookingTime;
-    private double _totalTime;
+    //private double _totalTime;
     private List<string> _instructions;
     private int _ratings;
     private string[] _tags;
@@ -115,12 +115,50 @@ public class Recipe
     public List<string> Instructions
     {
         get { return _instructions; }
-        set { _instructions = value; }
+        set
+        {
+            if (value == null || value.Count == 0)
+            {
+                throw new ArgumentException("Instructions can't be null or empty!");
+            }
+
+            //validate that each step isn't null/empty && isn't too short/long
+            foreach (string step in value)
+            {
+                if (string.IsNullOrEmpty(step))
+                {
+                    throw new ArgumentException("A step in the instructions can't be null or empty!");
+                }
+
+                if (step.Length < 4)
+                {
+                    throw new ArgumentException("A step in the instruction is too short!");
+                }
+                //maximum length can be changed later
+                if (step.Length > 300)
+                {
+                    throw new ArgumentException("A step in the instructions is too long!");
+                }
+            }
+            _instructions = value;
+        }
     }
     public int Ratings
     {
         get { return _ratings; }
-        set { _ratings = value; }
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Rating cant be negative");
+            }
+
+            if (value > 5)
+            {
+                throw new ArgumentException("Rating cant be above 5 stars");
+            }
+            _ratings = value;
+        }
     }
     public string[] Tags
     {
