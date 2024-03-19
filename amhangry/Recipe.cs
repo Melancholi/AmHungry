@@ -16,20 +16,54 @@ public class Recipe
     private Ingredients[] ingredients;
 
     //properties
-    private string Name
+    public string Name
     {
         get { return name; }
-        set { name = value; }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentException("Name cannot be empty or null!");
+            }
+
+            if (value.Length < 4)
+            {
+                throw new ArgumentException("Name can't be shorter than 4 characters");
+            }
+            if (value.Length > 50)
+            {
+                throw new ArgumentException("Name is too long");
+            }
+
+            name = value;
+        }
     }
     private User Owner
     {
         get { return owner; }
-        set { owner = value; }
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentException("Owner can't be null");
+            }
+
+            if (string.IsNullOrEmpty(value.Username))
+            {
+                throw new ArgumentException("Owner's name can't be null/empty!");
+            }
+            owner = value;
+        }
     }
     private string Description
     {
         get { return description; }
-        set { description = value; }
+        set { 
+            if (value.Length <4){
+                throw new ArgumentException("Description is too short");
+            }
+            
+            description = value; }
     }
     private double PreparationTime
     {
@@ -71,13 +105,13 @@ public class Recipe
     public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags, Ingredients[] ingredients)
     {
         this.name = name;
-        this.owner=Owner;
-        this.description=description;
-        this.preparationTime=preparationTime;
-        this.cookingTime=cookingTime;
-        this.totalTime=totalTime;
-        this.instructions=instructions;
-        this.tags=tags;
-        this.ingredients=ingredients;
+        this.owner = Owner;
+        this.description = description;
+        this.preparationTime = preparationTime;
+        this.cookingTime = cookingTime;
+        this.totalTime = totalTime;
+        this.instructions = instructions;
+        this.tags = tags;
+        this.ingredients = ingredients;
     }
 }
