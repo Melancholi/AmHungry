@@ -12,7 +12,7 @@ public class Recipe
     //private double _totalTime;
     private List<string> _instructions;
     private int _ratings;
-    private string[] _tags;
+    private List<string> _tags;
     private Ingredients[] _ingredients;
 
     //properties
@@ -160,10 +160,38 @@ public class Recipe
             _ratings = value;
         }
     }
-    public string[] Tags
+    public List<string> Tags
     {
         get { return _tags; }
-        set { _tags = value; }
+        set
+        {
+
+            if (value == null || value.Count() == 0)
+            {
+                throw new ArgumentException("The list of Tags can't be null or 0");
+            }
+
+            //check if there's a tag in the list that's null/empty && too short/long
+            foreach (string tag in value)
+            {
+                if (string.IsNullOrEmpty(tag))
+                {
+                    throw new ArgumentException("Tag can't be null or empty");
+                }
+
+                if (tag.Length < 3)
+                {
+                    throw new ArgumentException("Tag's name is too short");
+                }
+
+                if (tag.Length > 20)
+                {
+                    throw new ArgumentException("Tag's name is too long");
+                }
+            }
+
+            _tags = value;
+        }
     }
     public Ingredients[] Ingredients
     {
@@ -172,7 +200,7 @@ public class Recipe
     }
 
     //basic constructor for now
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, List<string> instructions, string[] tags, Ingredients[] ingredients)
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, List<string> instructions, List<string> tags, Ingredients[] ingredients)
     {
 
     }
