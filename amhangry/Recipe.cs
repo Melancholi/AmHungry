@@ -13,9 +13,9 @@ public class Recipe
     private List<string> _instructions;
     private int _ratings;
     private List<string> _tags;
-    private Ingredients[] _ingredients;
+    private List<Ingredients> _ingredients;
 
-    //properties
+    //properties with validations
     public string Name
     {
         get { return _name; }
@@ -60,6 +60,10 @@ public class Recipe
         get { return _description; }
         set
         {
+            if (value==null){
+                throw new ArgumentException("Description can't be null");
+            }
+
             if (value.Length < 4)
             {
                 throw new ArgumentException("Description is too short");
@@ -193,15 +197,32 @@ public class Recipe
             _tags = value;
         }
     }
-    public Ingredients[] Ingredients
+    public List<Ingredients> Ingredients
     {
         get { return _ingredients; }
-        set { _ingredients = value; }
+        set { 
+            
+            if(value == null || value.Count==0){
+                throw new ArgumentException("The list of ingredients can't be null or empty");
+            }
+            //check if there's a null in the list.
+            foreach (Ingredients ingredient in value){
+                if (ingredient == null){
+                    throw new ArgumentException("The list contains a null");
+                }
+            }
+            _ingredients = value; }
     }
 
-    //basic constructor for now
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, List<string> instructions, List<string> tags, Ingredients[] ingredients)
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredients> ingredients)
     {
-
+        Name=name;
+        Owner=owner;
+        Description=description;
+        PreparationTime=preparationTime;
+        CookingTime=cookingTime;
+        Instructions=instructions;
+        Tags=tags;
+        Ingredients=ingredients;
     }
 }
