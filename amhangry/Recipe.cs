@@ -4,21 +4,21 @@ using System.Reflection.Metadata;
 public class Recipe
 {
     //fields
-    private string name;
-    private User owner;
-    private string description;
-    private double preparationTime;
-    private double cookingTime;
-    private double totalTime;
-    private string instructions;
-    private int ratings;
-    private string[] tags;
-    private Ingredients[] ingredients;
+    private string _name;
+    private User _owner;
+    private string _description;
+    private double _preparationTime;
+    private double _cookingTime;
+    private double _totalTime;
+    private string _instructions;
+    private int _ratings;
+    private string[] _tags;
+    private Ingredients[] _ingredients;
 
     //properties
     public string Name
     {
-        get { return name; }
+        get { return _name; }
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -30,17 +30,17 @@ public class Recipe
             {
                 throw new ArgumentException("Name can't be shorter than 4 characters");
             }
-            if (value.Length > 50)
+            if (value.Length > 30)
             {
                 throw new ArgumentException("Name is too long");
             }
 
-            name = value;
+            _name = value;
         }
     }
-    private User Owner
+    public User Owner
     {
-        get { return owner; }
+        get { return _owner; }
         set
         {
             if (value == null)
@@ -52,66 +52,90 @@ public class Recipe
             {
                 throw new ArgumentException("Owner's name can't be null/empty!");
             }
-            owner = value;
+            _owner = value;
         }
     }
-    private string Description
+    public string Description
     {
-        get { return description; }
-        set { 
-            if (value.Length <4){
+        get { return _description; }
+        set
+        {
+            if (value.Length < 4)
+            {
                 throw new ArgumentException("Description is too short");
             }
-            
-            description = value; }
+
+            if (value.Length > 50)
+            {
+                throw new ArgumentException("Description is too long!");
+            }
+
+            _description = value;
+        }
     }
-    private double PreparationTime
+    public double PreparationTime
     {
-        get { return preparationTime; }
-        set { preparationTime = value; }
+        get { return _preparationTime; }
+        set
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentException("Preparation time cannot be 0 or negative");
+            }
+
+            if (value > 60)
+            {
+                throw new ArgumentException("Preparation time is too long. It exceeds an hour!");
+            }
+            _preparationTime = value;
+        }
     }
-    private double CookingTime
+    public double CookingTime
     {
-        get { return cookingTime; }
-        set { cookingTime = value; }
+        get { return _cookingTime; }
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Cooking time can't be negative");
+            }
+
+            if (value > 90)
+            {
+                throw new ArgumentException("Cooking time is way too long! It exceeds 90 mins");
+            }
+
+            _cookingTime = value;
+        }
     }
-    private double TotalTime
+    public double TotalTime
     {
-        get { return preparationTime; }
-        set { preparationTime = value; }
+        get { return _preparationTime + _cookingTime; }
     }
     private string Instructions
     {
-        get { return instructions; }
-        set { instructions = value; }
+        get { return _instructions; }
+        set { _instructions = value; }
     }
     private int Ratings
     {
-        get { return ratings; }
-        set { ratings = value; }
+        get { return _ratings; }
+        set { _ratings = value; }
     }
     private string[] Tags
     {
-        get { return tags; }
-        set { tags = value; }
+        get { return _tags; }
+        set { _tags = value; }
     }
     private Ingredients[] Ingredients
     {
-        get { return ingredients; }
-        set { ingredients = value; }
+        get { return _ingredients; }
+        set { _ingredients = value; }
     }
 
     //basic constructor for now
     public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags, Ingredients[] ingredients)
     {
-        this.name = name;
-        this.owner = Owner;
-        this.description = description;
-        this.preparationTime = preparationTime;
-        this.cookingTime = cookingTime;
-        this.totalTime = totalTime;
-        this.instructions = instructions;
-        this.tags = tags;
-        this.ingredients = ingredients;
+
     }
 }
