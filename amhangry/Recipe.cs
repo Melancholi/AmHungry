@@ -10,7 +10,7 @@ public class Recipe
     private double _preparationTime;
     private double _cookingTime;
     private double _totalTime;
-    private string _instructions;
+    private List<string> _instructions;
     private int _ratings;
     private string[] _tags;
     private Ingredients[] _ingredients;
@@ -112,29 +112,29 @@ public class Recipe
     {
         get { return _preparationTime + _cookingTime; }
     }
-    private string Instructions
+    public List<string> Instructions
     {
         get { return _instructions; }
         set { _instructions = value; }
     }
-    private int Ratings
+    public int Ratings
     {
         get { return _ratings; }
         set { _ratings = value; }
     }
-    private string[] Tags
+    public string[] Tags
     {
         get { return _tags; }
         set { _tags = value; }
     }
-    private Ingredients[] Ingredients
+    public Ingredients[] Ingredients
     {
         get { return _ingredients; }
         set { _ingredients = value; }
     }
 
     //basic constructor for now
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, string instructions, string[] tags, Ingredients[] ingredients)
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, double totalTime, List<string> instructions, string[] tags, Ingredients[] ingredients)
     {
 
     }
