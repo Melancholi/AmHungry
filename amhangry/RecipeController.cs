@@ -88,6 +88,7 @@ public class RecipeController
     }
 
     //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
+    // It checks if the provided ingredients are all in the recipe's ingredients
     internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredients> ingredients)
     {
         foreach (Ingredients ingredient in ingredients)
