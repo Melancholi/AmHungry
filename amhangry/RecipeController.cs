@@ -87,7 +87,7 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Helper method
+    //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
     internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredients> ingredients)
     {
         foreach (Ingredients ingredient in ingredients)
@@ -109,11 +109,27 @@ public class RecipeController
         return true;
     }
 
+
     //Returns a list of recipes that contains ONLY provided ingredients
     public List<Recipe> SearchByExactIngredients(List<Ingredients> ingredients)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            //check if the amount of ingredients in the recipe matches the amount of provided ingredients
+            if (recipe.Ingredients.Count() == ingredients.Count())
+            {
+                bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+                if (containsExactIngredients)
+                {
+                    searchRecipesList.Add(recipe);
+                }
+            }
+        }
+        return searchRecipesList;
     }
+
 
     //Returns a list of recipes based on tags
     public List<Recipe> SearchByTag(List<string> tags)
@@ -156,10 +172,19 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of recipes based on description
-    public List<Recipe> SearchByDescription()
+    //Returns a list of recipes based on description using keyword
+    public List<Recipe> SearchByDescription(string keyword)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Description.Contains(keyword))
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
     //Returns a list of recipes based on time (at most)
