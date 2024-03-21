@@ -72,9 +72,41 @@ public class RecipeController
     }
 
     //Returns a list of recipes that contains provided ingredients
-    public List<Recipe> SearchByIngredients()
+    public List<Recipe> SearchByIngredients(List<Ingredients> ingredients)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            bool containsEveryIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+            if (containsEveryIngredients)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
+    }
+
+    //Helper method
+    internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredients> ingredients)
+    {
+        foreach (Ingredients ingredient in ingredients)
+        {
+            bool ingredientFound = false;
+            foreach (Ingredients ingredientRecipe in recipe.Ingredients)
+            {
+                if (ingredientRecipe.Name.Equals(ingredient.Name))
+                {
+                    ingredientFound = true;
+                    break;
+                }
+            }
+            if (!ingredientFound)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     //Returns a list of recipes that contains ONLY provided ingredients
