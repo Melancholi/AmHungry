@@ -71,22 +71,57 @@ public class RecipeController
 
     }
 
-    //Returns a list of recipes based on ingredients
-    public List<Recipe> SearchByIngredient()
+    //Returns a list of recipes that contains provided ingredients
+    public List<Recipe> SearchByIngredients()
+    {
+        return new List<Recipe>(); //Dummy return
+    }
+
+    //Returns a list of recipes that contains ONLY provided ingredients
+    public List<Recipe> SearchByExactIngredients(List<Ingredients> ingredients)
     {
         return new List<Recipe>(); //Dummy return
     }
 
     //Returns a list of recipes based on tags
-    public List<Recipe> SearchByTag()
+    public List<Recipe> SearchByTag(List<string> tags)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            bool containsEveryTag = true;
+            foreach (string tag in tags)
+            {
+
+                if (!recipe.Tags.Contains(tag))
+                {
+                    containsEveryTag = false;
+                    break;
+                }
+            }
+            if (containsEveryTag)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+
+        return searchRecipesList;
     }
 
     //Returns a list of recipes based on name
-    public List<Recipe> SearchByName()
+    public List<Recipe> SearchByName(string name)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Name.Contains(name))
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
     //Returns a list of recipes based on description
@@ -95,16 +130,34 @@ public class RecipeController
         return new List<Recipe>(); //Dummy return
     }
 
-    //Returns a list of recipes based on time
-    public List<Recipe> SearchByTime()
+    //Returns a list of recipes based on time (at most)
+    public List<Recipe> SearchByTime(int minutes)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.TotalTime <= minutes)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
-    //Returns a list of recipes based on rating
-    public List<Recipe> SearchByRating()
+    //Returns a list of recipes based on rating (at least)
+    public List<Recipe> SearchByRating(int rating)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Ratings >= rating)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
     //Returns a list of favorite recipes 
@@ -114,9 +167,18 @@ public class RecipeController
     }
 
     //Returns a list of recipes based on user
-    public List<Recipe> SearchByUser()
+    public List<Recipe> SearchByUser(string username)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipes = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Owner.Username.Equals(username))
+            {
+                searchRecipes.Add(recipe);
+            }
+        }
+        return searchRecipes;
     }
 
 }
