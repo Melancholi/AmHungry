@@ -218,12 +218,6 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of favorite recipes 
-    public List<Recipe> SearchByFavoriteList()
-    {
-        return new List<Recipe>(); //Dummy return
-    }
-
     //Returns a list of recipes based on user
     public List<Recipe> SearchByUser(string username)
     {
@@ -239,4 +233,17 @@ public class RecipeController
         return searchRecipes;
     }
 
+    
+    //Returns a list of favorite recipes 
+    public List<Recipe> SearchByFavoriteList()
+    {
+        return new List<Recipe>(); //Dummy return
+    }
+
+    //Returns a list of recipes based on servings
+    //Shall we add a field called Servings in recipe?
+    public List<Recipe> SearchByServings()
+    {
+        return new List<Recipe>(); //Dummy return
+    }
 }
