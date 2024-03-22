@@ -7,8 +7,8 @@ public class Ingredients
     private string _protein;
     private string _fat;
     private string _sugar;
-    private string? _carbs;
-    private string? _amount;
+    private string _carbs;
+    private string _amount;
 
     public Ingredients(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
     {
@@ -35,27 +35,27 @@ public class Ingredients
         get { return _category; }
         set { _category = value; }
     }
-    private string Protein
+    public string Protein
     {
         get { return _protein; }
         set { _protein = value; }
     }
-    private string Fat
+    public string Fat
     {
         get { return _fat; }
         set { _fat = value; }
     }
-    private string Sugar
+    public string Sugar
     {
         get { return _sugar; }
         set { _sugar = value; }
     }
-    private string Carbs
+    public string Carbs
     {
         get { return _carbs; }
         set { _carbs = value; }
     }
-    private string Amount
+    public string Amount
     {
         get { return _amount; }
         set { _amount = value; }
