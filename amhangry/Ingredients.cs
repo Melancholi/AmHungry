@@ -25,7 +25,7 @@ public class Ingredients
         this.amount = amount;
     }
 
-    private string Name
+    public string Name
     {
         get { return name; }
         set { name = value; }

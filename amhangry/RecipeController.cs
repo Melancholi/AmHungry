@@ -71,52 +71,179 @@ public class RecipeController
 
     }
 
-    //Returns a list of recipes based on ingredients
-    public List<Recipe> SearchByIngredient()
+    //Returns a list of recipes that contains provided ingredients
+    public List<Recipe> SearchByIngredients(List<Ingredients> ingredients)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            bool containsEveryIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+            if (containsEveryIngredients)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
-    //Returns a list of recipes based on tags
-    public List<Recipe> SearchByTag()
+    //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
+    // It checks if the provided ingredients are all in the recipe's ingredients
+    internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredients> ingredients)
     {
-        return new List<Recipe>(); //Dummy return
+        foreach (Ingredients ingredient in ingredients)
+        {
+            bool ingredientFound = false;
+            foreach (Ingredients ingredientRecipe in recipe.Ingredients)
+            {
+                if (ingredientRecipe.Name.Equals(ingredient.Name))
+                {
+                    ingredientFound = true;
+                    break;
+                }
+            }
+            if (!ingredientFound)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    //Returns a list of recipes that contains ONLY provided ingredients
+    public List<Recipe> SearchByExactIngredients(List<Ingredients> ingredients)
+    {
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            //check if the amount of ingredients in the recipe matches the amount of provided ingredients
+            if (recipe.Ingredients.Count() == ingredients.Count())
+            {
+                bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+                if (containsExactIngredients)
+                {
+                    searchRecipesList.Add(recipe);
+                }
+            }
+        }
+        return searchRecipesList;
+    }
+
+
+    //Returns a list of recipes based on tags
+    public List<Recipe> SearchByTag(List<string> tags)
+    {
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            bool containsEveryTag = true;
+            foreach (string tag in tags)
+            {
+
+                if (!recipe.Tags.Contains(tag))
+                {
+                    containsEveryTag = false;
+                    break;
+                }
+            }
+            if (containsEveryTag)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+
+        return searchRecipesList;
     }
 
     //Returns a list of recipes based on name
-    public List<Recipe> SearchByName()
+    public List<Recipe> SearchByName(string name)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Name.Contains(name))
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
-    //Returns a list of recipes based on description
-    public List<Recipe> SearchByDescription()
+    //Returns a list of recipes based on description using keyword
+    public List<Recipe> SearchByDescription(string keyword)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Description.Contains(keyword))
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
-    //Returns a list of recipes based on time
-    public List<Recipe> SearchByTime()
+    //Returns a list of recipes based on time (at most)
+    public List<Recipe> SearchByTime(int minutes)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.TotalTime <= minutes)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
-    //Returns a list of recipes based on rating
-    public List<Recipe> SearchByRating()
+    //Returns a list of recipes based on rating (at least)
+    public List<Recipe> SearchByRating(int rating)
     {
-        return new List<Recipe>(); //Dummy return
+        List<Recipe> searchRecipesList = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Ratings >= rating)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
     }
 
+    //Returns a list of recipes based on user
+    public List<Recipe> SearchByUser(string username)
+    {
+        List<Recipe> searchRecipes = new List<Recipe>();
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe.Owner.Username.Equals(username))
+            {
+                searchRecipes.Add(recipe);
+            }
+        }
+        return searchRecipes;
+    }
+
+    
     //Returns a list of favorite recipes 
     public List<Recipe> SearchByFavoriteList()
     {
         return new List<Recipe>(); //Dummy return
     }
 
-    //Returns a list of recipes based on user
-    public List<Recipe> SearchByUser()
+    //Returns a list of recipes based on servings
+    //Shall we add a field called Servings in recipe?
+    public List<Recipe> SearchByServings()
     {
         return new List<Recipe>(); //Dummy return
     }
-
 }
