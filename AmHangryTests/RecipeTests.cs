@@ -1,5 +1,6 @@
 using System.Reflection.Emit;
 using System.Xml.Serialization;
+using UserNameSpace;
 
 [TestClass]
 public class RecipeTests{
@@ -7,6 +8,14 @@ public class RecipeTests{
     [TestMethod]
     public void testOwnerGetter(){
         //Test getter
+        User Danny = new User();
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredients> ingredients = new List<Ingredients>();
+        List<string> instructions = new List<string>{"put in the oven"};
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients);
+
+
+        Assert.AreEqual(Danny, Recipe.User);
     }
 
     [TestMethod]
