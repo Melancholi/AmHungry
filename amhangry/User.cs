@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text;
+
 namespace UserNameSpace
 {
     // •	Unique username
@@ -9,21 +12,11 @@ namespace UserNameSpace
 
     public interface UserSkeleton
     {
-
-
-        public string getName();
-        public string getDesc();
-        public List<Recipe> listRecipe();
-        public string setPassword();
-        public string setProfilePicture();
-
-        public string? listFavorite();
-        public void addFavRecipe(Recipe recipe);
-        public void deleteRecipe(int index);
-        public void removeFavorite(int index);
-
-        public void deleteUser();
-
+        public string? ListOwnedRecipe();
+        public string? ListFavorite();
+        public void AddFavRecipe(Recipe recipe);
+        public void DeleteOwnedRecipe(int index);
+        public void RemoveFavorite(int index);
     }
     public class User : UserSkeleton
     {
@@ -41,7 +34,15 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid username");
+                    throw new ArgumentException("Username must not be empty nor null");
+                }
+                if (value.Length <= 5)
+                {
+                    throw new ArgumentException("Username must be more than 5 characters ");
+                }
+                else if (value.Length >= 20)
+                {
+                    throw new ArgumentException("Username must be less than 20 characters ");
                 }
                 //Need to add unique username validation somehow
                 _username = value;
@@ -55,7 +56,7 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid profile picture url");
+                    throw new ArgumentException("Invalid profile picture url ");
                 }
 
                 _profilePicture = value;
@@ -69,9 +70,12 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid user description");
+                    throw new ArgumentException("Invalid user description must not be empty nor null");
                 }
-
+                if (value.Length >= 100)
+                {
+                    throw new ArgumentException("User Description must not be more than 100 characters");
+                }
                 _userDescription = value;
             }
         }
@@ -83,15 +87,41 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid password");
+                    throw new ArgumentException("Invalid password must not be empty nor null");
                 }
-                if (value.Length >= 5)
+                if (value.Length <= 5)
                 {
-                    throw new ArgumentException("Invalid username");
+                    throw new ArgumentException("Password must be more than 5 characters ");
                 }
-                _password = value;
+                else if (value.Length >= 20)
+                {
+                    throw new ArgumentException("Password must be less than 20 characters ");
+                }
+                _password = GetPasswordHash(value);
             }
         }
+
+        /// <summary>
+        /// This method is to generate the password of the user instance from an hashing algorithm
+        /// </summary>
+        /// <param name="password"> The value to be transformed into an hash</param>
+        /// <returns> Hashed password in string </returns>
+        internal static string GetPasswordHash(string password)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] salt = new byte[16];
+                using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+                {
+                    rng.GetBytes(salt);
+                }
+
+                byte[] saltPassword = salt.Concat(Encoding.UTF8.GetBytes(password)).ToArray();
+                byte[] hashPassword = sha256.ComputeHash(saltPassword);
+                return Convert.ToBase64String(salt) + Convert.ToBase64String(hashPassword);
+            }
+        }
+
 
         public List<Recipe>? OwnedRecipes
         {
@@ -105,7 +135,7 @@ namespace UserNameSpace
             set { _favoriteRecipes = value; }
         }
 
-        public string? listFavorite()
+        public string? ListFavorite()
         {
             if (_favoriteRecipes == null)
             {
@@ -118,48 +148,33 @@ namespace UserNameSpace
             }
             return list;
         }
-        public void addFavRecipe(Recipe recipe)
+        public string? ListOwnedRecipe()
+        {
+            if (_favoriteRecipes == null)
+            {
+                throw new ArgumentException("Empty favorite list");
+            }
+            string list = "";
+            foreach (Recipe recipe in _favoriteRecipes)
+            {
+                list += recipe + "\n";
+            }
+            return list;
+        }
+        public void AddFavRecipe(Recipe recipe)
         {
 
         }
-        public void deleteRecipe(int index)
+        public void DeleteOwnedRecipe(int index)
         {
 
         }
-        public void removeFavorite(int index)
+        //Need to add verification for when list is empty
+        public void RemoveFavorite(int index)
         {
-
+            _ownedRecipes.RemoveAt(index);
         }
 
-        public string getName()
-        {
-            throw new NotImplementedException();
-        }
-
-        public string getDesc()
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<Recipe> listRecipe()
-        {
-            throw new NotImplementedException();
-        }
-
-        public string setPassword()
-        {
-            throw new NotImplementedException();
-        }
-
-        public string setProfilePicture()
-        {
-            throw new NotImplementedException();
-        }
-
-        public void deleteUser()
-        {
-            throw new NotImplementedException();
-        }
 
         public User(String username, String password)
         {
