@@ -11,72 +11,165 @@ namespace UserNameSpace
     {
 
 
-        // public String getName();
-        // public String getDesc();
-        // public List listRecipe();
-        //change into hash
-        // public String setPassword();
-        //public glob setProfilePicture();
+        public string getName();
+        public string getDesc();
+        public List<Recipe> listRecipe();
+        public string setPassword();
+        public string setProfilePicture();
 
-        // public List listFavorite();
-        // public void addFavRecipe(recipe);
-        // public void deleteRecipe(index);
-        // public void removeFavorite(index);
-        // 
+        public string? listFavorite();
+        public void addFavRecipe(Recipe recipe);
+        public void deleteRecipe(int index);
+        public void removeFavorite(int index);
+
+        public void deleteUser();
+
     }
     public class User : UserSkeleton
     {
 
-        private String username;
-        // private Glob profilePicture;
-        private String userDescription;
-        //private Hash? Password;
-        private List<Recipe> ownedRecipes;
-        private List<Recipe> favoriteRecipes;
-        public string Username
+        private string? _username;
+        private string? _profilePicture;
+        private string? _userDescription;
+        private string? _password;
+        private List<Recipe>? _ownedRecipes;
+        private List<Recipe>? _favoriteRecipes;
+        public string? Username
         {
-            get { return username; }
-            set { username = value; }
+            get { return _username; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid username");
+                }
+                //Need to add unique username validation somehow
+                _username = value;
+            }
         }
 
-        // public Glob ProfilePicture
-        // {
-        //     get { return profilePicture; }
-        //     set { profilePicture = value; }
-        // }
-
-        public string UserDescription
+        public string? ProfilePicture
         {
-            get { return userDescription; }
-            set { userDescription = value; }
+            get { return _profilePicture; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid profile picture url");
+                }
+
+                _profilePicture = value;
+            }
         }
 
-        // public Hash? Password
-        // {
-        //     get { return password; }
-        //     set { password = value; }
-        // }
-
-        public List<Recipe> OwnedRecipes
+        public string? UserDescription
         {
-            get { return ownedRecipes; }
-            set { ownedRecipes = value; }
+            get { return _userDescription; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid user description");
+                }
+
+                _userDescription = value;
+            }
         }
 
-        public List<Recipe> FavoriteRecipes
+        public string? Password
         {
-            get { return favoriteRecipes; }
-            set { favoriteRecipes = value; }
+            get { return _password; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid password");
+                }
+                if (value.Length >= 5)
+                {
+                    throw new ArgumentException("Invalid username");
+                }
+                _password = value;
+            }
         }
 
-        // public List listFavorite();
-        // public void addFavRecipe(recipe);
-        // public void deleteRecipe(index);
-        // public void removeFavorite(index);
-        // public User(String username, String userDescription, String password)
-        // {
+        public List<Recipe>? OwnedRecipes
+        {
+            get { return _ownedRecipes; }
+            set { _ownedRecipes = value; }
+        }
 
-        // }
+        public List<Recipe>? FavoriteRecipes
+        {
+            get { return _favoriteRecipes; }
+            set { _favoriteRecipes = value; }
+        }
+
+        public string? listFavorite()
+        {
+            if (_favoriteRecipes == null)
+            {
+                throw new ArgumentException("Empty favorite list");
+            }
+            string list = "";
+            foreach (Recipe recipe in _favoriteRecipes)
+            {
+                list += recipe + "\n";
+            }
+            return list;
+        }
+        public void addFavRecipe(Recipe recipe)
+        {
+
+        }
+        public void deleteRecipe(int index)
+        {
+
+        }
+        public void removeFavorite(int index)
+        {
+
+        }
+
+        public string getName()
+        {
+            throw new NotImplementedException();
+        }
+
+        public string getDesc()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Recipe> listRecipe()
+        {
+            throw new NotImplementedException();
+        }
+
+        public string setPassword()
+        {
+            throw new NotImplementedException();
+        }
+
+        public string setProfilePicture()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void deleteUser()
+        {
+            throw new NotImplementedException();
+        }
+
+        public User(String username, String password)
+        {
+            if (username == null || password == null)
+            {
+                throw new ArgumentException("Invalid user authentication info, no identification can be null");
+            }
+            _username = username;
+            _password = password;
+        }
 
     }
 }
