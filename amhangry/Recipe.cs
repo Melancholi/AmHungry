@@ -12,7 +12,7 @@ public class Recipe
     private int _ratings;
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
-
+    private int _servings;
     //properties with validations
     public string Name
     {
@@ -218,7 +218,25 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredient> ingredientsList)
+    public int Servings
+    {
+        get { return _servings; }
+        set
+        {
+            if (value == null || value == 0)
+            {
+                throw new ArgumentException("The serving can't be null or empty");
+            }
+
+            if (value < 0)
+            {
+                throw new ArgumentException("The serving can't be negative!");
+            }
+            _servings = value;
+        }
+    }
+
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredient> ingredientsList, int servings)
     {
         Name = name;
         Owner = owner;
@@ -228,5 +246,7 @@ public class Recipe
         Instructions = instructions;
         Tags = tags;
         IngredientsList = ingredientsList;
+        Servings = servings;
+
     }
 }
