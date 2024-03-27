@@ -3,12 +3,19 @@ using System.Text;
 
 namespace UserNameSpace
 {
-    // •	Unique username
-    // •	Profile picture
+    // •	Unique username DB PArt
+    // •	Profile picture <-- work on later , user avalonia image class dotnet add package Avalonia
     // •	Personal description(a blurb where they can describe themselves however they like)
-    // •	Secret password
+    // •	Secret password DB Part
     // •	Ownership of the recipes created by this user
     // •	List of recipes this user put into their favorites
+
+    // Getting user details front end
+    // Confirm user data business end
+    // add user database end
+
+
+    //Maybe add password validation (minimum 10 letters, 1 number and one special character)
 
     public interface UserSkeleton
     {
@@ -123,10 +130,23 @@ namespace UserNameSpace
         }
 
 
-        public List<Recipe>? OwnedRecipes
+        public List<Recipe> OwnedRecipes
         {
-            get { return _ownedRecipes; }
-            set { _ownedRecipes = value; }
+            get
+            {
+                return _ownedRecipes;
+            }
+            set
+            {
+                if (value is List<Recipe>)
+                {
+                    _ownedRecipes = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid type of value, must be a list of recipes");
+                }
+            }
         }
 
         public List<Recipe>? FavoriteRecipes
@@ -161,18 +181,33 @@ namespace UserNameSpace
             }
             return list;
         }
+        //Check for repeat of recipe
         public void AddFavRecipe(Recipe recipe)
         {
-
+            _favoriteRecipes.Add(recipe);
         }
         public void DeleteOwnedRecipe(int index)
         {
-
+            if (!_ownedRecipes[index].Equals(null))
+            {
+                _ownedRecipes.RemoveAt(index);
+            }
+            else
+            {
+                throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
+            }
         }
         //Need to add verification for when list is empty
         public void RemoveFavorite(int index)
         {
-            _ownedRecipes.RemoveAt(index);
+            if (!_favoriteRecipes[index].Equals(null))
+            {
+                _favoriteRecipes.RemoveAt(index);
+            }
+            else
+            {
+                throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _favoriteRecipes[index], index));
+            }
         }
 
 
