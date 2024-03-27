@@ -10,20 +10,37 @@ public class UserController
     //constructor
     public UserController()
     {
-
+        //Load all the users from the database, must be done later.
     }
 
     //Create user and add to the users list
     public void CreateUser()
     {
-        
-
+        writer.WriteLine("Please enter the username you wish to use.");
+        string? username = Console.ReadLine();
+        writer.WriteLine("Please enter the password you wish to use this time.");
+        string? password = Console.ReadLine(); //Make user enter again and validate
+        writer.WriteLine("Enter the password once again, and it must match.");
+        string? retypedPassword = Console.ReadLine();
+        if(password == retypedPassword){
+            User newUser = new User(username, password);
+            users.Add(newUser);
+            writer.WriteLine("Account created successfully!");
+        } else {
+            writer.WriteLine("The passwords did not match, failed to create account!"); //Loop until matches.
+        }
     }
 
     //Login verification
-    public Boolean VerifyLogin()
-    {
-        return true; //dummy return
+    public Boolean VerifyLogin(string username, string password)
+    {   
+        bool isValidLogin = false;
+        foreach (User user in users){
+            if(user.Username == username || user.Password == password){
+                isValidLogin = true;
+            }
+        }
+        return isValidLogin;
     }
 
     //Change password

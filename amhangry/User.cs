@@ -176,7 +176,7 @@ namespace UserNameSpace
         }
 
 
-        public User(String username, String password)
+        public User(string? username, string? password)
         {
             if (username == null || password == null)
             {
