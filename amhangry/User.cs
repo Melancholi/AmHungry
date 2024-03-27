@@ -1,82 +1,225 @@
+using System.Security.Cryptography;
+using System.Text;
+
 namespace UserNameSpace
 {
-    // •	Unique username
-    // •	Profile picture
+    // •	Unique username DB PArt
+    // •	Profile picture <-- work on later , user avalonia image class dotnet add package Avalonia
     // •	Personal description(a blurb where they can describe themselves however they like)
-    // •	Secret password
+    // •	Secret password DB Part
     // •	Ownership of the recipes created by this user
     // •	List of recipes this user put into their favorites
 
+    // Getting user details front end
+    // Confirm user data business end
+    // add user database end
+
+
+    //Maybe add password validation (minimum 10 letters, 1 number and one special character)
+
     public interface UserSkeleton
     {
-
-
-        // public String getName();
-        // public String getDesc();
-        // public List listRecipe();
-        //change into hash
-        // public String setPassword();
-        //public glob setProfilePicture();
-
-        // public List listFavorite();
-        // public void addFavRecipe(recipe);
-        // public void deleteRecipe(index);
-        // public void removeFavorite(index);
-        // 
+        public string? ListOwnedRecipe();
+        public string? ListFavorite();
+        public void AddFavRecipe(Recipe recipe);
+        public void DeleteOwnedRecipe(int index);
+        public void RemoveFavorite(int index);
     }
     public class User : UserSkeleton
     {
 
-        private String username;
-        // private Glob profilePicture;
-        private String userDescription;
-        //private Hash? Password;
-        private List<Recipe> ownedRecipes;
-        private List<Recipe> favoriteRecipes;
-        public string Username
+        private string? _username;
+        private string? _profilePicture;
+        private string? _userDescription;
+        private string? _password;
+        private List<Recipe>? _ownedRecipes;
+        private List<Recipe>? _favoriteRecipes;
+        public string? Username
         {
-            get { return username; }
-            set { username = value; }
+            get { return _username; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Username must not be empty nor null");
+                }
+                if (value.Length <= 5)
+                {
+                    throw new ArgumentException("Username must be more than 5 characters ");
+                }
+                else if (value.Length >= 20)
+                {
+                    throw new ArgumentException("Username must be less than 20 characters ");
+                }
+                //Need to add unique username validation somehow
+                _username = value;
+            }
         }
 
-        // public Glob ProfilePicture
-        // {
-        //     get { return profilePicture; }
-        //     set { profilePicture = value; }
-        // }
-
-        public string UserDescription
+        public string? ProfilePicture
         {
-            get { return userDescription; }
-            set { userDescription = value; }
+            get { return _profilePicture; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid profile picture url ");
+                }
+
+                _profilePicture = value;
+            }
         }
 
-        // public Hash? Password
-        // {
-        //     get { return password; }
-        //     set { password = value; }
-        // }
+        public string? UserDescription
+        {
+            get { return _userDescription; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid user description must not be empty nor null");
+                }
+                if (value.Length >= 100)
+                {
+                    throw new ArgumentException("User Description must not be more than 100 characters");
+                }
+                _userDescription = value;
+            }
+        }
+
+        public string? Password
+        {
+            get { return _password; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid password must not be empty nor null");
+                }
+                if (value.Length <= 5)
+                {
+                    throw new ArgumentException("Password must be more than 5 characters ");
+                }
+                else if (value.Length >= 20)
+                {
+                    throw new ArgumentException("Password must be less than 20 characters ");
+                }
+                _password = GetPasswordHash(value);
+            }
+        }
+
+        /// <summary>
+        /// This method is to generate the password of the user instance from an hashing algorithm
+        /// </summary>
+        /// <param name="password"> The value to be transformed into an hash</param>
+        /// <returns> Hashed password in string </returns>
+        internal static string GetPasswordHash(string password)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] salt = new byte[16];
+                using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+                {
+                    rng.GetBytes(salt);
+                }
+
+                byte[] saltPassword = salt.Concat(Encoding.UTF8.GetBytes(password)).ToArray();
+                byte[] hashPassword = sha256.ComputeHash(saltPassword);
+                return Convert.ToBase64String(salt) + Convert.ToBase64String(hashPassword);
+            }
+        }
+
 
         public List<Recipe> OwnedRecipes
         {
-            get { return ownedRecipes; }
-            set { ownedRecipes = value; }
+            get
+            {
+                return _ownedRecipes;
+            }
+            set
+            {
+                if (value is List<Recipe>)
+                {
+                    _ownedRecipes = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid type of value, must be a list of recipes");
+                }
+            }
         }
 
-        public List<Recipe> FavoriteRecipes
+        public List<Recipe>? FavoriteRecipes
         {
-            get { return favoriteRecipes; }
-            set { favoriteRecipes = value; }
+            get { return _favoriteRecipes; }
+            set { _favoriteRecipes = value; }
         }
 
-        // public List listFavorite();
-        // public void addFavRecipe(recipe);
-        // public void deleteRecipe(index);
-        // public void removeFavorite(index);
-        // public User(String username, String userDescription, String password)
-        // {
+        public string? ListFavorite()
+        {
+            if (_favoriteRecipes == null)
+            {
+                throw new ArgumentException("Empty favorite list");
+            }
+            string list = "";
+            foreach (Recipe recipe in _favoriteRecipes)
+            {
+                list += recipe + "\n";
+            }
+            return list;
+        }
+        public string? ListOwnedRecipe()
+        {
+            if (_favoriteRecipes == null)
+            {
+                throw new ArgumentException("Empty favorite list");
+            }
+            string list = "";
+            foreach (Recipe recipe in _favoriteRecipes)
+            {
+                list += recipe + "\n";
+            }
+            return list;
+        }
+        //Check for repeat of recipe
+        public void AddFavRecipe(Recipe recipe)
+        {
+            _favoriteRecipes.Add(recipe);
+        }
+        public void DeleteOwnedRecipe(int index)
+        {
+            if (!_ownedRecipes[index].Equals(null))
+            {
+                _ownedRecipes.RemoveAt(index);
+            }
+            else
+            {
+                throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
+            }
+        }
+        //Need to add verification for when list is empty
+        public void RemoveFavorite(int index)
+        {
+            if (!_favoriteRecipes[index].Equals(null))
+            {
+                _favoriteRecipes.RemoveAt(index);
+            }
+            else
+            {
+                throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _favoriteRecipes[index], index));
+            }
+        }
 
-        // }
+
+        public User(string? username, string? password)
+        {
+            if (username == null || password == null)
+            {
+                throw new ArgumentException("Invalid user authentication info, no identification can be null");
+            }
+            _username = username;
+            _password = password;
+        }
 
     }
 }
