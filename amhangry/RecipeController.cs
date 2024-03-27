@@ -21,7 +21,7 @@ public class RecipeController
 
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
     public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
-                            List<string> instructions, int ratings, List<string> tags, List<Ingredients> ingredients, int servings)
+                            List<string> instructions, int ratings, List<string> tags, List<Ingredient> ingredients, int servings)
     {
         Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, ingredients, servings);
         recipes.Add(newRecipe);
@@ -112,11 +112,11 @@ public class RecipeController
     }
 
     //update recipe's ingredients
-    public void UpdateRecipeIngredients(List<Ingredients> ingredients)
+    public void UpdateRecipeIngredients(List<Ingredient> ingredients)
     {
         try
         {
-            currentRecipe.Ingredients = ingredients;
+            currentRecipe.IngredientsList = ingredients;
         }
         catch (ArgumentException e)
         {
@@ -160,7 +160,7 @@ public class RecipeController
     }
 
     //Returns a list of recipes that contains provided ingredients
-    public List<Recipe> SearchByIngredients(List<Ingredients> ingredients)
+    public List<Recipe> SearchByIngredients(List<Ingredient> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
@@ -177,12 +177,12 @@ public class RecipeController
 
     //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
     // It checks if the provided ingredients are all in the recipe's ingredients
-    internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredients> ingredients)
+    internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredient> ingredients)
     {
-        foreach (Ingredients ingredient in ingredients)
+        foreach (Ingredient ingredient in ingredients)
         {
             bool ingredientFound = false;
-            foreach (Ingredients ingredientRecipe in recipe.Ingredients)
+            foreach (Ingredient ingredientRecipe in recipe.IngredientsList)
             {
                 if (ingredientRecipe.Name.Equals(ingredient.Name))
                 {
@@ -200,14 +200,14 @@ public class RecipeController
 
 
     //Returns a list of recipes that contains ONLY provided ingredients
-    public List<Recipe> SearchByExactIngredients(List<Ingredients> ingredients)
+    public List<Recipe> SearchByExactIngredients(List<Ingredient> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in recipes)
         {
             //check if the amount of ingredients in the recipe matches the amount of provided ingredients
-            if (recipe.Ingredients.Count() == ingredients.Count())
+            if (recipe.IngredientsList.Count() == ingredients.Count())
             {
                 bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
                 if (containsExactIngredients)
@@ -283,7 +283,7 @@ public class RecipeController
 
         foreach (Recipe recipe in recipes)
         {
-            if (recipe.TotalTime <= minutes)
+            if (recipe.TotalTime() <= minutes)
             {
                 searchRecipesList.Add(recipe);
             }

@@ -1,6 +1,4 @@
 using UserNameSpace;
-using System.Reflection.Metadata;
-
 public class Recipe
 {
     //fields
@@ -13,9 +11,8 @@ public class Recipe
     private List<string> _instructions;
     private int _ratings;
     private List<string> _tags;
-    private List<Ingredients> _ingredients;
+    private List<Ingredient> _ingredientsList;
     private int _servings;
-
     //properties with validations
     public string Name
     {
@@ -38,6 +35,10 @@ public class Recipe
 
             _name = value;
         }
+    }
+    public double TotalTime()
+    {
+        return _preparationTime + _cookingTime;
     }
     public User Owner
     {
@@ -113,10 +114,6 @@ public class Recipe
 
             _cookingTime = value;
         }
-    }
-    public double TotalTime
-    {
-        get { return _preparationTime + _cookingTime; }
     }
     public List<string> Instructions
     {
@@ -199,9 +196,9 @@ public class Recipe
             _tags = value;
         }
     }
-    public List<Ingredients> Ingredients
+    public List<Ingredient> IngredientsList
     {
-        get { return _ingredients; }
+        get { return _ingredientsList; }
         set
         {
 
@@ -210,14 +207,14 @@ public class Recipe
                 throw new ArgumentException("The list of ingredients can't be null or empty");
             }
             //check if there's a null in the list.
-            foreach (Ingredients ingredient in value)
+            foreach (Ingredient ingredient in value)
             {
                 if (ingredient == null)
                 {
                     throw new ArgumentException("The list contains a null");
                 }
             }
-            _ingredients = value;
+            _ingredientsList = value;
         }
     }
 
@@ -239,7 +236,7 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredients> ingredients, int servings)
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredient> ingredientsList, int servings)
     {
         Name = name;
         Owner = owner;
@@ -248,7 +245,8 @@ public class Recipe
         CookingTime = cookingTime;
         Instructions = instructions;
         Tags = tags;
-        Ingredients = ingredients;
-        Servings=Servings;
+        IngredientsList = ingredientsList;
+        Servings = servings;
+
     }
 }
