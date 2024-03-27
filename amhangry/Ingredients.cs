@@ -8,6 +8,7 @@ public class Ingredient
     private string? fat;
     private string? sugar;
     private string? carbs;
+    //The field value amount can be 1cup, 1 banana, ect
     private string? amount;
 
     public Ingredient(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
