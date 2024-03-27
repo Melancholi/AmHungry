@@ -14,6 +14,7 @@ public class Recipe
     private int _ratings;
     private List<string> _tags;
     private List<Ingredients> _ingredients;
+    private int _servings;
 
     //properties with validations
     public string Name
@@ -60,7 +61,8 @@ public class Recipe
         get { return _description; }
         set
         {
-            if (value==null){
+            if (value == null)
+            {
                 throw new ArgumentException("Description can't be null");
             }
 
@@ -200,29 +202,53 @@ public class Recipe
     public List<Ingredients> Ingredients
     {
         get { return _ingredients; }
-        set { 
-            
-            if(value == null || value.Count==0){
+        set
+        {
+
+            if (value == null || value.Count == 0)
+            {
                 throw new ArgumentException("The list of ingredients can't be null or empty");
             }
             //check if there's a null in the list.
-            foreach (Ingredients ingredient in value){
-                if (ingredient == null){
+            foreach (Ingredients ingredient in value)
+            {
+                if (ingredient == null)
+                {
                     throw new ArgumentException("The list contains a null");
                 }
             }
-            _ingredients = value; }
+            _ingredients = value;
+        }
     }
 
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredients> ingredients)
+    public int Servings
     {
-        Name=name;
-        Owner=owner;
-        Description=description;
-        PreparationTime=preparationTime;
-        CookingTime=cookingTime;
-        Instructions=instructions;
-        Tags=tags;
-        Ingredients=ingredients;
+        get { return _servings; }
+        set
+        {
+            if (value == null || value == 0)
+            {
+                throw new ArgumentException("The serving can't be null or empty");
+            }
+
+            if (value < 0)
+            {
+                throw new ArgumentException("The serving can't be negative!");
+            }
+            _servings = value;
+        }
+    }
+
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredients> ingredients, int servings)
+    {
+        Name = name;
+        Owner = owner;
+        Description = description;
+        PreparationTime = preparationTime;
+        CookingTime = cookingTime;
+        Instructions = instructions;
+        Tags = tags;
+        Ingredients = ingredients;
+        Servings=Servings;
     }
 }
