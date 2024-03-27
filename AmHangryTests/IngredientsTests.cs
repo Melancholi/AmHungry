@@ -8,7 +8,7 @@ public class IngredientsTests
     public void TestIngredientConstructor()
     {
         //Test the ingredient constructor
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
 
     }
 
@@ -16,7 +16,7 @@ public class IngredientsTests
     public void TestNameGetter()
     {
         //Test the name getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("Banana", banana.Name);
     }
 
@@ -24,7 +24,7 @@ public class IngredientsTests
     public void TestNameSetter()
     {
         //Test the name setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Name = "newBanana";
         Assert.AreEqual("newBanana", banana.Name);
     }
@@ -33,7 +33,7 @@ public class IngredientsTests
     public void TestCategoryGetter()
     {
         //Test the category getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("Fruit", banana.Category);
 
     }
@@ -42,7 +42,7 @@ public class IngredientsTests
     public void TestCategorySetter()
     {
         //Test the category setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Category = "NewFruit";
         Assert.AreEqual("NewFruit", banana.Category);
 
@@ -52,7 +52,7 @@ public class IngredientsTests
     public void TestProteinGetter()
     {
         //Test the protein getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("Fruit", banana.Protein);
     }
 
@@ -60,7 +60,7 @@ public class IngredientsTests
     public void TestProteinSetter()
     {
         //Test the protein setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Protein = "2g";
         Assert.AreEqual("2g", banana.Protein);
     }
@@ -69,7 +69,7 @@ public class IngredientsTests
     public void TestFatGetter()
     {
         //Test the Fat getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("133g", banana.Fat);
     }
 
@@ -77,7 +77,7 @@ public class IngredientsTests
     public void TestFatSetter()
     {
         //Test the fat setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Fat = "20g";
         Assert.AreEqual("20g", banana.Fat);
     }
@@ -86,7 +86,7 @@ public class IngredientsTests
     public void TestSugarGetter()
     {
         //Test the sugar getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("1000g", banana.Sugar);
     }
 
@@ -94,7 +94,7 @@ public class IngredientsTests
     public void TestSugarSetter()
     {
         //Test the sugar setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Sugar = "20g";
         Assert.AreEqual("20g", banana.Sugar);
     }
@@ -103,7 +103,7 @@ public class IngredientsTests
     public void TestCarbsGetter()
     {
         //Test the Carbs getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         Assert.AreEqual("1000g", banana.Carbs);
     }
 
@@ -111,7 +111,7 @@ public class IngredientsTests
     public void TestCarbsSetter()
     {
         //Test the Carbs setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Carbs = "500g";
         Assert.AreEqual("500g", banana.Carbs);
     }
@@ -120,7 +120,7 @@ public class IngredientsTests
     public void TestAmountGetter()
     {
         //Test the Amount getter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50g");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50g");
         Assert.AreEqual("50g", banana.Amount);
 
     }
@@ -129,7 +129,7 @@ public class IngredientsTests
     public void TestAmountSetter()
     {
         //Test the Amount setter
-        Ingredients banana = new Ingredients("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
         banana.Amount = "1cup";
         Assert.AreEqual("1cup", banana.Carbs);
     }
