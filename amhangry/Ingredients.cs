@@ -2,14 +2,13 @@ public class Ingredient
 //For now we have these fields and properties
 //there can be more added into the future.
 {
-    private string? _name;
-    private string? _category;
-    private string? _protein;
-    private string? _fat;
-    private string? _sugar;
-    private string? _carbs;
-    //The field value amount can be 1cup, 1 banana, ect
-    private string? _amount;
+    private string _name;
+    private string _category;
+    private string _protein;
+    private string _fat;
+    private string _sugar;
+    private string _carbs;
+    private string _amount;
 
     public Ingredient(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
     {
@@ -17,13 +16,13 @@ public class Ingredient
         {
             throw new ArgumentNullException();
         }
-        this._name = name;
-        this._category = category;
-        this._protein = protein;
-        this._fat = fat;
-        this._sugar = sugar;
-        this._carbs = carbs;
-        this._amount = amount;
+        _name = name;
+        _category = category;
+        _protein = protein;
+        _fat = fat;
+        _sugar = sugar;
+        _carbs = carbs;
+        _amount = amount;
     }
 
     public string Name
@@ -31,32 +30,32 @@ public class Ingredient
         get { return _name; }
         set { _name = value; }
     }
-    private string Category
+    public string Category
     {
         get { return _category; }
         set { _category = value; }
     }
-    private string Protein
+    public string Protein
     {
         get { return _protein; }
         set { _protein = value; }
     }
-    private string Fat
+    public string Fat
     {
         get { return _fat; }
         set { _fat = value; }
     }
-    private string Sugar
+    public string Sugar
     {
         get { return _sugar; }
         set { _sugar = value; }
     }
-    private string Carbs
+    public string Carbs
     {
         get { return _carbs; }
         set { _carbs = value; }
     }
-    private string Amount
+    public string Amount
     {
         get { return _amount; }
         set { _amount = value; }
