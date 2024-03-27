@@ -1,4 +1,4 @@
-public class Ingredients
+public class Ingredient
 //For now we have these fields and properties
 //there can be more added into the future.
 {
@@ -10,7 +10,7 @@ public class Ingredients
     private string? carbs;
     private string? amount;
 
-    public Ingredients(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
+    public Ingredient(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
     {
         if (name == null || category == null || protein == null || fat == null || sugar == null || carbs == null || amount == null)
         {
