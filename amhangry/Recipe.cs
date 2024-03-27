@@ -38,6 +38,9 @@ public class Recipe
             _name = value;
         }
     }
+    public double TotalTime(){
+        return _preparationTime + _cookingTime;
+    }
     public User Owner
     {
         get { return _owner; }
@@ -111,10 +114,6 @@ public class Recipe
 
             _cookingTime = value;
         }
-    }
-    public double TotalTime
-    {
-        get { return _preparationTime + _cookingTime; }
     }
     public List<string> Instructions
     {
