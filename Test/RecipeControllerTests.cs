@@ -4,62 +4,317 @@ using UserNameSpace;
 public class RecipeControllerTests{
     
     [TestMethod]
-    public void TestUpdateRecipeTags()
+    public void SearchByName_exist()
     {
-        //Test update recipe tags
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByName("Rice Bowl");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Rice Bowl");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestRateRecipe(int rate)
+    public void SearchByName_NotExist()
     {
-        //Test the rate recipe
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByName("alien");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByIngredient()
+    public void SearchByDescription_Exist()
     {
-        //Test if it returns a list of recipes based on ingredients
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByDescription("salad");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Salad");
+        expected.Add("Tomato Salad");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByTag()
+    public void SearchByDescription_NotExist()
     {
-        //Test if returns a list of recipes based on tags
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByDescription("toxic");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByName()
+    public void SearchByRating_above1()
     {
-        //Test if return a list of recipes based on name
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByRating(1);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        expected.Add("Pancakes");
+        expected.Add("Salad");
+        expected.Add("Tomato Salad");
+        expected.Add("Grilled Chicken");
+        expected.Add("Rice Bowl");
+        expected.Add("Spinach Saute and Rice");
+        expected.Add("Warm Milk");
+        expected.Add("Cold Milk");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+
+    [TestMethod]
+    public void SearchByTime_LessOrEqual15mins()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByTime(15);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        expected.Add("Salad");
+        expected.Add("Tomato Salad");
+        expected.Add("Spinach Saute and Rice");
+        expected.Add("Warm Milk");
+        expected.Add("Cold Milk");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByDescription()
+    public void SearchByTime_LessOrEquals0()
     {
-        //Test if returns a list of recipes based on description
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByTime(0);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByTime()
+    public void SearchByOwner_OwnerExist()
     {
-        //Test if returns a list of recipes based on time
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByUser("Bob");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Tomato Salad");
+        expected.Add("Spinach Saute and Rice");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByRating()
+    public void SearchByOwner_OwnerNotExist()
     {
-        //Test if returns a list of recipes based on rating
-    }
-    
-    [TestMethod]
-    public void TestSearchByFavoriteList()
-    {
-        //Test if returns a list of favorite recipes 
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByUser("Jamie Oliver");
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void TestSearchByUser()
+    public void SearchByServings_min3()
     {
-        //Test if returns a list of recipes based on user
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByServings(3);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Pancakes");
+        expected.Add("Grilled Chicken");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
     }
+
+
+    [TestMethod]
+    public void SearchByTags_2Tags()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+        List<string> tags=new List<string>{"Dinner","Healthy"};
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByTag(tags);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Salad");
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+    [TestMethod]
+    public void SearchByTags_1Tag()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+        List<string> tags=new List<string>{"Dinner"};
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByTag(tags);
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Salad");
+        expected.Add("Grilled Chicken");
+        expected.Add("Spinach Saute and Rice");
+
+        //Assert
+         CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+    [TestMethod]
+    public void SearchByExactIngredients_3ExactIngredients()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByExactIngredients(new List<string>(){"Chicken Breast","Spinach","Rice"});
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Spinach Saute and Rice");
+
+        //Assert
+         CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+    [TestMethod]
+    public void SearchByIngredients_ContainsSpecifiedIngredient()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByIngredients(new List<string>(){"Rice"});
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+        expected.Add("Rice Bowl");
+        expected.Add("Spinach Saute and Rice");
+
+        //Assert
+         CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+    //Update
 }

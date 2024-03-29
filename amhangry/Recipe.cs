@@ -1,6 +1,4 @@
 using UserNameSpace;
-
-
 public class Recipe
 {
     //fields
