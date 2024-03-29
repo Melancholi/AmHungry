@@ -350,4 +350,25 @@ public class RecipeTests
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionSkelton()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+        //assert
+    }
+
+
 }
