@@ -9,7 +9,7 @@ public class Recipe
     private double _cookingTime;
     //private double _totalTime;
     private List<string> _instructions;
-    private int _ratings;
+    private int _ratings = 1;
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
     private int _servings;
@@ -151,9 +151,9 @@ public class Recipe
         get { return _ratings; }
         set
         {
-            if (value < 0)
+            if (value < 1)
             {
-                throw new ArgumentException("Rating cant be negative");
+                throw new ArgumentException("Rating cant be below 1 star");
             }
 
             if (value > 5)
@@ -247,6 +247,21 @@ public class Recipe
         Tags = tags;
         IngredientsList = ingredientsList;
         Servings = servings;
-
     }
+
+    public override bool Equals(object obj)
+    {
+        if (obj == null || GetType() != obj.GetType())
+        {
+            return false;
+        }
+
+        Recipe other = (Recipe)obj;
+        return Name == other.Name;
+    }
+
+    /*public override string ToString()
+    {
+        return "Name: " + Name;
+    }*/
 }
