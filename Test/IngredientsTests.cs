@@ -3,8 +3,6 @@ namespace Test;
 [TestClass]
 public class IngredientsTests
 {
-
-    
     [TestMethod]
     public void TestIngredientConstructor()
     {
@@ -133,4 +131,62 @@ public class IngredientsTests
         banana.Amount = "1cup";
         Assert.AreEqual("1cup", banana.Amount);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestAmountFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestCarbsFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "", "1cup");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestSugarFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "", "1000g", "1cup");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestFatsFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "", "1000g", "1000g", "1cup");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestProtiensFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", "", "100g", "1000g", "1000g", "1cup");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestCategoryFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "", "221g", "100g", "1000g", "1000g", "1cup");
+    }
+   
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestNameFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("", "Fruit", "221g", "", "1000g", "1000g", "1cup");
+    }
+
+
 }
