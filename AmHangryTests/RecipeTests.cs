@@ -1,13 +1,12 @@
 using UserNameSpace;
-
 [TestClass]
 public class RecipeTests{
     
     [TestMethod]
-    public void testOwnerGetter(){
+    public void TestOwnerGetter(){
         //Test getter
         //arrange
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -18,17 +17,17 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testOwnerSetter(){
+    public void TestOwnerSetter(){
         //test setter
         //arrange
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
         //act
 
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
-        User Kevin = new User();
+        User Kevin = new User("Kevin","no password");
         applepie.Owner = Kevin;
 
         //assert
@@ -36,10 +35,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testDescrptionGetter(){
+    public void TestDescrptionGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -50,10 +49,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testDescriptionSetter(){
+    public void TestDescriptionSetter(){
         //test setter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -65,10 +64,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testPreparationTimeGetter(){
+    public void TestPreparationTimeGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -79,10 +78,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testPreparationTimeSetter(){
+    public void TestPreparationTimeSetter(){
         //test setter
           //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -94,10 +93,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testCookingTimeGetter(){
+    public void TestCookingTimeGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -108,10 +107,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testCookingTimeSetter(){
+    public void TestCookingTimeSetter(){
         //test setter
           //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -123,23 +122,23 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testTotalTimeGetter(){
+    public void TestTotalTimeGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
         //assert
-        Assert.AreEqual(20,applepie.TotalTime);
+        Assert.AreEqual(20,applepie.TotalTime());
     }
     [TestMethod]
-    public void testInstructionGetter(){
+    public void TestInstructionGetter(){
         //test getter
           //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<string> instructions = new List<string>{"put in the oven"};
         List<Ingredient> ingredients = new List<Ingredient>();
@@ -150,10 +149,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testInstructionSetter(){
+    public void TestInstructionSetter(){
         //test setter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -165,10 +164,10 @@ public class RecipeTests{
     }
     
     [TestMethod]
-    public void testRatingsGetter(){
+    public void TestRatingsGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -181,10 +180,10 @@ public class RecipeTests{
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void testRatingsException(){
+    public void TestRatingsException(){
         //test setter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -195,10 +194,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testTagsGetter(){
+    public void TestTagsGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -210,10 +209,10 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testTagsSetter(){
+    public void TestTagsSetter(){
         //test setter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
@@ -225,10 +224,10 @@ public class RecipeTests{
     }
    
     [TestMethod]
-    public void testIngredientsGetter(){
+    public void TestIngredientsGetter(){
         //test getter
         //arrange 
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "fruit", "1g", "2g", "3g", "4g", "1cup");
@@ -241,9 +240,9 @@ public class RecipeTests{
     }
 
     [TestMethod]
-    public void testIngredientsSetter(){
+    public void TestIngredientsSetter(){
         //test setter
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "fruit", "1g", "2g", "3g", "4g", "1cup");
@@ -257,9 +256,9 @@ public class RecipeTests{
         Assert.AreEqual(apple,applepie.IngredientsList[0]);
     }
 
-    public void testRecipeConstructor(){
+    public void TestRecipeConstructor(){
         //Test the constructor here.
-        User Danny = new User();
+        User Danny = new User("danny","no password");
         List<string> tags = new List<string> {"desert", "hot"};
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string>{"put in the oven"};
