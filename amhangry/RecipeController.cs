@@ -7,13 +7,13 @@ public class RecipeController
 
     //fields
     private List<Recipe> recipes;
-    private List<Recipe> favoriteRecipes;
+    private List<Recipe> favoriteRecipes; // to be moved to user class (?)
     private Recipe currentRecipe;
 
     //constructor
-    public RecipeController()
+    public RecipeController(IDataLoader<Recipe> databaseManager)
     {
-
+        recipes = databaseManager.LoadFromDatabase();
     }
 
 
@@ -160,7 +160,7 @@ public class RecipeController
     }
 
     //Returns a list of recipes that contains provided ingredients
-    public List<Recipe> SearchByIngredients(List<Ingredient> ingredients)
+    public List<Recipe> SearchByIngredients(List<String> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
@@ -177,14 +177,14 @@ public class RecipeController
 
     //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
     // It checks if the provided ingredients are all in the recipe's ingredients
-    internal bool RecipesContainsAllIngredients(Recipe recipe, List<Ingredient> ingredients)
+    internal bool RecipesContainsAllIngredients(Recipe recipe, List<String> ingredients)
     {
-        foreach (Ingredient ingredient in ingredients)
+        foreach (string ingredient in ingredients)
         {
             bool ingredientFound = false;
             foreach (Ingredient ingredientRecipe in recipe.IngredientsList)
             {
-                if (ingredientRecipe.Name.Equals(ingredient.Name))
+                if (ingredientRecipe.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
                 {
                     ingredientFound = true;
                     break;
@@ -200,7 +200,7 @@ public class RecipeController
 
 
     //Returns a list of recipes that contains ONLY provided ingredients
-    public List<Recipe> SearchByExactIngredients(List<Ingredient> ingredients)
+    public List<Recipe> SearchByExactIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 

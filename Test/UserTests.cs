@@ -1,5 +1,6 @@
 [TestClass]
 public class UserTests{
+    
     [TestMethod]
     public void TestGetUsername(){
         //Test the getter for username

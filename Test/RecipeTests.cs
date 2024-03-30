@@ -1,0 +1,334 @@
+namespace Test;
+using UserNameSpace;
+[TestClass]
+public class RecipeTests
+{
+   [TestMethod]
+    public void TestOwnerGetter(){
+        //Test getter
+        //arrange
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+       
+        //assert
+        Assert.AreEqual(Danny, applepie.Owner);
+    }
+
+    [TestMethod]
+    public void TestOwnerSetter(){
+        //test setter
+        //arrange
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        //act
+
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        User Kevin = new User("Kevin","no password");
+        applepie.Owner = Kevin;
+
+        //assert
+        Assert.AreEqual(Kevin, applepie.Owner);
+    }
+
+    [TestMethod]
+    public void TestDescrptionGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        
+        //assert
+        Assert.AreEqual("A apple pie",applepie.Description);
+    }
+
+    [TestMethod]
+    public void TestDescriptionSetter(){
+        //test setter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.Description = "A lovely apple pie";
+        
+        //assert
+        Assert.AreEqual("A lovely apple pie",applepie.Description);
+    }
+
+    [TestMethod]
+    public void TestPreparationTimeGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        
+        //assert
+        Assert.AreEqual(10,applepie.PreparationTime);
+    }
+
+    [TestMethod]
+    public void TestPreparationTimeSetter(){
+        //test setter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.PreparationTime = 11;
+        
+        //assert
+        Assert.AreEqual(11,applepie.PreparationTime);
+    }
+
+    [TestMethod]
+    public void TestCookingTimeGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+       
+        //assert
+        Assert.AreEqual(10,applepie.CookingTime);
+    }
+
+    [TestMethod]
+    public void TestCookingTimeSetter(){
+        //test setter
+          //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.CookingTime = 12;
+        
+        //assert
+        Assert.AreEqual(12,applepie.CookingTime);
+    }
+
+    [TestMethod]
+    public void TestTotalTimeGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        
+        //assert
+        Assert.AreEqual(20,applepie.TotalTime());
+    }
+    [TestMethod]
+    public void TestInstructionGetter(){
+        //test getter
+          //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<string> instructions = new List<string>{"put in the oven"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        
+        //assert
+        Assert.AreEqual("put in the oven",applepie.Instructions[0]);
+    }
+
+    [TestMethod]
+    public void TestInstructionSetter(){
+        //test setter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //assert
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.Description = "put in the oven at 420f";
+        
+        //act
+        Assert.AreEqual("put in the oven at 420f",applepie.Description);
+    }
+    
+    [TestMethod]
+    public void TestRatingsGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.Ratings = 5;
+       
+        //assert
+        Assert.AreEqual(5,applepie.Ratings);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestRatingsExceptionOverTheRatingLimit(){
+        //test setter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.Ratings = 6;
+        //assert
+    }
+
+    [TestMethod]
+    public void TestTagsGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+       
+        //assert
+        Assert.AreEqual("desert",applepie.Tags[0]);
+    }
+
+    [TestMethod]
+    public void TestTagsSetter(){
+        //test setter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        applepie.Tags[0] = "applestag";
+        
+        //assert
+        Assert.AreEqual("applestag",applepie.Tags[0]);
+    }
+   
+    [TestMethod]
+    public void TestIngredientsGetter(){
+        //test getter
+        //arrange 
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "fruit", "1g", "2g", "3g", "4g", "1cup");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        
+        //assert
+        Assert.AreEqual(apple,applepie.IngredientsList[0]);
+    }
+
+    [TestMethod]
+    public void TestIngredientsSetter(){
+        //test setter
+        //arrange
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+        
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+        List<Ingredient> newIngredientsList = new List<Ingredient>();
+        newIngredientsList.Add(new Ingredient("orange","fruit","1g","2g","3g","4g","1cup"));
+        applepie.IngredientsList = newIngredientsList;
+        
+        //assert
+        Assert.AreEqual(newIngredientsList[0],applepie.IngredientsList[0]);
+    }
+    [TestMethod]
+    public void TestRecipeConstructor(){
+        //Test the constructor here.
+        User Danny = new User("danny","no password");
+        List<string> tags = new List<string> {"desert", "hot"};
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>{"put in the oven"};
+       
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions,tags,ingredients,1);
+    }
+}

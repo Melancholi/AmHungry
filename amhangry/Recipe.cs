@@ -9,7 +9,7 @@ public class Recipe
     private double _cookingTime;
     //private double _totalTime;
     private List<string> _instructions;
-    private int _ratings;
+    private int _ratings = 1;
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
     private int _servings;
@@ -151,9 +151,9 @@ public class Recipe
         get { return _ratings; }
         set
         {
-            if (value < 0)
+            if (value < 1)
             {
-                throw new ArgumentException("Rating cant be negative");
+                throw new ArgumentException("Rating cant be below 1 star");
             }
 
             if (value > 5)
@@ -247,30 +247,21 @@ public class Recipe
         Tags = tags;
         IngredientsList = ingredientsList;
         Servings = servings;
-
     }
-    //To add tests to
-    public override bool Equals(object? obj)
+
+    public override bool Equals(object obj)
     {
-        if (obj == null || obj is not Recipe)
+        if (obj == null || GetType() != obj.GetType())
         {
             return false;
         }
-        else
-        {
-            return Equals((Recipe)obj);
-        }
+
+        Recipe other = (Recipe)obj;
+        return Name == other.Name;
     }
-    public bool Equals(Recipe otherRecipe)
+
+    /*public override string ToString()
     {
-        return _name == otherRecipe._name &&
-               _description == otherRecipe._description &&
-               _preparationTime == otherRecipe._preparationTime &&
-               _cookingTime == otherRecipe._cookingTime &&
-               _instructions.SequenceEqual(otherRecipe._instructions) &&
-               _ratings == otherRecipe._ratings &&
-               _tags.SequenceEqual(otherRecipe._tags) &&
-               _ingredientsList.SequenceEqual(otherRecipe._ingredientsList) &&
-               _servings == otherRecipe._servings;
-    }
+        return "Name: " + Name;
+    }*/
 }
