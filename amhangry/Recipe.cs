@@ -249,4 +249,28 @@ public class Recipe
         Servings = servings;
 
     }
+    //To add tests to
+    public override bool Equals(object? obj)
+    {
+        if (obj == null || obj is not Recipe)
+        {
+            return false;
+        }
+        else
+        {
+            return Equals((Recipe)obj);
+        }
+    }
+    public bool Equals(Recipe otherRecipe)
+    {
+        return _name == otherRecipe._name &&
+               _description == otherRecipe._description &&
+               _preparationTime == otherRecipe._preparationTime &&
+               _cookingTime == otherRecipe._cookingTime &&
+               _instructions.SequenceEqual(otherRecipe._instructions) &&
+               _ratings == otherRecipe._ratings &&
+               _tags.SequenceEqual(otherRecipe._tags) &&
+               _ingredientsList.SequenceEqual(otherRecipe._ingredientsList) &&
+               _servings == otherRecipe._servings;
+    }
 }
