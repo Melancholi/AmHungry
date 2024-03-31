@@ -4,17 +4,18 @@ public class Ingredient
 {
     private string _name;
     private string _category;
-    private string _protein;
-    private string _fat;
-    private string _sugar;
-    private string _carbs;
+    private int _protein;
+    private int _fat;
+    private int _sugar;
+    private int _carbs;
     private string _amount;
+    private const int character_limit = 50; //Subject to change
 
-    public Ingredient(string name, string category, string protein, string fat, string sugar, string carbs, string amount)
+    public Ingredient(string name, string category, int protein, int fat, int sugar, int carbs, string amount)
     {
-        if (name == null || category == null || protein == null || fat == null || sugar == null || carbs == null || amount == null)
+        if (name == null || category == null || protein < 0 || fat < 0 || sugar < 0 || carbs < 0 || amount == null)
         {
-            throw new ArgumentNullException();
+            throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
         _name = name;
         _category = category;
@@ -28,37 +29,73 @@ public class Ingredient
     public string Name
     {
         get { return _name; }
-        set { _name = value; }
+        set { 
+            CheckIfNullOrEmpty(value, "name");
+            CheckIfPassCharacterLimit(value, "name");
+            _name = value; }
     }
     public string Category
     {
         get { return _category; }
-        set { _category = value; }
+        set { 
+            CheckIfNullOrEmpty(value, "category");
+            CheckIfPassCharacterLimit(value, "category");
+            _category = value; }
     }
-    public string Protein
+    public int Protein
     {
         get { return _protein; }
-        set { _protein = value; }
+        set { 
+            CheckIfNegativeNumber(value, "protein");
+            _protein = value; }
     }
-    public string Fat
+    public int Fat
     {
         get { return _fat; }
-        set { _fat = value; }
+        set { 
+            CheckIfNegativeNumber(value, "fat");
+            _fat = value; }
     }
-    public string Sugar
+    public int Sugar
     {
         get { return _sugar; }
-        set { _sugar = value; }
+        set { 
+            CheckIfNegativeNumber(value, "sugar");
+            _sugar = value; }
     }
-    public string Carbs
+    public int Carbs
     {
         get { return _carbs; }
-        set { _carbs = value; }
+        set { 
+            CheckIfNegativeNumber(value, "carbs");
+            _carbs = value; }
     }
     public string Amount
     {
         get { return _amount; }
-        set { _amount = value; }
+        set { 
+            CheckIfNullOrEmpty(value, "amount");
+            CheckIfPassCharacterLimit(value, "amount");
+            _amount = value; }
     }
 
+    private void CheckIfNegativeNumber(int value, string field){
+        if(value < 0){
+            throw new ArgumentException("The " + field + " field cannot be negative!");
+        }
+    }
+
+    private void CheckIfNullOrEmpty(string value, string field){
+        if (string.IsNullOrEmpty(value)){
+            throw new ArgumentException("The " + field + " of an ingredient cannot be null, nor empty!");
+        }
+    }
+
+    private void CheckIfPassCharacterLimit(string value, string field){
+        if( value.Length > character_limit){
+            throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + character_limit);
+        }
+    }
+
+    //Limit also the amount of the nutriments? eg: protein, carbs, etc.
 }

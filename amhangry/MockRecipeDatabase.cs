@@ -33,13 +33,13 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         User user3 = new User("Bob", "c");
 
         // Create some dummy data for ingredients
-        Ingredient ingredient1 = new Ingredient("Flour", "Grains", "5", "2", "0", "20", "200");
-        Ingredient ingredient2 = new Ingredient("Eggs", "Dairy", "6", "5", "1", "3", "100");
-        Ingredient ingredient3 = new Ingredient("Tomatoes", "Vegetables", "1", "0", "2", "3", "150");
-        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", "25", "3", "0", "0", "150");
-        Ingredient ingredient5 = new Ingredient("Rice", "Grains", "4", "1", "0", "20", "150");
-        Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", "2", "0", "1", "2", "100");
-        Ingredient ingredient7 = new Ingredient("Milk", "Dairy", "3", "2", "4", "5", "200");
+        Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, "200");
+        Ingredient ingredient2 = new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, "100");
+        Ingredient ingredient3 = new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, "150");
+        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, "150");
+        Ingredient ingredient5 = new Ingredient("Rice", "Grains", 4, 1, 0, 20, "150");
+        Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, "100");
+        Ingredient ingredient7 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, "200");
 
         // Create some dummy data for instructions
         List<string> instructions1 = new List<string> { "Step 1 flour", "Step 2 grains", "Step 3" };
