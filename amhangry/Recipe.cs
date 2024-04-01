@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using UserNameSpace;
 public class Recipe
 {
@@ -9,7 +10,10 @@ public class Recipe
     private double _cookingTime;
     //private double _totalTime;
     private List<string> _instructions;
-    private int _ratings = 1;
+    //private int _ratings = 1; to be removed
+    private List<double> ratings;
+    private List<string> ratedBy;
+
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
     private int _servings;
@@ -146,10 +150,22 @@ public class Recipe
             _instructions = value;
         }
     }
-    public int Ratings
+    public double Ratings
     {
-        get { return _ratings; }
-        set
+        get
+        {
+            double sum = 0;
+            int count = ratings.Count;
+
+            foreach (double rating in ratings)
+            {
+                sum += rating;
+            }
+
+            return Math.Round(sum / count, 1);
+
+        }
+        /*set
         {
             if (value < 1)
             {
@@ -160,8 +176,9 @@ public class Recipe
             {
                 throw new ArgumentException("Rating cant be above 5 stars");
             }
-            _ratings = value;
-        }
+
+            ratings.Add(value);
+        }*/
     }
     public List<string> Tags
     {
@@ -247,6 +264,49 @@ public class Recipe
         Tags = tags;
         IngredientsList = ingredientsList;
         Servings = servings;
+
+        ratings = new List<double>();
+        ratedBy = new List<string> { owner.Username };
+
+    }
+
+    public void Rate(string username, double userRating)
+    {
+        if (ratedBy[0].Equals(username))
+        {
+            throw new ArgumentException("User can't rate their own recipe!");
+        }
+
+        if (userRating < 1)
+        {
+            throw new ArgumentException("Rating cant be below 1 star");
+        }
+
+        if (userRating > 5)
+        {
+            throw new ArgumentException("Rating cant be above 5 stars");
+        }
+        
+        
+        Boolean isRated = false;
+        for (int i = 1; i < ratedBy.Count; i++)
+        {
+            if (ratedBy[i].Equals(username))
+            {
+                isRated = true;
+                break;
+            }
+        }
+        //update the rating if the user has already rated before
+        if (isRated)
+        {
+            int indexToRemove = ratedBy.IndexOf(username);
+            ratings.RemoveAt(indexToRemove-1);
+            ratedBy.RemoveAt(indexToRemove);
+        }
+
+        ratings.Add(userRating);
+        ratedBy.Add(username);
     }
 
     public override bool Equals(object obj)
