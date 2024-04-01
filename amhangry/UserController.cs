@@ -5,7 +5,7 @@ public class UserController
     //fields
     private List<User> users;
     private User currentUser;
-    private IConsole writer;
+    public IConsole writer;
 
     //constructor
     public UserController(IConsole Writer,List<User> Users)

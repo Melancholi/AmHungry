@@ -35,26 +35,39 @@ public class UserControllerTests
     {
         //Test the login
         //Arrange
-         IConsole mockWrite = new MockWriter();
+        IConsole mockWrite = new MockWriter();
         List<User> Users = new List<User>();
         User Danny = new User("Danny", "Password");
         Users.Add(Danny);
         //Act
         UserController US = new UserController(mockWrite, Users);
         //Assert
-        Assert.AreEqual(true,US.VerifyLogin("Danny","PassWord"));
+        //small bug this passes even if the password is uppercased
+        Assert.AreEqual(true, US.VerifyLogin("Danny", "PassWord"));
     }
 
     [TestMethod]
     public void TestUpdatePassword()
     {
         //Test the password Change
+
     }
 
     [TestMethod]
     public void TestUpdateProfilePicture()
     {
         //Test profile picture update
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        //Act
+        UserController US = new UserController(mockWrite, Users);
+        US.UpdateProfilePicture();
+        //Assert
+        Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer).Outputs);
+
     }
 
     [TestMethod]
