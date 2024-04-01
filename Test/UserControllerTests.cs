@@ -56,19 +56,20 @@ public class UserControllerTests
     [TestMethod]
     public void TestUpdateProfilePicture()
     {
-        //Test profile picture update
-        //Arrange
-        IConsole mockWrite = new MockWriter();
-        List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Password");
-        Users.Add(Danny);
-        //Act
-        UserController US = new UserController(mockWrite, Users);
-        US.UpdateProfilePicture();
-        //Assert
-        Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer).Outputs);
+    // Arrange
+    IConsole mockWriter = new MockWriter();
+    List<User> Users = new List<User>();
+    User Danny = new User("Danny", "Password");
+    Users.Add(Danny);
 
-    }
+    UserController US = new UserController(mockWriter, Users);
+
+    // Act
+    US.UpdateProfilePicture();
+
+    // Assert
+    Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer)[1]); // Check the first output
+}
 
     [TestMethod]
     public void TestUpdateUserDescription()
