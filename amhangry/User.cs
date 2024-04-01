@@ -43,13 +43,13 @@ namespace UserNameSpace
                 {
                     throw new ArgumentException("Username must not be empty nor null");
                 }
-                if (value.Length <= 5)
+                if (value.Length <= 3)
                 {
-                    throw new ArgumentException("Username must be more than 5 characters ");
+                    throw new ArgumentException("Username must be more than 3 character");
                 }
                 else if (value.Length >= 20)
                 {
-                    throw new ArgumentException("Username must be less than 20 characters ");
+                    throw new ArgumentException("Username must be less than 20 characters");
                 }
                 //Need to add unique username validation somehow
                 _username = value;
@@ -63,7 +63,7 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid profile picture url ");
+                    throw new ArgumentException("Invalid profile picture url");
                 }
 
                 _profilePicture = value;
@@ -98,11 +98,11 @@ namespace UserNameSpace
                 }
                 if (value.Length <= 5)
                 {
-                    throw new ArgumentException("Password must be more than 5 characters ");
+                    throw new ArgumentException("Password must be more than 5 characters");
                 }
                 else if (value.Length >= 20)
                 {
-                    throw new ArgumentException("Password must be less than 20 characters ");
+                    throw new ArgumentException("Password must be less than 20 characters");
                 }
                 _password = GetPasswordHash(value);
             }
@@ -129,7 +129,6 @@ namespace UserNameSpace
             }
         }
 
-
         public List<Recipe> OwnedRecipes
         {
             get
@@ -152,7 +151,17 @@ namespace UserNameSpace
         public List<Recipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
-            set { _favoriteRecipes = value; }
+            set
+            {
+                if (value is List<Recipe>)
+                {
+                    _favoriteRecipes = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid type of value, must be a list of recipes");
+                }
+            }
         }
 
         public string? ListFavorite()
@@ -184,6 +193,16 @@ namespace UserNameSpace
         //Check for repeat of recipe
         public void AddFavRecipe(Recipe recipe)
         {
+            if (_favoriteRecipes != null)
+            {
+                foreach (Recipe favRecipe in _favoriteRecipes)
+                {
+                    if (favRecipe.Equals(recipe))
+                    {
+                        throw new ArgumentException("Recipe already exists in favorite list");
+                    }
+                }
+            }
             _favoriteRecipes.Add(recipe);
         }
         public void DeleteOwnedRecipe(int index)
@@ -213,12 +232,8 @@ namespace UserNameSpace
 
         public User(string? username, string? password)
         {
-            if (username == null || password == null)
-            {
-                throw new ArgumentException("Invalid user authentication info, no identification can be null");
-            }
-            _username = username;
-            _password = password;
+            Username = username;
+            Password = password;
         }
 
     }

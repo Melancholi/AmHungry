@@ -3,8 +3,6 @@ namespace Test;
 [TestClass]
 public class IngredientsTests
 {
-
-    
     [TestMethod]
     public void TestIngredientConstructor()
     {
@@ -133,4 +131,62 @@ public class IngredientsTests
         banana.Amount = "1cup";
         Assert.AreEqual("1cup", banana.Amount);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestAmountFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, "");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestCarbsFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, "1cup");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestSugarFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, -5, 1000, "1cup");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestFatsFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, "1cup");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestProtiensFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, "1cup");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestCategoryFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, "1cup");
+    }
+   
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestNameFieldExceptionNull()
+    {
+        //act
+        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, "1cup");
+    }
+
+
 }

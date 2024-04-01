@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UserNameSpace;
 public class UserController
 {
@@ -14,29 +15,28 @@ public class UserController
     }
 
     //Create user and add to the users list
-    public void CreateUser()
+    public void CreateUser(string username, string password)
     {
-        writer.WriteLine("Please enter the username you wish to use.");
-        string? username = Console.ReadLine();
-        writer.WriteLine("Please enter the password you wish to use this time.");
-        string? password = Console.ReadLine(); //Make user enter again and validate
-        writer.WriteLine("Enter the password once again, and it must match.");
-        string? retypedPassword = Console.ReadLine();
-        if(password == retypedPassword){
-            User newUser = new User(username, password);
-            users.Add(newUser);
+        try
+        {
+            users.Add(new User(username, password));
             writer.WriteLine("Account created successfully!");
-        } else {
-            writer.WriteLine("The passwords did not match, failed to create account!"); //Loop until matches.
+        }
+        catch (ArgumentException e)
+        {
+            writer.WriteLine("Unable to create account");
+            writer.WriteLine(e.Message);
         }
     }
 
     //Login verification
     public Boolean VerifyLogin(string username, string password)
-    {   
+    {
         bool isValidLogin = false;
-        foreach (User user in users){
-            if(user.Username == username || user.Password == password){
+        foreach (User user in users)
+        {
+            if (user.Username == username || user.Password == password)
+            {
                 isValidLogin = true;
             }
         }
@@ -44,47 +44,48 @@ public class UserController
     }
 
     //Change password
-    public void UpdatePassword()
+    public void UpdatePassword(string newPassword)
     {
-        writer.WriteLine("What is the new password for your account?");
-        string? newPassword = Console.ReadLine();
-        bool samePass = false;
-        int attempts = 0;
-        while(!samePass){ 
-            if(attempts == 3){ //The user has 3 attempts to match the new password they have set. If they are enable to match, they are denied updating it.
-                writer.WriteLine("You have reached the limit of attempts. Failed to change password.");
-                samePass = true;
-            } else{
-                 writer.WriteLine("Enter your password once again.");
-                string? retypedPassword = Console.ReadLine();
-                if(newPassword == retypedPassword){
-                    currentUser.Password = newPassword;
-                    samePass = true;
-                    writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
-                } else{
-                    writer.WriteLine("The password does not match. Try again.");
-                    attempts++;
-                }
-            }
+        try
+        {
+            currentUser.Password = newPassword;
+            writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
+        }
+        catch (ArgumentException e)
+        {
+            writer.WriteLine("Unable to update password");
+            writer.WriteLine(e.Message);
         }
     }
 
     //Change profile picture
-    public void UpdateProfilePicture()
+    public void UpdateProfilePicture(string newProfilePicture)
     {
-        writer.WriteLine("What is the new profile picture you wish you change to?");
-        string? newProfilePicture = Console.ReadLine();
-        currentUser.ProfilePicture = newProfilePicture;
-        writer.WriteLine("Updated the profile picture successfully!");
+        try
+        {
+            currentUser.ProfilePicture = newProfilePicture;
+            writer.WriteLine("Updated the profile picture successfully!");
+        }
+        catch (ArgumentException e)
+        {
+            writer.WriteLine("Unable to update profile picture");
+            writer.WriteLine(e.Message);
+        }
     }
     //Change user's personal description
-    public void UpdateUserDescription()
+    public void UpdateUserDescription(string newDescription)
     {
-        writer.WriteLine("Enter the new description for your profile.");
-        string? newDescription = Console.ReadLine();
-        currentUser.UserDescription = newDescription;
-        writer.WriteLine("Description updated successfully! Your new description is: ");
-        writer.WriteLine("' " + newDescription + " '");
+        try
+        {
+            currentUser.UserDescription = newDescription;
+            writer.WriteLine("Description updated successfully! Your new description is: ");
+            writer.WriteLine("' " + newDescription + " '");
+        }
+        catch (ArgumentException e)
+        {
+            writer.WriteLine("Unable to update profile picture");
+            writer.WriteLine(e.Message);
+        }
     }
 
     //Remove user's profile picture
