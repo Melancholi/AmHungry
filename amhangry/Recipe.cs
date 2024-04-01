@@ -326,8 +326,13 @@ public class Recipe
         return Name == other.Name;
     }
 
-    /*public override string ToString()
+    public override string ToString()
     {
-        return "Name: " + Name;
-    }*/
+        return "Name: " + Name + "\n" +
+        "Owner: " + Owner.Username + "\n" +
+        "Description: " + Description + "\n" +
+        "Time: " + TotalTime() + "\n" +
+        "Rating: " + Ratings + "\n" +
+        "Servings: " + Servings;
+    }
 }
