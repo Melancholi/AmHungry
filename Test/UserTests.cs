@@ -7,42 +7,58 @@ public class UserTests
     [TestMethod]
     public void TestGetUsername()
     {
-        //Test the getter for username
+        // Arrange
         User Mark = new("Mark", "test12");
-        Assert.AreEqual("Mark", Mark.Username);
+
+        // Act
+        string username = Mark.Username;
+
+        // Assert
+        Assert.AreEqual("Mark", username);
     }
 
     [TestMethod]
     public void TestSetUsername()
     {
-        //Test the setter for username
-        User Mark = new("Mark", "test12")
-        {
-            Username = "Daniel"
-        };
+        // Arrange
+        User Mark = new("Mark", "test12");
+
+        // Act
+        Mark.Username = "Daniel";
+
+        // Assert
         Assert.AreEqual("Daniel", Mark.Username);
     }
 
     [TestMethod]
     public void TestGetUsernameDescription()
     {
-        //Test the getter for username description
+        // Arrange
         User Mark = new("Mark", "test12")
         {
             UserDescription = "Mark is a user that Joined in 2020, he likes mostly caribbean cuisine"
         };
-        Assert.AreEqual("Mark is a user that Joined in 2020, he likes mostly caribbean cuisine", Mark.UserDescription);
+
+        // Act
+        string userDescription = Mark.UserDescription;
+
+        // Assert
+        Assert.AreEqual("Mark is a user that Joined in 2020, he likes mostly caribbean cuisine", userDescription);
     }
 
     [TestMethod]
     public void TestSetUsernameDescription()
     {
-        //Test the setter for username description
+        // Arrange
         User Mark = new("Mark", "test12")
         {
             UserDescription = "Mark is a user that Joined in 2020, he likes mostly caribbean cuisine"
         };
+
+        // Act
         Mark.UserDescription = "New Description Of Mark";
+
+        // Assert
         Assert.AreEqual("New Description Of Mark", Mark.UserDescription);
     }
 
@@ -61,7 +77,7 @@ public class UserTests
         User Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
         ingredients.Add(apple);
         List<string> instructions = new List<string> { "put in the oven" };
 
@@ -73,13 +89,14 @@ public class UserTests
     }
 
     [TestMethod]
-    public void TestDeleteOwnedRecipe()
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void TestDeleteOwnedRecipe_ThrowsOutOfRangeException()
     {
         //Test deleting a recipe
         User Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
 
         ingredients.Add(apple);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -93,14 +110,15 @@ public class UserTests
     }
 
     [TestMethod]
-    public void TestRemoveFavorite()
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void TestRemoveFavorite_ThrowsOutOfRangeException()
     {
         //Test removing favorite recipe
         //Arrange
         User Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", "221g", "133g", "1000g", "1000g,", "50grams");
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
 
         ingredients.Add(apple);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -115,43 +133,28 @@ public class UserTests
     }
 
     [TestMethod]
-    public void TestUserConstructor_Username_ThrowExecptionWhenLessThan5()
+    [ExpectedException(typeof(ArgumentException),
+    "Validation for username min 3characters failed")]
+    public void TestUserConstructor_Username_ThrowExecptionWhenLessThan3()
     {
         //Test the user constructor
-        try
-        {
-            User Mark = new("Do", "test12");
-        }
-        catch (ArgumentException e)
-        {
-            Assert.AreEqual(e.Message, "Username must be more than 5 characters ");
-        }
+        User Mark = new("Do", "test12");
     }
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "Validation for username max 20 characters failed")]
     public void TestUserConstructor_Username_ThrowExecptionWhenMoreThan20()
     {
         //Test the user constructor
-        try
-        {
-            User Mark = new("Noah Morgan-Paul Sebastian The Third", "test12");
-        }
-        catch (ArgumentException e)
-        {
-            Assert.AreEqual(e.Message, "Username must be less than 20 characters ");
-        }
+        User Mark = new("Noah Morgan-Paul Sebastian The Third", "test12");
     }
 
     [TestMethod]
-    public void TestUserConstructor_Password_HashingAlgorithmWorks_OnInitialiazation()
+    public void TestUserConstructor_Password_HashingAlgorithmWorksOnInitialiazation_PasswordNotSameAsValueGivenInConstructor()
     {
         //Test the user constructor
-        try
-        {
-            User Mark = new("Mark", "test12");
-        }
-        catch (ArgumentException e)
-        {
-            Assert.AreEqual(e.Message, "Username must be less than 20 characters ");
-        }
+        User Mark = new("Mark", "test12");
+
+        Assert.AreNotEqual("test12", Mark.Password);
     }
 }
