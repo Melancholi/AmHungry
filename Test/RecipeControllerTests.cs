@@ -88,7 +88,7 @@ public class RecipeControllerTests
     }
 
     [TestMethod]
-    public void SearchByRating_above1()
+    public void SearchByRating_above0()
     {
         //Arrange
         MockRecipeDatabase database = new MockRecipeDatabase();
@@ -97,7 +97,7 @@ public class RecipeControllerTests
         List<string> expected = new List<string>();
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByRating(1);
+        List<Recipe> recipesList = recipeController.SearchByRating(0);
         foreach (Recipe recipe in recipesList)
         {
             recipeNames.Add(recipe.Name);
@@ -604,7 +604,7 @@ public class RecipeControllerTests
         CollectionAssert.AreEqual(originalIngredients,recipeController.CurrentRecipe.IngredientsList);
     }
 
-    
+
 
     
 }

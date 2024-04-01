@@ -155,7 +155,12 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = ratings.Count;
+            int count = ratings.Count - 1;
+
+            if (count == 0)
+            {
+                return 0;
+            }
 
             foreach (double rating in ratings)
             {
@@ -265,7 +270,7 @@ public class Recipe
         IngredientsList = ingredientsList;
         Servings = servings;
 
-        ratings = new List<double>();
+        ratings = new List<double> { 0 };
         ratedBy = new List<string> { owner.Username };
 
     }
@@ -286,8 +291,8 @@ public class Recipe
         {
             throw new ArgumentException("Rating cant be above 5 stars");
         }
-        
-        
+
+
         Boolean isRated = false;
         for (int i = 1; i < ratedBy.Count; i++)
         {
@@ -301,7 +306,7 @@ public class Recipe
         if (isRated)
         {
             int indexToRemove = ratedBy.IndexOf(username);
-            ratings.RemoveAt(indexToRemove-1);
+            ratings.RemoveAt(indexToRemove - 1);
             ratedBy.RemoveAt(indexToRemove);
         }
 
