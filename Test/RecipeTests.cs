@@ -3,6 +3,28 @@ using UserNameSpace;
 [TestClass]
 public class RecipeTests
 {
+    //SKELETON for TESTING RECIPES
+    // [TestMethod]
+    // [ExpectedException(typeof(ArgumentException))]
+    // public void TestExceptionSkelton()
+    // {
+    //     //test setter
+    //     //arrange 
+    //     User Danny = new User("danny", "no password");
+    //     List<string> tags = new List<string> { "desert", "hot" };
+    //     List<Ingredient> ingredients = new List<Ingredient>();
+    //     Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+    //     ingredients.Add(apple);
+    //     List<string> instructions = new List<string> { "put in the oven" };
+
+    //     //act
+    //     Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    // }
+
+
+
     [TestMethod]
     public void TestOwnerGetter()
     {
@@ -392,4 +414,228 @@ public class RecipeTests
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
     }
+
+     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionNameForRecipe()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    }
+     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionEmptyDescription()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "", 10, 10, instructions, tags, ingredients, 1);
+        
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionInvalidPrepTime()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", -1, 10, instructions, tags, ingredients, 1);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionInvalidCookingTime()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, -1, instructions, tags, ingredients, 1);
+        
+      
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionEmptyInstruction()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string>();
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionInstructionTooShort()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "aa" };
+
+        //act
+        
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionTagsInvalid()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string>();
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionTagsTooLong()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "TagisLongTagisLongTagisLongTagisLongTagisLongTagisLongTagisLong", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+    
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionEmptyIngredientsList()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+      
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionServingsInvalid()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 0);
+        
+      
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionRatingTooLow()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        applepie.Rate("Tommy",-1);
+      
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestExceptionRatingByCreator()
+    {
+        //test setter
+        //arrange 
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //act
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        applepie.Rate("danny",1);
+
+    }
+
+    
+
 }
