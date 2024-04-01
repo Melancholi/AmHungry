@@ -3,6 +3,47 @@ using UserNameSpace;
 [TestClass]
 public class RecipeControllerTests
 {
+    [TestMethod]
+    public void CreateRecipe_validInputs()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "put in the oven" };
+
+        //Act
+        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        
+
+        //Assert
+        Recipe recipe = recipeController.Recipes[recipeController.Recipes.Count-1];
+        string name = recipe.Name;
+        Assert.AreEqual("applepie", name);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateRecipe_InvalidInputs()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        User Danny = new User("danny", "no password");
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<Ingredient> ingredients = new List<Ingredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
+        ingredients.Add(apple);
+        List<string> instructions = new List<string> { "" };
+
+        //Act
+        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+
+    }
 
     [TestMethod]
     public void SearchByName_exist()
@@ -332,7 +373,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeName("RecipeNewName");
 
         //Assert
-        Assert.AreEqual("RecipeNewName",recipeController.CurrentRecipe.Name);
+        Assert.AreEqual("RecipeNewName", recipeController.CurrentRecipe.Name);
     }
 
     [TestMethod]
@@ -350,7 +391,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeName("abc");
 
         //Assert
-        Assert.AreEqual("Pancakes",recipeController.CurrentRecipe.Name);
+        Assert.AreEqual("Pancakes", recipeController.CurrentRecipe.Name);
     }
 
     [TestMethod]
@@ -368,7 +409,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeName("");
 
         //Assert
-        Assert.AreEqual("Pancakes",recipeController.CurrentRecipe.Name);
+        Assert.AreEqual("Pancakes", recipeController.CurrentRecipe.Name);
     }
 
     [TestMethod]
@@ -385,7 +426,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeDescription("Best fast pancake recipe");
 
         //Assert
-        Assert.AreEqual("Best fast pancake recipe",recipeController.CurrentRecipe.Description);
+        Assert.AreEqual("Best fast pancake recipe", recipeController.CurrentRecipe.Description);
     }
 
     [TestMethod]
@@ -402,7 +443,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeDescription("abc"); //no change due invalid description
 
         //Assert
-        Assert.AreEqual("Delicious pancakes recipe",recipeController.CurrentRecipe.Description);
+        Assert.AreEqual("Delicious pancakes recipe", recipeController.CurrentRecipe.Description);
     }
 
     [TestMethod]
@@ -419,7 +460,7 @@ public class RecipeControllerTests
         recipeController.UpdateRecipeDescription(""); //no change due invalid description
 
         //Assert
-        Assert.AreEqual("Delicious pancakes recipe",recipeController.CurrentRecipe.Description);
+        Assert.AreEqual("Delicious pancakes recipe", recipeController.CurrentRecipe.Description);
     }
 
     [TestMethod]
@@ -433,10 +474,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdatePreparationTime(15); 
+        recipeController.UpdatePreparationTime(15);
 
         //Assert
-        Assert.AreEqual(15.0,recipeController.CurrentRecipe.PreparationTime);
+        Assert.AreEqual(15.0, recipeController.CurrentRecipe.PreparationTime);
     }
 
     [TestMethod]
@@ -450,10 +491,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdatePreparationTime(-44); 
+        recipeController.UpdatePreparationTime(-44);
 
         //Assert
-        Assert.AreEqual(10.0,recipeController.CurrentRecipe.PreparationTime);
+        Assert.AreEqual(10.0, recipeController.CurrentRecipe.PreparationTime);
     }
 
 
@@ -468,10 +509,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdateCookingTime(30); 
+        recipeController.UpdateCookingTime(30);
 
         //Assert
-        Assert.AreEqual(30.0,recipeController.CurrentRecipe.CookingTime);
+        Assert.AreEqual(30.0, recipeController.CurrentRecipe.CookingTime);
     }
 
     [TestMethod]
@@ -485,10 +526,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdateCookingTime(-5); 
+        recipeController.UpdateCookingTime(-5);
 
         //Assert
-        Assert.AreEqual(20.0,recipeController.CurrentRecipe.CookingTime);
+        Assert.AreEqual(20.0, recipeController.CurrentRecipe.CookingTime);
     }
 
 
@@ -503,10 +544,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdateRecipeServing(5); 
+        recipeController.UpdateRecipeServing(5);
 
         //Assert
-        Assert.AreEqual(5,recipeController.CurrentRecipe.Servings);
+        Assert.AreEqual(5, recipeController.CurrentRecipe.Servings);
     }
 
     [TestMethod]
@@ -520,10 +561,10 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         //Act
-        recipeController.UpdateRecipeServing(0); 
+        recipeController.UpdateRecipeServing(0);
 
         //Assert
-        Assert.AreEqual(4,recipeController.CurrentRecipe.Servings);
+        Assert.AreEqual(4, recipeController.CurrentRecipe.Servings);
     }
 
 
@@ -539,10 +580,10 @@ public class RecipeControllerTests
         List<string> newInstructions = new List<string> { "Step 1 add flour", "Step 2 add grains", "Step 3 mix together" };
 
         //Act
-        recipeController.UpdateRecipeInstructions(newInstructions); 
+        recipeController.UpdateRecipeInstructions(newInstructions);
 
         //Assert
-        CollectionAssert.AreEqual(newInstructions,recipeController.CurrentRecipe.Instructions);
+        CollectionAssert.AreEqual(newInstructions, recipeController.CurrentRecipe.Instructions);
     }
 
     [TestMethod]
@@ -554,14 +595,14 @@ public class RecipeControllerTests
         List<Recipe> recipes = recipeController.Recipes;
         //recipes[0]'s instructions is Step 1 floor, Step 2 grains, Step 3
         recipeController.SetCurrentRecipe(recipes[0]);
-        List<string> newInstructions = new List<string> { "a","","" };
+        List<string> newInstructions = new List<string> { "a", "", "" };
 
         //Act
-        recipeController.UpdateRecipeInstructions(newInstructions); 
+        recipeController.UpdateRecipeInstructions(newInstructions);
         List<string> expected = new List<string> { "Step 1 flour", "Step 2 grains", "Step 3" };
 
         //Assert
-        CollectionAssert.AreEqual(expected,recipeController.CurrentRecipe.Instructions);
+        CollectionAssert.AreEqual(expected, recipeController.CurrentRecipe.Instructions);
     }
 
 
@@ -576,12 +617,12 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
         Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, "50grams");
         Ingredient orange = new Ingredient("orange", "Fruit", 221, 133, 1000, 1000, "50grams");
-        List<Ingredient> ingredients=new List<Ingredient>{banana,orange};
+        List<Ingredient> ingredients = new List<Ingredient> { banana, orange };
 
         //Act
-        recipeController.UpdateRecipeIngredients(ingredients); 
+        recipeController.UpdateRecipeIngredients(ingredients);
         //Assert
-        CollectionAssert.AreEqual(ingredients,recipeController.CurrentRecipe.IngredientsList);
+        CollectionAssert.AreEqual(ingredients, recipeController.CurrentRecipe.IngredientsList);
     }
 
     [TestMethod]
@@ -595,16 +636,142 @@ public class RecipeControllerTests
         recipeController.SetCurrentRecipe(recipes[0]);
 
         List<Ingredient> originalIngredients = recipeController.CurrentRecipe.IngredientsList;
-        List<Ingredient> newIngredients=new List<Ingredient>();
+        List<Ingredient> newIngredients = new List<Ingredient>();
         newIngredients.Add(null);
 
         //Act
-        recipeController.UpdateRecipeIngredients(newIngredients); 
+        recipeController.UpdateRecipeIngredients(newIngredients);
         //Assert
-        CollectionAssert.AreEqual(originalIngredients,recipeController.CurrentRecipe.IngredientsList);
+        CollectionAssert.AreEqual(originalIngredients, recipeController.CurrentRecipe.IngredientsList);
+    }
+
+    [TestMethod]
+    public void UpdateRecipeTags_ValidNewTags()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+        //recipes[0]'s tags are Breakfast and Easy
+        recipeController.SetCurrentRecipe(recipes[0]);
+
+        List<string> newTags = new List<string> { "Pancake", "Fast" };
+
+        //Act
+        recipeController.UpdateRecipeTags(newTags);
+        //Assert
+        CollectionAssert.AreEqual(newTags, recipeController.CurrentRecipe.Tags);
+    }
+
+    [TestMethod]
+    public void UpdateRecipeTags_NoChangeDueInvalidNewTags()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+        //recipes[0]'s tags are Breakfast and Easy
+        recipeController.SetCurrentRecipe(recipes[0]);
+
+        List<string> newTags = new List<string> { "", "a" };
+
+        //Act
+        recipeController.UpdateRecipeTags(newTags);
+        List<string> expected = new List<string> { "Breakfast", "Easy" };
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeController.CurrentRecipe.Tags);
+    }
+
+    [TestMethod]
+    public void RateRecipe_Add1Rating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+
+        //Act
+        recipeController.RateRecipe("Tommy", 5);
+
+        //Assert
+        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+    public void RateRecipe_Add2Rating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+
+        //Act
+        recipeController.RateRecipe("Tommy", 5);
+        recipeController.RateRecipe("Thiha", 4);
+
+        //Assert
+        Assert.AreEqual(4.5, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+    public void RateRecipe_AddNegativeRating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+        recipeController.RateRecipe("Tommy", 5);
+        //Act
+
+        recipeController.RateRecipe("Thiha", -5555);
+
+        //Assert
+        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+    public void RateRecipe_UpdateUserRating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+        recipeController.RateRecipe("Tommy", 5);
+        recipeController.RateRecipe("Thiha", 4);
+        //Act
+
+        recipeController.RateRecipe("Tommy", 4);
+
+        //Assert
+        Assert.AreEqual(4, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+    public void RateRecipe_OwnerRatingOwnRecipe()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]); //John is owner of recipes[0]
+        recipeController.RateRecipe("Tommy", 5);
+        //Act
+
+        recipeController.RateRecipe("John", 4);
+
+        //Assert
+        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
     }
 
 
-
-    
 }

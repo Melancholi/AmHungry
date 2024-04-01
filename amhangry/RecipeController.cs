@@ -19,7 +19,7 @@ public class RecipeController
 
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
     public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
-                            List<string> instructions, int ratings, List<string> tags, List<Ingredient> ingredients, int servings)
+                            List<string> instructions, List<string> tags, List<Ingredient> ingredients, int servings)
     {
         Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, ingredients, servings);
         Recipes.Add(newRecipe);
@@ -143,8 +143,8 @@ public class RecipeController
         }
     }
 
-    //update recipe's rating
-    public void UpdateRecipeRating(string username,int rating)
+    //Add or Update recipe's rating
+    public void RateRecipe(string username,int rating)
     {
         try
         {
@@ -153,14 +153,8 @@ public class RecipeController
         catch (ArgumentException e)
         {
             Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's rating isn't updated because the new rating doesn't meet the criteria");
+            Console.WriteLine("The rating is invalid");
         }
-    }
-
-    //rate a recipe
-    public void RateRecipe(int rate)
-    {
-
     }
 
     //Returns a list of recipes that contains provided ingredients
@@ -340,9 +334,4 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of favorite recipes. Might be moved to User class
-    /*public List<Recipe> SearchByFavoriteList()
-    {
-        return new List<Recipe>(); //Dummy return
-    }*/
 }

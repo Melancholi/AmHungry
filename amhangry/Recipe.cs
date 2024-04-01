@@ -170,6 +170,7 @@ public class Recipe
             return Math.Round(sum / count, 1);
 
         }
+        //removing set to add the method Rate at the end of the class which tracks who rated the recipe
         /*set
         {
             if (value < 1)
@@ -306,7 +307,7 @@ public class Recipe
         if (isRated)
         {
             int indexToRemove = ratedBy.IndexOf(username);
-            ratings.RemoveAt(indexToRemove - 1);
+            ratings.RemoveAt(indexToRemove);
             ratedBy.RemoveAt(indexToRemove);
         }
 
