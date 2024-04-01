@@ -137,7 +137,7 @@ public class IngredientsTests
     public void TestAmountFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "1000g,", "");
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, "");
     }
     
     [TestMethod]
@@ -145,7 +145,7 @@ public class IngredientsTests
     public void TestCarbsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "1000g", "", "1cup");
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, "1cup");
     }
     
     [TestMethod]
@@ -153,7 +153,7 @@ public class IngredientsTests
     public void TestSugarFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "133g", "", "1000g", "1cup");
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, -5, 1000, "1cup");
     }
 
     [TestMethod]
@@ -161,7 +161,7 @@ public class IngredientsTests
     public void TestFatsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", "221g", "", "1000g", "1000g", "1cup");
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, "1cup");
     }
     
     [TestMethod]
@@ -169,7 +169,7 @@ public class IngredientsTests
     public void TestProtiensFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", "", "100g", "1000g", "1000g", "1cup");
+        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, "1cup");
     }
 
     [TestMethod]
@@ -177,7 +177,7 @@ public class IngredientsTests
     public void TestCategoryFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "", "221g", "100g", "1000g", "1000g", "1cup");
+        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, "1cup");
     }
    
     [TestMethod]
@@ -185,7 +185,7 @@ public class IngredientsTests
     public void TestNameFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("", "Fruit", "221g", "", "1000g", "1000g", "1cup");
+        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, "1cup");
     }
 
 
