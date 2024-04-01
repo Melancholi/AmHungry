@@ -232,12 +232,8 @@ namespace UserNameSpace
 
         public User(string? username, string? password)
         {
-            if (username == null || password == null)
-            {
-                throw new ArgumentException("Invalid user authentication info, no identification can be null");
-            }
-            _username = username;
-            _password = password;
+            Username = username;
+            Password = password;
         }
 
     }
