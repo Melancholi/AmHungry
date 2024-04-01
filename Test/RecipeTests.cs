@@ -382,6 +382,7 @@ public class RecipeTests
     public void TestRecipeConstructor()
     {
         //Test the constructor here.
+        //arrange
         User Danny = new User("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
