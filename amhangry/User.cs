@@ -129,7 +129,6 @@ namespace UserNameSpace
             }
         }
 
-
         public List<Recipe> OwnedRecipes
         {
             get
@@ -152,7 +151,17 @@ namespace UserNameSpace
         public List<Recipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
-            set { _favoriteRecipes = value; }
+            set
+            {
+                if (value is List<Recipe>)
+                {
+                    _favoriteRecipes = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid type of value, must be a list of recipes");
+                }
+            }
         }
 
         public string? ListFavorite()
@@ -184,6 +193,16 @@ namespace UserNameSpace
         //Check for repeat of recipe
         public void AddFavRecipe(Recipe recipe)
         {
+            if (_favoriteRecipes != null)
+            {
+                foreach (Recipe favRecipe in _favoriteRecipes)
+                {
+                    if (favRecipe.Equals(recipe))
+                    {
+                        throw new ArgumentException("Recipe already exists in favorite list");
+                    }
+                }
+            }
             _favoriteRecipes.Add(recipe);
         }
         public void DeleteOwnedRecipe(int index)
