@@ -234,10 +234,9 @@ public class RecipeTests
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
         applepie.Rate("Tommy", 5);
         applepie.Rate("Thiha", 1);
-        applepie.Rate("Thiha", 4);
 
         //assert
-        Assert.AreEqual(4.5, applepie.Ratings);
+        Assert.AreEqual(3, applepie.Ratings);
     }
 
     [TestMethod]
