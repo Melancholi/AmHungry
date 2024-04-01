@@ -13,7 +13,7 @@ public class Ingredient
 
     public Ingredient(string name, string category, int protein, int fat, int sugar, int carbs, string amount)
     {
-        if (name == null || category == null || protein < 0 || fat < 0 || sugar < 0 || carbs < 0 || amount == null)
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || sugar < 0 || carbs < 0 || string.IsNullOrEmpty(amount))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
