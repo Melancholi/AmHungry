@@ -108,14 +108,14 @@ public class Program // application (TEST VERSION) for testing purposes
         {
             Console.WriteLine("Welcome to AMHANGRY!");
 
-            Console.WriteLine("What would you like to do ?");
-            Console.WriteLine("1. General Search?");
-            Console.WriteLine("2. Create a recipe?");
-            Console.WriteLine("3. Modify/View your favorite recipe list?");
-            Console.WriteLine("4. Update a recipe?");
-            Console.WriteLine("5. View owner recipes?");
-            Console.WriteLine("6. Modify account settings?");
-            Console.WriteLine("7. Rate a recipe");
+            Console.WriteLine("What would you like to do ? ");
+            Console.WriteLine("1. General Search? (Implemented)");
+            Console.WriteLine("2. Create a recipe? (Not done)");
+            Console.WriteLine("3. Modify/View your favorite recipe list? (Not implemented)");
+            Console.WriteLine("4. Update a recipe? (implemented)");
+            Console.WriteLine("5. View owner recipes? (Implemented but no user database to verify)" );
+            Console.WriteLine("6. Modify account settings? (Not implemented)");
+            Console.WriteLine("7. Rate a recipe (Implemented)");
             Console.WriteLine("8. Exit and logout");
             Console.WriteLine("Select a number:");
 
@@ -143,9 +143,10 @@ public class Program // application (TEST VERSION) for testing purposes
                         Console.WriteLine("6. By Servings");
                         Console.WriteLine("7. By Ingredients");
                         Console.WriteLine("8. By Tags");
-                        Console.WriteLine("9. Go back");
+                        Console.WriteLine("9. Show all recipes");
+                        Console.WriteLine("10. Go back");
 
-                        optionSearch = inputIntValidator(9);
+                        optionSearch = inputIntValidator(10);
                         List<Recipe> recipelist = new List<Recipe>();
 
                         switch (optionSearch)
@@ -200,7 +201,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                 string choice = "";
                                 do
                                 {
-                                    Console.WriteLine("Do you want to search recipes with exact ingredients? y/n");
+                                    Console.WriteLine("Do you want to search recipes with exact ingredients only? y/n");
                                     choice = inputStringValidator();
                                     if (choice.Equals("y"))
                                     {
@@ -233,6 +234,9 @@ public class Program // application (TEST VERSION) for testing purposes
                                 recipelist = recipeController.SearchByTag(tags);
                                 break;
                             case 9:
+                                recipelist = recipeController.Recipes;
+                                break;
+                            case 10:
                                 back = true;
                                 break;
 

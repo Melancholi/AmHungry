@@ -328,11 +328,17 @@ public class Recipe
 
     public override string ToString()
     {
+        string tags = "";
+        foreach (string tag in Tags)
+        {
+            tags += tag + " ";
+        }
         return "Name: " + Name + "\n" +
         "Owner: " + Owner.Username + "\n" +
         "Description: " + Description + "\n" +
         "Time: " + TotalTime() + "\n" +
         "Rating: " + Ratings + "\n" +
-        "Servings: " + Servings;
+        "Servings: " + Servings + "\n" +
+        "Tags: " + tags;
     }
 }
