@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 public class MockWriter : IConsole
 {
 
@@ -7,4 +8,15 @@ public class MockWriter : IConsole
         Output = message;
         Console.WriteLine(message);
     }
+=======
+public class MockWriter: IConsole{
+    
+    public List<string> Outputs = new List<string>(); 
+      public void WriteLine(string? message)
+    {
+        Console.WriteLine(message);
+        Outputs.Add(message);
+    }
+
+>>>>>>> 008a2c1be8a0227392b59fdb1d07fc8b5d4d5ae1
 }

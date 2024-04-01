@@ -43,6 +43,7 @@ public class UserController
             }
         }
         return isValidLogin;
+        //SetCurrentUser if login is True?
     }
 
     //Change password
