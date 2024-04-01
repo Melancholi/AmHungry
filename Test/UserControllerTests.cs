@@ -20,6 +20,13 @@ public class UserControllerTests
     public void TestCreateUser()
     {
         //Test creating user and located in the users list
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        UserController US = new UserController(mockWrite, Users);
+        //ASSERT
 
     }
 
@@ -27,6 +34,15 @@ public class UserControllerTests
     public void TestVerifyLogin()
     {
         //Test the login
+        //Arrange
+         IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        //Act
+        UserController US = new UserController(mockWrite, Users);
+        //Assert
+        Assert.AreEqual(true,US.VerifyLogin("Danny","PassWord"));
     }
 
     [TestMethod]
