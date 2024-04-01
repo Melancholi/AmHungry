@@ -1,11 +1,6 @@
-﻿using System.Collections.Concurrent;
-using System.ComponentModel.DataAnnotations;
-using System.Numerics;
-using System.Runtime.InteropServices;
-using System.Transactions;
-using UserNameSpace;
+﻿using UserNameSpace;
 
-public class Program
+public class Program // application (TEST VERSION) for testing purposes 
 {
     //----------------//
     // HELPER METHODS //
