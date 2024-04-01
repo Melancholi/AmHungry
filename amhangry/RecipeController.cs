@@ -5,26 +5,30 @@ using System.Security.Cryptography.X509Certificates;
 public class RecipeController
 {
 
-    //fields
-    private List<Recipe> recipes;
-    private List<Recipe> favoriteRecipes; // to be moved to user class (?)
-    private Recipe currentRecipe;
+    //property
+    public List<Recipe> Recipes{get;set;}
+    public Recipe CurrentRecipe{get;set;}
 
     //constructor
     public RecipeController(IDataLoader<Recipe> databaseManager)
     {
-        recipes = databaseManager.LoadFromDatabase();
+        Recipes = databaseManager.LoadFromDatabase();
     }
-
 
     //methods
 
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
     public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
-                            List<string> instructions, int ratings, List<string> tags, List<Ingredient> ingredients, int servings)
+                            List<string> instructions, List<string> tags, List<Ingredient> ingredients, int servings)
     {
         Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, ingredients, servings);
-        recipes.Add(newRecipe);
+        Recipes.Add(newRecipe);
+    }
+
+    //Set currentRecipe before updating the recipe's info
+    public void SetCurrentRecipe(Recipe recipe)
+    {
+        CurrentRecipe = recipe;
     }
 
     //update currentRecipe's name
@@ -32,7 +36,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.Name = name;
+            CurrentRecipe.Name = name;
         }
         catch (ArgumentException e)
         {
@@ -46,7 +50,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.Description = description;
+            CurrentRecipe.Description = description;
         }
         catch (ArgumentException e)
         {
@@ -60,7 +64,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.PreparationTime = preparationTime;
+            CurrentRecipe.PreparationTime = preparationTime;
         }
         catch (ArgumentException e)
         {
@@ -74,7 +78,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.CookingTime = cookingTime;
+            CurrentRecipe.CookingTime = cookingTime;
         }
         catch (ArgumentException e)
         {
@@ -88,7 +92,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.Servings = servings;
+            CurrentRecipe.Servings = servings;
         }
         catch (ArgumentException e)
         {
@@ -102,7 +106,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.Instructions = instructions;
+            CurrentRecipe.Instructions = instructions;
         }
         catch (ArgumentException e)
         {
@@ -116,7 +120,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.IngredientsList = ingredients;
+            CurrentRecipe.IngredientsList = ingredients;
         }
         catch (ArgumentException e)
         {
@@ -130,7 +134,7 @@ public class RecipeController
     {
         try
         {
-            currentRecipe.Tags = tags;
+            CurrentRecipe.Tags = tags;
         }
         catch (ArgumentException e)
         {
@@ -139,24 +143,18 @@ public class RecipeController
         }
     }
 
-    //update recipe's rating
-    public void UpdateRecipeRating(int rating)
+    //Add or Update recipe's rating
+    public void RateRecipe(string username,int rating)
     {
         try
         {
-            currentRecipe.Ratings = rating;
+            CurrentRecipe.Rate(username,rating);
         }
         catch (ArgumentException e)
         {
             Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's rating isn't updated because the new rating doesn't meet the criteria");
+            Console.WriteLine("The rating is invalid");
         }
-    }
-
-    //rate a recipe
-    public void RateRecipe(int rate)
-    {
-
     }
 
     //Returns a list of recipes that contains provided ingredients
@@ -164,7 +162,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             bool containsEveryIngredients = RecipesContainsAllIngredients(recipe, ingredients);
             if (containsEveryIngredients)
@@ -204,7 +202,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             //check if the amount of ingredients in the recipe matches the amount of provided ingredients
             if (recipe.IngredientsList.Count() == ingredients.Count())
@@ -225,7 +223,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             bool containsEveryTag = true;
             foreach (string tag in tags)
@@ -251,7 +249,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.Name.Contains(name))
             {
@@ -266,7 +264,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.Description.Contains(keyword))
             {
@@ -281,7 +279,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.TotalTime() <= minutes)
             {
@@ -296,7 +294,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.Ratings >= rating)
             {
@@ -311,7 +309,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipes = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.Owner.Username.Equals(username))
             {
@@ -326,7 +324,7 @@ public class RecipeController
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
-        foreach (Recipe recipe in recipes)
+        foreach (Recipe recipe in Recipes)
         {
             if (recipe.Servings >= servings)
             {
@@ -336,9 +334,4 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of favorite recipes. Might be moved to User class
-    /*public List<Recipe> SearchByFavoriteList()
-    {
-        return new List<Recipe>(); //Dummy return
-    }*/
 }
