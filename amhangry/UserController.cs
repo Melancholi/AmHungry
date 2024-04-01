@@ -5,12 +5,14 @@ public class UserController
     //fields
     private List<User> users;
     private User currentUser;
-    private ConsoleWriter writer;
+    private IConsole writer;
 
     //constructor
-    public UserController()
+    public UserController(IConsole Writer,List<User> Users)
     {
         //Load all the users from the database, must be done later.
+        writer = Writer;
+        users = Users;
     }
 
     //Create user and add to the users list

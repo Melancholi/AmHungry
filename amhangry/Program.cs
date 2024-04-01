@@ -50,7 +50,7 @@ public class Program // application (TEST VERSION) for testing purposes
 
     public static void Main(string[] args)
     {
-        UserController userController = new UserController();
+        //UserController userController = new UserController();
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         bool login = false;
         bool isExit = false;

@@ -1,16 +1,26 @@
 namespace Test;
 using UserNameSpace;
 [TestClass]
-public class UserControllerTests{
-   
+public class UserControllerTests
+{
+
     [TestMethod]
-    public void TestUserControllerConstructor(){
+    public void TestUserControllerConstructor()
+    {
         //Test user constructor
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        UserController US = new UserController(mockWrite, Users);
     }
 
     [TestMethod]
-    public void TestCreateUser(){
+    public void TestCreateUser()
+    {
         //Test creating user and located in the users list
+
     }
 
     [TestMethod]
