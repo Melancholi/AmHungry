@@ -43,13 +43,13 @@ namespace UserNameSpace
                 {
                     throw new ArgumentException("Username must not be empty nor null");
                 }
-                if (value.Length <= 5)
+                if (value.Length <= 3)
                 {
-                    throw new ArgumentException("Username must be more than 5 characters ");
+                    throw new ArgumentException("Username must be more than 3 character");
                 }
                 else if (value.Length >= 20)
                 {
-                    throw new ArgumentException("Username must be less than 20 characters ");
+                    throw new ArgumentException("Username must be less than 20 characters");
                 }
                 //Need to add unique username validation somehow
                 _username = value;
@@ -63,7 +63,7 @@ namespace UserNameSpace
             {
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Invalid profile picture url ");
+                    throw new ArgumentException("Invalid profile picture url");
                 }
 
                 _profilePicture = value;
@@ -98,11 +98,11 @@ namespace UserNameSpace
                 }
                 if (value.Length <= 5)
                 {
-                    throw new ArgumentException("Password must be more than 5 characters ");
+                    throw new ArgumentException("Password must be more than 5 characters");
                 }
                 else if (value.Length >= 20)
                 {
-                    throw new ArgumentException("Password must be less than 20 characters ");
+                    throw new ArgumentException("Password must be less than 20 characters");
                 }
                 _password = GetPasswordHash(value);
             }
