@@ -6,11 +6,20 @@ public class UserControllerTests{
     [TestMethod]
     public void TestUserControllerConstructor(){
         //Test user constructor
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny","Password");
+        Users.Add(Danny);
+        UserController US = new UserController(Users,mockWrite);
+        
+
     }
 
     [TestMethod]
     public void TestCreateUser(){
         //Test creating user and located in the users list
+
     }
 
     [TestMethod]
