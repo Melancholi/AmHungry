@@ -54,51 +54,50 @@ public class Program // application (TEST VERSION) for testing purposes
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         bool login = false;
         bool isExit = false;
-
+        string input = "";
         User currentUser = new User("username", "password"); //mock user as a test for now. Replace the user to this variable after successful login. 
-
+        userController.currentUser = currentUser; //Testing purposes
+        Console.WriteLine(userController.currentUser.Username);
 
         do
         {
             Console.WriteLine("Do you have an account?");
-            Console.WriteLine("1. Yes");
-            Console.WriteLine("2. No");
-            Console.WriteLine("3. Exit");
+            List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
+            ConsoleWriter.DisplayOptions(accountOptions);
+            input = ConsoleReader.getValidStringFromOptions(accountOptions);
 
-            int input = inputIntValidator(3);
+            switch(input){
+                case "Yes":
+                    Console.WriteLine("Enter your username");
+                    string username = inputStringValidator();
 
-            if (input == 1)
-            {
-                Console.WriteLine("Enter your username");
-                string username = inputStringValidator();
+                    Console.WriteLine("Enter your password");
+                    string password = inputStringValidator();
 
-                Console.WriteLine("Enter your password");
-                string password = inputStringValidator();
+                    //bool valid = userController.VerifyLogin(username, password); uncomment after having a mock database for users
+                    bool valid = true; //remove this line after uncommenting the line above
+                    if (valid)
+                    {
+                        login = true;
+                        Console.WriteLine("No database for users atm. login 'successful'");
+                    }
+                    else
+                    {
+                        Console.WriteLine("username or password incorrect. Please try again");
+                    }
+                break;
 
-                //bool valid = userController.VerifyLogin(username, password); uncomment after having a mock database for users
-                bool valid = true; //remove this line after uncommenting the line above
-                if (valid)
-                {
+                case "No":
+                    Console.WriteLine("Time to make an account!");
+                    //userController.CreateUser(); uncomment after having a mock database for users
+                    Console.WriteLine("creating user account not working atm. Skipped"); //remove this line once it works
                     login = true;
-                    Console.WriteLine("No database for users atm. login 'successful'");
-                }
-                else
-                {
-                    Console.WriteLine("username or password incorrect. Please try again");
-                }
-            }
+                break;
 
-            else if (input == 2)
-            {
-                Console.WriteLine("Time to make an account!");
-                //userController.CreateUser(); uncomment after having a mock database for users
-                Console.WriteLine("creating user account not working atm. Skipped"); //remove this line once it works
-                login = true;
-            }
-            else
-            {
-                login = true;
-                isExit = true;
+                case "Exit":
+                    login = true;
+                    isExit = true;
+                break;
             }
         } while (login == false);
 
@@ -153,7 +152,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         {
                             case 1:
                                 Console.WriteLine("Enter the recipe name");
-                                string input = inputStringValidator();
+                                input = inputStringValidator();
                                 recipelist = recipeController.SearchByName(input);
                                 break;
                             case 2:
@@ -499,10 +498,47 @@ public class Program // application (TEST VERSION) for testing purposes
                     currentUser.ListOwnedRecipe();
                     break;
 
-                case 6:
+                case 6: //This part does not work bc the user is always null. After user fixes, check back here.
                     ///----------------------
                     ///MODIFY ACCOUNT SETTINGS SECTION
                     ///----------------------
+                    ///
+                    Console.WriteLine("Welcome To Account Modfying Settings! What would yould you like to do today?");
+                    List<string> userAccountOptions = new List<string>{"Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account"};
+                    ConsoleWriter.DisplayOptions(userAccountOptions);
+                    input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                    switch(input){
+                        case "Update My Password":
+                            Console.WriteLine("Enter the new password you would like to have!");
+                            string newPassword = ConsoleReader.getValidString();
+                            userController.UpdatePassword(newPassword);
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                        case "Update My Profile Picture":
+                            Console.WriteLine("Enter the new profile picture link you would like to have!");
+                            string newProfilePicture = ConsoleReader.getValidString();
+                            userController.UpdateProfilePicture(newProfilePicture);
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                        case "Update My Description":
+                            Console.WriteLine("Enter the new description you would like to have!");
+                            string newDescription = ConsoleReader.getValidString();
+                            userController.UpdateUserDescription(newDescription);
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                        case "Remove My Profile Picture":
+                            userController.RemoveProfilePicture();
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                        case "Remove My Description":
+                            userController.RemoveUserDescription();
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                        case "Delete My Account":
+                            userController.DeleteAccount();
+                            ConsoleWriter.ClearWithEnter();
+                        break;
+                    }
                     break;
 
                 case 7:

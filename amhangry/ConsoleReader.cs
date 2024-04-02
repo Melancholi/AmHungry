@@ -1,15 +1,47 @@
 public class ConsoleReader{
 
-    public static string getValidString(List<string> options){
+    /*
+    * This method takes in the options the user can choose. it will loop until either the user enters
+    * the option, or the number associated to it.
+    */
+    public static string getValidStringFromOptions(List<string> options){
         string? input = "";
         bool isValidString = false;
         while(!isValidString){
             input = Console.ReadLine();
-            if(!options.Contains(input)){
+            if (int.TryParse(input, out int intInput)){ 
+                if(intInput < options.Count() || intInput >= 0){
+                    input = options[intInput];
+                    isValidString = true;
+                } else{
+                    Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
+                }
+            } else{
+                if(!options.Contains(input) || input == "" || input == null){
                 Console.WriteLine("You have given an option that wasn't shown. Try again!");
 
-            } else {
+                } else{
                 isValidString = true;
+                }
+            }
+        }
+        return input;
+    }
+
+    /*
+    * This method will get a valid string from the user. This string does not have many restrictions,
+    * other than the fact that it cannot be null, nor empty.
+    */
+    public static string getValidString(){
+        string? input = "";
+        bool isValidString = false;
+        while(!isValidString){
+            input = Console.ReadLine();
+            if(input != null || input != ""){
+                isValidString = true;
+            }
+            else{
+                Console.WriteLine("You have given a null or empty string. Try again!");
             }
         }
         return input;

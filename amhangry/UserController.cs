@@ -5,13 +5,18 @@ public class UserController
 
     //fields
     private List<User> users;
-    private User currentUser;
+    private User _currentUser;
     private ConsoleWriter writer;
 
     //constructor
     public UserController()
     {
         //Load all the users from the database, must be done later.
+    }
+
+    public User currentUser{
+        get { return _currentUser;}
+        set { _currentUser = value;}
     }
 
     //Create user and add to the users list

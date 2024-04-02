@@ -28,9 +28,9 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
     public void FillRecipe()
     {
         // Create some dummy data for users
-        User user1 = new User("John", "a");
-        User user2 = new User("Alice", "b");
-        User user3 = new User("Bob", "c");
+        User user1 = new User("John", "aaaaaa");
+        User user2 = new User("Alice", "bbbbbb");
+        User user3 = new User("Bobby", "cccccc");
 
         // Create some dummy data for ingredients
         Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, "200");
