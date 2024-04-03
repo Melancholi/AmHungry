@@ -113,7 +113,7 @@ namespace UserNameSpace
         /// </summary>
         /// <param name="password"> The value to be transformed into an hash</param>
         /// <returns> Hashed password in string </returns>
-        internal static string GetPasswordHash(string password)
+        private static string GetPasswordHash(string password)
         {
             using (SHA256 sha256 = SHA256.Create())
             {
@@ -127,6 +127,27 @@ namespace UserNameSpace
                 byte[] hashPassword = sha256.ComputeHash(saltPassword);
                 return Convert.ToBase64String(salt) + Convert.ToBase64String(hashPassword);
             }
+        }
+        
+        /// <summary>
+        /// This method is to compare the password given to compare to the password field of this user instance
+        /// </summary>
+        /// <param name="password"> The value to be transformed into an hash and compared</param>
+        /// <returns> true if it is equal to the field hashed, false if it is not the case or the parameter is null </returns>
+        public bool MatchPasswords(string password){
+            if(string.IsNullOrEmpty(password)){
+                return false;
+            }
+            byte[] salt = Convert.FromBase64String(Password.Substring(0,24));
+
+            using(SHA256 sha256 = SHA256.Create())
+            {
+                byte[] saltPassword = salt.Concat(Encoding.UTF8.GetBytes(password)).ToArray();
+                byte[] hashPassword = sha256.ComputeHash(saltPassword);
+
+                string passwordToMatch = Convert.ToBase64String(salt)+ Convert.ToBase64String(hashPassword);
+                return passwordToMatch.Equals(Password);
+            } 
         }
 
         public List<Recipe> OwnedRecipes

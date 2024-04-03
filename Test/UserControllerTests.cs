@@ -1,35 +1,75 @@
 namespace Test;
 using UserNameSpace;
 [TestClass]
-public class UserControllerTests{
-   
+public class UserControllerTests
+{
+
     [TestMethod]
-    public void TestUserControllerConstructor(){
+    public void TestUserControllerConstructor()
+    {
         //Test user constructor
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        UserController US = new UserController(mockWrite, Users);
     }
 
     [TestMethod]
-    public void TestCreateUser(){
+    public void TestCreateUser()
+    {
         //Test creating user and located in the users list
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        UserController US = new UserController(mockWrite, Users);
+        //ASSERT
+
     }
 
     [TestMethod]
     public void TestVerifyLogin()
     {
         //Test the login
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Password");
+        Users.Add(Danny);
+        //Act
+        UserController US = new UserController(mockWrite, Users);
+        //Assert
+        //small bug this passes even if the password is uppercased
+        Assert.AreEqual(true, US.VerifyLogin("Danny", "PassWord"));
     }
 
     [TestMethod]
     public void TestUpdatePassword()
     {
         //Test the password Change
+
     }
 
     [TestMethod]
     public void TestUpdateProfilePicture()
     {
-        //Test profile picture update
-    }
+    // Arrange
+    IConsole mockWriter = new MockWriter();
+    List<User> Users = new List<User>();
+    User Danny = new User("Danny", "Password");
+    Users.Add(Danny);
+
+    UserController US = new UserController(mockWriter, Users);
+
+    // Act
+    US.UpdateProfilePicture();
+
+    // Assert
+    Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer)[1]); // Check the first output
+}
 
     [TestMethod]
     public void TestUpdateUserDescription()

@@ -5,13 +5,15 @@ public class UserController
 
     //fields
     private List<User> users;
-    private User _currentUser;
+    private User currentUser;
     private ConsoleWriter writer;
 
     //constructor
-    public UserController()
+    public UserController(IConsole Writer,List<User> Users)
     {
         //Load all the users from the database, must be done later.
+        writer = Writer;
+        users = Users;
     }
 
     public User currentUser{
@@ -46,6 +48,7 @@ public class UserController
             }
         }
         return isValidLogin;
+        //SetCurrentUser if login is True?
     }
 
     //Change password
