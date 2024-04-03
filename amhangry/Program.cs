@@ -50,17 +50,39 @@ public class Program // application (TEST VERSION) for testing purposes
 
     public static void Main(string[] args)
     {
-        //UserController userController = new UserController();
+        ConsoleWriter writer = new ConsoleWriter();
+        List<User> users = new List<User>();
+        users.Append(new Member("user1", "passwd1"));
+        users.Append(new Member("user2", "passwd2"));
+        UserController userController = new UserController(writer, users);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         bool login = false;
         bool isExit = false;
         string input = "";
-        User currentUser = new User("username", "password"); //mock user as a test for now. Replace the user to this variable after successful login. 
-        userController.currentUser = currentUser; //Testing purposes
-        Console.WriteLine(userController.currentUser.Username);
-
+        
         do
-        {
+        {   
+            Console.WriteLine("Welcome! Pick how would you like to login as!");
+            List<string> typeOfAccountOptions = new List<string>{"Member", "Admin", "Exit"};
+            ConsoleWriter.DisplayOptions(typeOfAccountOptions);
+            input = ConsoleReader.getValidStringFromOptions(typeOfAccountOptions);
+            List<string> userActions = new List<string>();
+            switch(input){
+                case "Member":
+                    userActions = new List<string>{"General Search", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
+                break;
+                case "Admin":
+                    userActions = new List<string>{"General Search", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out"};
+                break;
+                case "Exit":
+                    isExit = true;
+                break;
+            }
+
+
+
+
+
             Console.WriteLine("Do you have an account?");
             List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
             ConsoleWriter.DisplayOptions(accountOptions);
@@ -113,7 +135,7 @@ public class Program // application (TEST VERSION) for testing purposes
             Console.WriteLine("3. Modify/View your favorite recipe list? (Not implemented)");
             Console.WriteLine("4. Update a recipe? (implemented)");
             Console.WriteLine("5. View owner recipes? (Implemented but no user database to verify)" );
-            Console.WriteLine("6. Modify account settings? (Not implemented)");
+            Console.WriteLine("6. Modify account settings? (Implemented)");
             Console.WriteLine("7. Rate a recipe (Implemented)");
             Console.WriteLine("8. Exit and logout");
             Console.WriteLine("Select a number:");
@@ -324,7 +346,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     int recipeServings = Convert.ToInt32(inputStringValidator());
                     try
                     {
-                        recipeController.CreateRecipe(recipeName, currentUser, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeIngredients, recipeServings);
+                        recipeController.CreateRecipe(recipeName, userController.CurrentUser, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeIngredients, recipeServings);
                         Console.WriteLine("The new recipe is created!");
                     }
                     catch (Exception e)
@@ -356,7 +378,7 @@ public class Program // application (TEST VERSION) for testing purposes
                             break;
 
                         case 3:
-                            currentUser.ListFavorite();
+                            userController.CurrentUser.ListFavorite();
                             break;
                     }
                     break;
@@ -373,7 +395,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     {
                         Console.WriteLine("Can't modify the recipe because the recipe isn't available in the database");
                     }
-                    else if (!searchRecipe[0].Owner.Username.Equals(currentUser.Username) /*&& currentUser isn't an admin*/ )
+                    else if (!searchRecipe[0].Owner.Username.Equals(userController.CurrentUser.Username) /*&& currentUser isn't an admin*/ )
                     {
                         Console.WriteLine("Cannot modify a recipe that doesn't belong to you!");
                     }
@@ -495,7 +517,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     ///----------------------
                     ///VIEW OWNER RECIPES SECTION
                     ///----------------------
-                    currentUser.ListOwnedRecipe();
+                    userController.CurrentUser.ListOwnedRecipe();
                     break;
 
                 case 6: //This part does not work bc the user is always null. After user fixes, check back here.
@@ -558,7 +580,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         Console.WriteLine("Enter your rating for the recipe");
                         int rating = Convert.ToInt32(inputStringValidator());
 
-                        recipeController.RateRecipe(currentUser.Username, rating);
+                        recipeController.RateRecipe(userController.CurrentUser.Username, rating);
                     }
                     break;
 

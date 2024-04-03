@@ -187,6 +187,4 @@ public class IngredientsTests
         //act
         Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, "1cup");
     }
-
-
 }

@@ -4,35 +4,49 @@ public class UserController
 {
 
     //fields
-    private List<User> users;
-    private User currentUser;
-    private ConsoleWriter writer;
+    private List<User> _users;
+    private User? _currentUser;
+    private ConsoleWriter? _writer;
 
     //constructor
     public UserController(IConsole Writer,List<User> Users)
     {
         //Load all the users from the database, must be done later.
-        writer = Writer;
-        users = Users;
+        _writer = (ConsoleWriter?) Writer;
+        _users = Users;
     }
 
-    public User currentUser{
+
+    public User CurrentUser{
         get { return _currentUser;}
         set { _currentUser = value;}
     }
 
-    //Create user and add to the users list
+    public ConsoleWriter Writer{
+        get {return _writer; }
+        set {_writer = value; }
+    }
+
+    public void SetCurrentUser(string username){
+        foreach (User user in _users){
+            if (user.Username == username){
+                _currentUser = user;
+            }
+        }
+    }
+
+    //Create user and add to the _users list
     public void CreateUser(string username, string password)
     {
         try
         {
-            users.Add(new User(username, password));
-            writer.WriteLine("Account created successfully!");
+            _users.Add(new Member(username, password));
+            _writer.WriteLine("Account created successfully!");
         }
         catch (ArgumentException e)
         {
-            writer.WriteLine("Unable to create account");
-            writer.WriteLine(e.Message);
+            _writer.WriteLine("Unable to create account");
+            _writer.WriteLine(e.Message);
         }
     }
 
@@ -40,7 +54,7 @@ public class UserController
     public Boolean VerifyLogin(string username, string password)
     {
         bool isValidLogin = false;
-        foreach (User user in users)
+        foreach (User user in _users)
         {
             if (user.Username == username || user.Password == password)
             {
@@ -56,13 +70,13 @@ public class UserController
     {
         try
         {
-            currentUser.Password = newPassword;
-            writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
+            _currentUser.Password = newPassword;
+            _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
         }
         catch (ArgumentException e)
         {
-            writer.WriteLine("Unable to update password");
-            writer.WriteLine(e.Message);
+            _writer.WriteLine("Unable to update password");
+            _writer.WriteLine(e.Message);
         }
     }
 
@@ -71,13 +85,13 @@ public class UserController
     {
         try
         {
-            currentUser.ProfilePicture = newProfilePicture;
-            writer.WriteLine("Updated the profile picture successfully!");
+            _currentUser.ProfilePicture = newProfilePicture;
+            _writer.WriteLine("Updated the profile picture successfully!");
         }
         catch (ArgumentException e)
         {
-            writer.WriteLine("Unable to update profile picture");
-            writer.WriteLine(e.Message);
+            _writer.WriteLine("Unable to update profile picture");
+            _writer.WriteLine(e.Message);
         }
     }
     //Change user's personal description
@@ -85,35 +99,35 @@ public class UserController
     {
         try
         {
-            currentUser.UserDescription = newDescription;
-            writer.WriteLine("Description updated successfully! Your new description is: ");
-            writer.WriteLine("' " + newDescription + " '");
+            _currentUser.UserDescription = newDescription;
+            _writer.WriteLine("Description updated successfully! Your new description is: ");
+            _writer.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
-            writer.WriteLine("Unable to update profile picture");
-            writer.WriteLine(e.Message);
+            _writer.WriteLine("Unable to update profile picture");
+            _writer.WriteLine(e.Message);
         }
     }
 
     //Remove user's profile picture
     public void RemoveProfilePicture()
     {
-        currentUser.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-        writer.WriteLine("Removed the profile picture successfully!");
+        _currentUser.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+        _writer.WriteLine("Removed the profile picture successfully!");
     }
 
     //Remove user's personal description
     public void RemoveUserDescription()
     {
-        currentUser.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
-        writer.WriteLine("Removed the description successfully!");
+        _currentUser.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        _writer.WriteLine("Removed the description successfully!");
     }
 
     //Delete user's account
     public void DeleteAccount()
     {
-        users.Remove(currentUser);
-        writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+        _users.Remove(_currentUser);
+        _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
     }
 }
