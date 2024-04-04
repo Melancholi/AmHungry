@@ -4,15 +4,9 @@ public class UserController
 {
 
     //fields
-<<<<<<< amhangry/UserController.cs
-    public List<User> _users;
-    public User _currentUser;
-    public IConsole _writer;
-=======
     private List<User> _users;
-    private User? _currentUser;
-    private ConsoleWriter? _writer;
->>>>>>> amhangry/UserController.cs
+    private User _currentUser;
+    private IConsole _writer;
 
     //constructor
     public UserController(IConsole Writer, List<User> Users)
@@ -29,7 +23,7 @@ public class UserController
     }
 
     public ConsoleWriter Writer{
-        get {return _writer; }
+        get {return (ConsoleWriter)_writer; }
         set {_writer = value; }
     }
 
@@ -59,12 +53,7 @@ public class UserController
     //Login verification
     public bool VerifyLogin(string username, string password)
     {
-<<<<<<< amhangry/UserController.cs
-        foreach (User user in users)
-=======
-        bool isValidLogin = false;
         foreach (User user in _users)
->>>>>>> amhangry/UserController.cs
         {
             if (user.Username == username && user.Password == password)
             {
