@@ -12,7 +12,7 @@ public class UserController
     public UserController(IConsole Writer, List<User> Users)
     {
         //Load all the users from the database, must be done later.
-        _writer = (ConsoleWriter?) Writer;
+        _writer = Writer;
         _users = Users;
     }
 
@@ -22,8 +22,8 @@ public class UserController
         set { _currentUser = value;}
     }
 
-    public ConsoleWriter Writer{
-        get {return (ConsoleWriter)_writer; }
+    public IConsole Writer{
+        get {return _writer; }
         set {_writer = value; }
     }
 
