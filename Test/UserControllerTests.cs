@@ -29,7 +29,7 @@ public class UserControllerTests
         //ACT
         US.CreateUser("Danny","Password");
         //ASSERT
-        Assert.AreEqual("Account created successfully!",((MockWriter)US.writer)[0]);
+        Assert.AreEqual("Account created successfully!",((MockWriter)US._writer)[0]);
     }
 
     [TestMethod]
@@ -45,7 +45,7 @@ public class UserControllerTests
         //Act
 
         UserController US = new UserController(mockWrite, Users);
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         //Assert
         //small bug this passes even if the password is uppercased
         Assert.AreEqual(true, US.VerifyLogin("Danny", "Pasord"));
@@ -58,7 +58,7 @@ public class UserControllerTests
         //Arrange
         IConsole mockWrite = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Passfffword");
+        User Danny = new Member("Danny", "Passfffword");
         Users.Add(Danny);
         //Act
         UserController US = new UserController(mockWrite, Users);
@@ -76,15 +76,15 @@ public class UserControllerTests
         //Arrange
         IConsole mockWrite = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "password");
+        User Danny = new Member("Danny", "password");
         Users.Add(Danny);
         //Act
         UserController US = new UserController(mockWrite, Users);
         //Assert
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         US.UpdatePassword("password");
         //small bug this passes even if the password is uppercased
-        Assert.AreEqual("Password changed successfully! Do NOT share with anyone.",((MockWriter)US.writer)[0] );
+        Assert.AreEqual("Password changed successfully! Do NOT share with anyone.",((MockWriter)US._writer)[0] );
 
     }
 
@@ -100,11 +100,11 @@ public class UserControllerTests
     UserController US = new UserController(mockWriter, Users);
 
     // Act
-    US.currentUser = Danny;
+    US._currentUser = Danny;
     US.UpdateProfilePicture("test");
 
     // Assert
-    Assert.AreEqual("Updated the profile picture successfully!", ((MockWriter)US.writer)[0]); // Check the first output
+    Assert.AreEqual("Updated the profile picture successfully!", ((MockWriter)US._writer)[0]); // Check the first output
 }
 
     [TestMethod]
@@ -113,17 +113,17 @@ public class UserControllerTests
         //Test the users description being updated
         IConsole mockWriter = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Password");
+        User Danny = new Member("Danny", "Password");
         Users.Add(Danny);
 
         UserController US = new UserController(mockWriter, Users);
 
         // Act
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         US.UpdateUserDescription("New description");
         
         // Assert
-        Assert.AreEqual("Description updated successfully! Your new description is: ", ((MockWriter)US.writer)[0]); // Check the first output
+        Assert.AreEqual("Description updated successfully! Your new description is: ", ((MockWriter)US._writer)[0]); // Check the first output
     }
 
     [TestMethod]
@@ -132,17 +132,17 @@ public class UserControllerTests
         //Test the user removing their profile picture
         IConsole mockWriter = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Password");
+        User Danny = new Member("Danny", "Password");
         Users.Add(Danny);
 
         UserController US = new UserController(mockWriter, Users);
 
         // Act
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         US.RemoveProfilePicture();
         
         // Assert
-        Assert.AreEqual("Removed the profile picture successfully!", ((MockWriter)US.writer)[0]); // Check the first output
+        Assert.AreEqual("Removed the profile picture successfully!", ((MockWriter)US._writer)[0]); // Check the first output
     }
 
     [TestMethod]
@@ -151,17 +151,17 @@ public class UserControllerTests
         //Test the user remvoing their description
         IConsole mockWriter = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Password");
+        User Danny = new Member("Danny", "Password");
         Users.Add(Danny);
 
         UserController US = new UserController(mockWriter, Users);
 
         // Act
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         US.RemoveUserDescription();
         
         // Assert
-        Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer)[0]); // Check the first output
+        Assert.AreEqual("Removed the description successfully!", ((MockWriter)US._writer)[0]); // Check the first output
         
     }
 
@@ -171,16 +171,16 @@ public class UserControllerTests
         //Tests user deleting their account
         IConsole mockWriter = new MockWriter();
         List<User> Users = new List<User>();
-        User Danny = new User("Danny", "Password");
+        User Danny = new Member("Danny", "Password");
         Users.Add(Danny);
 
         UserController US = new UserController(mockWriter, Users);
 
         // Act
-        US.currentUser = Danny;
+        US._currentUser = Danny;
         US.DeleteAccount();
         
         // Assert
-        Assert.AreEqual(0, US.users.Count); // Check the first output
+        Assert.AreEqual(0, US._users.Count); // Check the first output
     }
 }
