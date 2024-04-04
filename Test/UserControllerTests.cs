@@ -26,8 +26,10 @@ public class UserControllerTests
         User Danny = new User("Danny", "Password");
         Users.Add(Danny);
         UserController US = new UserController(mockWrite, Users);
+        //ACT
+        US.CreateUser("Danny","Password");
         //ASSERT
-
+        Assert.AreEqual("Account created successfully!",((MockWriter)US.writer)[0]);
     }
 
     [TestMethod]
@@ -47,9 +49,38 @@ public class UserControllerTests
     }
 
     [TestMethod]
+    public void TestVerifyLoginFalse()
+    {
+        //Test the login
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "Passfffword");
+        Users.Add(Danny);
+        //Act
+        UserController US = new UserController(mockWrite, Users);
+        //Assert
+        //small bug this passes even if the password is uppercased
+        Assert.AreEqual(false, US.VerifyLogin("Danny", "PassfWord"));
+    }
+
+
+
+    [TestMethod]
     public void TestUpdatePassword()
     {
         //Test the password Change
+        //Arrange
+        IConsole mockWrite = new MockWriter();
+        List<User> Users = new List<User>();
+        User Danny = new User("Danny", "password");
+        Users.Add(Danny);
+        //Act
+        UserController US = new UserController(mockWrite, Users);
+        //Assert
+        US.UpdatePassword("password");
+        //small bug this passes even if the password is uppercased
+        Assert.AreEqual("Password changed successfully! Do NOT share with anyone.",((MockWriter)US.writer)[0] );
 
     }
 
@@ -65,10 +96,10 @@ public class UserControllerTests
     UserController US = new UserController(mockWriter, Users);
 
     // Act
-    US.UpdateProfilePicture();
+    US.UpdateProfilePicture("test");
 
     // Assert
-    Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer)[1]); // Check the first output
+    Assert.AreEqual("Removed the description successfully!", ((MockWriter)US.writer)[0]); // Check the first output
 }
 
     [TestMethod]

@@ -32,7 +32,7 @@ public class UserController
     }
 
     //Login verification
-    public Boolean VerifyLogin(string username, string password)
+    public bool VerifyLogin(string username, string password)
     {
         bool isValidLogin = false;
         foreach (User user in users)
