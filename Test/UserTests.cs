@@ -8,7 +8,7 @@ public class UserTests
     public void TestGetUsername()
     {
         // Arrange
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
 
         // Act
         string username = Mark.Username;
@@ -21,7 +21,7 @@ public class UserTests
     public void TestSetUsername()
     {
         // Arrange
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
 
         // Act
         Mark.Username = "Daniel";
@@ -34,7 +34,7 @@ public class UserTests
     public void TestGetUsernameDescription()
     {
         // Arrange
-        User Mark = new("Mark", "test12")
+        Member Mark = new("Mark", "test12")
         {
             UserDescription = "Mark is a user that Joined in 2020, he likes mostly caribbean cuisine"
         };
@@ -50,7 +50,7 @@ public class UserTests
     public void TestSetUsernameDescription()
     {
         // Arrange
-        User Mark = new("Mark", "test12")
+        Member Mark = new("Mark", "test12")
         {
             UserDescription = "Mark is a user that Joined in 2020, he likes mostly caribbean cuisine"
         };
@@ -74,7 +74,7 @@ public class UserTests
     public void TestAddFavRecipe()
     {
         //Test adding favourite recipe
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -93,7 +93,7 @@ public class UserTests
     public void TestDeleteOwnedRecipe_ThrowsOutOfRangeException()
     {
         //Test deleting a recipe
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -115,7 +115,7 @@ public class UserTests
     {
         //Test removing favorite recipe
         //Arrange
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -138,7 +138,7 @@ public class UserTests
     public void TestUserConstructor_Username_ThrowExecptionWhenLessThan3()
     {
         //Test the user constructor
-        User Mark = new("Do", "test12");
+        Member Mark = new("Do", "test12");
     }
     [TestMethod]
     [ExpectedException(typeof(ArgumentException),
@@ -146,14 +146,14 @@ public class UserTests
     public void TestUserConstructor_Username_ThrowExecptionWhenMoreThan20()
     {
         //Test the user constructor
-        User Mark = new("Noah Morgan-Paul Sebastian The Third", "test12");
+        Member Mark = new("Noah Morgan-Paul Sebastian The Third", "test12");
     }
 
     [TestMethod]
     public void TestUserConstructor_Password_HashingAlgorithmWorksOnInitialiazation_PasswordNotSameAsValueGivenInConstructor()
     {
         //Test the user constructor
-        User Mark = new("Mark", "test12");
+        Member Mark = new("Mark", "test12");
 
         Assert.AreNotEqual("test12", Mark.Password);
     }

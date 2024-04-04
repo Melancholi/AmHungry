@@ -25,7 +25,7 @@ namespace UserNameSpace
         public void DeleteOwnedRecipe(int index);
         public void RemoveFavorite(int index);
     }
-    public class User : UserSkeleton
+    public abstract class User : UserSkeleton
     {
 
         private string? _username;
@@ -257,5 +257,19 @@ namespace UserNameSpace
             Password = password;
         }
 
+    }
+
+    public class Member : User{
+        public Member(string? username, string? password) : base(username, password)
+        {
+            //Will figure this out
+        }
+    }
+
+    public class Admin : User{
+        public Admin(string? username, string? password) : base(username, password)
+        {
+            //Will figure this out
+        }
     }
 }
