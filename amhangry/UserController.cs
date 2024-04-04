@@ -4,12 +4,12 @@ public class UserController
 {
 
     //fields
-    private List<User> users;
-    private User currentUser;
+    public List<User> users;
+    public User currentUser;
     public IConsole writer;
 
     //constructor
-    public UserController(IConsole Writer,List<User> Users)
+    public UserController(IConsole Writer, List<User> Users)
     {
         //Load all the users from the database, must be done later.
         writer = Writer;
@@ -34,17 +34,17 @@ public class UserController
     //Login verification
     public bool VerifyLogin(string username, string password)
     {
-        bool isValidLogin = false;
         foreach (User user in users)
         {
-            if (user.Username == username || user.Password == password)
+            if (user.Username == username && user.Password == password)
             {
-                isValidLogin = true;
+                return true;
             }
         }
-        return isValidLogin;
-        //SetCurrentUser if login is True?
+        return false;
     }
+    //SetCurrentUser if login is True?
+
 
     //Change password
     public void UpdatePassword(string newPassword)
