@@ -160,6 +160,6 @@ public class UserTests
     [TestMethod]
     public void TestMatchPassword_ReturnsTrue_SamePassword(){
         User Mark = new("Mark", "test12");
-        Assert.IsTrue(Mark.MatchPassword);
+        Assert.IsTrue(Mark.MatchPasswords("test12"));
     }
 }
