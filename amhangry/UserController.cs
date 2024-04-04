@@ -4,12 +4,18 @@ public class UserController
 {
 
     //fields
+<<<<<<< amhangry/UserController.cs
+    public List<User> _users;
+    public User _currentUser;
+    public IConsole _writer;
+=======
     private List<User> _users;
     private User? _currentUser;
     private ConsoleWriter? _writer;
+>>>>>>> amhangry/UserController.cs
 
     //constructor
-    public UserController(IConsole Writer,List<User> Users)
+    public UserController(IConsole Writer, List<User> Users)
     {
         //Load all the users from the database, must be done later.
         _writer = (ConsoleWriter?) Writer;
@@ -51,19 +57,24 @@ public class UserController
     }
 
     //Login verification
-    public Boolean VerifyLogin(string username, string password)
+    public bool VerifyLogin(string username, string password)
     {
+<<<<<<< amhangry/UserController.cs
+        foreach (User user in users)
+=======
         bool isValidLogin = false;
         foreach (User user in _users)
+>>>>>>> amhangry/UserController.cs
         {
-            if (user.Username == username || user.Password == password)
+            if (user.Username == username && user.Password == password)
             {
-                isValidLogin = true;
+                return true;
             }
         }
-        return isValidLogin;
-        //SetCurrentUser if login is True?
+        return false;
     }
+    //SetCurrentUser if login is True?
+
 
     //Change password
     public void UpdatePassword(string newPassword)
