@@ -4,9 +4,9 @@ public class UserController
 {
 
     //fields
-    public List<User> _users;
-    public User _currentUser;
-    public IConsole _writer;
+    private List<User> _users;
+    private User _currentUser;
+    private IConsole _writer;
 
     //constructor
     public UserController(IConsole Writer, List<User> Users)
@@ -22,10 +22,10 @@ public class UserController
         set { _currentUser = value;}
     }
 
-    // public ConsoleWriter Writer{
-    //     get {return _writer; }
-    //     set {_writer = value; }
-    // }
+    public ConsoleWriter Writer{
+        get {return (ConsoleWriter)_writer; }
+        set {_writer = value; }
+    }
 
     public void SetCurrentUser(string username){
         foreach (User user in _users){
