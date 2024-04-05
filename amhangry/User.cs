@@ -29,10 +29,11 @@ namespace UserNameSpace
     public abstract class User : UserSkeleton
     {
 
-        private string? _username;
+        private string _username;
         private string? _profilePicture;
         private string? _userDescription;
-        private string? _password;
+        private string _password;
+        private byte[] _salt;
         private List<Recipe>? _ownedRecipes;
         private List<Recipe>? _favoriteRecipes;
         public string? Username
@@ -88,6 +89,14 @@ namespace UserNameSpace
             }
         }
 
+        private byte[] Salt 
+        {
+            get {return _salt;}
+            set {
+                _salt = value;
+            }
+        }
+
         public string? Password
         {
             get { return _password; }
@@ -111,23 +120,22 @@ namespace UserNameSpace
 
         /// <summary>
         /// This method is to generate the password of the user instance from an hashing algorithm
+        /// Additionally, fills the Salt proprety of the user instance for use by the MatchPasswords
         /// </summary>
         /// <param name="password"> The value to be transformed into an hash</param>
         /// <returns> Hashed password in string </returns>
-        private static string GetPasswordHash(string password)
-        {
-            using (SHA256 sha256 = SHA256.Create())
+        private string GetPasswordHash(string password)
+        {   
+            byte[] salt = new byte[16];
+            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
             {
-                byte[] salt = new byte[16];
-                using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
-                {
-                    rng.GetBytes(salt);
-                }
-
-                byte[] saltPassword = salt.Concat(Encoding.UTF8.GetBytes(password)).ToArray();
-                byte[] hashPassword = sha256.ComputeHash(saltPassword);
-                return Convert.ToBase64String(salt) + Convert.ToBase64String(hashPassword);
+                rng.GetBytes(salt);
+                Salt = salt;
             }
+            int iterations = 100;
+            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password,salt,iterations);
+            byte[] hash = key.GetBytes(32);
+            return Convert.ToBase64String(hash);
         }
         
         /// <summary>
@@ -139,16 +147,11 @@ namespace UserNameSpace
             if(string.IsNullOrEmpty(password)){
                 return false;
             }
-            byte[] salt = Convert.FromBase64String(Password.Substring(0,24));
-
-            using(SHA256 sha256 = SHA256.Create())
-            {
-                byte[] saltPassword = salt.Concat(Encoding.UTF8.GetBytes(password)).ToArray();
-                byte[] hashPassword = sha256.ComputeHash(saltPassword);
-
-                string passwordToMatch = Convert.ToBase64String(salt)+ Convert.ToBase64String(hashPassword);
-                return passwordToMatch.Equals(Password);
-            } 
+            byte[] salt = Salt;
+            int iterations = 100;
+            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password,salt,iterations);
+            byte[] hash = key.GetBytes(32);
+            return Convert.ToBase64String(hash).Equals(Password);
         }
 
         public List<Recipe> OwnedRecipes

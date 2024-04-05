@@ -157,4 +157,9 @@ public class UserTests
 
         Assert.AreNotEqual("test12", Mark.Password);
     }
+    [TestMethod]
+    public void TestMatchPassword_ReturnsTrue_SamePassword(){
+        User Mark = new("Mark", "test12");
+        Assert.IsTrue(Mark.MatchPasswords("test12"));
+    }
 }
