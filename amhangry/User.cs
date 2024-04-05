@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -263,6 +264,20 @@ namespace UserNameSpace
         public Member(string? username, string? password) : base(username, password)
         {
             //Will figure this out
+        }
+
+        public override string ToString()
+        {
+            string builder = "Username: " + Username + "\n"
+            + "Profile Picture: " + ProfilePicture + "\n"
+            + "Description: " + UserDescription + "\n"
+            + "Owned Recipes: \n";
+            List<Recipe> ownedRecipes = OwnedRecipes;
+            foreach (Recipe recipe in ownedRecipes){
+                builder += recipe.Name + "\n";
+            }
+            //Not sure if I should show the favourites. Might be a lil too private and shi
+            return builder;
         }
     }
 

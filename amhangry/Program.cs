@@ -1,4 +1,5 @@
-﻿using UserNameSpace;
+﻿using System.Runtime.CompilerServices;
+using UserNameSpace;
 
 public class Program // application (TEST VERSION) for testing purposes 
 {
@@ -51,101 +52,90 @@ public class Program // application (TEST VERSION) for testing purposes
     public static void Main(string[] args)
     {
         ConsoleWriter writer = new ConsoleWriter();
-        List<User> users = new List<User>();
-        users.Append(new Member("user1", "passwd1"));
-        users.Append(new Member("user2", "passwd2"));
+        List<User> users = new List<User> // Mock
+        {
+            new Member("member1", "passwd1"),
+            new Member("member2", "passwd2"),
+            new Admin("admin1", "passwd3")
+        };
+        // users[0].OwnedRecipes = {} Continue this later
         UserController userController = new UserController(writer, users);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         bool login = false;
         bool isExit = false;
-        string input = "";
-        
+        List<string> userActions = new List<string>();
+        string input;
         do
         {   
+            Console.Clear();
             Console.WriteLine("Welcome! Pick how would you like to login as!");
             List<string> typeOfAccountOptions = new List<string>{"Member", "Admin", "Exit"};
             ConsoleWriter.DisplayOptions(typeOfAccountOptions);
             input = ConsoleReader.getValidStringFromOptions(typeOfAccountOptions);
-            List<string> userActions = new List<string>();
+            userActions = new List<string>();
+            ConsoleWriter.ClearWithEnter();
             switch(input){
                 case "Member":
                     userActions = new List<string>{"General Search", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
+                    Console.WriteLine("Do you have an account with us?");
+                    List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
+                    ConsoleWriter.DisplayOptions(accountOptions);
+                    input = ConsoleReader.getValidStringFromOptions(accountOptions);
+                    string usr;
+                    string pwd;
+                    switch(input){
+                        case "Yes":
+                            Console.WriteLine("Hello Member!");
+                        break;
+                        case "No":
+                            Console.WriteLine("Time to make an account!");
+                            usr = ConsoleReader.getValidString();
+                            pwd = ConsoleReader.getValidString();
+                            userController.CreateUser(usr, pwd); 
+                            login = true;
+                        break;
+                        case "Exit":
+                            login = true;
+                            isExit = true;
+                        break;
+                    } 
                 break;
                 case "Admin":
                     userActions = new List<string>{"General Search", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out"};
+                    writer.WriteLine("Hello Admin.");
                 break;
                 case "Exit":
                     isExit = true;
                 break;
             }
+            Console.WriteLine("Enter your username");
+            string username = inputStringValidator();
+            Console.WriteLine("Enter your password");
+            string password = inputStringValidator();
 
-
-
-
-
-            Console.WriteLine("Do you have an account?");
-            List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
-            ConsoleWriter.DisplayOptions(accountOptions);
-            input = ConsoleReader.getValidStringFromOptions(accountOptions);
-
-            switch(input){
-                case "Yes":
-                    Console.WriteLine("Enter your username");
-                    string username = inputStringValidator();
-
-                    Console.WriteLine("Enter your password");
-                    string password = inputStringValidator();
-
-                    //bool valid = userController.VerifyLogin(username, password); uncomment after having a mock database for users
-                    bool valid = true; //remove this line after uncommenting the line above
-                    if (valid)
-                    {
-                        login = true;
-                        Console.WriteLine("No database for users atm. login 'successful'");
-                    }
-                    else
-                    {
-                        Console.WriteLine("username or password incorrect. Please try again");
-                    }
-                break;
-
-                case "No":
-                    Console.WriteLine("Time to make an account!");
-                    //userController.CreateUser(); uncomment after having a mock database for users
-                    Console.WriteLine("creating user account not working atm. Skipped"); //remove this line once it works
-                    login = true;
-                break;
-
-                case "Exit":
-                    login = true;
-                    isExit = true;
-                break;
+            bool valid = userController.VerifyLogin(username, password);
+            if (valid)
+            {
+                login = true;
+                Console.WriteLine("No database for users atm. login 'successful'");
+            }
+            else
+            {
+                Console.WriteLine("username or password incorrect. Please try again");
             }
         } while (login == false);
 
-
-
         while (isExit == false)
-        {
+        {   
+            Console.Clear();
             Console.WriteLine("Welcome to AMHANGRY!");
+            ConsoleWriter.DisplayOptions(userActions);
+            input = ConsoleReader.getValidStringFromOptions(userActions);
 
-            Console.WriteLine("What would you like to do ? ");
-            Console.WriteLine("1. General Search? (Implemented)");
-            Console.WriteLine("2. Create a recipe? (Not done)");
-            Console.WriteLine("3. Modify/View your favorite recipe list? (Not implemented)");
-            Console.WriteLine("4. Update a recipe? (implemented)");
-            Console.WriteLine("5. View owner recipes? (Implemented but no user database to verify)" );
-            Console.WriteLine("6. Modify account settings? (Implemented)");
-            Console.WriteLine("7. Rate a recipe (Implemented)");
-            Console.WriteLine("8. Exit and logout");
-            Console.WriteLine("Select a number:");
-
-            int selection = inputIntValidator(8);
-
-            switch (selection)
+            switch (input)
             {
 
-                case 1:
+                case "General Search":
                     ///----------------------
                     ///GENERAL SEARCH SECTION
                     ///----------------------
@@ -200,7 +190,7 @@ public class Program // application (TEST VERSION) for testing purposes
                             case 6:
                                 Console.WriteLine("Enter the minimum servings");
                                 int servings = Convert.ToInt32(inputStringValidator());
-                                recipelist = recipeController.SearchByRating(servings);
+                                recipelist = recipeController.SearchByServings(servings);
                                 break;
                             case 7:
                                 Console.WriteLine("Enter a list of ingredients, type 'done' when you have entered everything");
@@ -275,7 +265,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     } while (back == false);
                     break;
 
-                case 2:
+                case "Recipe Creation":
                     ///----------------------
                     ///CREATE RECIPE SECTION 
                     ///----------------------
@@ -356,7 +346,7 @@ public class Program // application (TEST VERSION) for testing purposes
 
                     break;
 
-                case 3:
+                case "Modify/View Favorite Recipe List":
                     ///----------------------
                     ///MODIFY/VIEW YOUR FAVORITE RECIPE LIST SECTION
                     ///----------------------
@@ -383,7 +373,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     }
                     break;
 
-                case 4:
+                case "Update My Recipe":
                     ///----------------------
                     ///UPDATE RECIPE SECTION
                     ///----------------------
@@ -513,23 +503,26 @@ public class Program // application (TEST VERSION) for testing purposes
                     }
                     break;
 
-                case 5:
+                case "View My Recipe":
                     ///----------------------
                     ///VIEW OWNER RECIPES SECTION
                     ///----------------------
                     userController.CurrentUser.ListOwnedRecipe();
                     break;
 
-                case 6: //This part does not work bc the user is always null. After user fixes, check back here.
+                case "Modify My Account": 
                     ///----------------------
                     ///MODIFY ACCOUNT SETTINGS SECTION
                     ///----------------------
                     ///
                     Console.WriteLine("Welcome To Account Modfying Settings! What would yould you like to do today?");
-                    List<string> userAccountOptions = new List<string>{"Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account"};
+                    List<string> userAccountOptions = new List<string>{"View My Account Details", "Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account"};
                     ConsoleWriter.DisplayOptions(userAccountOptions);
                     input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
                     switch(input){
+                        case "View My Account Details":
+                            userController.ViewMyAccountDetails();
+                        break;
                         case "Update My Password":
                             Console.WriteLine("Enter the new password you would like to have!");
                             string newPassword = ConsoleReader.getValidString();
@@ -563,7 +556,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     }
                     break;
 
-                case 7:
+                case "Rate a Recipe":
                     ///----------------------
                     ///RATE A RECIPE SECTION
                     ///----------------------
@@ -584,7 +577,18 @@ public class Program // application (TEST VERSION) for testing purposes
                     }
                     break;
 
-                case 8:
+                case "All Recipe Modifications":
+                    userAccountOptions = new List<string>{"Update A Recipe", "Delete A Recipe"};
+                break;
+                case "All Ingredients Modifications":
+                    userAccountOptions = new List<string>{"Update An Ingredient", "Delete An ingredient"};
+
+                break;
+                case "All Account Modifications":
+                break;
+                case "All Rating Modifications":
+                break;
+                case "Exit and Log out":
                     isExit = true;
                     break;
             }

@@ -9,13 +9,12 @@ public class UserController
     private IConsole _writer;
 
     //constructor
-    public UserController(IConsole Writer, List<User> Users)
+    public UserController(IConsole Writer, List<User> users)
     {
         //Load all the users from the database, must be done later.
         _writer = Writer;
-        _users = Users;
+        _users = users;
     }
-
 
     public User CurrentUser{
         get { return _currentUser;}
@@ -38,6 +37,7 @@ public class UserController
     //Create user and add to the _users list
     public void CreateUser(string username, string password)
     {
+
         try
         {
             _users.Add(new Member(username, password));
@@ -55,8 +55,9 @@ public class UserController
     {
         foreach (User user in _users)
         {
-            if (user.Username == username && user.Password == password)
+            if (user.Username == username && user.MatchPasswords(password))
             {
+                _currentUser = user;
                 return true;
             }
         }
@@ -129,5 +130,10 @@ public class UserController
     {
         _users.Remove(_currentUser);
         _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+    }
+
+    public void ViewMyAccountDetails(){
+        Console.WriteLine(_currentUser);
+        ConsoleWriter.ClearWithEnter();
     }
 }
