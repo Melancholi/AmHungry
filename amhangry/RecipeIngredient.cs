@@ -3,22 +3,22 @@ public class RecipeIngredient
     public double Quantity { get; set; }
     public Ingredient IngredientProperty { get; set; } //var name to be changed
 
-    public double getCalories()
+    public int getCalories()
     {
-        return (Quantity / IngredientProperty.Amount) * IngredientProperty.Calories;
+        return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Calories);
     }
 
-    public double getTotalProteins()
+    public int getTotalProteins()
     {
-        return (Quantity / IngredientProperty.Amount) * IngredientProperty.Protein;
+        return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Protein);
     }
-    public double getTotalFats()
+    public int getTotalFats()
     {
-        return (Quantity / IngredientProperty.Amount) * IngredientProperty.Fat;
+        return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Fat);
     }
 
-    public double getTotalCarbs()
+    public int getTotalCarbs()
     {
-        return (Quantity / IngredientProperty.Amount) * IngredientProperty.Carbs;
+        return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Carbs);
     }
 }
