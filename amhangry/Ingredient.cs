@@ -1,6 +1,8 @@
 
 
+using System.Collections;
 using System.Data.SqlTypes;
+using UserNameSpace;
 
 public class Ingredient
 //For now we have these fields and properties
@@ -32,7 +34,20 @@ public class Ingredient
         _cost = cost;
         _amount = amount;
     }
+    public double CostConversion(Unit unit){
+        switch (_unit)   
+        {
+            case Unit.Gram:
+                
+            break;
 
+            
+            
+            default:
+            return 0;
+            break;
+        }
+    }
     public string Name
     {
         get { return _name; }
