@@ -19,9 +19,9 @@ public class RecipeController
 
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
     public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
-                            List<string> instructions, List<string> tags, List<Ingredient> ingredients, int servings)
+                            List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
-        Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, ingredients, servings);
+        Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings,recipeIngredients);
         Recipes.Add(newRecipe);
     }
 
@@ -116,11 +116,11 @@ public class RecipeController
     }
 
     //update recipe's ingredients
-    public void UpdateRecipeIngredients(List<Ingredient> ingredients)
+    public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
     {
         try
         {
-            CurrentRecipe.IngredientsList = ingredients;
+            CurrentRecipe.RecipeIngredients = recipeIngredients;
         }
         catch (ArgumentException e)
         {
@@ -180,9 +180,9 @@ public class RecipeController
         foreach (string ingredient in ingredients)
         {
             bool ingredientFound = false;
-            foreach (Ingredient ingredientRecipe in recipe.IngredientsList)
+            foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
             {
-                if (ingredientRecipe.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
+                if (recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
                 {
                     ingredientFound = true;
                     break;
@@ -204,8 +204,9 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
+           
             //check if the amount of ingredients in the recipe matches the amount of provided ingredients
-            if (recipe.IngredientsList.Count() == ingredients.Count())
+            if (recipe.RecipeIngredients.Count() == ingredients.Count())
             {
                 bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
                 if (containsExactIngredients)
