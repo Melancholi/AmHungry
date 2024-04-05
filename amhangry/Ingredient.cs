@@ -18,7 +18,7 @@ public class Ingredient
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit),unit))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit), unit))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -113,6 +113,18 @@ public class Ingredient
                 throw new ArgumentException("Error setting up the unit field");
             }
 
+        }
+    }
+
+    public int Calories
+    {
+        get
+        {
+            int proteinCalories = Protein * 4;
+            int fatCalories = Fat * 9;
+            int carbCalories = Carbs * 4;
+
+            return proteinCalories + fatCalories + carbCalories;
         }
     }
 
