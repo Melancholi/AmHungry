@@ -1,8 +1,6 @@
 
 
-using System.Collections;
 using System.Data.SqlTypes;
-using UserNameSpace;
 
 public class Ingredient
 //For now we have these fields and properties
