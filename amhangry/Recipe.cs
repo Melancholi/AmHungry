@@ -329,7 +329,7 @@ public class Recipe
         double totalCalories = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCalories += ingredient.getCalories();
+            totalCalories += ingredient.GetCalories();
         }
         return totalCalories;
     }
@@ -339,7 +339,7 @@ public class Recipe
         double totalProteins = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalProteins += ingredient.getTotalProteins();
+            totalProteins += ingredient.GetTotalProteins();
         }
         return totalProteins;
     }
@@ -349,7 +349,7 @@ public class Recipe
         double totalFats = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalFats += ingredient.getTotalFats();
+            totalFats += ingredient.GetTotalFats();
         }
         return totalFats;
     }
@@ -359,7 +359,7 @@ public class Recipe
         double totalCarbs = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCarbs += ingredient.getTotalCarbs();
+            totalCarbs += ingredient.GetTotalCarbs();
         }
         return totalCarbs;
     }
