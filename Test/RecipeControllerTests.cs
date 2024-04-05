@@ -3,6 +3,7 @@ using UserNameSpace;
 [TestClass]
 public class RecipeControllerTests
 {
+
     [TestMethod]
     public void CreateRecipe_validInputs()
     {
@@ -10,14 +11,20 @@ public class RecipeControllerTests
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
         User Danny = new Member("danny", "no password");
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<Ingredient> ingredients = new List<Ingredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
-        ingredients.Add(apple);
         List<string> instructions = new List<string> { "put in the oven" };
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+
+        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
+        recipeIngredient1.IngredientProperty = apple;
+        recipeIngredient1.Quantity = 1;
+
+        ingredients.Add(recipeIngredient1);
+
 
         //Act
-        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
 
 
         //Assert
@@ -34,14 +41,19 @@ public class RecipeControllerTests
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
         User Danny = new Member("danny", "no password");
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<Ingredient> ingredients = new List<Ingredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
-        ingredients.Add(apple);
         List<string> instructions = new List<string> { "" };
+        List<string> tags = new List<string> { "desert", "hot" };
+        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
+        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+
+        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
+        recipeIngredient1.IngredientProperty = apple;
+        recipeIngredient1.Quantity = 1;
+
+        ingredients.Add(recipeIngredient1);
 
         //Act
-        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
+        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredients);
 
     }
 
@@ -358,6 +370,26 @@ public class RecipeControllerTests
         CollectionAssert.AreEqual(expected, recipeNames);
     }
 
+    [TestMethod]
+    public void SearchByIngredients_DontContainsIngredientSpecified()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<string> recipeNames = new List<string>();
+        List<string> expected = new List<string>();
+
+        //Act
+        List<Recipe> recipesList = recipeController.SearchByIngredients(new List<string>() { "human" });
+        foreach (Recipe recipe in recipesList)
+        {
+            recipeNames.Add(recipe.Name);
+        }
+
+        //Assert
+        CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
     //Update section
 
     [TestMethod]
@@ -615,14 +647,26 @@ public class RecipeControllerTests
         List<Recipe> recipes = recipeController.Recipes;
         //recipes[0]'s ingredients are Flour and Eggs
         recipeController.SetCurrentRecipe(recipes[0]);
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50,Unit.Gram);
-        Ingredient orange = new Ingredient("orange", "Fruit", 221, 133, 1000, 1000, 50,Unit.Gram);
-        List<Ingredient> ingredients = new List<Ingredient> { banana, orange };
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+        Ingredient orange = new Ingredient("orange", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
+        
+        RecipeIngredient ingredient1 = new RecipeIngredient();
+        ingredient1.IngredientProperty=banana;
+        ingredient1.Quantity=1;
+
+        RecipeIngredient ingredient2 = new RecipeIngredient();
+        ingredient2.IngredientProperty=orange;
+        ingredient2.Quantity=2;
+
+        ingredients.Add(ingredient1);
+        ingredients.Add(ingredient2);
+
 
         //Act
         recipeController.UpdateRecipeIngredients(ingredients);
         //Assert
-        CollectionAssert.AreEqual(ingredients, recipeController.CurrentRecipe.IngredientsList);
+        CollectionAssert.AreEqual(ingredients, recipeController.CurrentRecipe.RecipeIngredients);
     }
 
     [TestMethod]
@@ -635,14 +679,14 @@ public class RecipeControllerTests
         //recipes[0]'s ingredients are Flour and Eggs
         recipeController.SetCurrentRecipe(recipes[0]);
 
-        List<Ingredient> originalIngredients = recipeController.CurrentRecipe.IngredientsList;
-        List<Ingredient> newIngredients = new List<Ingredient>();
+        List<RecipeIngredient> originalIngredients = recipeController.CurrentRecipe.RecipeIngredients;
+        List<RecipeIngredient> newIngredients = new List<RecipeIngredient>();
         newIngredients.Add(null);
 
         //Act
         recipeController.UpdateRecipeIngredients(newIngredients);
         //Assert
-        CollectionAssert.AreEqual(originalIngredients, recipeController.CurrentRecipe.IngredientsList);
+        CollectionAssert.AreEqual(originalIngredients, recipeController.CurrentRecipe.RecipeIngredients);
     }
 
     [TestMethod]

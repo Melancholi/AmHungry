@@ -13,7 +13,11 @@ public class Recipe
     private List<string> ratedBy;
 
     private List<string> _tags;
-    private List<Ingredient> _ingredientsList;
+    //private List<Ingredient> _ingredientsList;
+
+    private List<RecipeIngredient> _recipeIngredients;
+
+
     private int _servings;
     //properties with validations
     public string Name
@@ -202,7 +206,7 @@ public class Recipe
             _tags = value;
         }
     }
-    public List<Ingredient> IngredientsList
+    /*public List<Ingredient> IngredientsList
     {
         get { return _ingredientsList; }
         set
@@ -222,7 +226,7 @@ public class Recipe
             }
             _ingredientsList = value;
         }
-    }
+    }*/
 
     public int Servings
     {
@@ -242,7 +246,26 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredient> ingredientsList, int servings)
+    public List<RecipeIngredient> RecipeIngredients
+    {
+        get
+        {
+            return _recipeIngredients;
+        }
+        set
+        {
+            foreach (RecipeIngredient ingredient in value)
+            {
+                if (ingredient == null)
+                {
+                    throw new ArgumentException("The list contains a null ingredient");
+                }
+            }
+            _recipeIngredients = value;
+        }
+    }
+
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         Name = name;
         Owner = owner;
@@ -251,11 +274,14 @@ public class Recipe
         CookingTime = cookingTime;
         Instructions = instructions;
         Tags = tags;
-        IngredientsList = ingredientsList;
         Servings = servings;
+
+        RecipeIngredients = recipeIngredients;
 
         ratings = new List<double> { 0 };
         ratedBy = new List<string> { owner.Username };
+
+
 
     }
 
@@ -298,42 +324,42 @@ public class Recipe
         ratedBy.Add(username);
     }
 
-    public int getTotalCalories()
+    public double GetTotalCalories()
     {
-        int totalCalories = 0;
-        foreach (Ingredient ingredient in IngredientsList)
+        double totalCalories = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCalories += ingredient.Calories;
+            totalCalories += ingredient.getCalories();
         }
         return totalCalories;
     }
 
-    public int getTotalProteins()
+    public double GetTotalProteins()
     {
-        int totalProteins = 0;
-        foreach (Ingredient ingredient in IngredientsList)
+        double totalProteins = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalProteins += ingredient.Protein;
+            totalProteins += ingredient.getTotalProteins();
         }
         return totalProteins;
     }
 
-    public int getTotalFats()
+    public double GetTotalFats()
     {
-        int totalFats = 0;
-        foreach (Ingredient ingredient in IngredientsList)
+        double totalFats = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalFats += ingredient.Fat;
+            totalFats += ingredient.getTotalFats();
         }
         return totalFats;
     }
 
-    public int getTotalCarbs()
+    public double GetTotalCarbs()
     {
-        int totalCarbs = 0;
-        foreach (Ingredient ingredient in IngredientsList)
+        double totalCarbs = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCarbs += ingredient.Calories;
+            totalCarbs += ingredient.getTotalCarbs();
         }
         return totalCarbs;
     }
