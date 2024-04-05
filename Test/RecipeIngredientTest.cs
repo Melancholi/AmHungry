@@ -17,7 +17,7 @@ public class RecipeIngredientTest
 
         //Arrange
 
-        int calories = flour.getCalories();
+        int calories = flour.GetCalories();
 
         int expected = ((5 * 4) + (2 * 9) + (0 * 4)) *2;
 
@@ -39,7 +39,7 @@ public class RecipeIngredientTest
 
         //Arrange
 
-        int calories = chicken.getCalories();
+        int calories = chicken.GetCalories();
 
         int expected = ((25 * 4) + (3 * 9) + (0 * 4))/3;
 
@@ -85,7 +85,7 @@ public class RecipeIngredientTest
 
         //Arrange
 
-        int calories = chicken.getCalories();
+        int calories = chicken.GetTotalProteins();
 
         int expected = 25 * 2;
 
