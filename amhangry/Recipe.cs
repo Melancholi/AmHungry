@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Xml.Schema;
 using UserNameSpace;
 public class Recipe
 {
@@ -16,6 +17,17 @@ public class Recipe
     //private List<Ingredient> _ingredientsList;
 
     private List<RecipeIngredient> _recipeIngredients;
+
+
+    public double TotalCost(){
+        double totalCost = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalCost += ingredient.getTotalPrice();
+        }
+        return totalCost;
+    
+    }
 
 
     private int _servings;
@@ -284,6 +296,7 @@ public class Recipe
 
 
     }
+ 
 
     public void Rate(string username, double userRating)
     {

@@ -32,28 +32,7 @@ public class Ingredient
         _cost = cost;
         _amount = amount;
     }
-    public double CostConversion(Unit unit, double inputAmount)
-    {
-        if (_unit == unit)
-        {
-            if (inputAmount > _amount)
-            {
-                // Handle the case where inputAmount is higher than _amount
-                // For example, return a converted cost with an increase
-                return _cost * (inputAmount / _amount);
-            }
-            else
-            {
-                // Handle the case where inputAmount is lower than or equal to _amount
-                // For example, return a converted cost with a decrease
-                return _cost * (inputAmount / _amount);
-            }
-        }
-        else
-        {
-            return 0;
-        }
-    }
+
     public string Name
     {
         get { return _name; }
