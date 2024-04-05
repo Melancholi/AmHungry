@@ -10,13 +10,15 @@ public class Ingredient
     private int _fat;
     private int _carbs;
     private double _cost;
-    private string _amount;
-    
+    private double _amount;
+    private Unit _unit;
+
+
     private const int character_limit = 50; //Subject to change
 
-    public Ingredient(string name, string category, int protein, int fat, int carbs, double cost,string amount)
+    public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || string.IsNullOrEmpty(amount))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit),unit))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -32,79 +34,143 @@ public class Ingredient
     public string Name
     {
         get { return _name; }
-        set { 
+        set
+        {
             CheckIfNullOrEmpty(value, "name");
             CheckIfPassCharacterLimit(value, "name");
-            _name = value; }
+            _name = value;
+        }
     }
     public string Category
     {
         get { return _category; }
-        set { 
+        set
+        {
             CheckIfNullOrEmpty(value, "category");
             CheckIfPassCharacterLimit(value, "category");
-            _category = value; }
+            _category = value;
+        }
     }
     public int Protein
     {
         get { return _protein; }
-        set { 
+        set
+        {
             CheckIfNegativeNumberInt(value, "protein");
-            _protein = value; }
+            _protein = value;
+        }
     }
     public int Fat
     {
         get { return _fat; }
-        set { 
+        set
+        {
             CheckIfNegativeNumberInt(value, "fat");
-            _fat = value; }
+            _fat = value;
+        }
     }
     public int Carbs
     {
         get { return _carbs; }
-        set { 
+        set
+        {
             CheckIfNegativeNumberInt(value, "carbs");
-            _carbs = value; }
+            _carbs = value;
+        }
     }
-    public string Amount
+    public double Amount
     {
         get { return _amount; }
-        set { 
-            CheckIfNullOrEmpty(value, "amount");
-            CheckIfPassCharacterLimit(value, "amount");
-            _amount = value; }
+        set
+        {
+            CheckIfNegativeNumberDouble(value, "amount");
+            _amount = value;
+        }
     }
-    public double Cost 
+    public double Cost
     {
-        get{ return _cost;}
-        set{
+        get { return _cost; }
+        set
+        {
             CheckIfNegativeNumberDouble(value, "cost");
-            _cost = value; }
-        
+            _cost = value;
+        }
+
     }
 
-    private void CheckIfNegativeNumberInt(int value, string field){
-        if(value < 0){
+    public Unit IngredientUnit
+    {
+        get { return _unit; }
+        set
+        {
+
+            if (Enum.IsDefined(typeof(Unit), value)) // Check if the value is a valid Unit enum value
+            {
+                _unit = value;
+            }
+            else
+            {
+                throw new ArgumentException("Error setting up the unit field");
+            }
+
+        }
+    }
+
+    public void UnitConversion()
+    {
+        switch (_unit)
+        {
+            case Unit.Gram:
+                _unit = Unit.Kilogram;
+                _amount = Math.Round(_amount / 1000, 2); // round to 2 decimal
+                break;
+
+            case Unit.Kilogram:
+                _unit = Unit.Gram;
+                _amount = _amount * 1000;
+                break;
+
+            case Unit.Milliliter:
+                _unit = Unit.Liter;
+                _amount = Math.Round(_amount / 1000, 2);
+                break;
+
+            case Unit.Liter:
+                _unit = Unit.Milliliter;
+                _amount = _amount * 1000;
+                break;
+        }
+    }
+    private void CheckIfNegativeNumberInt(int value, string field)
+    {
+        if (value < 0)
+        {
             throw new ArgumentException("The " + field + " field cannot be negative!");
         }
     }
 
-    private void CheckIfNegativeNumberDouble(double value, string field){
-        if(value < 0){
+    private void CheckIfNegativeNumberDouble(double value, string field)
+    {
+        if (value < 0)
+        {
             throw new ArgumentException("The " + field + " field cannot be negative!");
         }
     }
 
 
 
-    private void CheckIfNullOrEmpty(string value, string field){
-        if (string.IsNullOrEmpty(value)){
+    private void CheckIfNullOrEmpty(string value, string field)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
             throw new ArgumentException("The " + field + " of an ingredient cannot be null, nor empty!");
         }
     }
 
-    private void CheckIfPassCharacterLimit(string value, string field){
-        if( value.Length > character_limit){
+    private void CheckIfPassCharacterLimit(string value, string field)
+    {
+        if (value.Length > character_limit)
+        {
             throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + character_limit);
         }
     }
