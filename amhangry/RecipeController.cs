@@ -13,10 +13,6 @@ public class RecipeController
     public RecipeController(IDataLoader<Recipe> databaseManager)
     {
         Recipes = databaseManager.LoadFromDatabase();
-        int a =Recipes.Count;
-        string b=Recipes[0].Name;
-        string c=Recipes[1].RecipeIngredients[0].IngredientProperty.Name;
-        string d=Recipes[2].RecipeIngredients[0].IngredientProperty.Name;
     }
 
     //methods
