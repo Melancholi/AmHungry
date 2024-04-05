@@ -8,9 +8,7 @@ public class Recipe
     private string _description;
     private double _preparationTime;
     private double _cookingTime;
-    //private double _totalTime;
     private List<string> _instructions;
-    //private int _ratings = 1; to be removed
     private List<double> ratings;
     private List<string> ratedBy;
 
@@ -170,21 +168,6 @@ public class Recipe
             return Math.Round(sum / count, 1);
 
         }
-        //removing set to add the method Rate at the end of the class which tracks who rated the recipe
-        /*set
-        {
-            if (value < 1)
-            {
-                throw new ArgumentException("Rating cant be below 1 star");
-            }
-
-            if (value > 5)
-            {
-                throw new ArgumentException("Rating cant be above 5 stars");
-            }
-
-            ratings.Add(value);
-        }*/
     }
     public List<string> Tags
     {
@@ -313,6 +296,46 @@ public class Recipe
 
         ratings.Add(userRating);
         ratedBy.Add(username);
+    }
+
+    public int getTotalCalories()
+    {
+        int totalCalories = 0;
+        foreach (Ingredient ingredient in IngredientsList)
+        {
+            totalCalories += ingredient.Calories;
+        }
+        return totalCalories;
+    }
+
+    public int getTotalProteins()
+    {
+        int totalProteins = 0;
+        foreach (Ingredient ingredient in IngredientsList)
+        {
+            totalProteins += ingredient.Protein;
+        }
+        return totalProteins;
+    }
+
+    public int getTotalFats()
+    {
+        int totalFats = 0;
+        foreach (Ingredient ingredient in IngredientsList)
+        {
+            totalFats += ingredient.Fat;
+        }
+        return totalFats;
+    }
+
+    public int getTotalCarbs()
+    {
+        int totalCarbs = 0;
+        foreach (Ingredient ingredient in IngredientsList)
+        {
+            totalCarbs += ingredient.Calories;
+        }
+        return totalCarbs;
     }
 
     public override bool Equals(object obj)

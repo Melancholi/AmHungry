@@ -141,6 +141,18 @@ public class Ingredient
         }
     }
 
+    public int Calories
+    {
+        get
+        {
+            int proteinCalories = Protein * 4;
+            int fatCalories = Fat * 9;
+            int carbCalories = Carbs * 4;
+
+            return proteinCalories + fatCalories + carbCalories;
+        }
+    }
+
     public void UnitConversion()
     {
         switch (_unit)
