@@ -21,4 +21,9 @@ public class RecipeIngredient
     {
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Carbs);
     }
+
+    public double getTotalPrice()
+    {
+        return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Cost);
+    }
 }
