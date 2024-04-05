@@ -1,5 +1,7 @@
 
 
+using System.Data.SqlTypes;
+
 public class Ingredient
 //For now we have these fields and properties
 //there can be more added into the future.
@@ -18,7 +20,7 @@ public class Ingredient
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit),unit))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit), unit))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -116,6 +118,18 @@ public class Ingredient
         }
     }
 
+    public int Calories
+    {
+        get
+        {
+            int proteinCalories = Protein * 4;
+            int fatCalories = Fat * 9;
+            int carbCalories = Carbs * 4;
+
+            return proteinCalories + fatCalories + carbCalories;
+        }
+    }
+
     public void UnitConversion()
     {
         switch (_unit)
@@ -174,6 +188,7 @@ public class Ingredient
             throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + character_limit);
         }
     }
+
 
     //Limit also the amount of the nutriments? eg: protein, carbs, etc.
 }

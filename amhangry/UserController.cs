@@ -16,6 +16,12 @@ public class UserController
         _users = users;
     }
 
+
+    public List<User> Users{
+        get { return _users; }
+        set { _users = value; }
+    }
+
     public User CurrentUser{
         get { return _currentUser;}
         set { _currentUser = value;}
