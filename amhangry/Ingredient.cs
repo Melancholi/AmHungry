@@ -22,7 +22,7 @@ public class Ingredient
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit),unit))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount < 0 || !Enum.IsDefined(typeof(Unit), unit))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -34,18 +34,26 @@ public class Ingredient
         _cost = cost;
         _amount = amount;
     }
-    public double CostConversion(Unit unit){
-        switch (_unit)   
+    public double CostConversion(Unit unit, double inputAmount)
+    {
+        if (_unit == unit)
         {
-            case Unit.Gram:
-                
-            break;
-
-            
-            
-            default:
+            if (inputAmount > _amount)
+            {
+                // Handle the case where inputAmount is higher than _amount
+                // For example, return a converted cost with an increase
+                return _cost * (inputAmount / _amount);
+            }
+            else
+            {
+                // Handle the case where inputAmount is lower than or equal to _amount
+                // For example, return a converted cost with a decrease
+                return _cost * (inputAmount / _amount);
+            }
+        }
+        else
+        {
             return 0;
-            break;
         }
     }
     public string Name
