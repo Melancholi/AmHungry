@@ -116,4 +116,26 @@ public class RecipeIngredientTest
         Assert.AreEqual(expected,calories);
     }
 
+    public void GetTotalMoney()
+    {
+        //Act
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //25 proteins
+        
+        RecipeIngredient chicken = new RecipeIngredient();
+        chicken.Quantity = 300;
+        chicken.IngredientProperty = ingredient1;
+
+        //Arrange
+
+        int calories = chicken.GetTotalProteins();
+
+        int expected = 25 ;
+
+        //Assert
+        Assert.AreEqual(expected,calories);
+    }
+
 }
