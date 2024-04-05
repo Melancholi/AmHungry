@@ -1,3 +1,5 @@
+
+
 public class Ingredient
 //For now we have these fields and properties
 //there can be more added into the future.
@@ -6,14 +8,15 @@ public class Ingredient
     private string _category;
     private int _protein;
     private int _fat;
-    private int _sugar;
     private int _carbs;
+    private double _cost;
     private string _amount;
+    
     private const int character_limit = 50; //Subject to change
 
-    public Ingredient(string name, string category, int protein, int fat, int sugar, int carbs, string amount)
+    public Ingredient(string name, string category, int protein, int fat, int carbs, double cost,string amount)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || sugar < 0 || carbs < 0 || string.IsNullOrEmpty(amount))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || string.IsNullOrEmpty(amount))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -21,8 +24,8 @@ public class Ingredient
         _category = category;
         _protein = protein;
         _fat = fat;
-        _sugar = sugar;
         _carbs = carbs;
+        _cost = cost;
         _amount = amount;
     }
 
@@ -46,28 +49,21 @@ public class Ingredient
     {
         get { return _protein; }
         set { 
-            CheckIfNegativeNumber(value, "protein");
+            CheckIfNegativeNumberInt(value, "protein");
             _protein = value; }
     }
     public int Fat
     {
         get { return _fat; }
         set { 
-            CheckIfNegativeNumber(value, "fat");
+            CheckIfNegativeNumberInt(value, "fat");
             _fat = value; }
-    }
-    public int Sugar
-    {
-        get { return _sugar; }
-        set { 
-            CheckIfNegativeNumber(value, "sugar");
-            _sugar = value; }
     }
     public int Carbs
     {
         get { return _carbs; }
         set { 
-            CheckIfNegativeNumber(value, "carbs");
+            CheckIfNegativeNumberInt(value, "carbs");
             _carbs = value; }
     }
     public string Amount
@@ -78,12 +74,28 @@ public class Ingredient
             CheckIfPassCharacterLimit(value, "amount");
             _amount = value; }
     }
+    public double Cost 
+    {
+        get{ return _cost;}
+        set{
+            CheckIfNegativeNumberDouble(value, "cost");
+            _cost = value; }
+        
+    }
 
-    private void CheckIfNegativeNumber(int value, string field){
+    private void CheckIfNegativeNumberInt(int value, string field){
         if(value < 0){
             throw new ArgumentException("The " + field + " field cannot be negative!");
         }
     }
+
+    private void CheckIfNegativeNumberDouble(double value, string field){
+        if(value < 0){
+            throw new ArgumentException("The " + field + " field cannot be negative!");
+        }
+    }
+
+
 
     private void CheckIfNullOrEmpty(string value, string field){
         if (string.IsNullOrEmpty(value)){

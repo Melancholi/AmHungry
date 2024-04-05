@@ -81,23 +81,6 @@ public class IngredientsTests
     }
 
     [TestMethod]
-    public void TestSugarGetter()
-    {
-        //Test the sugar getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, "50grams");
-        Assert.AreEqual(1000, banana.Sugar);
-    }
-
-    [TestMethod]
-    public void TestSugarSetter()
-    {
-        //Test the sugar setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, "50grams");
-        banana.Sugar = 20;
-        Assert.AreEqual(20, banana.Sugar);
-    }
-
-    [TestMethod]
     public void TestCarbsGetter()
     {
         //Test the Carbs getter
@@ -179,7 +162,28 @@ public class IngredientsTests
         //act
         Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, "1cup");
     }
-   
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestCostFieldExceptionNegative()
+    {
+        // Act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, -1000, 1000, "1cup");
+    }
+
+    [TestMethod]
+    public void TestCostFieldGetter()
+    {
+        // Arrange
+        double expectedCost = 100.00;
+
+        // Act
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, 100, expectedCost, "1cup");
+
+        // Assert
+        Assert.AreEqual(expectedCost, banana.Cost);
+    }
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestNameFieldExceptionNull()
@@ -187,6 +191,4 @@ public class IngredientsTests
         //act
         Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, "1cup");
     }
-
-
 }

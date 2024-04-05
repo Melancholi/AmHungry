@@ -30,7 +30,7 @@ public class RecipeTests
     {
         //Test getter
         //arrange
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -49,7 +49,7 @@ public class RecipeTests
     {
         //test setter
         //arrange
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -58,7 +58,7 @@ public class RecipeTests
         //act
 
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, ingredients, 1);
-        User Kevin = new User("Kevin", "no password");
+        Member Kevin = new Member("Kevin", "no password");
         applepie.Owner = Kevin;
 
         //assert
@@ -70,7 +70,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -89,7 +89,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -109,7 +109,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -128,7 +128,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -148,7 +148,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -167,7 +167,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -187,7 +187,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -206,7 +206,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<string> instructions = new List<string> { "put in the oven" };
         List<Ingredient> ingredients = new List<Ingredient>();
@@ -225,7 +225,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -245,7 +245,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -266,7 +266,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -288,7 +288,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -307,7 +307,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -324,7 +324,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -343,7 +343,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -363,7 +363,7 @@ public class RecipeTests
     {
         //test getter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "fruit", 1, 2, 3, 4, "1cup");
@@ -382,7 +382,7 @@ public class RecipeTests
     {
         //test setter
         //arrange
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -404,7 +404,7 @@ public class RecipeTests
     {
         //Test the constructor here.
         //arrange
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -421,7 +421,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -439,7 +439,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -456,7 +456,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -474,7 +474,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -492,7 +492,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -511,7 +511,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -531,7 +531,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string>();
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -550,7 +550,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "TagisLongTagisLongTagisLongTagisLongTagisLongTagisLongTagisLong", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -568,7 +568,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         List<string> instructions = new List<string> { "put in the oven" };
@@ -585,7 +585,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -604,7 +604,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -623,7 +623,7 @@ public class RecipeTests
     {
         //test setter
         //arrange 
-        User Danny = new User("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");

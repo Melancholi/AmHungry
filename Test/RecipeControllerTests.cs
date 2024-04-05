@@ -9,7 +9,7 @@ public class RecipeControllerTests
         //Arrange
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-        User Danny = new User("danny", "no password");
+        User Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -33,7 +33,7 @@ public class RecipeControllerTests
         //Arrange
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-        User Danny = new User("danny", "no password");
+        User Danny = new Member("danny", "no password");
         List<string> tags = new List<string> { "desert", "hot" };
         List<Ingredient> ingredients = new List<Ingredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, "50grams");
@@ -214,7 +214,7 @@ public class RecipeControllerTests
         List<string> expected = new List<string>();
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByUser("Bob");
+        List<Recipe> recipesList = recipeController.SearchByUser("Bobby");
         foreach (Recipe recipe in recipesList)
         {
             recipeNames.Add(recipe.Name);
