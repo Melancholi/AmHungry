@@ -62,7 +62,7 @@ public class RecipeIngredientTest
 
         //Arrange
 
-        int calories = chicken.getCalories();
+        int calories = chicken.GetCalories();
 
         int expected = (3 * 4) + (2 * 9) + (4 * 4);
 
@@ -88,6 +88,29 @@ public class RecipeIngredientTest
         int calories = chicken.GetTotalProteins();
 
         int expected = 25 * 2;
+
+        //Assert
+        Assert.AreEqual(expected,calories);
+    }
+
+   [TestMethod]
+    public void GetTotalProtein_SameQuantity()
+    {
+        //Act
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //25 proteins
+        
+        RecipeIngredient chicken = new RecipeIngredient();
+        chicken.Quantity = 150;
+        chicken.IngredientProperty = ingredient1;
+
+        //Arrange
+
+        int calories = chicken.GetTotalProteins();
+
+        int expected = 25 ;
 
         //Assert
         Assert.AreEqual(expected,calories);
