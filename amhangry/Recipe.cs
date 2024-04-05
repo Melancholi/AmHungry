@@ -16,6 +16,7 @@ public class Recipe
 
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
+    private int _timesUsed;
     private int _servings;
     //properties with validations
     public string Name
@@ -40,6 +41,7 @@ public class Recipe
             _name = value;
         }
     }
+    
     public double TotalTime()
     {
         return _preparationTime + _cookingTime;
@@ -240,7 +242,13 @@ public class Recipe
             _ingredientsList = value;
         }
     }
-
+    public int TimesUsed
+    {
+        get{return _timesUsed;}
+        set{
+            _timesUsed =value;
+        }
+    }
     public int Servings
     {
         get { return _servings; }

@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace UserNameSpace
@@ -35,6 +36,7 @@ namespace UserNameSpace
         private byte[] _salt;
         private List<Recipe>? _ownedRecipes;
         private List<Recipe>? _favoriteRecipes;
+        private List<Recipe>? _recentRecipeSearches;
         public string? Username
         {
             get { return _username; }
@@ -188,6 +190,20 @@ namespace UserNameSpace
             }
         }
 
+        public List<Recipe>? RecentRecipeSearches
+        {
+            get{ return _recentRecipeSearches;}
+            set{
+                if (value is List<Recipe>)
+                {
+                    _recentRecipeSearches = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid type of value, must be a list of recipes");
+                }
+            }
+        }
         public string? ListFavorite()
         {
             if (_favoriteRecipes == null)
@@ -214,6 +230,32 @@ namespace UserNameSpace
             }
             return list;
         }
+        public string? ListRecentSearches(){
+            if (_favoriteRecipes == null)
+            {
+                throw new ArgumentException("Empty favorite list");
+            }
+            string list = "";
+            foreach (Recipe recipe in _recentRecipeSearches)
+            {
+                list += recipe + "\n";
+            }
+            return list;
+        }
+        public void addSearchRecipe(Recipe recipe){
+            if (_recentRecipeSearches != null)
+            {
+                foreach (Recipe recRecipe in _recentRecipeSearches)
+                {
+                    if (recRecipe.Equals(recipe))
+                    {
+                        _recentRecipeSearches.Remove(recipe);
+                    }
+                }
+            }
+            _favoriteRecipes.Add(recipe);
+        }
+
         //Check for repeat of recipe
         public void AddFavRecipe(Recipe recipe)
         {
