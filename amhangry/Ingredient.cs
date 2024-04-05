@@ -1,5 +1,7 @@
 
 
+using System.Data.SqlTypes;
+
 public class Ingredient
 //For now we have these fields and properties
 //there can be more added into the future.
@@ -83,6 +85,12 @@ public class Ingredient
         
     }
 
+    public double ConvertCost(double amount) 
+    {
+        
+        return 1;
+    }
+
     private void CheckIfNegativeNumberInt(int value, string field){
         if(value < 0){
             throw new ArgumentException("The " + field + " field cannot be negative!");
@@ -108,6 +116,7 @@ public class Ingredient
             throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + character_limit);
         }
     }
+
 
     //Limit also the amount of the nutriments? eg: protein, carbs, etc.
 }
