@@ -75,7 +75,7 @@ public class MemberController : UserController{
 
     //Remove user's personal description
     public void RemoveMemberDescription(){
-        _currentMember.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        _currentMember.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
         Console.WriteLine("Removed the description successfully!");
     }
 

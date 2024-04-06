@@ -124,6 +124,9 @@ namespace UserNameSpace
             _ownedRecipes = new List<Recipe>();
             _favoriteRecipes = new List<Recipe>();
             _recentRecipeSearches = new List<Recipe>();
+            _profilePicture = "placeholder, this will be a default pfp.";
+            _userDescription = "This user's description is empty. Update it to add information!";
+
         }
 
         public string? ProfilePicture
@@ -215,7 +218,7 @@ namespace UserNameSpace
             string list = "";
             foreach (Recipe recipe in _favoriteRecipes)
             {
-                list += recipe + "\n";
+                list += recipe + "\n ----------------------- \n";
             }
             return list;
         }

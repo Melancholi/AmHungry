@@ -57,14 +57,31 @@ public class Program // application (TEST VERSION) for testing purposes
             new Member("member1", "passwd1"),
             new Member("member2", "passwd2"),
         };
-        //users[0].OwnedRecipes = {};
         List<Admin> admins = new List<Admin>{
             new Admin("admin1", "passwd1"),
             new Admin("admin2", "passwd2")
         };
+        
+        Ingredient ingredient1 = new Ingredient("Test", "Grains", 5, 2, 0, 20, 200, Unit.Milliliter);
+        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
+        recipeIngredient1.IngredientProperty = ingredient1;
+        recipeIngredient1.Quantity = 150;
+        members[0].OwnedRecipes = new List<Recipe>{
+            new Recipe("Testing Purposes.", 
+            members[0], 
+            "This is to test the Owned Recipe Field", 
+            10.0, 
+            25.0, 
+            new List<string>{"Step 1: test!", "Step 2: More Testing"},
+            new List<string>{"Easy", "Warm"},
+            6,
+            new List<RecipeIngredient>{recipeIngredient1}
+            )
+        };
         MemberController memberController = new MemberController(members);
         AdminController adminController = new AdminController(admins);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
+        
         bool login;
         bool isExit;
         List<string> userActions = new List<string>();
@@ -83,7 +100,8 @@ public class Program // application (TEST VERSION) for testing purposes
                 bool validLogin = false;
                 switch(input){
                     case "Member":
-                        userActions = new List<string>{"General Search (D)", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
+                        Console.Clear();
+                        userActions = new List<string>{"General Search (D)", "Recipe Creation", "Modify/View Favorite Recipe List (D)", "Update My Recipe", "View My Recipe", "Modify My Account (D)", "Rate a Recipe", "Exit and Log out"};
                         Console.WriteLine("Do you have an account with us?");
                         List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
                         ConsoleWriter.DisplayOptions(accountOptions);
@@ -124,6 +142,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         validLogin = adminController.VerifyLogin(usr, pwd);
                     break;
                     case "Exit":
+                        Console.Clear();
                         isExit = true;
                         login = true;
                         isExitProgram = true;
@@ -386,28 +405,28 @@ public class Program // application (TEST VERSION) for testing purposes
                                 string nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
                                 foreach (Recipe recipe in recipes){
                                     if(nameSelected == recipe.Name){
-                                        memberController.AddFavRecipe(recipe);
+                                        try{
+                                            memberController.AddFavRecipe(recipe);
+                                        } catch(ArgumentException e){
+                                            Console.Clear();
+                                            Console.WriteLine("This recipe is already in the favorite list!");
+                                        }
                                     }
                                 }
                                 break;
                             case 2:
-                                List<Recipe> recipeList = recipeController.Recipes;
-                                foreach (Recipe displayedRecipe in recipeList){
-                                    Console.WriteLine("-------------------");
-                                    Console.WriteLine(displayedRecipe);
+                                List<Recipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
+                                List<string> favoriteRecipesNames = new List<string>();
+                                foreach (Recipe favRecipe in favoriteRecipes){
+                                    favoriteRecipesNames.Add(favRecipe.Name);
                                 }
-                                Console.WriteLine("Enter which recipe you would like to delete from your favourites!");
-                                recipes = recipeController.Recipes;
-                                recipeNames = new List<string>();
-                                foreach (Recipe recipe in recipes){
-                                    recipeNames.Add(recipe.Name);
-                                }
-                                nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
-                                foreach (Recipe recipe in recipes){
-                                    if(nameSelected == recipe.Name){
-                                        memberController.DeleteAFavRecipe(recipe);
-                                    }
-                                }
+                                ConsoleWriter.DisplayOptions(favoriteRecipesNames);
+                                int position = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
+                                Console.WriteLine("------------------------");
+                                Console.WriteLine("Enter which recipe you would like to delete!");
+                                memberController.CurrentMember.RemoveFavorite(position);
+                                Console.Clear();
+                                Console.WriteLine("You have succesfully removed the recipe from your list!");
                                 break;
                             case 3:
                                 memberController.ListFavoriteRecipes();
@@ -558,7 +577,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///----------------------
                         ///
                         Console.WriteLine("Welcome To Account Modfying Settings! What would yould you like to do today?");
-                        List<string> userAccountOptions = new List<string>{"View My Account Details", "Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account"};
+                        List<string> userAccountOptions = new List<string>{"View My Account Details", "Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account", "Go back"};
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
                         switch(input){
@@ -595,6 +614,8 @@ public class Program // application (TEST VERSION) for testing purposes
                                 memberController.DeleteMyAccount();
                                 isExit = true;
                                 ConsoleWriter.ClearWithEnter();
+                            break;
+                            case "Go back":
                             break;
                         }
                         break;
