@@ -18,7 +18,7 @@ public class RecipeController
     //methods
 
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
-    public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
+    public void CreateRecipe(string name, Member owner, string description, double preparationTime, double cookingTime,
                             List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         foreach (Recipe recipe in Recipes)
@@ -147,6 +147,15 @@ public class RecipeController
         {
             Console.WriteLine(e.Message);
             Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+        }
+    }
+
+    // After updating a recipe, the current recipe will then override the one in the list of recipes.
+    public void ConfirmUpdate(){
+        for(int i = 0; i < Recipes.Count();i++){
+            if(Recipes[i] == CurrentRecipe){
+                Recipes[i] = CurrentRecipe;
+            }
         }
     }
 
@@ -341,6 +350,14 @@ public class RecipeController
         }
         return searchRecipesList;
     }
+    public void DeleteRecipe(Recipe recipe){
+        foreach(Recipe curRecipe in Recipes){
+            if(curRecipe == recipe){
+                Recipes.Remove(recipe);
+                break;
+            }
+        }
+    }
 
     public List<Recipe> SortByCriteria(List<Recipe> recipesList, string criteria)
     {
@@ -369,7 +386,6 @@ public class RecipeController
             
             default:
                 throw new ArgumentException("Invalid criteria");
-
         }
     }
 }

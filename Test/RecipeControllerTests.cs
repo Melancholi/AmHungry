@@ -12,7 +12,7 @@ public class RecipeControllerTests
         //Arrange
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-        User Danny = new Member("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> instructions = new List<string> { "put in the oven" };
         List<string> tags = new List<string> { "desert", "hot" };
         List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
@@ -42,7 +42,7 @@ public class RecipeControllerTests
         //Arrange
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-        User Danny = new Member("danny", "no password");
+        Member Danny = new Member("danny", "no password");
         List<string> instructions = new List<string> { "" };
         List<string> tags = new List<string> { "desert", "hot" };
         List<RecipeIngredient> ingredients = new List<RecipeIngredient>();

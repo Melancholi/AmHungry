@@ -9,11 +9,11 @@ public class UserController
     private IConsole _writer;
 
     //constructor
-    public UserController(IConsole Writer, List<User> Users)
+    public UserController(IConsole Writer, List<User> users)
     {
         //Load all the users from the database, must be done later.
         _writer = Writer;
-        _users = Users;
+        _users = users;
     }
 
     public List<User> Users
@@ -21,7 +21,6 @@ public class UserController
         get { return _users; }
         set { _users = value; }
     }
-
 
     public User CurrentUser
     {
@@ -49,6 +48,7 @@ public class UserController
     //Create user and add to the _users list
     public void CreateUser(string username, string password)
     {
+
         try
         {
             _users.Add(new Member(username, password));
@@ -68,6 +68,7 @@ public class UserController
         {
             if (user.Username == username && user.MatchPasswords(password))
             {
+                _currentUser = user;
                 return true;
             }
         }
@@ -96,8 +97,10 @@ public class UserController
     {
         try
         {
-            _currentUser.ProfilePicture = newProfilePicture;
+            Member member = (Member)_currentUser;
+            member.ProfilePicture = newProfilePicture;
             _writer.WriteLine("Updated the profile picture successfully!");
+            _currentUser = member;
         }
         catch (ArgumentException e)
         {
@@ -110,7 +113,9 @@ public class UserController
     {
         try
         {
-            _currentUser.UserDescription = newDescription;
+            Member member = (Member)_currentUser;
+            member.UserDescription = newDescription;
+            _currentUser = member;
             _writer.WriteLine("Description updated successfully! Your new description is: ");
             _writer.WriteLine("' " + newDescription + " '");
         }
@@ -124,15 +129,19 @@ public class UserController
     //Remove user's profile picture
     public void RemoveProfilePicture()
     {
-        _currentUser.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+        Member member = (Member)_currentUser;
+        member.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
         _writer.WriteLine("Removed the profile picture successfully!");
+        _currentUser = member;
     }
 
     //Remove user's personal description
     public void RemoveUserDescription()
     {
-        _currentUser.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        Member member = (Member)_currentUser;
+        member.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
         _writer.WriteLine("Removed the description successfully!");
+        _currentUser = member;
     }
 
     //Delete user's account
@@ -140,5 +149,50 @@ public class UserController
     {
         _users.Remove(_currentUser);
         _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+    }
+
+    public void ViewMyAccountDetails(){
+        Console.WriteLine(_currentUser);
+        ConsoleWriter.ClearWithEnter();
+    }
+
+    public void ListFavoriteRecipes(){
+        Member member = (Member)_currentUser;
+        member.ListFavorite();
+    }
+
+    public void ListOwnedRecipes(){
+        Member member = (Member)_currentUser;
+        member.ListOwnedRecipe();
+    }
+
+    public void AddFavRecipe(Recipe recipe){
+        Member member = (Member)_currentUser;
+        if (member.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in member.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        member.FavoriteRecipes.Add(recipe);
+        _currentUser = member;
+    }
+
+    public void DeleteAFavRecipe(Recipe recipe){
+        Member member = (Member)_currentUser;
+        if (member.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in member.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        member.FavoriteRecipes.Remove(recipe);
+        _currentUser = member;
     }
 }
