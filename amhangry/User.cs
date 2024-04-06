@@ -4,13 +4,6 @@ using System.Text;
 
 namespace UserNameSpace
 {
-    // •	Unique username DB PArt
-    // •	Profile picture <-- work on later , user avalonia image class dotnet add package Avalonia
-    // •	Personal description(a blurb where they can describe themselves however they like)
-    // •	Secret password DB Part
-    // •	Ownership of the recipes created by this user
-    // •	List of recipes this user put into their favorites
-
     // Getting user details front end
     // Confirm user data business end
     // add user database end
@@ -243,20 +236,14 @@ namespace UserNameSpace
             return list;
         }
         public void addSearchRecipe(Recipe recipe){
-            if (_recentRecipeSearches != null)
+            _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
+            _recentRecipeSearches.Insert(0, recipe);
+            while (_recentRecipeSearches.Count > 20)
             {
-                foreach (Recipe recRecipe in _recentRecipeSearches)
-                {
-                    if (recRecipe.Equals(recipe))
-                    {
-                        _recentRecipeSearches.Remove(recipe);
-                    }
-                }
+                _recentRecipeSearches.RemoveAt(_recentRecipeSearches.Count - 1);
             }
-            _favoriteRecipes.Add(recipe);
         }
 
-        //Check for repeat of recipe
         public void AddFavRecipe(Recipe recipe)
         {
             if (_favoriteRecipes != null)
