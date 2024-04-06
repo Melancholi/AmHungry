@@ -253,21 +253,6 @@ namespace UserNameSpace
             }
         }
 
-        public void AddFavRecipe(Recipe recipe)
-        {
-            if (_favoriteRecipes != null)
-            {
-                foreach (Recipe favRecipe in _favoriteRecipes)
-                {
-                    if (favRecipe.Equals(recipe))
-                    {
-                        throw new ArgumentException("Recipe already exists in favorite list");
-                    }
-                }
-            }
-            _favoriteRecipes.Add(recipe);
-        }
-
         public void addOwnedRecipe(Recipe recipe){
 
             if (_favoriteRecipes != null)

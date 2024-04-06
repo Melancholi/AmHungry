@@ -148,12 +148,10 @@ public class UserController
     //Remove user's personal description
     public void RemoveUserDescription()
     {
-        if(_currentUser is Member){
-            Member member = (Member)_currentUser;
-            member.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        Member member = (Member)_currentUser;
+        member.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
         _writer.WriteLine("Removed the description successfully!");
         _currentUser = member;
-        }
     }
 
     //Delete user's account
@@ -169,13 +167,8 @@ public class UserController
     }
 
     public void ListFavoriteRecipes(){
-        if(_currentUser is Member){
-            Member member = (Member)_currentUser;
-            member.ListFavorite();
-        }
-        else{
-            Console.WriteLine("This user is not able to view their favorite recipes list.");
-        }
+        Member member = (Member)_currentUser;
+        member.ListFavorite();
     }
 
     public void ListOwnedRecipes(){
@@ -185,5 +178,35 @@ public class UserController
         } else{
             Console.WriteLine("This user is not able to view their owned recipes list.");
         }
+    }
+
+    public void AddFavRecipe(Recipe recipe){
+        Member member = (Member)_currentUser;
+        if (member.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in member.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        member.FavoriteRecipes.Add(recipe);
+        _currentUser = member;
+    }
+
+    public void DeleteAFavRecipe(Recipe recipe){
+        Member member = (Member)_currentUser;
+        if (member.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in member.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        member.FavoriteRecipes.Remove(recipe);
+        _currentUser = member;
     }
 }

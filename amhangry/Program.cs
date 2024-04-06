@@ -367,19 +367,45 @@ public class Program // application (TEST VERSION) for testing purposes
                         switch (optionFavorite)
                         {
                             case 1:
-                                //Add recipe to favorite list section
+                                List<Recipe> recipes = recipeController.Recipes;
+                                List<string> recipeNames = new List<string>();
+                                foreach (Recipe recipe in recipes){
+                                    recipeNames.Add(recipe.Name);
+                                }
+                                ConsoleWriter.DisplayOptions(recipeNames);
+                                Console.WriteLine("Enter which recipe you would like to add to your favourites!");
+                                string nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
+                                foreach (Recipe recipe in recipes){
+                                    if(nameSelected == recipe.Name){
+                                        userController.AddFavRecipe(recipe);
+                                    }
+                                }
                                 break;
-
                             case 2:
-                                //Delete recipe to favorite list section
+                                List<Recipe> recipeList = recipeController.Recipes;
+                                foreach (Recipe displayedRecipe in recipeList){
+                                    Console.WriteLine("-------------------");
+                                    Console.WriteLine(displayedRecipe);
+                                }
+                                Console.WriteLine("Enter which recipe you would like to delete from your favourites!");
+                                recipes = recipeController.Recipes;
+                                recipeNames = new List<string>();
+                                foreach (Recipe recipe in recipes){
+                                    recipeNames.Add(recipe.Name);
+                                }
+                                nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
+                                foreach (Recipe recipe in recipes){
+                                    if(nameSelected == recipe.Name){
+                                        userController.DeleteAFavRecipe(recipe);
+                                    }
+                                }
                                 break;
-
                             case 3:
                                 userController.ListFavoriteRecipes();
                                 break;
                         }
-                        break;
-
+                        ConsoleWriter.ClearWithEnter();
+                    break;
                     case "Update My Recipe":
                         ///----------------------
                         ///UPDATE RECIPE SECTION

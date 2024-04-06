@@ -35,7 +35,7 @@ public class ConsoleReader{
         while(!isValidString){
             input = Console.ReadLine();
             if (int.TryParse(input, out int intInput)){ 
-                if(intInput < options.Count() || intInput >= 0){
+                if(intInput < options.Count() && intInput >= 0){
                     position = intInput;
                     input = options[intInput];
                     isValidString = true;
