@@ -6,7 +6,7 @@ public class Program // application (TEST VERSION) for testing purposes
     //----------------//
     // HELPER METHODS //
     //----------------//
-    public static int inputIntValidator(int max) // to validate the user's choice from a list of options they picked
+    public static int inputOptionValidator(int max) // to validate the user's choice from a list of options they picked
     {
         bool valid = false;
         int input = 0;
@@ -49,6 +49,30 @@ public class Program // application (TEST VERSION) for testing purposes
         return input;
     }
 
+    public static int inputIntValidator()
+    {
+        int userInput;
+        bool isValid = false;
+
+        while (!isValid)
+        {
+            string input = Console.ReadLine();
+            isValid = int.TryParse(input, out userInput) && userInput > 0;
+            if (!isValid)
+            {
+                Console.WriteLine("Invalid input. Please enter a valid integer (above 0).");
+            }
+            return userInput;
+
+        }
+
+        return -1;
+    }
+
+
+
+
+
     public static void Main(string[] args)
     {
         ConsoleWriter writer = new ConsoleWriter();
@@ -62,36 +86,50 @@ public class Program // application (TEST VERSION) for testing purposes
             new Admin("admin1", "passwd1"),
             new Admin("admin2", "passwd2")
         };
+
+        List<Ingredient> ingredients = new List<Ingredient>
+        {
+            new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, Unit.Gram),
+            new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, Unit.Gram),
+            new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, Unit.Gram)
+        };
+
         MemberController memberController = new MemberController(members);
         AdminController adminController = new AdminController(admins);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
+        IngredientController ingredientController = new IngredientController(ingredients);
+
         bool login;
         bool isExit;
         List<string> userActions = new List<string>();
         string input;
         bool isExitProgram = false;
-        do{
-            do{
+        do
+        {
+            do
+            {
                 login = false;
                 isExit = false;
                 Console.Clear();
                 Console.WriteLine("Welcome! Pick how would you like to login as!");
-                List<string> typeOfAccountOptions = new List<string>{"Member", "Admin", "Exit"};
+                List<string> typeOfAccountOptions = new List<string> { "Member", "Admin", "Exit" };
                 ConsoleWriter.DisplayOptions(typeOfAccountOptions);
                 input = ConsoleReader.getValidStringFromOptions(typeOfAccountOptions);
                 userActions = new List<string>();
                 bool validLogin = false;
-                switch(input){
+                switch (input)
+                {
                     case "Member":
-                        userActions = new List<string>{"General Search (D)", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
+                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out" };
                         Console.WriteLine("Do you have an account with us?");
-                        List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
+                        List<string> accountOptions = new List<string> { "Yes", "No", "Exit" };
                         ConsoleWriter.DisplayOptions(accountOptions);
                         input = ConsoleReader.getValidStringFromOptions(accountOptions);
                         string usr;
                         string pwd;
                         Console.Clear();
-                        switch(input){
+                        switch (input)
+                        {
                             case "Yes":
                                 Console.WriteLine("Hello Member!");
                                 Console.WriteLine("Enter your username");
@@ -99,38 +137,40 @@ public class Program // application (TEST VERSION) for testing purposes
                                 Console.WriteLine("Enter your password");
                                 pwd = inputStringValidator();
                                 validLogin = memberController.VerifyLogin(usr, pwd);
-                            break;
+                                break;
                             case "No":
                                 Console.WriteLine("Time to make an account!");
                                 usr = ConsoleReader.getValidString();
                                 pwd = ConsoleReader.getValidString();
-                                memberController.CreateMember(usr, pwd); 
+                                memberController.CreateMember(usr, pwd);
                                 login = true;
-                            break;
+                                break;
                             case "Exit":
                                 login = true;
                                 isExit = true;
-                            break;
-                        } 
-                    break;
+                                break;
+                        }
+                        break;
                     case "Admin":
                         Console.Clear();
-                        userActions = new List<string>{"General Search (D)", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out"};
+                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out" };
                         writer.WriteLine("Hello Admin.");
                         Console.WriteLine("Enter your username");
                         usr = inputStringValidator();
                         Console.WriteLine("Enter your password");
                         pwd = inputStringValidator();
                         validLogin = adminController.VerifyLogin(usr, pwd);
-                    break;
+                        break;
                     case "Exit":
                         isExit = true;
                         login = true;
                         isExitProgram = true;
-                    break;
+                        break;
                 }
-                if(isExit == false){
-                    if (validLogin){
+                if (isExit == false)
+                {
+                    if (validLogin)
+                    {
                         login = true;
                     }
                     else
@@ -142,7 +182,7 @@ public class Program // application (TEST VERSION) for testing purposes
             } while (login == false);
 
             while (isExit == false)
-            {   
+            {
                 Console.Clear();
                 Console.WriteLine("Welcome to AMHANGRY!");
                 ConsoleWriter.DisplayOptions(userActions);
@@ -151,7 +191,7 @@ public class Program // application (TEST VERSION) for testing purposes
                 switch (input)
                 {
 
-                    case "General Search":
+                    case "General Search (D)":
                         ///----------------------
                         ///GENERAL SEARCH SECTION
                         ///----------------------
@@ -173,7 +213,7 @@ public class Program // application (TEST VERSION) for testing purposes
                             Console.WriteLine("9. Show all recipes");
                             Console.WriteLine("10. Go back");
 
-                            optionSearch = inputIntValidator(10);
+                            optionSearch = inputOptionValidator(10);
                             List<Recipe> recipelist = new List<Recipe>();
 
                             switch (optionSearch)
@@ -195,22 +235,22 @@ public class Program // application (TEST VERSION) for testing purposes
                                     break;
                                 case 4:
                                     Console.WriteLine("Enter the maximum time");
-                                    int time = Convert.ToInt32(inputStringValidator());
+                                    int time = inputIntValidator();
                                     recipelist = recipeController.SearchByTime(time);
                                     break;
                                 case 5:
-                                    Console.WriteLine("Enter the minimum rating");
-                                    int rating = Convert.ToInt32(inputStringValidator());
+                                    Console.WriteLine("Enter the minimum rating (1-5)");
+                                    int rating = inputIntValidator();
                                     recipelist = recipeController.SearchByRating(rating);
                                     break;
                                 case 6:
-                                    Console.WriteLine("Enter the minimum servings");
-                                    int servings = Convert.ToInt32(inputStringValidator());
+                                    Console.WriteLine("Enter the minimum servings (min 1)");
+                                    int servings = inputIntValidator();
                                     recipelist = recipeController.SearchByServings(servings);
                                     break;
                                 case 7:
                                     Console.WriteLine("Enter a list of ingredients, type 'done' when you have entered everything");
-                                    List<string> ingredients = new List<string>();
+                                    List<string> inputIngredients = new List<string>();
                                     bool done = false;
                                     while (done == false)
                                     {
@@ -221,7 +261,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                         }
                                         else
                                         {
-                                            ingredients.Add(ingredient);
+                                            inputIngredients.Add(ingredient);
                                         }
                                     }
 
@@ -232,11 +272,11 @@ public class Program // application (TEST VERSION) for testing purposes
                                         choice = inputStringValidator();
                                         if (choice.Equals("y"))
                                         {
-                                            recipelist = recipeController.SearchByExactIngredients(ingredients);
+                                            recipelist = recipeController.SearchByExactIngredients(inputIngredients);
                                         }
                                         else if (choice.Equals("n"))
                                         {
-                                            recipelist = recipeController.SearchByIngredients(ingredients);
+                                            recipelist = recipeController.SearchByIngredients(inputIngredients);
                                         }
                                     } while (!choice.Equals("y") && !choice.Equals("n"));
                                     break;
@@ -281,7 +321,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         } while (back == false);
                         break;
 
-                    case "Recipe Creation":
+                    case "Recipe Creation (D)":
                         ///----------------------
                         ///CREATE RECIPE SECTION 
                         ///----------------------
@@ -291,74 +331,77 @@ public class Program // application (TEST VERSION) for testing purposes
                         Console.WriteLine("Enter a short description of your recipe");
                         string recipeDescription = inputStringValidator();
 
-                        Console.WriteLine("Enter the duration of preparation time");
-                        double recipePreparationTime = Convert.ToDouble(inputStringValidator());
+                        Console.WriteLine("Enter the duration of preparation time in mins");
+                        double recipePreparationTime = inputIntValidator();
 
-                        Console.WriteLine("Enter the duration of cooking time");
-                        double recipeCookingTime = Convert.ToDouble(inputStringValidator());
+                        Console.WriteLine("Enter the duration of cooking time in mins");
+                        double recipeCookingTime = inputIntValidator();
 
-                        Console.WriteLine("Enter the recipe's instructions, type 'done' when you're done");
+                        Console.WriteLine("How many steps of instruction does your recipe have ?");
+                        int steps = inputIntValidator();
                         List<string> recipeInstructions = new List<string>();
-                        bool isDone = false;
 
-                        while (isDone == false)
+                        for (int i = 0; i < steps; i++)
                         {
+                            Console.WriteLine("Enter step " + (i + 1) + "'s instruction");
                             string instruction = inputStringValidator();
-                            if (instruction.Equals("done"))
-                            {
-                                isDone = true;
-                            }
-                            else
-                            {
-                                recipeInstructions.Add(instruction);
-                            }
+                            recipeInstructions.Add(instruction);
                         }
 
-                        Console.WriteLine("Enter the recipe's tags, type 'done' when you're done");
-                        isDone = false;
+                        Console.WriteLine("How many tags does your recipe have ?");
+                        int qtyTags = inputIntValidator();
                         List<string> recipeTags = new List<string>();
 
-                        while (isDone == false)
+                        for (int i = 0; i < qtyTags; i++)
                         {
+                            Console.WriteLine("Enter tag #" + (i + 1));
                             string tag = inputStringValidator();
-                            if (tag.Equals("done"))
-                            {
-                                isDone = true;
-                            }
-                            else
-                            {
-                                recipeTags.Add(tag);
-                            }
+                            recipeTags.Add(tag);
                         }
 
-                        Console.WriteLine("Enter a list of ingredients, type 'done' when you're done");
-                        isDone = false;
-                        List<Ingredient> recipeIngredients = new List<Ingredient>();
+                        List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
+                        Console.WriteLine("How many ingredients does your recipe need ?");
+                        int qty = inputIntValidator();
 
-                        while (isDone == false)
+                        for (int i = 0; i < qty; i++)
                         {
-                            string ingredient = inputStringValidator();
-                            if (ingredient.Equals("done"))
+                            bool valid = false;
+                            while (!valid)
                             {
-                                isDone = true;
-                            }
-                            else
-                            {
-                                //Need to find a way to convert user's ingredient input from string to Ingredient type in order to add it into the ingredients list
+                                Console.WriteLine("Enter ingredient #" + (i + 1));
+                                string ingredient = inputStringValidator();
+                                List<Ingredient> ingredientDB = ingredientController.SearchByExactName(ingredient); //
+                                if (ingredientDB.Count() != 0)
+                                {
+                                    Console.WriteLine("Enter the quantity in " + ingredientDB[0].IngredientUnit.ToString());
+                                    int quantity = inputIntValidator();
+
+                                    RecipeIngredient recipeIngredient = new RecipeIngredient();
+                                    recipeIngredient.Quantity = quantity;
+                                    recipeIngredient.IngredientProperty = ingredientDB[0];
+
+                                    recipeIngredients.Add(recipeIngredient);
+                                    valid = true;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("This ingredient name doesnt exist in the db");
+                                }
                             }
                         }
 
                         Console.WriteLine("Enter the amount of servings");
-                        int recipeServings = Convert.ToInt32(inputStringValidator());
+                        int recipeServings = inputIntValidator();
                         try
                         {
-                        // recipeController.CreateRecipe(recipeName, userController.CurrentUser, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeIngredients, recipeServings);
+                            recipeController.CreateRecipe(recipeName, memberController.CurrentMember, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeServings, recipeIngredients);
                             Console.WriteLine("The new recipe is created!");
                         }
                         catch (Exception e)
                         {
                             Console.WriteLine("One of the field contains invalid input! Therefore, the recipe isn't created");
                         }
+                        ConsoleWriter.ClearWithEnter();
 
                         break;
 
@@ -371,40 +414,47 @@ public class Program // application (TEST VERSION) for testing purposes
                         Console.WriteLine("2. Delete a recipe from your favorite list");
                         Console.WriteLine("3. Show your favorite list");
                         Console.WriteLine("4. Go back");
-                        int optionFavorite = inputIntValidator(4);
+                        int optionFavorite = inputOptionValidator(4);
 
                         switch (optionFavorite)
                         {
                             case 1:
                                 List<Recipe> recipes = recipeController.Recipes;
                                 List<string> recipeNames = new List<string>();
-                                foreach (Recipe recipe in recipes){
+                                foreach (Recipe recipe in recipes)
+                                {
                                     recipeNames.Add(recipe.Name);
                                 }
                                 ConsoleWriter.DisplayOptions(recipeNames);
                                 Console.WriteLine("Enter which recipe you would like to add to your favourites!");
                                 string nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
-                                foreach (Recipe recipe in recipes){
-                                    if(nameSelected == recipe.Name){
+                                foreach (Recipe recipe in recipes)
+                                {
+                                    if (nameSelected == recipe.Name)
+                                    {
                                         memberController.AddFavRecipe(recipe);
                                     }
                                 }
                                 break;
                             case 2:
                                 List<Recipe> recipeList = recipeController.Recipes;
-                                foreach (Recipe displayedRecipe in recipeList){
+                                foreach (Recipe displayedRecipe in recipeList)
+                                {
                                     Console.WriteLine("-------------------");
                                     Console.WriteLine(displayedRecipe);
                                 }
                                 Console.WriteLine("Enter which recipe you would like to delete from your favourites!");
                                 recipes = recipeController.Recipes;
                                 recipeNames = new List<string>();
-                                foreach (Recipe recipe in recipes){
+                                foreach (Recipe recipe in recipes)
+                                {
                                     recipeNames.Add(recipe.Name);
                                 }
                                 nameSelected = ConsoleReader.getValidStringFromOptions(recipeNames);
-                                foreach (Recipe recipe in recipes){
-                                    if(nameSelected == recipe.Name){
+                                foreach (Recipe recipe in recipes)
+                                {
+                                    if (nameSelected == recipe.Name)
+                                    {
                                         memberController.DeleteAFavRecipe(recipe);
                                     }
                                 }
@@ -414,7 +464,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                 break;
                         }
                         ConsoleWriter.ClearWithEnter();
-                    break;
+                        break;
                     case "Update My Recipe":
                         ///----------------------
                         ///UPDATE RECIPE SECTION
@@ -447,7 +497,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                 Console.WriteLine("7. Update the recipe tags");
                                 Console.WriteLine("8. Update the recipe ingredients");
                                 Console.WriteLine("9. Go back");
-                                int updateOption = inputIntValidator(9);
+                                int updateOption = inputOptionValidator(9);
 
                                 switch (updateOption)
                                 {
@@ -518,7 +568,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                         break;
                                     case 8:
                                         Console.WriteLine("Enter the new recipe ingredients, type 'done' when you're done");
-                                        List<Ingredient> ingredients = new List<Ingredient>();
+                                        List<Ingredient> inputIngredients = new List<Ingredient>();
                                         bool isIngredientsDone = false;
 
                                         while (isIngredientsDone == false)
@@ -552,50 +602,51 @@ public class Program // application (TEST VERSION) for testing purposes
                         memberController.ListOwnedRecipes();
                         break;
 
-                    case "Modify My Account": 
+                    case "Modify My Account":
                         ///----------------------
                         ///MODIFY ACCOUNT SETTINGS SECTION
                         ///----------------------
                         ///
                         Console.WriteLine("Welcome To Account Modfying Settings! What would yould you like to do today?");
-                        List<string> userAccountOptions = new List<string>{"View My Account Details", "Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account"};
+                        List<string> userAccountOptions = new List<string> { "View My Account Details", "Update My Password", "Update My Profile Picture", "Update My Description", "Remove My Profile Picture", "Remove My Description", "Delete My Account" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                        switch(input){
+                        switch (input)
+                        {
                             case "View My Account Details":
                                 memberController.ViewMyAccountDetails();
-                            break;
+                                break;
                             case "Update My Password":
                                 Console.WriteLine("Enter the new password you would like to have!");
                                 string newPassword = ConsoleReader.getValidString();
                                 memberController.UpdatePassword(newPassword);
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Update My Profile Picture":
                                 Console.WriteLine("Enter the new profile picture link you would like to have!");
                                 string newProfilePicture = ConsoleReader.getValidString();
                                 memberController.UpdateProfilePicture(newProfilePicture);
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Update My Description":
                                 Console.WriteLine("Enter the new description you would like to have!");
                                 string newDescription = ConsoleReader.getValidString();
                                 memberController.UpdateUserDescription(newDescription);
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Remove My Profile Picture":
                                 memberController.RemoveProfilePicture();
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Remove My Description":
                                 memberController.RemoveMemberDescription();
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Delete My Account":
                                 memberController.DeleteMyAccount();
                                 isExit = true;
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                         }
                         break;
 
@@ -621,10 +672,11 @@ public class Program // application (TEST VERSION) for testing purposes
                         break;
 
                     case "All Recipe Modifications":
-                        userAccountOptions = new List<string>{"Update A Recipe", "Delete A Recipe", "Go back"};
+                        userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe", "Go back" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                        switch(input){
+                        switch (input)
+                        {
                             case "Update A Recipe":
                                 List<Recipe> myRecipes = recipeController.Recipes;
                                 List<String> recipeNames = new List<string>();
@@ -651,8 +703,9 @@ public class Program // application (TEST VERSION) for testing purposes
                                     Console.WriteLine("7. Update the recipe tags");
                                     Console.WriteLine("8. Update the recipe ingredients");
                                     Console.WriteLine("9. Go back");
-                                    int updateOption = inputIntValidator(9);
-                                    switch (updateOption){
+                                    int updateOption = inputOptionValidator(9);
+                                    switch (updateOption)
+                                    {
                                         case 1:
                                             Console.WriteLine("Enter the new recipe name");
                                             string name = inputStringValidator();
@@ -720,7 +773,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                             break;
                                         case 8:
                                             Console.WriteLine("Enter the new recipe ingredients, type 'done' when you're done");
-                                            List<Ingredient> ingredients = new List<Ingredient>();
+                                            List<Ingredient> inputIngredients = new List<Ingredient>();
                                             bool isIngredientsDone = false;
 
                                             while (isIngredientsDone == false)
@@ -743,7 +796,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                     }
                                     recipeController.ConfirmUpdate();
                                 } while (goback == false);
-                            break;
+                                break;
                             case "Delete A Recipe (D)":
                                 myRecipes = recipeController.Recipes;
                                 recipeNames = new List<string>();
@@ -758,26 +811,26 @@ public class Program // application (TEST VERSION) for testing purposes
                                 recipeController.DeleteRecipe(recipeToDelete);
                                 Console.WriteLine("You have deleted : - " + recipeToDelete.Name + " - successfully!");
                                 ConsoleWriter.ClearWithEnter();
-                            break;
+                                break;
                             case "Go back":
-                            break;
+                                break;
                         }
-                    break; 
+                        break;
                     case "All Ingredients Modifications":
-                        userAccountOptions = new List<string>{"Update An Ingredient", "Delete An ingredient"};
+                        userAccountOptions = new List<string> { "Update An Ingredient", "Delete An ingredient" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                    break;
+                        break;
                     case "All Account Modifications":
-                    break;
+                        break;
                     case "All Rating Modifications":
-                    break;
+                        break;
                     case "Exit and Log out":
                         isExit = true;
-                    break;
+                        break;
                 }
             }
-        } while(!isExitProgram);
+        } while (!isExitProgram);
         Console.Clear();
         Console.WriteLine("Thank you for using Amhangry! Have a nice day.");
     }
