@@ -15,6 +15,7 @@ public class UserController
         _writer = Writer;
         _users = users;
     }
+
     public List<User> Users{
         get { return _users; }
         set { _users = value; }
