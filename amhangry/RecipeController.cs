@@ -364,7 +364,7 @@ public class RecipeController
                 return recipesList.OrderByDescending(r=>r.GetTotalFats()).ToList();
             case "carbs":
                 return recipesList.OrderByDescending(r=>r.GetTotalCarbs()).ToList();
-            case "budget":
+            case "cost":
                 return recipesList.OrderBy(r=>r.TotalCost()).ToList();
             
             default:
