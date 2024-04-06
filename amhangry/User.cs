@@ -258,6 +258,21 @@ namespace UserNameSpace
             }
             _favoriteRecipes.Add(recipe);
         }
+
+        public void addOwnedRecipe(Recipe recipe){
+
+            if (_favoriteRecipes != null)
+            {
+                foreach (Recipe ownedRecipe in _ownedRecipes)
+                {
+                    if (ownedRecipe.Equals(recipe))
+                    {
+                        throw new ArgumentException("Recipe already exists in favorite list");
+                    }
+                }
+            }
+            _ownedRecipes.Add(recipe);
+        }
         public void DeleteOwnedRecipe(int index)
         {
             if (!_ownedRecipes[index].Equals(null))
@@ -269,7 +284,6 @@ namespace UserNameSpace
                 throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
             }
         }
-        //Need to add verification for when list is empty
         public void RemoveFavorite(int index)
         {
             if (!_favoriteRecipes[index].Equals(null))
