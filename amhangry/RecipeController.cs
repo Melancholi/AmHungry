@@ -343,7 +343,6 @@ public class RecipeController
         }
         return searchRecipesList;
     }
-
     public void DeleteRecipe(Recipe recipe){
         foreach(Recipe curRecipe in Recipes){
             if(curRecipe == recipe){

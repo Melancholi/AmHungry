@@ -16,24 +16,37 @@ public class UserController
         _users = users;
     }
 
-    public List<User> Users{
+    public List<User> Users
+    {
         get { return _users; }
         set { _users = value; }
     }
 
+<<<<<<< HEAD
     public User CurrentUser{
         get { return _currentUser;}
         set { _currentUser = value;}
+=======
+
+    public User CurrentUser
+    {
+        get { return _currentUser; }
+        set { _currentUser = value; }
+>>>>>>> f4aba87d332c8572e18bd721b594c8f255dc1460
     }
 
-    public IConsole Writer{
-        get {return _writer; }
-        set {_writer = value; }
+    public IConsole Writer
+    {
+        get { return _writer; }
+        set { _writer = value; }
     }
 
-    public void SetCurrentUser(string username){
-        foreach (User user in _users){
-            if (user.Username == username){
+    public void SetCurrentUser(string username)
+    {
+        foreach (User user in _users)
+        {
+            if (user.Username == username)
+            {
                 _currentUser = user;
             }
         }

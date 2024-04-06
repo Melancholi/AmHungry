@@ -54,6 +54,7 @@ public class Recipe
             _name = value;
         }
     }
+    
     public double TotalTime()
     {
         return _preparationTime + _cookingTime;
@@ -292,9 +293,7 @@ public class Recipe
 
         ratings = new List<double> { 0 };
         ratedBy = new List<string> { owner.Username };
-
-
-
+        owner.addOwnedRecipe(this);
     }
  
 
