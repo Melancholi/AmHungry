@@ -28,6 +28,32 @@ public class ConsoleReader{
         return input;
     }
 
+    public static int getValidStringFromOptionsReturnPosition(List<string> options){
+        string? input = "";
+        int position = -1;
+        bool isValidString = false;
+        while(!isValidString){
+            input = Console.ReadLine();
+            if (int.TryParse(input, out int intInput)){ 
+                if(intInput < options.Count() || intInput >= 0){
+                    position = intInput;
+                    input = options[intInput];
+                    isValidString = true;
+                } else{
+                    Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
+                }
+            } else{
+                if(!options.Contains(input) || input == "" || input == null){
+                Console.WriteLine("You have given an option that wasn't shown. Try again!");
+
+                } else{
+                isValidString = true;
+                }
+            }
+        }
+        return position;
+    }
+
     /*
     * This method will get a valid string from the user. This string does not have many restrictions,
     * other than the fact that it cannot be null, nor empty.

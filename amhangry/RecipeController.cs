@@ -143,6 +143,15 @@ public class RecipeController
         }
     }
 
+    // After updating a recipe, the current recipe will then override the one in the list of recipes.
+    public void ConfirmUpdate(){
+        for(int i = 0; i < Recipes.Count();i++){
+            if(Recipes[i] == CurrentRecipe){
+                Recipes[i] = CurrentRecipe;
+            }
+        }
+    }
+
     //Add or Update recipe's rating
     public void RateRecipe(string username,int rating)
     {
@@ -333,5 +342,13 @@ public class RecipeController
             }
         }
         return searchRecipesList;
+    }
+
+    public void DeleteRecipe(Recipe recipe){
+        foreach(Recipe curRecipe in Recipes){
+            if(curRecipe == recipe){
+                Recipes.Remove(recipe);
+            }
+        }
     }
 }
