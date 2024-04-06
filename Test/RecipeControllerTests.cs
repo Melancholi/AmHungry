@@ -1,4 +1,6 @@
 namespace Test;
+
+using System.Collections.ObjectModel;
 using UserNameSpace;
 [TestClass]
 public class RecipeControllerTests
@@ -53,7 +55,7 @@ public class RecipeControllerTests
         ingredients.Add(recipeIngredient1);
 
         //Act
-        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredients);
+        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
 
     }
 
@@ -650,14 +652,14 @@ public class RecipeControllerTests
         Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         Ingredient orange = new Ingredient("orange", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        
+
         RecipeIngredient ingredient1 = new RecipeIngredient();
-        ingredient1.IngredientProperty=banana;
-        ingredient1.Quantity=1;
+        ingredient1.IngredientProperty = banana;
+        ingredient1.Quantity = 1;
 
         RecipeIngredient ingredient2 = new RecipeIngredient();
-        ingredient2.IngredientProperty=orange;
-        ingredient2.Quantity=2;
+        ingredient2.IngredientProperty = orange;
+        ingredient2.Quantity = 2;
 
         ingredients.Add(ingredient1);
         ingredients.Add(ingredient2);
@@ -815,6 +817,272 @@ public class RecipeControllerTests
 
         //Assert
         Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+
+    public void SortByCriteria_ByName()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        Recipe salad = recipes[1];
+        Recipe pancakes = recipes[0];
+        Recipe grilledChicken = recipes[3];
+
+        //Salad, Pancakes, Grilled Chicken
+        List<Recipe> unsortedRecipes = new List<Recipe> { salad, pancakes, grilledChicken };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "name");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { grilledChicken, pancakes, salad };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByOwner()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //owner's name of the recipe as variable 
+        Recipe john = recipes[0];
+        Recipe alice = recipes[1];
+        Recipe bobby = recipes[2];
+
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { john, alice, bobby };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "owner");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { alice, bobby, john };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByTime()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //total time of the recipe as variable 
+        Recipe min30 = recipes[0];
+        Recipe min5 = recipes[1];
+        Recipe min3 = recipes[2];
+
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { min30, min5, min3 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "time");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { min3, min5, min30 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByRating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //rating of the recipe as variable 
+        Recipe rating4 = recipes[0];
+        Recipe rating2 = recipes[1];
+        Recipe rating3 = recipes[2];
+
+        rating4.Rate("Tommy", 4);
+        rating2.Rate("Tommy", 2);
+        rating3.Rate("Tommy", 3);
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { rating4, rating2, rating3 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "rating");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { rating4, rating3, rating2 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByServings()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //number of serving of the recipe as variable 
+        Recipe serving4 = recipes[0];
+        Recipe serving2 = recipes[1];
+        Recipe serving3 = recipes[3];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { serving4, serving2, serving3 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "serving");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { serving2, serving3, serving4 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByCalories()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //number of calories of the recipe as variable 
+        Recipe calories38 = recipes[0];
+        Recipe calories73 = recipes[1];
+        Recipe calories127 = recipes[3];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { calories38, calories73, calories127 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "calories");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { calories127, calories73, calories38 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByProteins()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //number of proteins of the recipe as variable 
+        Recipe proteins5 = recipes[0];
+        Recipe proteins6 = recipes[1];
+        Recipe proteins25 = recipes[3];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { proteins6, proteins5, proteins25 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "proteins");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { proteins25, proteins6, proteins5 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByFats()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //number of fats of the recipe as variable 
+        Recipe fats2 = recipes[0];
+        Recipe fats5 = recipes[1];
+        Recipe fats3 = recipes[3];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { fats5, fats2, fats3 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "fats");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { fats5, fats3, fats2 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+    [TestMethod]
+    public void SortByCriteria_ByCarbs()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //number of carbs of the recipe as variable 
+        Recipe carbs0 = recipes[0];
+        Recipe carbs1 = recipes[1];
+        Recipe carbs2 = recipes[2];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { carbs0, carbs1, carbs2 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "carbs");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { carbs2, carbs1, carbs0 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    public void SortByCriteria_ByCost()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        //Cost of the recipe as variable 
+        Recipe cost20 = recipes[0];
+        Recipe cost3 = recipes[1];
+        Recipe cost10 = recipes[3];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { cost20, cost3, cost10 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "cost");
+
+        //Assert
+        List<Recipe> expected = new List<Recipe> { cost3, cost10, cost20 };
+
+        CollectionAssert.AreEqual(expected, sorted);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void SortByCriteria_InvalidCriteria()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+
+        Recipe recipe1 = recipes[0];
+        Recipe recipe2 = recipes[1];
+        Recipe recipe3 = recipes[2];
+
+        List<Recipe> unsortedRecipes = new List<Recipe> { recipe1, recipe2, recipe3 };
+
+        //Act
+        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "INVALIDSORT");
     }
 
 

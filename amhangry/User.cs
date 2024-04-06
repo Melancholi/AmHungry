@@ -301,6 +301,9 @@ namespace UserNameSpace
         {
             Username = username;
             Password = password;
+            _ownedRecipes = new List<Recipe>();
+            _favoriteRecipes = new List<Recipe>();
+            _recentRecipeSearches = new List<Recipe>();
         }
 
     }
