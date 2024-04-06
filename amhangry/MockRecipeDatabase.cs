@@ -36,7 +36,7 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, Unit.Gram);
         Ingredient ingredient2 = new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, Unit.Gram);
         Ingredient ingredient3 = new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, Unit.Gram);
-        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram);
+        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, Unit.Gram);
         Ingredient ingredient5 = new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, Unit.Gram);
         Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, Unit.Gram);
         Ingredient ingredient7 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, Unit.Gram);
@@ -44,35 +44,35 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         // Create some dummy data for RecipeIngredients 
         RecipeIngredient recipeIngredient1 = new RecipeIngredient();
         recipeIngredient1.IngredientProperty = ingredient1;
-        recipeIngredient1.Quantity = 1;
+        recipeIngredient1.Quantity = 200;
 
         RecipeIngredient recipeIngredient2 = new RecipeIngredient();
         recipeIngredient2.IngredientProperty = ingredient2;
-        recipeIngredient2.Quantity = 2;
+        recipeIngredient2.Quantity = 100;
 
         RecipeIngredient recipeIngredient3 = new RecipeIngredient();
         recipeIngredient3.IngredientProperty = ingredient3;
-        recipeIngredient3.Quantity = 3;
+        recipeIngredient3.Quantity = 150;
 
         RecipeIngredient recipeIngredient4 = new RecipeIngredient();
         recipeIngredient4.IngredientProperty = ingredient4;
-        recipeIngredient4.Quantity = 4;
+        recipeIngredient4.Quantity = 150;
 
         RecipeIngredient recipeIngredient5 = new RecipeIngredient();
         recipeIngredient5.IngredientProperty = ingredient5;
-        recipeIngredient5.Quantity = 5;
+        recipeIngredient5.Quantity = 150;
 
         RecipeIngredient recipeIngredient6 = new RecipeIngredient();
         recipeIngredient6.IngredientProperty = ingredient6;
-        recipeIngredient6.Quantity = 2;
+        recipeIngredient6.Quantity = 100;
 
         RecipeIngredient recipeIngredient7 = new RecipeIngredient();
         recipeIngredient7.IngredientProperty = ingredient7;
-        recipeIngredient7.Quantity = 2;
+        recipeIngredient7.Quantity = 200;
 
         RecipeIngredient recipeIngredient8 = new RecipeIngredient();
         recipeIngredient8.IngredientProperty = ingredient7;
-        recipeIngredient8.Quantity = 3;
+        recipeIngredient8.Quantity = 200;
 
 
 
