@@ -114,23 +114,23 @@ public class IngredientsTests
         banana.Amount = 20;
         Assert.AreEqual(20, banana.Amount);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestAmountFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000,0,Unit.Gram );
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 0, Unit.Gram);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestCarbsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, 20, Unit.Gram);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestSugarFieldExceptionNull()
@@ -144,15 +144,15 @@ public class IngredientsTests
     public void TestFatsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, 20, Unit.Gram);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestProtiensFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, 20, Unit.Gram);
     }
 
     [TestMethod]
@@ -160,15 +160,15 @@ public class IngredientsTests
     public void TestCategoryFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, 20, Unit.Gram);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestCostFieldExceptionNegative()
     {
         // Act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, -1000, 1000, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, -1000, 1000, 20, Unit.Gram);
     }
 
     [TestMethod]
@@ -178,7 +178,7 @@ public class IngredientsTests
         double expectedCost = 100.00;
 
         // Act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, 100, expectedCost, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, 100, expectedCost, 20, Unit.Gram);
 
         // Assert
         Assert.AreEqual(expectedCost, banana.Cost);
@@ -189,6 +189,62 @@ public class IngredientsTests
     public void TestNameFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, 20,Unit.Gram);
+        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, 20, Unit.Gram);
+    }
+
+    [TestMethod]
+    public void UnitConversion_gramToKg()
+    {
+        //Arrange
+        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 500, Unit.Gram);
+
+        //Act
+        double kg = chicken.UnitConversion();
+
+        //Assert
+        Assert.AreEqual(0.5, kg);
+
+    }
+
+    [TestMethod]
+    public void UnitConversion_KgToGram()
+    {
+        //Arrange
+        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 0.5, Unit.Kilogram);
+
+        //Act
+        double grams = chicken.UnitConversion();
+
+        //Assert
+        Assert.AreEqual(500, grams);
+
+    }
+
+    [TestMethod]
+    public void UnitConversion_mlToLiter()
+    {
+        //Arrange
+        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 350, Unit.Milliliter);
+
+        //Act
+        double liter = milk.UnitConversion();
+
+        //Assert
+        Assert.AreEqual(0.35, liter);
+
+    }
+
+    [TestMethod]
+    public void UnitConversion_LiterToMl()
+    {
+        //Arrange
+        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 1.5, Unit.Liter);
+
+        //Act
+        double ml = milk.UnitConversion();
+
+        //Assert
+        Assert.AreEqual(1500, ml);
+
     }
 }
