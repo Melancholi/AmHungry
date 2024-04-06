@@ -1,0 +1,149 @@
+using UserNameSpace;
+
+public class MemberController : UserController{
+    private List<Member> _members;
+    private Member _currentMember;
+
+    public MemberController(List<Member> members){
+        _members = members;
+    }
+
+    public List<Member> Members{
+        get {return _members;}
+        set {_members = value;}
+    }
+    
+    public Member CurrentMember{
+        get {return _currentMember;}
+        set {_currentMember = value;}
+    }
+
+     public void AddFavRecipe(Recipe recipe){
+        if (_currentMember.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in _currentMember.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        _currentMember.FavoriteRecipes.Add(recipe);
+    }
+
+    public void CreateMember(string username, string password)
+    {
+        try
+        {
+            _members.Add(new Member(username, password));
+            Console.WriteLine("Member account created successfully!");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine("Unable to create a member account");
+            Console.WriteLine(e.Message);
+        }
+    }
+
+    public void DeleteAFavRecipe(Recipe recipe){
+        if (_currentMember.FavoriteRecipes != null){
+            foreach (Recipe favRecipe in _currentMember.FavoriteRecipes)
+            {
+                if (favRecipe.Equals(recipe))
+                {
+                    throw new ArgumentException("Recipe already exists in favorite list");
+                }
+            }
+        }
+        _currentMember.FavoriteRecipes.Remove(recipe);
+    }
+    public void DeleteMyAccount()
+    {
+        _members.Remove(_currentMember);
+        Console.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+    }
+
+    public void ListFavoriteRecipes(){
+        Console.Clear();
+        Console.WriteLine("------ Favorites ------");
+        Console.WriteLine(_currentMember.ListFavorite());
+    }
+
+    public void ListOwnedRecipes(){
+        _currentMember.ListOwnedRecipe();
+    }
+
+    //Remove user's personal description
+    public void RemoveMemberDescription(){
+        _currentMember.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        Console.WriteLine("Removed the description successfully!");
+    }
+
+    //Remove user's profile picture
+    public void RemoveProfilePicture(){
+        _currentMember.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+        Console.WriteLine("Removed the profile picture successfully!");
+    }
+
+    public void UpdatePassword(string newPassword)
+    {
+        try
+        {
+            _currentMember.Password = newPassword;
+            Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine("Unable to update password");
+            Console.WriteLine(e.Message);
+        }
+    }
+
+    public void UpdateProfilePicture(string newProfilePicture)
+    {
+        try
+        {
+            _currentMember.ProfilePicture = newProfilePicture;
+            Console.WriteLine("Updated the profile picture successfully!");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine("Unable to update profile picture");
+            Console.WriteLine(e.Message);
+        }
+    }
+
+    //Change user's personal description
+    public void UpdateUserDescription(string newDescription)
+    {
+        try
+        {
+            _currentMember.UserDescription = newDescription;
+            Console.WriteLine("Description updated successfully! Your new description is: ");
+            Console.WriteLine("' " + newDescription + " '");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine("Unable to update profile picture");
+            Console.WriteLine(e.Message);
+        }
+    }
+
+    public bool VerifyLogin(string username, string password)
+    {
+        foreach (Member member in _members){
+            if (member.Username == username && member.MatchPasswords(password))
+            {
+                _currentMember = member;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void ViewMyAccountDetails()
+    {
+        Console.WriteLine(_currentMember);
+        ConsoleWriter.ClearWithEnter();
+    }
+}
