@@ -54,6 +54,7 @@ public class Recipe
             _name = value;
         }
     }
+    
     public double TotalTime()
     {
         return _preparationTime + _cookingTime;
