@@ -334,19 +334,4 @@ public class RecipeController
         }
         return searchRecipesList;
     }
-
-    public List<Recipe> SearchByTimesUsed(int timesUsed){
-        
-        List<Recipe> searchRecipesList = new List<Recipe>();
-
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.TimesUsed >= timesUsed)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;
-    }
-
 }
