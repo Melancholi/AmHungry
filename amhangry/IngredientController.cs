@@ -171,7 +171,7 @@ public class IngredientController
         return searchIngredientsList;
     }
     
-    public List<Ingredient> SearchByExactName(string name) //If ingredient name is unique, should I return the ingredient instead of list?
+    public List<Ingredient> SearchByExactName(string name) //If ingredient name is unique, should it return the ingredient instead of list?
     {
         List<Ingredient> searchIngredientsList = new List<Ingredient>();
 
