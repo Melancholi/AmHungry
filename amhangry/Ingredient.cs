@@ -31,6 +31,7 @@ public class Ingredient
         _carbs = carbs;
         _cost = cost;
         _amount = amount;
+        _unit = unit;
     }
 
     public string Name
