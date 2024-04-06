@@ -12,25 +12,11 @@ namespace UserNameSpace
 
     //Maybe add password validation (minimum 10 letters, 1 number and one special character)
 
-    public interface UserSkeleton
+    public abstract class User
     {
-        public string? ListOwnedRecipe();
-        public string? ListFavorite();
-        public void AddFavRecipe(Recipe recipe);
-        public void DeleteOwnedRecipe(int index);
-        public void RemoveFavorite(int index);
-    }
-    public abstract class User : UserSkeleton
-    {
-
         private string _username;
-        private string? _profilePicture;
-        private string? _userDescription;
         private string _password;
         private byte[] _salt;
-        private List<Recipe>? _ownedRecipes;
-        private List<Recipe>? _favoriteRecipes;
-        private List<Recipe>? _recentRecipeSearches;
         public string? Username
         {
             get { return _username; }
@@ -50,37 +36,6 @@ namespace UserNameSpace
                 }
                 //Need to add unique username validation somehow
                 _username = value;
-            }
-        }
-
-        public string? ProfilePicture
-        {
-            get { return _profilePicture; }
-            set
-            {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new ArgumentException("Invalid profile picture url");
-                }
-
-                _profilePicture = value;
-            }
-        }
-
-        public string? UserDescription
-        {
-            get { return _userDescription; }
-            set
-            {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new ArgumentException("Invalid user description must not be empty nor null");
-                }
-                if (value.Length >= 100)
-                {
-                    throw new ArgumentException("User Description must not be more than 100 characters");
-                }
-                _userDescription = value;
             }
         }
 
@@ -147,6 +102,59 @@ namespace UserNameSpace
             Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password,salt,iterations);
             byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash).Equals(Password);
+        }
+
+        public User(string? username, string? password)
+        {
+            Username = username;
+            Password = password;
+        }
+    }
+
+    public class Member : User{
+
+        private string? _profilePicture;
+        private string? _userDescription;
+        private List<Recipe>? _ownedRecipes;
+        private List<Recipe>? _favoriteRecipes;
+        private List<Recipe>? _recentRecipeSearches;
+
+        public Member(string? username, string? password) : base(username, password)
+        {
+            _ownedRecipes = new List<Recipe>();
+            _favoriteRecipes = new List<Recipe>();
+            _recentRecipeSearches = new List<Recipe>();
+        }
+
+        public string? ProfilePicture
+        {
+            get { return _profilePicture; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid profile picture url");
+                }
+
+                _profilePicture = value;
+            }
+        }
+
+        public string? UserDescription
+        {
+            get { return _userDescription; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Invalid user description must not be empty nor null");
+                }
+                if (value.Length >= 100)
+                {
+                    throw new ArgumentException("User Description must not be more than 100 characters");
+                }
+                _userDescription = value;
+            }
         }
 
         public List<Recipe> OwnedRecipes
@@ -295,21 +303,6 @@ namespace UserNameSpace
             {
                 throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _favoriteRecipes[index], index));
             }
-        }
-
-
-        public User(string? username, string? password)
-        {
-            Username = username;
-            Password = password;
-        }
-
-    }
-
-    public class Member : User{
-        public Member(string? username, string? password) : base(username, password)
-        {
-            //Will figure this out
         }
 
         public override string ToString()

@@ -22,17 +22,10 @@ public class UserController
         set { _users = value; }
     }
 
-<<<<<<< HEAD
-    public User CurrentUser{
-        get { return _currentUser;}
-        set { _currentUser = value;}
-=======
-
     public User CurrentUser
     {
         get { return _currentUser; }
         set { _currentUser = value; }
->>>>>>> f4aba87d332c8572e18bd721b594c8f255dc1460
     }
 
     public IConsole Writer
@@ -104,8 +97,14 @@ public class UserController
     {
         try
         {
-            _currentUser.ProfilePicture = newProfilePicture;
-            _writer.WriteLine("Updated the profile picture successfully!");
+            if(_currentUser is Member){
+                Member member = (Member)_currentUser;
+                member.ProfilePicture = newProfilePicture;
+                _writer.WriteLine("Updated the profile picture successfully!");
+                _currentUser = member;
+            }  else{
+                Console.WriteLine("You tried to update the profile picture of an account that isn't a member.");
+            }
         }
         catch (ArgumentException e)
         {
@@ -118,9 +117,15 @@ public class UserController
     {
         try
         {
-            _currentUser.UserDescription = newDescription;
-            _writer.WriteLine("Description updated successfully! Your new description is: ");
-            _writer.WriteLine("' " + newDescription + " '");
+            if(_currentUser is Member){
+                Member member = (Member)_currentUser;
+                member.UserDescription = newDescription;
+                _currentUser = member;
+                _writer.WriteLine("Description updated successfully! Your new description is: ");
+                _writer.WriteLine("' " + newDescription + " '");
+            } else{
+                Console.WriteLine("You tried to view the description of an account that isn't a member.");
+            }
         }
         catch (ArgumentException e)
         {
@@ -132,15 +137,23 @@ public class UserController
     //Remove user's profile picture
     public void RemoveProfilePicture()
     {
-        _currentUser.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-        _writer.WriteLine("Removed the profile picture successfully!");
+        if(_currentUser is Member){
+            Member member = (Member)_currentUser;
+            member.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+            _writer.WriteLine("Removed the profile picture successfully!");
+            _currentUser = member;
+        }
     }
 
     //Remove user's personal description
     public void RemoveUserDescription()
     {
-        _currentUser.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+        if(_currentUser is Member){
+            Member member = (Member)_currentUser;
+            member.ProfilePicture = "This user's description is empty. Update it to add information!"; //Change if description is silly.
         _writer.WriteLine("Removed the description successfully!");
+        _currentUser = member;
+        }
     }
 
     //Delete user's account
@@ -153,5 +166,24 @@ public class UserController
     public void ViewMyAccountDetails(){
         Console.WriteLine(_currentUser);
         ConsoleWriter.ClearWithEnter();
+    }
+
+    public void ListFavoriteRecipes(){
+        if(_currentUser is Member){
+            Member member = (Member)_currentUser;
+            member.ListFavorite();
+        }
+        else{
+            Console.WriteLine("This user is not able to view their favorite recipes list.");
+        }
+    }
+
+    public void ListOwnedRecipes(){
+        if(_currentUser is Member){
+            Member member = (Member)_currentUser;
+            member.ListOwnedRecipe();
+        } else{
+            Console.WriteLine("This user is not able to view their owned recipes list.");
+        }
     }
 }
