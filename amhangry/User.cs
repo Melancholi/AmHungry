@@ -267,7 +267,7 @@ namespace UserNameSpace
                 {
                     if (ownedRecipe.Equals(recipe))
                     {
-                        throw new ArgumentException("Recipe already exists in favorite list");
+                        throw new ArgumentException("Recipe already exists in owned recipe list");
                     }
                 }
             }
