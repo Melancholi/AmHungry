@@ -16,25 +16,31 @@ public class UserController
         _users = Users;
     }
 
-    public List<User> Users{
+    public List<User> Users
+    {
         get { return _users; }
         set { _users = value; }
     }
 
 
-    public User CurrentUser{
-        get { return _currentUser;}
-        set { _currentUser = value;}
+    public User CurrentUser
+    {
+        get { return _currentUser; }
+        set { _currentUser = value; }
     }
 
-    public IConsole Writer{
-        get {return _writer; }
-        set {_writer = value; }
+    public IConsole Writer
+    {
+        get { return _writer; }
+        set { _writer = value; }
     }
 
-    public void SetCurrentUser(string username){
-        foreach (User user in _users){
-            if (user.Username == username){
+    public void SetCurrentUser(string username)
+    {
+        foreach (User user in _users)
+        {
+            if (user.Username == username)
+            {
                 _currentUser = user;
             }
         }
@@ -60,7 +66,7 @@ public class UserController
     {
         foreach (User user in _users)
         {
-            if (user.Username == username && user.Password == password)
+            if (user.Username == username && user.MatchPasswords(password))
             {
                 return true;
             }

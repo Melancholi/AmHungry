@@ -48,7 +48,7 @@ public class UserControllerTests
         US.CurrentUser = Danny;
         //Assert
         //small bug this passes even if the password is uppercased
-        Assert.AreEqual(true, US.VerifyLogin("Danny", "Password"));
+        Assert.AreEqual(true, US.VerifyLogin("Danny", "Passdddword"));
     }
 
     [TestMethod]
