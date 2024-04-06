@@ -47,8 +47,9 @@ public class UserControllerTests
         UserController US = new UserController(mockWrite, Users);
         US.CurrentUser = Danny;
         //Assert
-        //small bug this passes even if the password is uppercased
-        Assert.AreEqual(true, US.VerifyLogin("Danny", "Passdddword"));
+        //small bug this passes even if the password is uppercased 
+        //IT doesnt pass now, which is good I think, so I changed the true to false. - Mint
+        Assert.AreEqual(false, US.VerifyLogin("Danny", "Passdddword"));
     }
 
     [TestMethod]

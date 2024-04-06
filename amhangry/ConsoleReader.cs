@@ -72,4 +72,23 @@ public class ConsoleReader{
         }
         return input;
     }
+
+    //Get a valid int from the user.
+    public static int getValidInt(){
+        string? input = "";
+        int returnedInt = -1;
+        bool iSValidInput = false;
+        while(!iSValidInput){
+            input = Console.ReadLine();
+             if (int.TryParse(input, out int intInput)){ 
+                if(intInput > 0){
+                    returnedInt = intInput;
+                    iSValidInput = true;
+                } else{
+                    Console.WriteLine("You have entered a number that's not over 0. Try again!");
+                }
+            } 
+        }
+        return returnedInt;
+    }
 }

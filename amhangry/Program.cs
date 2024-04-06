@@ -78,7 +78,7 @@ public class Program // application (TEST VERSION) for testing purposes
                 userActions = new List<string>();
                 switch(input){
                     case "Member":
-                        userActions = new List<string>{"General Search", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
+                        userActions = new List<string>{"General Search (D)", "Recipe Creation", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out"};
                         Console.WriteLine("Do you have an account with us?");
                         List<string> accountOptions = new List<string>{"Yes", "No", "Exit"};
                         ConsoleWriter.DisplayOptions(accountOptions);
