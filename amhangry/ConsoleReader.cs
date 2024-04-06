@@ -10,7 +10,7 @@ public class ConsoleReader{
         while(!isValidString){
             input = Console.ReadLine();
             if (int.TryParse(input, out int intInput)){ 
-                if(intInput < options.Count() || intInput >= 0){
+                if(intInput < options.Count() && intInput >= 0){
                     input = options[intInput];
                     isValidString = true;
                 } else{
@@ -26,6 +26,32 @@ public class ConsoleReader{
             }
         }
         return input;
+    }
+
+    public static int getValidStringFromOptionsReturnPosition(List<string> options){
+        string? input = "";
+        int position = -1;
+        bool isValidString = false;
+        while(!isValidString){
+            input = Console.ReadLine();
+            if (int.TryParse(input, out int intInput)){ 
+                if(intInput < options.Count() && intInput >= 0){
+                    position = intInput;
+                    input = options[intInput];
+                    isValidString = true;
+                } else{
+                    Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
+                }
+            } else{
+                if(!options.Contains(input) || input == "" || input == null){
+                Console.WriteLine("You have given an option that wasn't shown. Try again!");
+
+                } else{
+                isValidString = true;
+                }
+            }
+        }
+        return position;
     }
 
     /*
@@ -45,5 +71,24 @@ public class ConsoleReader{
             }
         }
         return input;
+    }
+
+    //Get a valid int from the user.
+    public static int getValidInt(){
+        string? input = "";
+        int returnedInt = -1;
+        bool iSValidInput = false;
+        while(!iSValidInput){
+            input = Console.ReadLine();
+             if (int.TryParse(input, out int intInput)){ 
+                if(intInput > 0){
+                    returnedInt = intInput;
+                    iSValidInput = true;
+                } else{
+                    Console.WriteLine("You have entered a number that's not over 0. Try again!");
+                }
+            } 
+        }
+        return returnedInt;
     }
 }
