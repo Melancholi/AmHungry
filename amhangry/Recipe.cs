@@ -293,9 +293,7 @@ public class Recipe
 
         ratings = new List<double> { 0 };
         ratedBy = new List<string> { owner.Username };
-
-
-
+        owner.addOwnedRecipe(this);
     }
  
 
