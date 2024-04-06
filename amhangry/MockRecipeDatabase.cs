@@ -41,6 +41,41 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, Unit.Gram);
         Ingredient ingredient7 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, Unit.Gram);
 
+        // Create some dummy data for RecipeIngredients 
+        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
+        recipeIngredient1.IngredientProperty = ingredient1;
+        recipeIngredient1.Quantity = 1;
+
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.IngredientProperty = ingredient2;
+        recipeIngredient2.Quantity = 2;
+
+        RecipeIngredient recipeIngredient3 = new RecipeIngredient();
+        recipeIngredient3.IngredientProperty = ingredient3;
+        recipeIngredient3.Quantity = 3;
+
+        RecipeIngredient recipeIngredient4 = new RecipeIngredient();
+        recipeIngredient4.IngredientProperty = ingredient4;
+        recipeIngredient4.Quantity = 4;
+
+        RecipeIngredient recipeIngredient5 = new RecipeIngredient();
+        recipeIngredient5.IngredientProperty = ingredient5;
+        recipeIngredient5.Quantity = 5;
+
+        RecipeIngredient recipeIngredient6 = new RecipeIngredient();
+        recipeIngredient6.IngredientProperty = ingredient6;
+        recipeIngredient6.Quantity = 2;
+
+        RecipeIngredient recipeIngredient7 = new RecipeIngredient();
+        recipeIngredient7.IngredientProperty = ingredient7;
+        recipeIngredient7.Quantity = 2;
+
+        RecipeIngredient recipeIngredient8 = new RecipeIngredient();
+        recipeIngredient8.IngredientProperty = ingredient7;
+        recipeIngredient8.Quantity = 3;
+
+
+
         // Create some dummy data for instructions
         List<string> instructions1 = new List<string> { "Step 1 flour", "Step 2 grains", "Step 3" };
         List<string> instructions2 = new List<string> { "Step 1 flour", "Step 2 grains" };
@@ -59,20 +94,21 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         List<string> tags6 = new List<string> { "Dinner", "Light" };
         List<string> tags7 = new List<string> { "Breakfast", "Warm" };
 
+
         // Add more instances of Recipe
-        RecipeList.Add(new Recipe("Pancakes", user1, "Delicious pancakes recipe", 10.0, 20.0, instructions1, tags1, new List<Ingredient> { ingredient1 }, 4));
-        RecipeList.Add(new Recipe("Salad", user2, "Healthy salad recipe", 5.0, 0.0, instructions2, tags2, new List<Ingredient> { ingredient2 }, 2));
-        RecipeList.Add(new Recipe("Tomato Salad", user3, "Simple tomato chicken salad recipe", 3.0, 0.0, instructions3, tags3, new List<Ingredient> { ingredient3 }, 2));
-        RecipeList.Add(new Recipe("Grilled Chicken", user1, "Tasty grilled chicken recipe", 15.0, 30.0, instructions4, tags4, new List<Ingredient> { ingredient4 }, 3));
-        RecipeList.Add(new Recipe("Rice Bowl", user2, "Quick rice bowl recipe", 10.0, 15.0, instructions5, tags5, new List<Ingredient> { ingredient5 }, 2));
-        RecipeList.Add(new Recipe("Spinach Saute and Rice", user3, "Simple spinach saute recipe", 5.0, 10.0, instructions6, tags6, new List<Ingredient> { ingredient5, ingredient6, ingredient4 }, 2));
-        RecipeList.Add(new Recipe("Warm Milk", user1, "Warm milk recipe", 5.0, 0.0, instructions7, tags7, new List<Ingredient> { ingredient7 }, 1));
-        RecipeList.Add(new Recipe("Cold Milk", user1, "Cold milk recipe", 5.0, 0.0, instructions7, tags7, new List<Ingredient> { ingredient7 }, 1));
+        RecipeList.Add(new Recipe("Pancakes", user1, "Delicious pancakes recipe", 10.0, 20.0, instructions1, tags1, 4, new List<RecipeIngredient> { recipeIngredient1 }));
+        RecipeList.Add(new Recipe("Salad", user2, "Healthy salad recipe", 5.0, 0.0, instructions2, tags2, 2, new List<RecipeIngredient> { recipeIngredient2 }));
+        RecipeList.Add(new Recipe("Tomato Salad", user3, "Simple tomato chicken salad recipe", 3.0, 0.0, instructions3, tags3, 2, new List<RecipeIngredient> { recipeIngredient3 }));
+        RecipeList.Add(new Recipe("Grilled Chicken", user1, "Tasty grilled chicken recipe", 15.0, 30.0, instructions4, tags4, 3, new List<RecipeIngredient> { recipeIngredient4 }));
+        RecipeList.Add(new Recipe("Rice Bowl", user2, "Quick rice bowl recipe", 10.0, 15.0, instructions5, tags5, 2, new List<RecipeIngredient> { recipeIngredient5 }));
+        RecipeList.Add(new Recipe("Spinach Saute and Rice", user3, "Simple spinach saute recipe", 5.0, 10.0, instructions6, tags6, 2, new List<RecipeIngredient> { recipeIngredient4, recipeIngredient5, recipeIngredient6 }));
+        RecipeList.Add(new Recipe("Warm Milk", user1, "Warm milk recipe", 5.0, 0.0, instructions7, tags7, 1, new List<RecipeIngredient> { recipeIngredient7 }));
+        RecipeList.Add(new Recipe("Cold Milk", user1, "Cold milk recipe", 5.0, 0.0, instructions7, tags7, 1, new List<RecipeIngredient> { recipeIngredient8 }));
     }
 
     public void SaveToDatabase()
     {
-        
+
     }
 
 

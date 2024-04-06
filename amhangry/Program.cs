@@ -336,7 +336,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     int recipeServings = Convert.ToInt32(inputStringValidator());
                     try
                     {
-                        recipeController.CreateRecipe(recipeName, userController.CurrentUser, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeIngredients, recipeServings);
+                       // recipeController.CreateRecipe(recipeName, userController.CurrentUser, recipeDescription, recipePreparationTime, recipeCookingTime, recipeInstructions, recipeTags, recipeIngredients, recipeServings);
                         Console.WriteLine("The new recipe is created!");
                     }
                     catch (Exception e)
@@ -492,7 +492,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                         }
                                     }
 
-                                    recipeController.UpdateRecipeIngredients(ingredients);
+                                    //recipeController.UpdateRecipeIngredients(ingredients);
                                     break;
                                 case 9:
                                     goback = true;

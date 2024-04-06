@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Xml.Schema;
 using UserNameSpace;
 public class Recipe
 {
@@ -8,14 +9,27 @@ public class Recipe
     private string _description;
     private double _preparationTime;
     private double _cookingTime;
-    //private double _totalTime;
     private List<string> _instructions;
-    //private int _ratings = 1; to be removed
     private List<double> ratings;
     private List<string> ratedBy;
 
     private List<string> _tags;
-    private List<Ingredient> _ingredientsList;
+    //private List<Ingredient> _ingredientsList;
+
+    private List<RecipeIngredient> _recipeIngredients;
+
+
+    public double TotalCost(){
+        double totalCost = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalCost += ingredient.getTotalPrice();
+        }
+        return totalCost;
+    
+    }
+
+
     private int _servings;
     //properties with validations
     public string Name
@@ -170,21 +184,6 @@ public class Recipe
             return Math.Round(sum / count, 1);
 
         }
-        //removing set to add the method Rate at the end of the class which tracks who rated the recipe
-        /*set
-        {
-            if (value < 1)
-            {
-                throw new ArgumentException("Rating cant be below 1 star");
-            }
-
-            if (value > 5)
-            {
-                throw new ArgumentException("Rating cant be above 5 stars");
-            }
-
-            ratings.Add(value);
-        }*/
     }
     public List<string> Tags
     {
@@ -219,7 +218,7 @@ public class Recipe
             _tags = value;
         }
     }
-    public List<Ingredient> IngredientsList
+    /*public List<Ingredient> IngredientsList
     {
         get { return _ingredientsList; }
         set
@@ -239,7 +238,7 @@ public class Recipe
             }
             _ingredientsList = value;
         }
-    }
+    }*/
 
     public int Servings
     {
@@ -259,7 +258,26 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, List<Ingredient> ingredientsList, int servings)
+    public List<RecipeIngredient> RecipeIngredients
+    {
+        get
+        {
+            return _recipeIngredients;
+        }
+        set
+        {
+            foreach (RecipeIngredient ingredient in value)
+            {
+                if (ingredient == null)
+                {
+                    throw new ArgumentException("The list contains a null ingredient");
+                }
+            }
+            _recipeIngredients = value;
+        }
+    }
+
+    public Recipe(string name, User owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         Name = name;
         Owner = owner;
@@ -268,13 +286,17 @@ public class Recipe
         CookingTime = cookingTime;
         Instructions = instructions;
         Tags = tags;
-        IngredientsList = ingredientsList;
         Servings = servings;
+
+        RecipeIngredients = recipeIngredients;
 
         ratings = new List<double> { 0 };
         ratedBy = new List<string> { owner.Username };
 
+
+
     }
+ 
 
     public void Rate(string username, double userRating)
     {
@@ -313,6 +335,46 @@ public class Recipe
 
         ratings.Add(userRating);
         ratedBy.Add(username);
+    }
+
+    public double GetTotalCalories()
+    {
+        double totalCalories = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalCalories += ingredient.GetCalories();
+        }
+        return totalCalories;
+    }
+
+    public double GetTotalProteins()
+    {
+        double totalProteins = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalProteins += ingredient.GetTotalProteins();
+        }
+        return totalProteins;
+    }
+
+    public double GetTotalFats()
+    {
+        double totalFats = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalFats += ingredient.GetTotalFats();
+        }
+        return totalFats;
+    }
+
+    public double GetTotalCarbs()
+    {
+        double totalCarbs = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalCarbs += ingredient.GetTotalCarbs();
+        }
+        return totalCarbs;
     }
 
     public override bool Equals(object obj)
