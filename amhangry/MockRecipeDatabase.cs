@@ -44,35 +44,35 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         // Create some dummy data for RecipeIngredients 
         RecipeIngredient recipeIngredient1 = new RecipeIngredient();
         recipeIngredient1.IngredientProperty = ingredient1;
-        recipeIngredient1.Quantity = 1;
+        recipeIngredient1.Quantity = 200;
 
         RecipeIngredient recipeIngredient2 = new RecipeIngredient();
         recipeIngredient2.IngredientProperty = ingredient2;
-        recipeIngredient2.Quantity = 2;
+        recipeIngredient2.Quantity = 100;
 
         RecipeIngredient recipeIngredient3 = new RecipeIngredient();
         recipeIngredient3.IngredientProperty = ingredient3;
-        recipeIngredient3.Quantity = 3;
+        recipeIngredient3.Quantity = 150;
 
         RecipeIngredient recipeIngredient4 = new RecipeIngredient();
         recipeIngredient4.IngredientProperty = ingredient4;
-        recipeIngredient4.Quantity = 4;
+        recipeIngredient4.Quantity = 150;
 
         RecipeIngredient recipeIngredient5 = new RecipeIngredient();
         recipeIngredient5.IngredientProperty = ingredient5;
-        recipeIngredient5.Quantity = 5;
+        recipeIngredient5.Quantity = 150;
 
         RecipeIngredient recipeIngredient6 = new RecipeIngredient();
         recipeIngredient6.IngredientProperty = ingredient6;
-        recipeIngredient6.Quantity = 2;
+        recipeIngredient6.Quantity = 100;
 
         RecipeIngredient recipeIngredient7 = new RecipeIngredient();
         recipeIngredient7.IngredientProperty = ingredient7;
-        recipeIngredient7.Quantity = 2;
+        recipeIngredient7.Quantity = 200;
 
         RecipeIngredient recipeIngredient8 = new RecipeIngredient();
         recipeIngredient8.IngredientProperty = ingredient7;
-        recipeIngredient8.Quantity = 3;
+        recipeIngredient8.Quantity = 200;
 
 
 

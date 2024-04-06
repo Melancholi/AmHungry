@@ -1,13 +1,13 @@
 using UserNameSpace;
 using System.Reflection.Metadata;
 using System.Security.Cryptography.X509Certificates;
-
+using System.Linq;
 public class RecipeController
 {
 
     //property
-    public List<Recipe> Recipes{get;set;}
-    public Recipe CurrentRecipe{get;set;}
+    public List<Recipe> Recipes { get; set; }
+    public Recipe CurrentRecipe { get; set; }
 
     //constructor
     public RecipeController(IDataLoader<Recipe> databaseManager)
@@ -21,7 +21,14 @@ public class RecipeController
     public void CreateRecipe(string name, User owner, string description, double preparationTime, double cookingTime,
                             List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
-        Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings,recipeIngredients);
+        foreach (Recipe recipe in Recipes)
+        {
+            if (recipe.Name.Equals(name))
+            {
+                throw new ArgumentException("This recipe name already exists in the database!");
+            }
+        }
+        Recipe newRecipe = new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients);
         Recipes.Add(newRecipe);
     }
 
@@ -144,11 +151,11 @@ public class RecipeController
     }
 
     //Add or Update recipe's rating
-    public void RateRecipe(string username,int rating)
+    public void RateRecipe(string username, int rating)
     {
         try
         {
-            CurrentRecipe.Rate(username,rating);
+            CurrentRecipe.Rate(username, rating);
         }
         catch (ArgumentException e)
         {
@@ -204,7 +211,7 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
-           
+
             //check if the amount of ingredients in the recipe matches the amount of provided ingredients
             if (recipe.RecipeIngredients.Count() == ingredients.Count())
             {
@@ -333,5 +340,36 @@ public class RecipeController
             }
         }
         return searchRecipesList;
+    }
+
+    public List<Recipe> SortByCriteria(List<Recipe> recipesList, string criteria)
+    {
+        switch (criteria.ToLower())
+        {
+            case "name":
+                return recipesList.OrderBy(r => r.Name).ToList();
+            case "owner":
+                return recipesList.OrderBy(r=>r.Owner.Username).ToList();
+            case "time":
+                return recipesList.OrderBy(r=>r.TotalTime()).ToList();
+            case "rating":
+                return recipesList.OrderByDescending(r=>r.Ratings).ToList();
+            case "serving":
+                return recipesList.OrderBy(r=>r.Servings).ToList();
+            case "calories":
+                return recipesList.OrderByDescending(r=>r.GetTotalCalories()).ToList();
+            case "proteins":
+                return recipesList.OrderByDescending(r=>r.GetTotalProteins()).ToList();
+            case "fats":
+                return recipesList.OrderByDescending(r=>r.GetTotalFats()).ToList();
+            case "carbs":
+                return recipesList.OrderByDescending(r=>r.GetTotalCarbs()).ToList();
+            case "budget":
+                return recipesList.OrderBy(r=>r.TotalCost()).ToList();
+            
+            default:
+                throw new ArgumentException("Invalid criteria");
+
+        }
     }
 }
