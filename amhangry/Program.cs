@@ -58,7 +58,7 @@ public class Program // application (TEST VERSION) for testing purposes
             new Member("member2", "passwd2"),
             new Admin("admin1", "passwd3")
         };
-        // users[0].OwnedRecipes = {} Continue this later
+        //users[0].OwnedRecipes = {};
         UserController userController = new UserController(writer, users);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         bool login = false;
@@ -101,7 +101,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     } 
                 break;
                 case "Admin":
-                    userActions = new List<string>{"General Search", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out"};
+                    userActions = new List<string>{"General Search (D)", "All Recipe Modifications", "All Account Modifications", "All Rating Modifications", "Exit and Log out"};
                     writer.WriteLine("Hello Admin.");
                 break;
                 case "Exit":
@@ -701,7 +701,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                 recipeController.ConfirmUpdate();
                             } while (goback == false);
                         break;
-                        case "Delete A Recipe":
+                        case "Delete A Recipe (D)":
                             myRecipes = recipeController.Recipes;
                             recipeNames = new List<string>();
                             foreach (Recipe recipe in myRecipes)
@@ -713,7 +713,8 @@ public class Program // application (TEST VERSION) for testing purposes
                             position = ConsoleReader.getValidStringFromOptionsReturnPosition(recipeNames);
                             Recipe recipeToDelete = myRecipes[position];
                             recipeController.DeleteRecipe(recipeToDelete);
-                            Console.Clear();
+                            Console.WriteLine("You have deleted : - " + recipeToDelete.Name + " - successfully!");
+                            ConsoleWriter.ClearWithEnter();
                         break;
                         case "Go back":
                         break;

@@ -348,6 +348,7 @@ public class RecipeController
         foreach(Recipe curRecipe in Recipes){
             if(curRecipe == recipe){
                 Recipes.Remove(recipe);
+                break;
             }
         }
     }
