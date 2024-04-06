@@ -97,14 +97,10 @@ public class UserController
     {
         try
         {
-            if(_currentUser is Member){
-                Member member = (Member)_currentUser;
-                member.ProfilePicture = newProfilePicture;
-                _writer.WriteLine("Updated the profile picture successfully!");
-                _currentUser = member;
-            }  else{
-                Console.WriteLine("You tried to update the profile picture of an account that isn't a member.");
-            }
+            Member member = (Member)_currentUser;
+            member.ProfilePicture = newProfilePicture;
+            _writer.WriteLine("Updated the profile picture successfully!");
+            _currentUser = member;
         }
         catch (ArgumentException e)
         {
@@ -117,15 +113,11 @@ public class UserController
     {
         try
         {
-            if(_currentUser is Member){
-                Member member = (Member)_currentUser;
-                member.UserDescription = newDescription;
-                _currentUser = member;
-                _writer.WriteLine("Description updated successfully! Your new description is: ");
-                _writer.WriteLine("' " + newDescription + " '");
-            } else{
-                Console.WriteLine("You tried to view the description of an account that isn't a member.");
-            }
+            Member member = (Member)_currentUser;
+            member.UserDescription = newDescription;
+            _currentUser = member;
+            _writer.WriteLine("Description updated successfully! Your new description is: ");
+            _writer.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
@@ -137,12 +129,10 @@ public class UserController
     //Remove user's profile picture
     public void RemoveProfilePicture()
     {
-        if(_currentUser is Member){
-            Member member = (Member)_currentUser;
-            member.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-            _writer.WriteLine("Removed the profile picture successfully!");
-            _currentUser = member;
-        }
+        Member member = (Member)_currentUser;
+        member.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+        _writer.WriteLine("Removed the profile picture successfully!");
+        _currentUser = member;
     }
 
     //Remove user's personal description
@@ -172,12 +162,8 @@ public class UserController
     }
 
     public void ListOwnedRecipes(){
-        if(_currentUser is Member){
-            Member member = (Member)_currentUser;
-            member.ListOwnedRecipe();
-        } else{
-            Console.WriteLine("This user is not able to view their owned recipes list.");
-        }
+        Member member = (Member)_currentUser;
+        member.ListOwnedRecipe();
     }
 
     public void AddFavRecipe(Recipe recipe){
