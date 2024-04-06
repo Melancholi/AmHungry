@@ -130,29 +130,28 @@ public class Ingredient
         }
     }
 
-    public void UnitConversion()
+    public double UnitConversion()
     {
         switch (_unit)
         {
             case Unit.Gram:
-                _unit = Unit.Kilogram;
-                _amount = Math.Round(_amount / 1000, 2); // round to 2 decimal
-                break;
+                //_unit = Unit.Kilogram;
+                return Math.Round(_amount / 1000, 2); // round to 2 decimal
 
             case Unit.Kilogram:
-                _unit = Unit.Gram;
-                _amount = _amount * 1000;
-                break;
+                //_unit = Unit.Gram;
+                return _amount * 1000;
 
             case Unit.Milliliter:
-                _unit = Unit.Liter;
-                _amount = Math.Round(_amount / 1000, 2);
-                break;
+                //_unit = Unit.Liter;
+                return Math.Round(_amount / 1000, 2);
 
             case Unit.Liter:
-                _unit = Unit.Milliliter;
-                _amount = _amount * 1000;
-                break;
+                //_unit = Unit.Milliliter;
+                return _amount * 1000;
+
+            default:
+                throw new ArgumentException("Invalid unit in database");
         }
     }
     private void CheckIfNegativeNumberInt(int value, string field)
