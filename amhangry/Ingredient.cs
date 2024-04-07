@@ -1,7 +1,3 @@
-
-
-using System.Data.SqlTypes;
-
 public class Ingredient
 {
     //fields 
