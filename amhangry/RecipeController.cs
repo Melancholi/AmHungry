@@ -19,6 +19,7 @@ public class RecipeController
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
     /// </summary>
+    /// <exception cref="ArgumentException">Thrown if the recipe name already exists in the recipes list.</exception>
     public void CreateRecipe(string name, Member owner, string description, double preparationTime, double cookingTime,
                             List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
@@ -47,6 +48,7 @@ public class RecipeController
     /// </summary>
     /// <param name="username">The username of the user providing the rating.</param>
     /// <param name="rating">The rating provided by the user.</param>
+    /// <exception cref="ArgumentException">Thrown if the rating is invalid (Invalid int rating, owner rating their own recipe).</exception>
     public void RateRecipe(string username, int rating)
     {
         try
@@ -64,11 +66,21 @@ public class RecipeController
     /// Updates the name of the current recipe.
     /// </summary>
     /// <param name="name">The new name for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new name already exists in the database or if the new name doesn't meet the criteria.</exception>
     public void UpdateRecipeName(string name)
     {
+        foreach (Recipe recipe in Recipes)
+        {
+            if (recipe.Name.Equals(name))
+            {
+                throw new ArgumentException("This new recipe name already exists in the database!");
+            }
+        }
+
         try
         {
             CurrentRecipe.Name = name;
+
         }
         catch (ArgumentException e)
         {
@@ -81,6 +93,7 @@ public class RecipeController
     /// Updates the description of the current recipe.
     /// </summary>
     /// <param name="description">The new description for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new description doesn't meet the criteria.</exception>
     public void UpdateRecipeDescription(string description)
     {
         try
@@ -98,6 +111,7 @@ public class RecipeController
     /// Updates the preparation time of the current recipe.
     /// </summary>
     /// <param name="preparationTime">The new preparation time for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria.</exception>
     public void UpdatePreparationTime(double preparationTime)
     {
         try
@@ -115,6 +129,7 @@ public class RecipeController
     /// Updates the cooking time of the current recipe.
     /// </summary>
     /// <param name="cookingTime">The new cooking time for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new cooking time doesn't meet the criteria.</exception>
     public void UpdateCookingTime(double cookingTime)
     {
         try
@@ -124,7 +139,7 @@ public class RecipeController
         catch (ArgumentException e)
         {
             Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
         }
     }
 
@@ -132,6 +147,7 @@ public class RecipeController
     /// Updates the instructions of the current recipe.
     /// </summary>
     /// <param name="instructions">The new list of instructions for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria.</exception>
     public void UpdateRecipeInstructions(List<string> instructions)
     {
         try
@@ -149,6 +165,7 @@ public class RecipeController
     /// Updates the tags of the current recipe.
     /// </summary>
     /// <param name="tags">The new list of tags for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria.</exception>
     public void UpdateRecipeTags(List<string> tags)
     {
         try
@@ -166,6 +183,7 @@ public class RecipeController
     /// Updates the servings of the current recipe.
     /// </summary>
     /// <param name="servings">The new number of servings for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria.</exception>
     public void UpdateRecipeServing(int servings)
     {
         try
@@ -182,7 +200,7 @@ public class RecipeController
     /// <summary>
     /// Updates the recipe ingredients of the current recipe.
     /// </summary>
-    /// <param name="recipeIngredients">The new list of ingredients for the recipe.</param>
+    /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria.</exception>
     public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
     {
         try
