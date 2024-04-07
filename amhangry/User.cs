@@ -206,7 +206,7 @@ namespace UserNameSpace
                 }
             }
         }
-        public string? ListFavorite()
+        public void ListFavorite()
         {
             if (_favoriteRecipes == null)
             {
@@ -217,9 +217,9 @@ namespace UserNameSpace
             {
                 list += recipe + "\n";
             }
-            return list;
+            Console.WriteLine(list);
         }
-        public string? ListOwnedRecipe()
+        public void ListOwnedRecipe()
         {
             if (_favoriteRecipes == null)
             {
@@ -230,9 +230,9 @@ namespace UserNameSpace
             {
                 list += recipe + "\n";
             }
-            return list;
+            Console.WriteLine(list);
         }
-        public string? ListRecentSearches(){
+        public void ListRecentSearches(){
             if (_favoriteRecipes == null)
             {
                 throw new ArgumentException("Empty favorite list");
@@ -242,7 +242,7 @@ namespace UserNameSpace
             {
                 list += recipe + "\n";
             }
-            return list;
+            Console.WriteLine(list);
         }
         public void addSearchRecipe(Recipe recipe){
             _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));

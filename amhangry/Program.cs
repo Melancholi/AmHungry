@@ -120,7 +120,7 @@ public class Program // application (TEST VERSION) for testing purposes
                 switch (input)
                 {
                     case "Member":
-                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account", "Rate a Recipe", "Exit and Log out" };
+                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account","Check Recipe Search History", "Rate a Recipe", "Exit and Log out" };
                         Console.WriteLine("Do you have an account with us?");
                         List<string> accountOptions = new List<string> { "Yes", "No", "Exit" };
                         ConsoleWriter.DisplayOptions(accountOptions);
@@ -315,6 +315,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                 {
                                     Console.WriteLine("-------------------");
                                     Console.WriteLine(recipe);
+                                    memberController.CurrentMember.addSearchRecipe(recipe);
                                 }
                             }
 
@@ -650,6 +651,12 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         break;
 
+                    case "Check Recipe Search History":
+                        ///----------------------
+                        ///CHECK RECIPE SEARCH HISTORY SECTION
+                        ///----------------------
+                        memberController.CurrentMember.ListRecentSearches();
+                        break;
                     case "Rate a Recipe":
                         ///----------------------
                         ///RATE A RECIPE SECTION
