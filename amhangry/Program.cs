@@ -136,7 +136,7 @@ public class Program // application (TEST VERSION) for testing purposes
                 {
                     case "Member":
                         Console.Clear();
-                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List (D)", "Update My Recipe", "View My Recipe (D)", "Modify My Account (D)", "Rate a Recipe (D)", "Exit and Log out (D)" };
+                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List (D)", "Update My Recipe (D)", "View My Recipe (D)", "Modify My Account (D)","Check Recipe Search History (D)", "Rate a Recipe (D)", "Exit and Log out (D)" };
                         Console.WriteLine("Do you have an account with us?");
                         List<string> accountOptions = new List<string> { "Yes", "No", "Exit" };
                         ConsoleWriter.DisplayOptions(accountOptions);
@@ -156,10 +156,13 @@ public class Program // application (TEST VERSION) for testing purposes
                                 break;
                             case "No":
                                 Console.WriteLine("Time to make an account!");
+                                Console.WriteLine("Enter your new username");
                                 usr = ConsoleReader.getValidString();
+                                Console.WriteLine("Enter your new password");
                                 pwd = ConsoleReader.getValidString();
                                 memberController.CreateMember(usr, pwd);
-                                login = true;
+                                validLogin = memberController.VerifyLogin(usr,pwd);
+                                ConsoleWriter.ClearWithEnter();
                                 break;
                             case "Exit":
                                 login = true;
@@ -169,13 +172,14 @@ public class Program // application (TEST VERSION) for testing purposes
                         break;
                     case "Admin":
                         Console.Clear();
-                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications", "All Ingredients Modifications","All Account Modifications", "All Rating Modifications", "Exit and Log out" };
+                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications", "All Ingredients Modifications","All Account Modifications", "All Rating Modifications", "Exit and Log out (D)" };
                         writer.WriteLine("Hello Admin.");
                         Console.WriteLine("Enter your username");
                         usr = inputStringValidator();
                         Console.WriteLine("Enter your password");
                         pwd = inputStringValidator();
                         validLogin = adminController.VerifyLogin(usr, pwd);
+                        ConsoleWriter.ClearWithEnter();
                         break;
                     case "Exit":
                         Console.Clear();
@@ -342,7 +346,9 @@ public class Program // application (TEST VERSION) for testing purposes
                                 {
                                     Console.WriteLine("-------------------");
                                     Console.WriteLine(recipe);
+                                    memberController.CurrentMember.addSearchRecipe(recipe);
                                 }
+                                ConsoleWriter.ClearWithEnter();
                             }
                             ConsoleWriter.ClearWithEnter();
 
@@ -491,11 +497,12 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         ConsoleWriter.ClearWithEnter();
                         break;
-                    case "Update My Recipe":
+                    case "Update My Recipe (D)":
                         ///----------------------
                         ///UPDATE RECIPE SECTION
                         ///----------------------
                         ///
+                        Console.Clear();
                         List<Recipe> myRecipes = memberController.CurrentMember.OwnedRecipes;
                         List<string> myRecipeNames = new List<string>();
                         foreach (Recipe myRecipe in myRecipes){
@@ -507,6 +514,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         recipeController.SetCurrentRecipe(recipeToUpdate);
                         bool goback = false;
                         do{
+                            Console.Clear();
                             Console.WriteLine("What would you like to modify?");
                             Console.WriteLine("1. Update the recipe name");
                             Console.WriteLine("2. Update the recipe description");
@@ -545,78 +553,71 @@ public class Program // application (TEST VERSION) for testing purposes
                                     Console.WriteLine("Enter the new recipe servings");
                                     int servings = Convert.ToInt32(inputStringValidator());
                                     recipeController.UpdateRecipeServing(servings);
-                                 break;
+                                break;
                                 case 6:
-                                    Console.WriteLine("Enter the new recipe instructions, type 'done' when you're done");
-                                    List<string> instructions = new List<string>();
-                                    bool done = false;
 
-                                    while (done == false)
+                                    Console.WriteLine("How many steps of instruction does your recipe have ?");
+                                    steps = ConsoleReader.getValidInt();
+                                    recipeInstructions = new List<string>();
+                                    for (int i = 0; i < steps; i++)
                                     {
+                                        Console.WriteLine("Enter step " + (i + 1) + "'s instruction");
                                         string instruction = inputStringValidator();
-                                        if (instruction.Equals("done"))
-                                        {
-                                            done = true;
-                                        }
-                                        else
-                                        {
-                                            instructions.Add(instruction);
-                                        }
-
+                                        recipeInstructions.Add(instruction);
                                     }
-                                    recipeController.UpdateRecipeInstructions(instructions);
+                                    recipeController.UpdateRecipeInstructions(recipeInstructions);
                                 break;
                                 case 7:
-                                    Console.WriteLine("Enter the new recipe tags, type 'done' when you're done");
-                                    List<string> tags = new List<string>();
-                                    bool isTagDone = false;
-
-                                    while (isTagDone == false)
+                                    Console.WriteLine("How many tags does your recipe have ?");
+                                    qtyTags = ConsoleReader.getValidInt();
+                                    recipeTags = new List<string>();
+                                    for (int i = 0; i < qtyTags; i++)
                                     {
+                                        Console.WriteLine("Enter tag #" + (i + 1));
                                         string tag = inputStringValidator();
-                                        if (tag.Equals("done"))
-                                        {
-                                            isTagDone = true;
-                                        }
-                                        else
-                                        {
-                                            tags.Add(tag);
-                                        }
+                                        recipeTags.Add(tag);
                                     }
-                                    recipeController.UpdateRecipeTags(tags);
+                                    recipeController.UpdateRecipeTags(recipeTags);
                                 break;
                                 case 8:
-                                    Console.WriteLine("What would you like to do about this recipe ingredients?");
-                                    userActions = new List<string>{"Update a field", "Delete an ingredient", "Go back"};
-                                    ConsoleWriter.DisplayOptions(userActions);
-                                    input = ConsoleReader.getValidStringFromOptions(userActions);
-                                    switch(input){
-                                        case "Update a field":
-                                        List<RecipeIngredient> myIngredients = recipeController.CurrentRecipe.RecipeIngredients;
-                                        List<string> myIngredientNames = new List<string>();
-                                        foreach(RecipeIngredient RI in myIngredients){
-                                            myIngredientNames.Add(RI.IngredientProperty.Name);
+                                    recipeIngredients = new List<RecipeIngredient>();
+                                    Console.WriteLine("How many ingredients does your recipe need ?");
+                                    qty = ConsoleReader.getValidInt();
+                                    for (int i = 0; i < qty; i++)
+                                    {
+                                        bool valid = false;
+                                        while (!valid)
+                                        {
+                                            Console.WriteLine("Enter ingredient #" + (i + 1));
+                                            string ingredient = ConsoleReader.getValidString();
+                                            List<Ingredient> ingredientDB = ingredientController.SearchByExactName(ingredient); //
+                                            if (ingredientDB.Count() != 0)
+                                            {
+                                                Console.WriteLine("Enter the quantity in " + ingredientDB[0].IngredientUnit.ToString());
+                                                int quantity = inputIntValidator();
+
+                                                RecipeIngredient recipeIngredient = new RecipeIngredient();
+                                                recipeIngredient.Quantity = quantity;
+                                                recipeIngredient.IngredientProperty = ingredientDB[0];
+                                                recipeIngredients.Add(recipeIngredient);
+                                                valid = true;
+                                            }
+                                            else
+                                            {
+                                                Console.WriteLine("This ingredient name doesnt exist in the db");
+                                            }
                                         }
-                                        ConsoleWriter.DisplayOptions(myIngredientNames);
-                                        position = ConsoleReader.getValidStringFromOptionsReturnPosition(myRecipeNames);
-                                        RecipeIngredient recipeIngredientToUpdate = myIngredients[position];
-                                        
-                                        Console.WriteLine("What would you like to update in this recipe?");
-                                        userActions = new List<string>{"Quantity", "Name", "Category", "Protein", "Fat", "Carbs", "Cost"};
-
-
-                                        break;
-                                        case "Delete an ingredient":
-                                        break;
-                                        case "Go back":
-                                        break;
-                                    } 
+                                    }
                                     ConsoleWriter.ClearWithEnter();
-                                    //recipeController.UpdateRecipeIngredients(ingredients);
+                                    recipeController.UpdateRecipeIngredients(recipeIngredients);
                                 break;
                                 case 9:
                                     goback = true;
                                 break;
+                            }
+                            if(goback != true){
+                                Console.WriteLine("You have updated your recipe successfully!");
+                                ConsoleWriter.ClearWithEnter();
                             }
                         } while (goback == false);
                     break;
@@ -679,7 +680,14 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         break;
 
-                    case "Rate a Recipe (D)":
+                    case "Check Recipe Search History (D)":
+                        ///----------------------
+                        ///CHECK RECIPE SEARCH HISTORY SECTION
+                        ///----------------------
+                        memberController.ListRecentSearches();
+                        ConsoleWriter.ClearWithEnter();
+                        break;
+                    case "Rate a Recipe":
                         ///----------------------
                         ///RATE A RECIPE SECTION
                         ///----------------------
@@ -705,7 +713,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     break;
 
                     case "All Recipe Modifications":
-                        userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe", "Go back" };
+                        userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe (D)", "Go back" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
                         switch (input)
@@ -737,6 +745,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                     Console.WriteLine("8. Update the recipe ingredients");
                                     Console.WriteLine("9. Go back");
                                     int updateOption = inputOptionValidator(9);
+                                    
                                     switch (updateOption)
                                     {
                                         case 1:
@@ -744,7 +753,6 @@ public class Program // application (TEST VERSION) for testing purposes
                                             string name = inputStringValidator();
                                             recipeController.UpdateRecipeName(name);
                                             break;
-
                                         case 2:
                                             Console.WriteLine("Enter the new recipe description");
                                             string description = inputStringValidator();
@@ -764,70 +772,72 @@ public class Program // application (TEST VERSION) for testing purposes
                                             Console.WriteLine("Enter the new recipe servings");
                                             int servings = Convert.ToInt32(inputStringValidator());
                                             recipeController.UpdateRecipeServing(servings);
-                                            break;
+                                        break;
                                         case 6:
-                                            Console.WriteLine("Enter the new recipe instructions, type 'done' when you're done");
-                                            List<string> instructions = new List<string>();
-                                            bool done = false;
 
-                                            while (done == false)
+                                            Console.WriteLine("How many steps of instruction does this recipe have?");
+                                            steps = ConsoleReader.getValidInt();
+                                            recipeInstructions = new List<string>();
+                                            for (int i = 0; i < steps; i++)
                                             {
+                                                Console.WriteLine("Enter step " + (i + 1) + "'s instruction");
                                                 string instruction = inputStringValidator();
-                                                if (instruction.Equals("done"))
-                                                {
-                                                    done = true;
-                                                }
-                                                else
-                                                {
-                                                    instructions.Add(instruction);
-                                                }
-
+                                                recipeInstructions.Add(instruction);
                                             }
-                                            recipeController.UpdateRecipeInstructions(instructions);
-                                            break;
+                                            recipeController.UpdateRecipeInstructions(recipeInstructions);
+                                        break;
                                         case 7:
-                                            Console.WriteLine("Enter the new recipe tags, type 'done' when you're done");
-                                            List<string> tags = new List<string>();
-                                            bool isTagDone = false;
-
-                                            while (isTagDone == false)
+                                            Console.WriteLine("How many tags does this recipe have?");
+                                            qtyTags = ConsoleReader.getValidInt();
+                                            recipeTags = new List<string>();
+                                            for (int i = 0; i < qtyTags; i++)
                                             {
+                                                Console.WriteLine("Enter tag #" + (i + 1));
                                                 string tag = inputStringValidator();
-                                                if (tag.Equals("done"))
-                                                {
-                                                    isTagDone = true;
-                                                }
-                                                else
-                                                {
-                                                    tags.Add(tag);
-                                                }
+                                                recipeTags.Add(tag);
                                             }
-                                            recipeController.UpdateRecipeTags(tags);
-                                            break;
+                                            recipeController.UpdateRecipeTags(recipeTags);
+                                        break;
                                         case 8:
-                                            Console.WriteLine("Enter the new recipe ingredients, type 'done' when you're done");
-                                            List<Ingredient> inputIngredients = new List<Ingredient>();
-                                            bool isIngredientsDone = false;
-
-                                            while (isIngredientsDone == false)
+                                            recipeIngredients = new List<RecipeIngredient>();
+                                            Console.WriteLine("How many ingredients does this recipe need?");
+                                            qty = ConsoleReader.getValidInt();
+                                            for (int i = 0; i < qty; i++)
                                             {
-                                                string ingredient = inputStringValidator();
-                                                if (ingredient.Equals("done"))
+                                                bool valid = false;
+                                                while (!valid)
                                                 {
-                                                    isIngredientsDone = true;
-                                                }
-                                                else
-                                                {
-                                                    //a way to create the Ingredient type based on the user's ingredient string input
+                                                    Console.WriteLine("Enter ingredient #" + (i + 1));
+                                                    string ingredient = ConsoleReader.getValidString();
+                                                    List<Ingredient> ingredientDB = ingredientController.SearchByExactName(ingredient); //
+                                                    if (ingredientDB.Count() != 0)
+                                                    {
+                                                        Console.WriteLine("Enter the quantity in " + ingredientDB[0].IngredientUnit.ToString());
+                                                        int quantity = inputIntValidator();
+
+                                                        RecipeIngredient recipeIngredient = new RecipeIngredient();
+                                                        recipeIngredient.Quantity = quantity;
+                                                        recipeIngredient.IngredientProperty = ingredientDB[0];
+                                                        recipeIngredients.Add(recipeIngredient);
+                                                        valid = true;
+                                                    }
+                                                    else
+                                                    {
+                                                        Console.WriteLine("This ingredient name doesnt exist in the db");
+                                                    }
                                                 }
                                             }
-                                            //recipeController.UpdateRecipeIngredients(ingredients);
-                                            break;
+                                            ConsoleWriter.ClearWithEnter();
+                                            recipeController.UpdateRecipeIngredients(recipeIngredients);
+                                        break;
                                         case 9:
                                             goback = true;
-                                            break;
+                                        break;
                                     }
-                                    recipeController.ConfirmUpdate();
+                                    if(goback != true){
+                                        Console.WriteLine("You have updated -- " + recipeController.CurrentRecipe.Name + " -- successfully!");
+                                        ConsoleWriter.ClearWithEnter();
+                                    }
                                 } while (goback == false);
                                 break;
                             case "Delete A Recipe (D)":
@@ -850,18 +860,88 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         break;
                     case "All Ingredients Modifications":
-                        userAccountOptions = new List<string> { "Update An Ingredient", "Delete An ingredient" };
-                        ConsoleWriter.DisplayOptions(userAccountOptions);
-                        ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                        break;
+                        do{
+                            userAccountOptions = new List<string> { "Update An Ingredient", "Delete An Ingredient", "Go Back"};
+                            ConsoleWriter.DisplayOptions(userAccountOptions);
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            goback = false;
+                            switch(action){
+                                case "Update An Ingredient":
+
+                                break;
+                                case "Delete An Ingredient":
+                                List<Ingredient> myIngredients = ingredientController.Ingredients;
+                                List<string> myIngredientsName = new List<string>();
+                                foreach(Ingredient ing in myIngredients){
+                                    myIngredientsName.Add(ing.Name);
+                                }
+                                ConsoleWriter.DisplayOptions(myIngredientsName);
+                                Console.WriteLine("Enter the name of the ingredient you would like to delete!");
+                                position = ConsoleReader.getValidStringFromOptionsReturnPosition(myIngredientsName);
+                                Ingredient ingredientToDelete = myIngredients[position];
+                                ingredientController.DeleteIngredient(ingredientToDelete);
+                                Console.WriteLine("Successfully removed -- " + ingredientToDelete.Name + " -- from the database!");
+                                break;
+                                case "Go Back":
+                                    goback = true;
+                                break;
+                            } 
+                            if(goback != true){
+                                ConsoleWriter.ClearWithEnter();
+                            }
+                        }  while (goback == false);
+                    break;
                     case "All Account Modifications":
-                        break;
+
+                    break;
                     case "All Rating Modifications":
-                        break;
+                        do{
+                            userAccountOptions = new List<string> { "Remove All Ratings Of A Recipe", "Change Specific Rating", "Go Back"};
+                            ConsoleWriter.DisplayOptions(userAccountOptions);
+                            Console.WriteLine("What would you like to do today?");
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            goback = false;
+                            switch(action){
+                                case "Remove All Ratings Of A Recipe":
+                                    myRecipes = recipeController.Recipes;
+                                    List<string> mRecipeNames = new List<string>();
+                                    foreach (Recipe recipe in myRecipes)
+                                    {
+                                        mRecipeNames.Add(recipe.Name);
+                                    }
+                                    Console.WriteLine("Which recipe would you like to remove all ratings?");
+                                    ConsoleWriter.DisplayOptions(mRecipeNames);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
+                                    Recipe recipeToChangee = myRecipes[position];
+                                    
+                                    Console.Clear();
+                                break;
+                                case "Update Specific Rating":
+                                    myRecipes = recipeController.Recipes;
+                                    mRecipeNames = new List<string>();
+                                    foreach (Recipe recipe in myRecipes)
+                                    {
+                                        mRecipeNames.Add(recipe.Name);
+                                    }
+                                    Console.WriteLine("Which recipe would you like to change a specific rating?");
+                                    ConsoleWriter.DisplayOptions(mRecipeNames);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
+                                    Recipe recipeToChange = myRecipes[position];
+                                break;
+                                case "Go Back":
+                                goback = true;
+                                break;
+                            }
+                            if(goback != true){
+                                
+                                ConsoleWriter.ClearWithEnter();
+                            }
+                        } while(goback != true);
+                    break;
                     case "Exit and Log out (D)":
                         isExit = true;
                         
-                        break;
+                    break;
                 }
             }
         } while (!isExitProgram);
