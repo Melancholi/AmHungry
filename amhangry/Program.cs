@@ -655,7 +655,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///----------------------
                         ///CHECK RECIPE SEARCH HISTORY SECTION
                         ///----------------------
-                        memberController.CurrentMember.ListRecentSearches();
+                        memberController.ListRecentSearches();
                         break;
                     case "Rate a Recipe":
                         ///----------------------

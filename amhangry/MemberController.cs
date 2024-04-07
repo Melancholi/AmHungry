@@ -65,12 +65,19 @@ public class MemberController : UserController{
 
     public void ListFavoriteRecipes(){
         Console.Clear();
-        Console.WriteLine("------ Favorites ------");
+        Console.WriteLine(String.Format("------ Favorites of {0} ------",_currentMember));
         Console.WriteLine(_currentMember.ListFavorite());
     }
 
     public void ListOwnedRecipes(){
-        _currentMember.ListOwnedRecipe();
+        Console.Clear();
+        Console.WriteLine(String.Format("------ Owned By {0} ------",_currentMember));
+        Console.WriteLine(_currentMember.ListOwnedRecipe());
+    }
+    public void ListRecentSearches(){
+        Console.Clear();
+        Console.WriteLine(String.Format("------ History of {0} ------",_currentMember));
+        Console.WriteLine(_currentMember.ListRecentSearches());
     }
 
     //Remove user's personal description

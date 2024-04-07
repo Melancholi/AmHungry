@@ -39,10 +39,11 @@ namespace UserNameSpace
             }
         }
 
-        private byte[] Salt 
+        private byte[] Salt
         {
-            get {return _salt;}
-            set {
+            get { return _salt; }
+            set
+            {
                 _salt = value;
             }
         }
@@ -75,7 +76,7 @@ namespace UserNameSpace
         /// <param name="password"> The value to be transformed into an hash</param>
         /// <returns> Hashed password in string </returns>
         private string GetPasswordHash(string password)
-        {   
+        {
             byte[] salt = new byte[16];
             using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
             {
@@ -83,23 +84,25 @@ namespace UserNameSpace
                 Salt = salt;
             }
             int iterations = 100;
-            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password,salt,iterations);
+            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);
             byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash);
         }
-        
+
         /// <summary>
         /// This method is to compare the password given to compare to the password field of this user instance
         /// </summary>
         /// <param name="password"> The value to be transformed into an hash and compared</param>
         /// <returns> true if it is equal to the field hashed, false if it is not the case or the parameter is null </returns>
-        public bool MatchPasswords(string password){
-            if(string.IsNullOrEmpty(password)){
+        public bool MatchPasswords(string password)
+        {
+            if (string.IsNullOrEmpty(password))
+            {
                 return false;
             }
             byte[] salt = Salt;
             int iterations = 100;
-            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password,salt,iterations);
+            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);
             byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash).Equals(Password);
         }
@@ -111,7 +114,8 @@ namespace UserNameSpace
         }
     }
 
-    public class Member : User{
+    public class Member : User
+    {
 
         private string? _profilePicture;
         private string? _userDescription;
@@ -194,8 +198,9 @@ namespace UserNameSpace
 
         public List<Recipe>? RecentRecipeSearches
         {
-            get{ return _recentRecipeSearches;}
-            set{
+            get { return _recentRecipeSearches; }
+            set
+            {
                 if (value is List<Recipe>)
                 {
                     _recentRecipeSearches = value;
@@ -206,45 +211,59 @@ namespace UserNameSpace
                 }
             }
         }
-        public void ListFavorite()
+        public string? ListFavorite()
         {
             if (_favoriteRecipes == null)
             {
                 throw new ArgumentException("Empty favorite list");
             }
             string list = "";
+            int index = 1;
             foreach (Recipe recipe in _favoriteRecipes)
             {
+                list += "------------------\n\n";
+                list += String.Format("Recipe",index);
                 list += recipe + "\n";
+                index++;
             }
-            Console.WriteLine(list);
+            return list;
         }
-        public void ListOwnedRecipe()
+        public string? ListOwnedRecipe()
         {
             if (_favoriteRecipes == null)
             {
                 throw new ArgumentException("Empty favorite list");
             }
             string list = "";
+            int index = 1;
             foreach (Recipe recipe in _favoriteRecipes)
             {
+                list += "------------------\n\n";
+                list += String.Format("Recipe",index);
                 list += recipe + "\n";
+                index++;
             }
-            Console.WriteLine(list);
+            return list;
         }
-        public void ListRecentSearches(){
+        public string? ListRecentSearches()
+        {
             if (_favoriteRecipes == null)
             {
                 throw new ArgumentException("Empty favorite list");
             }
             string list = "";
+            int index = 1;
             foreach (Recipe recipe in _recentRecipeSearches)
             {
+                list += "------------------\n\n";
+                list += String.Format("Recipe",index);
                 list += recipe + "\n";
+                index++;
             }
-            Console.WriteLine(list);
+            return list;
         }
-        public void addSearchRecipe(Recipe recipe){
+        public void addSearchRecipe(Recipe recipe)
+        {
             _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
             _recentRecipeSearches.Insert(0, recipe);
             while (_recentRecipeSearches.Count > 20)
@@ -253,7 +272,8 @@ namespace UserNameSpace
             }
         }
 
-        public void addOwnedRecipe(Recipe recipe){
+        public void addOwnedRecipe(Recipe recipe)
+        {
 
             if (_favoriteRecipes != null)
             {
@@ -297,7 +317,8 @@ namespace UserNameSpace
             + "Description: " + UserDescription + "\n"
             + "Owned Recipes: \n";
             List<Recipe> ownedRecipes = OwnedRecipes;
-            foreach (Recipe recipe in ownedRecipes){
+            foreach (Recipe recipe in ownedRecipes)
+            {
                 builder += recipe.Name + "\n";
             }
             //Not sure if I should show the favourites. Might be a lil too private and shi
@@ -305,7 +326,8 @@ namespace UserNameSpace
         }
     }
 
-    public class Admin : User{
+    public class Admin : User
+    {
         public Admin(string? username, string? password) : base(username, password)
         {
             //Will figure this out
