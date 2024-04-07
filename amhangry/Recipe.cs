@@ -425,7 +425,7 @@ public class Recipe
         double totalCost = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCost += ingredient.getTotalPrice();
+            totalCost += ingredient.GetTotalPrice();
         }
         return totalCost;
 

@@ -53,7 +53,7 @@ public class RecipeIngredient
     /// Calculates and returns the total cost of the ingredient based on its quantity.
     /// </summary>
     /// <returns>The total cost of the ingredient.</returns>
-    public double getTotalPrice()
+    public double GetTotalPrice()
     {
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Cost);
     }
