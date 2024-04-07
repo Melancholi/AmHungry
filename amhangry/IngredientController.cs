@@ -289,4 +289,13 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
+
+    public void DeleteIngredient(Ingredient ingredientToDelete){
+        foreach(Ingredient ingredient in _ingredients){
+            if(ingredient == ingredientToDelete){
+                _ingredients.Remove(ingredient);
+                break;
+            }
+        }
+    }
 }

@@ -12,7 +12,6 @@ public class Recipe
     private List<string> _instructions;
     private List<double> ratings;
     private List<string> ratedBy;
-
     private List<string> _tags;
     //private List<Ingredient> _ingredientsList;
 
@@ -186,6 +185,7 @@ public class Recipe
 
         }
     }
+
     public List<string> Tags
     {
         get { return _tags; }

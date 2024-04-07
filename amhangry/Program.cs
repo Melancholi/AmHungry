@@ -713,7 +713,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     break;
 
                     case "All Recipe Modifications":
-                        userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe", "Go back" };
+                        userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe (D)", "Go back" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
                         switch (input)
@@ -835,7 +835,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                         break;
                                     }
                                     if(goback != true){
-                                        Console.WriteLine("You have updated this recipe successfully!");
+                                        Console.WriteLine("You have updated -- " + recipeController.CurrentRecipe.Name + " -- successfully!");
                                         ConsoleWriter.ClearWithEnter();
                                     }
                                 } while (goback == false);
@@ -860,18 +860,88 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         break;
                     case "All Ingredients Modifications":
-                        userAccountOptions = new List<string> { "Update An Ingredient", "Delete An ingredient" };
-                        ConsoleWriter.DisplayOptions(userAccountOptions);
-                        ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                        break;
+                        do{
+                            userAccountOptions = new List<string> { "Update An Ingredient", "Delete An Ingredient", "Go Back"};
+                            ConsoleWriter.DisplayOptions(userAccountOptions);
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            goback = false;
+                            switch(action){
+                                case "Update An Ingredient":
+
+                                break;
+                                case "Delete An Ingredient":
+                                List<Ingredient> myIngredients = ingredientController.Ingredients;
+                                List<string> myIngredientsName = new List<string>();
+                                foreach(Ingredient ing in myIngredients){
+                                    myIngredientsName.Add(ing.Name);
+                                }
+                                ConsoleWriter.DisplayOptions(myIngredientsName);
+                                Console.WriteLine("Enter the name of the ingredient you would like to delete!");
+                                position = ConsoleReader.getValidStringFromOptionsReturnPosition(myIngredientsName);
+                                Ingredient ingredientToDelete = myIngredients[position];
+                                ingredientController.DeleteIngredient(ingredientToDelete);
+                                Console.WriteLine("Successfully removed -- " + ingredientToDelete.Name + " -- from the database!");
+                                break;
+                                case "Go Back":
+                                    goback = true;
+                                break;
+                            } 
+                            if(goback != true){
+                                ConsoleWriter.ClearWithEnter();
+                            }
+                        }  while (goback == false);
+                    break;
                     case "All Account Modifications":
-                        break;
+
+                    break;
                     case "All Rating Modifications":
-                        break;
+                        do{
+                            userAccountOptions = new List<string> { "Remove All Ratings Of A Recipe", "Change Specific Rating", "Go Back"};
+                            ConsoleWriter.DisplayOptions(userAccountOptions);
+                            Console.WriteLine("What would you like to do today?");
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            goback = false;
+                            switch(action){
+                                case "Remove All Ratings Of A Recipe":
+                                    myRecipes = recipeController.Recipes;
+                                    List<string> mRecipeNames = new List<string>();
+                                    foreach (Recipe recipe in myRecipes)
+                                    {
+                                        mRecipeNames.Add(recipe.Name);
+                                    }
+                                    Console.WriteLine("Which recipe would you like to remove all ratings?");
+                                    ConsoleWriter.DisplayOptions(mRecipeNames);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
+                                    Recipe recipeToChangee = myRecipes[position];
+                                    
+                                    Console.Clear();
+                                break;
+                                case "Update Specific Rating":
+                                    myRecipes = recipeController.Recipes;
+                                    mRecipeNames = new List<string>();
+                                    foreach (Recipe recipe in myRecipes)
+                                    {
+                                        mRecipeNames.Add(recipe.Name);
+                                    }
+                                    Console.WriteLine("Which recipe would you like to change a specific rating?");
+                                    ConsoleWriter.DisplayOptions(mRecipeNames);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
+                                    Recipe recipeToChange = myRecipes[position];
+                                break;
+                                case "Go Back":
+                                goback = true;
+                                break;
+                            }
+                            if(goback != true){
+                                
+                                ConsoleWriter.ClearWithEnter();
+                            }
+                        } while(goback != true);
+                    break;
                     case "Exit and Log out (D)":
                         isExit = true;
                         
-                        break;
+                    break;
                 }
             }
         } while (!isExitProgram);
