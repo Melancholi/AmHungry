@@ -258,8 +258,8 @@ namespace UserNameSpace
             int index = 1;
             foreach (Recipe recipe in _recentRecipeSearches)
             {
-                list += "------------------\n\n";
-                list += String.Format("Recipe",index);
+                list += "------------------\n";
+                list += String.Format("Recipe {0}\n",index);
                 list += recipe + "\n";
                 index++;
             }
