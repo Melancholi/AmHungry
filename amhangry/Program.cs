@@ -120,7 +120,7 @@ public class Program // application (TEST VERSION) for testing purposes
                 switch (input)
                 {
                     case "Member":
-                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account","Check Recipe Search History", "Rate a Recipe", "Exit and Log out" };
+                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List", "Update My Recipe", "View My Recipe", "Modify My Account","Check Recipe Search History (D)", "Rate a Recipe", "Exit and Log out" };
                         Console.WriteLine("Do you have an account with us?");
                         List<string> accountOptions = new List<string> { "Yes", "No", "Exit" };
                         ConsoleWriter.DisplayOptions(accountOptions);
@@ -140,10 +140,13 @@ public class Program // application (TEST VERSION) for testing purposes
                                 break;
                             case "No":
                                 Console.WriteLine("Time to make an account!");
+                                Console.WriteLine("Enter your new username");
                                 usr = ConsoleReader.getValidString();
+                                Console.WriteLine("Enter your new password");
                                 pwd = ConsoleReader.getValidString();
                                 memberController.CreateMember(usr, pwd);
-                                login = true;
+                                validLogin = memberController.VerifyLogin(usr,pwd);
+                                ConsoleWriter.ClearWithEnter();
                                 break;
                             case "Exit":
                                 login = true;
@@ -160,6 +163,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         Console.WriteLine("Enter your password");
                         pwd = inputStringValidator();
                         validLogin = adminController.VerifyLogin(usr, pwd);
+                        ConsoleWriter.ClearWithEnter();
                         break;
                     case "Exit":
                         isExit = true;
@@ -317,6 +321,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                     Console.WriteLine(recipe);
                                     memberController.CurrentMember.addSearchRecipe(recipe);
                                 }
+                                ConsoleWriter.ClearWithEnter();
                             }
 
                         } while (back == false);
@@ -652,7 +657,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         break;
 
-                    case "Check Recipe Search History":
+                    case "Check Recipe Search History (D)":
                         ///----------------------
                         ///CHECK RECIPE SEARCH HISTORY SECTION
                         ///----------------------
