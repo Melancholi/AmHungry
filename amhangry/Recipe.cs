@@ -94,7 +94,7 @@ public class Recipe
             _description = value;
         }
     }
-    
+
     /// <summary>
     /// Gets or sets the time required for preparing the recipe.
     /// </summary>
@@ -144,9 +144,9 @@ public class Recipe
     /// Gets the total time required for preparation and cooking.
     /// </summary>
     /// <returns>The total time in minutes.</returns>
-    public double TotalTime()
+    public double TotalTime
     {
-        return _preparationTime + _cookingTime;
+        get { return _preparationTime + _cookingTime; }
     }
 
     /// <summary>
@@ -196,11 +196,11 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = ratings.Count - 1;
+            int count = ratings.Count - 1; // to exclude the owner's rating
 
-            if (count == 0)
+            if (count == 0) // This means the ratings list contains only the owner's rating.
             {
-                return 1;
+                return 1; //return 1 as the default rating
             }
 
             foreach (double rating in ratings)
@@ -246,7 +246,6 @@ public class Recipe
                     throw new ArgumentException("Tag's name is too long");
                 }
             }
-
             _tags = value;
         }
     }
@@ -254,20 +253,15 @@ public class Recipe
     /// <summary>
     /// Gets or sets the number of servings the recipe yields.
     /// </summary>
-    /// <exception cref="ArgumentException">Thrown when the servings value is null, zero, or negative.</exception>
+    /// <exception cref="ArgumentException">Thrown when the servings value is zero, or negative.</exception>
     public int Servings
     {
         get { return _servings; }
         set
         {
-            if (value == null || value == 0)
+            if (value <= 0)
             {
-                throw new ArgumentException("The serving can't be null or empty");
-            }
-
-            if (value < 0)
-            {
-                throw new ArgumentException("The serving can't be negative!");
+                throw new ArgumentException("The serving can't be 0 or negative!");
             }
             _servings = value;
         }
@@ -318,8 +312,19 @@ public class Recipe
         owner.addOwnedRecipe(this);
     }
 
+    //Methods
 
-    public void Rate(string username, double userRating)
+    /// <summary>
+    /// Rates the recipe with a specified rating (int) provided by a user.
+    /// </summary>
+    /// <param name="username">The username of the user providing the rating.</param>
+    /// <param name="userRating">The rating provided by the user (Between 1 and 5).</param>
+    /// <remarks>
+    /// Users cannot rate their own recipes.
+    /// If the user has already rated the recipe before, their previous rating will be replaced.
+    /// </remarks>
+    /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
+    public void RateRecipe(string username, double userRating)
     {
         if (ratedBy[0].Equals(username))
         {
@@ -335,7 +340,6 @@ public class Recipe
         {
             throw new ArgumentException("Rating cant be above 5 stars");
         }
-
 
         Boolean isRated = false;
         for (int i = 1; i < ratedBy.Count; i++)
@@ -430,7 +434,7 @@ public class Recipe
         return "Name: " + Name + "\n" +
         "Owner: " + Owner.Username + "\n" +
         "Description: " + Description + "\n" +
-        "Time: " + TotalTime() + "\n" +
+        "Time: " + TotalTime + "\n" +
         "Rating: " + Ratings + "\n" +
         "Servings: " + Servings + "\n" +
         "Tags: " + tags;

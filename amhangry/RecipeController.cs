@@ -16,7 +16,7 @@ public class RecipeController
     }
 
     //methods
-    
+
     //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
     public void CreateRecipe(string name, Member owner, string description, double preparationTime, double cookingTime,
                             List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
@@ -164,7 +164,7 @@ public class RecipeController
     {
         try
         {
-            CurrentRecipe.Rate(username, rating);
+            CurrentRecipe.RateRecipe(username, rating);
         }
         catch (ArgumentException e)
         {
@@ -313,7 +313,7 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.TotalTime() <= minutes)
+            if (recipe.TotalTime <= minutes)
             {
                 searchRecipesList.Add(recipe);
             }
@@ -383,7 +383,7 @@ public class RecipeController
             case "owner":
                 return recipesList.OrderBy(r=>r.Owner.Username).ToList();
             case "time":
-                return recipesList.OrderBy(r=>r.TotalTime()).ToList();
+                return recipesList.OrderBy(r=>r.TotalTime).ToList();
             case "rating":
                 return recipesList.OrderByDescending(r=>r.Ratings).ToList();
             case "serving":
