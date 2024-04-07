@@ -687,7 +687,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         memberController.ListRecentSearches();
                         ConsoleWriter.ClearWithEnter();
                         break;
-                    case "Rate a Recipe":
+                    case "Rate a Recipe (D)":
                         ///----------------------
                         ///RATE A RECIPE SECTION
                         ///----------------------

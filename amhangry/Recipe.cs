@@ -10,27 +10,35 @@ public class Recipe
     private double _preparationTime;
     private double _cookingTime;
     private List<string> _instructions;
+    private List<string> _tags;
+    private int _servings;
+    private List<RecipeIngredient> _recipeIngredients;
     private List<double> ratings;
     private List<string> ratedBy;
-    private List<string> _tags;
-    //private List<Ingredient> _ingredientsList;
 
-    private List<RecipeIngredient> _recipeIngredients;
+    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
+    {
+        Name = name;
+        Owner = owner;
+        Description = description;
+        PreparationTime = preparationTime;
+        CookingTime = cookingTime;
+        Instructions = instructions;
+        Tags = tags;
+        Servings = servings;
+        RecipeIngredients = recipeIngredients;
 
-
-    public double TotalCost(){
-        double totalCost = 0;
-        foreach (RecipeIngredient ingredient in RecipeIngredients)
-        {
-            totalCost += ingredient.getTotalPrice();
-        }
-        return totalCost;
-    
+        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
+        ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
+        owner.addOwnedRecipe(this);
     }
 
-
-    private int _servings;
     //properties with validations
+
+    /// <summary>
+    /// Gets or sets the name of the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the provided name is null, empty, shorter than 4 characters, or longer than 30 characters.</exception>
     public string Name
     {
         get { return _name; }
@@ -53,11 +61,11 @@ public class Recipe
             _name = value;
         }
     }
-    
-    public double TotalTime()
-    {
-        return _preparationTime + _cookingTime;
-    }
+
+    /// <summary>
+    /// Gets or sets the owner of the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
     public User Owner
     {
         get { return _owner; }
@@ -75,6 +83,11 @@ public class Recipe
             _owner = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the description of the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the description is null, too short (below 4 characters), or too long (above 50 characters).</exception>
     public string Description
     {
         get { return _description; }
@@ -98,6 +111,11 @@ public class Recipe
             _description = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the time required for preparing the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the preparation time is zero or negative, or exceeds 60 minutes.</exception>
     public double PreparationTime
     {
         get { return _preparationTime; }
@@ -115,6 +133,11 @@ public class Recipe
             _preparationTime = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the time required for cooking the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the cooking time is negative or exceeds 90 minutes.</exception>
     public double CookingTime
     {
         get { return _cookingTime; }
@@ -133,6 +156,20 @@ public class Recipe
             _cookingTime = value;
         }
     }
+
+    /// <summary>
+    /// Gets the total time required for preparation and cooking.
+    /// </summary>
+    /// <returns>The total time in minutes.</returns>
+    public double TotalTime
+    {
+        get { return _preparationTime + _cookingTime; }
+    }
+
+    /// <summary>
+    /// Gets or sets the list of instructions for preparing the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the instructions list is null, empty, or contains steps that are null, shorter than 4 characters, or longer than 300 characters.</exception>
     public List<string> Instructions
     {
         get { return _instructions; }
@@ -153,9 +190,9 @@ public class Recipe
 
                 if (step.Length < 4)
                 {
-                    throw new ArgumentException("A step in the instruction is too short!");
+                    throw new ArgumentException("A step in the instructions is too short!");
                 }
-                //maximum length can be changed later
+                //maximum length can be changed 
                 if (step.Length > 300)
                 {
                     throw new ArgumentException("A step in the instructions is too long!");
@@ -164,16 +201,23 @@ public class Recipe
             _instructions = value;
         }
     }
+
+    /// <summary>
+    /// Gets the average rating of the recipe.
+    /// </summary>
+    /// <remarks>
+    /// The average rating is calculated by averaging the ratings provided by users.
+    /// </remarks>
     public double Ratings
     {
         get
         {
             double sum = 0;
-            int count = ratings.Count - 1;
+            int count = ratings.Count - 1; // to exclude the owner's rating
 
-            if (count == 0)
+            if (count == 0) // This means the ratings list contains only the owner's rating.
             {
-                return 0;
+                return 1; //return 1 as the default rating
             }
 
             foreach (double rating in ratings)
@@ -186,6 +230,10 @@ public class Recipe
         }
     }
 
+    /// <summary>
+    /// Gets or sets the list of tags associated with the recipe.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the list of tags is null, empty, or contains tags that are null, shorter than 3 characters, or longer than 20 characters.</exception>
     public List<string> Tags
     {
         get { return _tags; }
@@ -194,7 +242,7 @@ public class Recipe
 
             if (value == null || value.Count() == 0)
             {
-                throw new ArgumentException("The list of Tags can't be null or 0");
+                throw new ArgumentException("The list of Tags can't be null or empty");
             }
 
             //check if there's a tag in the list that's null/empty && too short/long
@@ -215,50 +263,35 @@ public class Recipe
                     throw new ArgumentException("Tag's name is too long");
                 }
             }
-
             _tags = value;
         }
     }
-    /*public List<Ingredient> IngredientsList
-    {
-        get { return _ingredientsList; }
-        set
-        {
 
-            if (value == null || value.Count == 0)
-            {
-                throw new ArgumentException("The list of ingredients can't be null or empty");
-            }
-            //check if there's a null in the list.
-            foreach (Ingredient ingredient in value)
-            {
-                if (ingredient == null)
-                {
-                    throw new ArgumentException("The list contains a null");
-                }
-            }
-            _ingredientsList = value;
-        }
-    }*/
-
+    /// <summary>
+    /// Gets or sets the number of servings the recipe yields.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the servings value is zero, or negative.</exception>
     public int Servings
     {
         get { return _servings; }
         set
         {
-            if (value == null || value == 0)
+            if (value <= 0)
             {
-                throw new ArgumentException("The serving can't be null or empty");
-            }
-
-            if (value < 0)
-            {
-                throw new ArgumentException("The serving can't be negative!");
+                throw new ArgumentException("The serving can't be 0 or negative!");
             }
             _servings = value;
         }
     }
 
+
+    /// <summary>
+    /// Gets or sets the list of ingredients and their quantities required for the recipe.
+    /// </summary>
+    /// <remarks>
+    /// Each RecipeIngredient object represents an ingredient along with its quantity required for the recipe.
+    /// </remarks>
+    /// <exception cref="ArgumentException">Thrown when the list contains a null RecipeIngredient object.</exception>
     public List<RecipeIngredient> RecipeIngredients
     {
         get
@@ -278,26 +311,19 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
-    {
-        Name = name;
-        Owner = owner;
-        Description = description;
-        PreparationTime = preparationTime;
-        CookingTime = cookingTime;
-        Instructions = instructions;
-        Tags = tags;
-        Servings = servings;
+    //Methods
 
-        RecipeIngredients = recipeIngredients;
-
-        ratings = new List<double> { 0 };
-        ratedBy = new List<string> { owner.Username };
-        owner.addOwnedRecipe(this);
-    }
- 
-
-    public void Rate(string username, double userRating)
+    /// <summary>
+    /// Rates the recipe with a specified rating (int) provided by a user.
+    /// </summary>
+    /// <param name="username">The username of the user providing the rating.</param>
+    /// <param name="userRating">The rating provided by the user (Between 1 and 5).</param>
+    /// <remarks>
+    /// Users cannot rate their own recipes.
+    /// If the user has already rated the recipe before, their previous rating will be replaced.
+    /// </remarks>
+    /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
+    public void RateRecipe(string username, double userRating)
     {
         if (ratedBy[0].Equals(username))
         {
@@ -313,7 +339,6 @@ public class Recipe
         {
             throw new ArgumentException("Rating cant be above 5 stars");
         }
-
 
         Boolean isRated = false;
         for (int i = 1; i < ratedBy.Count; i++)
@@ -336,6 +361,11 @@ public class Recipe
         ratedBy.Add(username);
     }
 
+
+    /// <summary>
+    /// Calculates and returns the total calories of the recipe.
+    /// </summary>
+    /// <returns>The total calories of the recipe.</returns>
     public double GetTotalCalories()
     {
         double totalCalories = 0;
@@ -346,6 +376,10 @@ public class Recipe
         return totalCalories;
     }
 
+    /// <summary>
+    /// Calculates and returns the total proteins of the recipe.
+    /// </summary>
+    /// <returns>The total proteins of the recipe.</returns>
     public double GetTotalProteins()
     {
         double totalProteins = 0;
@@ -356,6 +390,10 @@ public class Recipe
         return totalProteins;
     }
 
+    /// <summary>
+    /// Calculates and returns the total fats of the recipe.
+    /// </summary>
+    /// <returns>The total fats of the recipe.</returns>
     public double GetTotalFats()
     {
         double totalFats = 0;
@@ -366,6 +404,10 @@ public class Recipe
         return totalFats;
     }
 
+    /// <summary>
+    /// Calculates and returns the total carbs of the recipe.
+    /// </summary>
+    /// <returns>The total carbs of the recipe.</returns>
     public double GetTotalCarbs()
     {
         double totalCarbs = 0;
@@ -376,6 +418,26 @@ public class Recipe
         return totalCarbs;
     }
 
+    /// <summary>
+    /// Calculates and returns the total cost of the recipe based on the cost of ingredients.
+    /// </summary>
+    /// <returns>The total cost of the recipe.</returns>
+    public double GetTotalCost()
+    {
+        double totalCost = 0;
+        foreach (RecipeIngredient ingredient in RecipeIngredients)
+        {
+            totalCost += ingredient.getTotalPrice();
+        }
+        return totalCost;
+
+    }
+
+    /// <summary>
+    /// Check if the specified object is equal to the current recipe object
+    /// </summary>
+    /// <param name="obj">The object to compare with the current recipe object</param>
+    /// <returns>True if the specified object's name is the same as the current recipe's name</returns>
     public override bool Equals(object obj)
     {
         if (obj == null || GetType() != obj.GetType())
@@ -394,12 +456,15 @@ public class Recipe
         {
             tags += tag + " ";
         }
-        return "Name: " + Name + "\n" +
-        "Owner: " + Owner.Username + "\n" +
-        "Description: " + Description + "\n" +
-        "Time: " + TotalTime() + "\n" +
-        "Rating: " + Ratings + "\n" +
-        "Servings: " + Servings + "\n" +
-        "Tags: " + tags;
+        string builder = "";
+        builder += " ------ " + Name + "------\n";
+        builder += "Owner: " + Owner.Username + "\n";
+        builder += "Description: " + Description + "\n";
+        builder += "Time: " + TotalTime + "mins" + "\n";
+        builder += "Rating: " + Ratings + "\n";
+        builder += "Servings: " + Servings + "\n";
+        builder += "Tags: " + tags + "\n";
+        builder += "Calories: " + GetTotalCalories();
+        return builder;
     }
 }
