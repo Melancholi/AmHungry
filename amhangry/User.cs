@@ -224,26 +224,26 @@ namespace UserNameSpace
         }
         public string? ListOwnedRecipe()
         {
-            if (_favoriteRecipes == null)
+            if (_ownedRecipes == null)
             {
-                throw new ArgumentException("Empty favorite list");
+                throw new ArgumentException("Empty Owned Recipe List");
             }
             string list = "";
-            foreach (Recipe recipe in _favoriteRecipes)
+            foreach (Recipe recipe in _ownedRecipes)
             {
-                list += recipe + "\n";
+                list += recipe + "\n ----------------------- \n";
             }
             return list;
         }
         public string? ListRecentSearches(){
             if (_favoriteRecipes == null)
             {
-                throw new ArgumentException("Empty favorite list");
+                throw new ArgumentException("Empty Recent Searches list");
             }
             string list = "";
             foreach (Recipe recipe in _recentRecipeSearches)
             {
-                list += recipe + "\n";
+                list += recipe + "\n ----------------------- \n";
             }
             return list;
         }

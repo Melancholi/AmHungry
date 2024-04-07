@@ -70,7 +70,9 @@ public class MemberController : UserController{
     }
 
     public void ListOwnedRecipes(){
-        _currentMember.ListOwnedRecipe();
+        Console.Clear();
+        Console.WriteLine("-------Currently Owned-------");
+        Console.WriteLine(_currentMember.ListOwnedRecipe());
     }
 
     //Remove user's personal description
