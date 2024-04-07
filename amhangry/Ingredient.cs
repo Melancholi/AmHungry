@@ -189,6 +189,19 @@ public class Ingredient
         }
     }
 
+    public override string ToString()
+    {
+        string builder = "";
+        builder += " ------ " + _name + "------\n";
+        builder += "Category: " + _category + "\n";
+        builder += "Protein: " + _protein + "\n";
+        builder += "Fat: " + _fat + "\n";
+        builder += "Carb: " + _carbs + "\n";
+        builder += "Calories: " + Calories + "\n";
+        builder += "Cost: " + _cost + "$\n";
+        builder += "Amount: " + _amount + " " + _unit + "\n";
+        return builder;
+    }
 
     //Limit also the amount of the nutriments? eg: protein, carbs, etc.
 }

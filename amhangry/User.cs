@@ -128,6 +128,9 @@ namespace UserNameSpace
             _ownedRecipes = new List<Recipe>();
             _favoriteRecipes = new List<Recipe>();
             _recentRecipeSearches = new List<Recipe>();
+            _profilePicture = "placeholder, this will be a default pfp.";
+            _userDescription = "This user's description is empty. Update it to add information!";
+
         }
 
         public string? ProfilePicture
@@ -230,9 +233,9 @@ namespace UserNameSpace
         }
         public string? ListOwnedRecipe()
         {
-            if (_favoriteRecipes == null)
+            if (_ownedRecipes == null)
             {
-                throw new ArgumentException("Empty favorite list");
+                throw new ArgumentException("Empty Owned Recipe List");
             }
             string list = "";
             int index = 1;
@@ -249,7 +252,7 @@ namespace UserNameSpace
         {
             if (_favoriteRecipes == null)
             {
-                throw new ArgumentException("Empty favorite list");
+                throw new ArgumentException("Empty Recent Searches list");
             }
             string list = "";
             int index = 1;

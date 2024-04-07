@@ -276,6 +276,21 @@ public class RecipeController
         return searchRecipesList;
     }
 
+    //Returns recipe based on exact name
+    public Recipe SearchByExactName(string name)
+    {
+        Recipe searchRecipe = null;
+
+        foreach (Recipe recipe in Recipes)
+        {
+            if (recipe.Name.Equals(name))
+            {
+                return recipe;
+            }
+        }
+        return searchRecipe;
+    }
+
     //Returns a list of recipes based on description using keyword
     public List<Recipe> SearchByDescription(string keyword)
     {
