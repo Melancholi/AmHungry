@@ -3,9 +3,8 @@
 using System.Data.SqlTypes;
 
 public class Ingredient
-//For now we have these fields and properties
-//there can be more added into the future.
 {
+    //fields 
     private string _name;
     private string _category;
     private int _protein;
@@ -15,8 +14,10 @@ public class Ingredient
     private double _amount;
     private Unit _unit;
 
-
-    private const int character_limit = 50; //Subject to change
+    private const int CHARACTER_LIMIT = 50; //Subject to change
+    private const int MAX_PROTEIN = 200; //Subject to change
+    private const int MAX_FAT = 200; //Subject to change
+    private const int MAX_CARBS = 200; //Subject to change
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
@@ -34,6 +35,11 @@ public class Ingredient
         _unit = unit;
     }
 
+    /// <summary>
+    /// Gets or sets the name of the ingredient.
+    /// </summary>
+    /// <exception cref="ArgumentNullException">Thrown when the name is null or empty.</exception>
+    /// <exception cref="ArgumentException">Thrown when the name exceeds the character limit.</exception>
     public string Name
     {
         get { return _name; }
@@ -44,6 +50,12 @@ public class Ingredient
             _name = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the category of the ingredient.
+    /// </summary>
+    /// <exception cref="ArgumentNullException">Thrown when the category is null or empty.</exception>
+    /// <exception cref="ArgumentException">Thrown when the category exceeds the character limit.</exception>
     public string Category
     {
         get { return _category; }
@@ -54,33 +66,65 @@ public class Ingredient
             _category = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the protein content of the ingredient in grams.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the protein is less than 0 or above MAX_PROTEIN .</exception>
     public int Protein
     {
         get { return _protein; }
         set
         {
             CheckIfNegativeNumberInt(value, "protein");
+            if (value > MAX_PROTEIN)
+            {
+                throw new ArgumentException("The protein must be lower than " + MAX_PROTEIN + " grams for safety concern");
+            }
             _protein = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the fat content of the ingredient in grams.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the fat is less than 0 or above MAX_FAT .</exception>
     public int Fat
     {
         get { return _fat; }
         set
         {
             CheckIfNegativeNumberInt(value, "fat");
+            if (value > MAX_FAT)
+            {
+                throw new ArgumentException("The fat must be lower than " + MAX_FAT + " grams for safety concern");
+            }
             _fat = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the carbohydrate content of the ingredient in grams.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the carbohydrate is less than 0 or above MAX_CARBS .</exception>
     public int Carbs
     {
         get { return _carbs; }
         set
         {
             CheckIfNegativeNumberInt(value, "carbs");
+            if (value > MAX_CARBS)
+            {
+                throw new ArgumentException("The carbs must be lower than " + MAX_CARBS + " grams for safety concern");
+            }
             _carbs = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the amount (grams/kg/ml/L) of the ingredient.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the amount is less than or equal to 0.</exception>
     public double Amount
     {
         get { return _amount; }
@@ -90,6 +134,11 @@ public class Ingredient
             _amount = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the cost of the ingredient.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the cost is less than 0.</exception>
     public double Cost
     {
         get { return _cost; }
@@ -101,6 +150,10 @@ public class Ingredient
 
     }
 
+    /// <summary>
+    /// Gets or sets the unit of measurement for the ingredient's amount.
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
     public Unit IngredientUnit
     {
         get { return _unit; }
@@ -119,6 +172,9 @@ public class Ingredient
         }
     }
 
+    /// <summary>
+    /// Gets the total calories of the ingredient.
+    /// </summary>
     public int Calories
     {
         get
@@ -131,30 +187,46 @@ public class Ingredient
         }
     }
 
+    /// <summary>
+    /// Calculates and returns the converted amount of the ingredient to a different unit of measurement.
+    /// </summary>
+    /// <remarks>
+    /// - Grams to kilograms (1000 grams = 1000 / 1000 = 1kg)
+    /// - Kilograms to grams (1 kg = 1 * 1000 = 1000 grams)
+    /// - Milliliters to liters (1000 milliliters = 1000 / 1000 = 1 liter)
+    /// - Liters to milliliters (1 liter = 1 * 1000 = 1000 milliliters)
+    /// </remarks>
+    /// <returns>The converted amount of the ingredient.</returns>
+    /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
     public double UnitConversion()
     {
         switch (_unit)
         {
             case Unit.Gram:
-                //_unit = Unit.Kilogram;
                 return Math.Round(_amount / 1000, 2); // round to 2 decimal
 
             case Unit.Kilogram:
-                //_unit = Unit.Gram;
                 return _amount * 1000;
 
             case Unit.Milliliter:
-                //_unit = Unit.Liter;
                 return Math.Round(_amount / 1000, 2);
 
             case Unit.Liter:
-                //_unit = Unit.Milliliter;
                 return _amount * 1000;
 
             default:
                 throw new ArgumentException("Invalid unit in database");
         }
     }
+
+    //Helper methods
+
+    /// <summary>
+    /// Checks if the specified int value is negative and throws an exception if it is.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <param name="field">The name of the field being checked.</param>
+    /// <exception cref="ArgumentException">Thrown when the specified value is negative.</exception>
     private void CheckIfNegativeNumberInt(int value, string field)
     {
         if (value < 0)
@@ -163,6 +235,12 @@ public class Ingredient
         }
     }
 
+    /// <summary>
+    /// Checks if the specified double value is negative and throws an exception if it is.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <param name="field">The name of the field being checked.</param>
+    /// <exception cref="ArgumentException">Thrown when the specified value is negative.</exception>
     private void CheckIfNegativeNumberDouble(double value, string field)
     {
         if (value < 0)
@@ -171,8 +249,12 @@ public class Ingredient
         }
     }
 
-
-
+    /// <summary>
+    /// Checks if the specified value is null or empty and throws an exception if it is.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <param name="field">The name of the field being checked.</param>
+    /// <exception cref="ArgumentException">Thrown when the specified value is null or empty.</exception>
     private void CheckIfNullOrEmpty(string value, string field)
     {
         if (string.IsNullOrEmpty(value))
@@ -181,11 +263,17 @@ public class Ingredient
         }
     }
 
+    /// <summary>
+    /// Checks if the specified value exceeds the character limit and throws an exception if it does.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <param name="field">The name of the field being checked.</param>
+    /// <exception cref="ArgumentException">Thrown when the specified value exceeds the character limit.</exception>
     private void CheckIfPassCharacterLimit(string value, string field)
     {
-        if (value.Length > character_limit)
+        if (value.Length > CHARACTER_LIMIT)
         {
-            throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + character_limit);
+            throw new ArgumentException("The " + field + " of an ingredient cannot pass the character limit of : " + CHARACTER_LIMIT);
         }
     }
 
@@ -203,5 +291,4 @@ public class Ingredient
         return builder;
     }
 
-    //Limit also the amount of the nutriments? eg: protein, carbs, etc.
 }

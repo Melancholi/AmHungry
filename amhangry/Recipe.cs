@@ -16,6 +16,23 @@ public class Recipe
     private List<double> ratings;
     private List<string> ratedBy;
 
+    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
+    {
+        Name = name;
+        Owner = owner;
+        Description = description;
+        PreparationTime = preparationTime;
+        CookingTime = cookingTime;
+        Instructions = instructions;
+        Tags = tags;
+        Servings = servings;
+        RecipeIngredients = recipeIngredients;
+
+        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
+        ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
+        owner.addOwnedRecipe(this);
+    }
+
     //properties with validations
 
     /// <summary>
@@ -294,24 +311,6 @@ public class Recipe
         }
     }
 
-    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
-    {
-        Name = name;
-        Owner = owner;
-        Description = description;
-        PreparationTime = preparationTime;
-        CookingTime = cookingTime;
-        Instructions = instructions;
-        Tags = tags;
-        Servings = servings;
-
-        RecipeIngredients = recipeIngredients;
-
-        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
-        ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
-        owner.addOwnedRecipe(this);
-    }
-
     //Methods
 
     /// <summary>
@@ -461,7 +460,7 @@ public class Recipe
         builder += " ------ " + Name + "------\n";
         builder += "Owner: " + Owner.Username + "\n";
         builder += "Description: " + Description + "\n";
-        builder += "Time: " + TotalTime + "\n";
+        builder += "Time: " + TotalTime + "mins" + "\n";
         builder += "Rating: " + Ratings + "\n";
         builder += "Servings: " + Servings + "\n";
         builder += "Tags: " + tags + "\n";
