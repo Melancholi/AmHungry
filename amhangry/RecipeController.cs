@@ -397,7 +397,7 @@ public class RecipeController
             case "carbs":
                 return recipesList.OrderByDescending(r=>r.GetTotalCarbs()).ToList();
             case "cost":
-                return recipesList.OrderBy(r=>r.TotalCost()).ToList();
+                return recipesList.OrderBy(r=>r.GetTotalCost()).ToList();
             
             default:
                 throw new ArgumentException("Invalid criteria");

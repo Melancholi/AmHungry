@@ -362,6 +362,11 @@ public class Recipe
         ratedBy.Add(username);
     }
 
+
+    /// <summary>
+    /// Calculates and returns the total calories of the recipe.
+    /// </summary>
+    /// <returns>The total calories of the recipe.</returns>
     public double GetTotalCalories()
     {
         double totalCalories = 0;
@@ -372,6 +377,10 @@ public class Recipe
         return totalCalories;
     }
 
+    /// <summary>
+    /// Calculates and returns the total proteins of the recipe.
+    /// </summary>
+    /// <returns>The total proteins of the recipe.</returns>
     public double GetTotalProteins()
     {
         double totalProteins = 0;
@@ -382,6 +391,10 @@ public class Recipe
         return totalProteins;
     }
 
+    /// <summary>
+    /// Calculates and returns the total fats of the recipe.
+    /// </summary>
+    /// <returns>The total fats of the recipe.</returns>
     public double GetTotalFats()
     {
         double totalFats = 0;
@@ -392,6 +405,10 @@ public class Recipe
         return totalFats;
     }
 
+    /// <summary>
+    /// Calculates and returns the total carbs of the recipe.
+    /// </summary>
+    /// <returns>The total carbs of the recipe.</returns>
     public double GetTotalCarbs()
     {
         double totalCarbs = 0;
@@ -402,7 +419,11 @@ public class Recipe
         return totalCarbs;
     }
 
-    public double TotalCost()
+    /// <summary>
+    /// Calculates and returns the total cost of the recipe based on the cost of ingredients.
+    /// </summary>
+    /// <returns>The total cost of the recipe.</returns>
+    public double GetTotalCost()
     {
         double totalCost = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
@@ -413,6 +434,11 @@ public class Recipe
 
     }
 
+    /// <summary>
+    /// Check if the specified object is equal to the current recipe object
+    /// </summary>
+    /// <param name="obj">The object to compare with the current recipe object</param>
+    /// <returns>True if the specified object's name is the same as the current recipe's name</returns>
     public override bool Equals(object obj)
     {
         if (obj == null || GetType() != obj.GetType())
@@ -431,12 +457,14 @@ public class Recipe
         {
             tags += tag + " ";
         }
-        return "Name: " + Name + "\n" +
-        "Owner: " + Owner.Username + "\n" +
-        "Description: " + Description + "\n" +
-        "Time: " + TotalTime + "\n" +
-        "Rating: " + Ratings + "\n" +
-        "Servings: " + Servings + "\n" +
-        "Tags: " + tags;
+        string builder = "";
+        builder += " ------ " + Name + "------\n";
+        builder += "Owner: " + Owner.Username + "\n";
+        builder += "Description: " + Description + "\n";
+        builder += "Time: " + TotalTime + "\n";
+        builder += "Rating: " + Ratings + "\n";
+        builder += "Servings: " + Servings + "\n";
+        builder += "Tags: " + tags;
+        return builder;
     }
 }
