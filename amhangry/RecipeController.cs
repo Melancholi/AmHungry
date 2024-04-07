@@ -4,7 +4,6 @@ using System.Security.Cryptography.X509Certificates;
 using System.Linq;
 public class RecipeController
 {
-
     //property
     public List<Recipe> Recipes { get; set; }
     public Recipe CurrentRecipe { get; set; }
@@ -17,7 +16,9 @@ public class RecipeController
 
     //methods
 
-    //create a recipe,owner,description,preparationTime,cookingTime,instructions,ratings,tags,ingredients
+    /// <summary>
+    /// Creates a new recipe with the provided details and adds it to the list of recipes.
+    /// </summary>
     public void CreateRecipe(string name, Member owner, string description, double preparationTime, double cookingTime,
                             List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
@@ -32,134 +33,20 @@ public class RecipeController
         Recipes.Add(newRecipe);
     }
 
-    //Set currentRecipe before updating the recipe's info
+    /// <summary>
+    /// Sets the current recipe to the provided recipe.
+    /// </summary>
+    /// <param name="recipe">The recipe to set as current.</param>
     public void SetCurrentRecipe(Recipe recipe)
     {
         CurrentRecipe = recipe;
     }
 
-    //update currentRecipe's name
-    public void UpdateRecipeName(string name)
-    {
-        try
-        {
-            CurrentRecipe.Name = name;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
-        }
-    }
-
-    //update currentRecipe's description
-    public void UpdateRecipeDescription(string description)
-    {
-        try
-        {
-            CurrentRecipe.Description = description;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
-        }
-    }
-
-    //update currentRecipe's preparationTime
-    public void UpdatePreparationTime(double preparationTime)
-    {
-        try
-        {
-            CurrentRecipe.PreparationTime = preparationTime;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        }
-    }
-
-    //update currentRecipe's cookingTime
-    public void UpdateCookingTime(double cookingTime)
-    {
-        try
-        {
-            CurrentRecipe.CookingTime = cookingTime;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        }
-    }
-
-    //update currentRecipe's serving
-    public void UpdateRecipeServing(int servings)
-    {
-        try
-        {
-            CurrentRecipe.Servings = servings;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        }
-    }
-
-    //update recipe's instructions
-    public void UpdateRecipeInstructions(List<string> instructions)
-    {
-        try
-        {
-            CurrentRecipe.Instructions = instructions;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
-        }
-    }
-
-    //update recipe's ingredients
-    public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
-    {
-        try
-        {
-            CurrentRecipe.RecipeIngredients = recipeIngredients;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
-        }
-    }
-
-    //update recipe's tags
-    public void UpdateRecipeTags(List<string> tags)
-    {
-        try
-        {
-            CurrentRecipe.Tags = tags;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
-        }
-    }
-
-    // After updating a recipe, the current recipe will then override the one in the list of recipes.
-    public void ConfirmUpdate(){
-        for(int i = 0; i < Recipes.Count();i++){
-            if(Recipes[i] == CurrentRecipe){
-                Recipes[i] = CurrentRecipe;
-            }
-        }
-    }
-
-    //Add or Update recipe's rating
+    /// <summary>
+    /// Adds or updates the rating for the current recipe.
+    /// </summary>
+    /// <param name="username">The username of the user providing the rating.</param>
+    /// <param name="rating">The rating provided by the user.</param>
     public void RateRecipe(string username, int rating)
     {
         try
@@ -173,15 +60,168 @@ public class RecipeController
         }
     }
 
-    //Returns a list of recipes that contains provided ingredients
-    public List<Recipe> SearchByIngredients(List<String> ingredients)
+    /// <summary>
+    /// Updates the name of the current recipe.
+    /// </summary>
+    /// <param name="name">The new name for the recipe.</param>
+    public void UpdateRecipeName(string name)
+    {
+        try
+        {
+            CurrentRecipe.Name = name;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the description of the current recipe.
+    /// </summary>
+    /// <param name="description">The new description for the recipe.</param>
+    public void UpdateRecipeDescription(string description)
+    {
+        try
+        {
+            CurrentRecipe.Description = description;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the preparation time of the current recipe.
+    /// </summary>
+    /// <param name="preparationTime">The new preparation time for the recipe.</param>
+    public void UpdatePreparationTime(double preparationTime)
+    {
+        try
+        {
+            CurrentRecipe.PreparationTime = preparationTime;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the cooking time of the current recipe.
+    /// </summary>
+    /// <param name="cookingTime">The new cooking time for the recipe.</param>
+    public void UpdateCookingTime(double cookingTime)
+    {
+        try
+        {
+            CurrentRecipe.CookingTime = cookingTime;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the instructions of the current recipe.
+    /// </summary>
+    /// <param name="instructions">The new list of instructions for the recipe.</param>
+    public void UpdateRecipeInstructions(List<string> instructions)
+    {
+        try
+        {
+            CurrentRecipe.Instructions = instructions;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the tags of the current recipe.
+    /// </summary>
+    /// <param name="tags">The new list of tags for the recipe.</param>
+    public void UpdateRecipeTags(List<string> tags)
+    {
+        try
+        {
+            CurrentRecipe.Tags = tags;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the servings of the current recipe.
+    /// </summary>
+    /// <param name="servings">The new number of servings for the recipe.</param>
+    public void UpdateRecipeServing(int servings)
+    {
+        try
+        {
+            CurrentRecipe.Servings = servings;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Updates the recipe ingredients of the current recipe.
+    /// </summary>
+    /// <param name="recipeIngredients">The new list of ingredients for the recipe.</param>
+    public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
+    {
+        try
+        {
+            CurrentRecipe.RecipeIngredients = recipeIngredients;
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
+        }
+    }
+
+    /// <summary>
+    /// Confirms the update of the current recipe to the list of recipes
+    /// </summary>
+    public void ConfirmUpdate()
+    {
+        for (int i = 0; i < Recipes.Count(); i++)
+        {
+            if (Recipes[i] == CurrentRecipe)
+            {
+                Recipes[i] = CurrentRecipe;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Searches for recipes whose name contains the provided keyword.
+    /// </summary>
+    /// <param name="name">The keyword to search for in the recipe names.</param>
+    /// <returns>A list of recipes whose name contains the provided keyword.</returns>
+    public List<Recipe> SearchByName(string name)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
-            bool containsEveryIngredients = RecipesContainsAllIngredients(recipe, ingredients);
-            if (containsEveryIngredients)
+            if (recipe.Name.Contains(name))
             {
                 searchRecipesList.Add(recipe);
             }
@@ -189,53 +229,87 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Helper method for the method above (SearchByIngredients) and below (SearchByExactIngredients)
-    // It checks if the provided ingredients are all in the recipe's ingredients
-    internal bool RecipesContainsAllIngredients(Recipe recipe, List<String> ingredients)
+    /// <summary>
+    /// Searches for a recipe with the exact specified name.
+    /// </summary>
+    /// <param name="name">The exact name of the recipe to search for.</param>
+    /// <returns>The recipe with the exact specified name, or null if not found.</returns>
+    public Recipe SearchByExactName(string name)
     {
-        foreach (string ingredient in ingredients)
+        Recipe searchRecipe = null;
+
+        foreach (Recipe recipe in Recipes)
         {
-            bool ingredientFound = false;
-            foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
+            if (recipe.Name.Equals(name))
             {
-                if (recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
-                {
-                    ingredientFound = true;
-                    break;
-                }
-            }
-            if (!ingredientFound)
-            {
-                return false;
+                return recipe;
             }
         }
-        return true;
+        return searchRecipe;
     }
 
+    /// <summary>
+    /// Searches for recipes created by the specified user.
+    /// </summary>
+    /// <param name="username">The username of the user who created the recipes.</param>
+    /// <returns>A list of recipes created by the specified user.</returns>
+    public List<Recipe> SearchByUser(string username)
+    {
+        List<Recipe> searchRecipes = new List<Recipe>();
 
-    //Returns a list of recipes that contains ONLY provided ingredients
-    public List<Recipe> SearchByExactIngredients(List<string> ingredients)
+        foreach (Recipe recipe in Recipes)
+        {
+            if (recipe.Owner.Username.Equals(username))
+            {
+                searchRecipes.Add(recipe);
+            }
+        }
+        return searchRecipes;
+    }
+
+    /// <summary>
+    /// Searches for recipes that contain the provided keyword in their description.
+    /// </summary>
+    /// <param name="keyword">The keyword to search for in the recipe descriptions.</param>
+    /// <returns>A list of recipes containing the provided keyword in their description.</returns>
+    public List<Recipe> SearchByDescription(string keyword)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
-
-            //check if the amount of ingredients in the recipe matches the amount of provided ingredients
-            if (recipe.RecipeIngredients.Count() == ingredients.Count())
+            if (recipe.Description.Contains(keyword))
             {
-                bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
-                if (containsExactIngredients)
-                {
-                    searchRecipesList.Add(recipe);
-                }
+                searchRecipesList.Add(recipe);
             }
         }
         return searchRecipesList;
     }
 
+    /// <summary>
+    /// Searches for recipes that take at most the specified number of minutes to prepare and cook.
+    /// </summary>
+    /// <param name="minutes">The maximum number of minutes for preparation and cooking combined.</param>
+    /// <returns>A list of recipes that can be prepared and cooked within the specified time limit.</returns>
+    public List<Recipe> SearchByTime(int minutes)
+    {
+        List<Recipe> searchRecipesList = new List<Recipe>();
 
-    //Returns a list of recipes based on tags
+        foreach (Recipe recipe in Recipes)
+        {
+            if (recipe.TotalTime <= minutes)
+            {
+                searchRecipesList.Add(recipe);
+            }
+        }
+        return searchRecipesList;
+    }
+
+    /// <summary>
+    /// Searches for recipes that contain all of the provided tags.
+    /// </summary>
+    /// <param name="tags">The list of tags to search for.</param>
+    /// <returns>A list of recipes containing all of the provided tags.</returns>
     public List<Recipe> SearchByTag(List<string> tags)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
@@ -261,14 +335,18 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of recipes based on name
-    public List<Recipe> SearchByName(string name)
+    // <summary>
+    /// Searches for recipes that serve at least the specified number of servings.
+    /// </summary>
+    /// <param name="servings">The minimum number of servings.</param>
+    /// <returns>A list of recipes that serve at least the specified number of servings.</returns>
+    public List<Recipe> SearchByServings(int servings)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.Name.Contains(name))
+            if (recipe.Servings >= servings)
             {
                 searchRecipesList.Add(recipe);
             }
@@ -276,29 +354,19 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns recipe based on exact name
-    public Recipe SearchByExactName(string name)
-    {
-        Recipe searchRecipe = null;
-
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Name.Equals(name))
-            {
-                return recipe;
-            }
-        }
-        return searchRecipe;
-    }
-
-    //Returns a list of recipes based on description using keyword
-    public List<Recipe> SearchByDescription(string keyword)
+    /// <summary>
+    /// Searches for recipes that contain the provided list of ingredients.
+    /// </summary>
+    /// <param name="ingredients">The list of ingredients to search for.</param>
+    /// <returns>A list of recipes containing the provided ingredients.</returns>
+    public List<Recipe> SearchByIngredients(List<String> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.Description.Contains(keyword))
+            bool containsEverySpecifiedIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+            if (containsEverySpecifiedIngredients)
             {
                 searchRecipesList.Add(recipe);
             }
@@ -306,22 +374,35 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of recipes based on time (at most)
-    public List<Recipe> SearchByTime(int minutes)
+    /// <summary>
+    /// Searches for recipes that contain ONLY the provided list of ingredients.
+    /// </summary>
+    /// <param name="ingredients">The list of ingredients to search for.</param>
+    /// <returns>A list of recipes containing only the provided ingredients.</returns>
+    public List<Recipe> SearchByExactIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.TotalTime <= minutes)
+            //check if the amount of ingredients in the recipe matches the amount of provided ingredients
+            if (recipe.RecipeIngredients.Count() == ingredients.Count())
             {
-                searchRecipesList.Add(recipe);
+                bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
+                if (containsExactIngredients)
+                {
+                    searchRecipesList.Add(recipe);
+                }
             }
         }
         return searchRecipesList;
     }
 
-    //Returns a list of recipes based on rating (at least)
+    /// <summary>
+    /// Searches for recipes with at least the specified rating.
+    /// </summary>
+    /// <param name="rating">The minimum rating value to filter the recipes.</param>
+    /// <returns>A list of recipes with at least the specified rating.</returns>
     public List<Recipe> SearchByRating(int rating)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
@@ -336,44 +417,28 @@ public class RecipeController
         return searchRecipesList;
     }
 
-    //Returns a list of recipes based on user
-    public List<Recipe> SearchByUser(string username)
+    /// <summary>
+    /// Deletes the specified recipe from the list of recipes.
+    /// </summary>
+    /// <param name="recipe">The recipe to be deleted.</param>
+    public void DeleteRecipe(Recipe recipe)
     {
-        List<Recipe> searchRecipes = new List<Recipe>();
-
-        foreach (Recipe recipe in Recipes)
+        foreach (Recipe curRecipe in Recipes)
         {
-            if (recipe.Owner.Username.Equals(username))
+            if (curRecipe == recipe)
             {
-                searchRecipes.Add(recipe);
-            }
-        }
-        return searchRecipes;
-    }
-
-    //Returns a list of recipes based on servings
-    public List<Recipe> SearchByServings(int servings)
-    {
-        List<Recipe> searchRecipesList = new List<Recipe>();
-
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Servings >= servings)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;
-    }
-    public void DeleteRecipe(Recipe recipe){
-        foreach(Recipe curRecipe in Recipes){
-            if(curRecipe == recipe){
                 Recipes.Remove(recipe);
                 break;
             }
         }
     }
 
+    /// <summary>
+    /// Sorts the list of recipes based on the specified criteria.
+    /// </summary>
+    /// <param name="recipesList">The list of recipes to be sorted.</param>
+    /// <param name="criteria">The sorting criteria </param>
+    /// <returns>The sorted list of recipes.</returns>
     public List<Recipe> SortByCriteria(List<Recipe> recipesList, string criteria)
     {
         switch (criteria.ToLower())
@@ -381,26 +446,54 @@ public class RecipeController
             case "name":
                 return recipesList.OrderBy(r => r.Name).ToList();
             case "owner":
-                return recipesList.OrderBy(r=>r.Owner.Username).ToList();
+                return recipesList.OrderBy(r => r.Owner.Username).ToList();
             case "time":
-                return recipesList.OrderBy(r=>r.TotalTime).ToList();
+                return recipesList.OrderBy(r => r.TotalTime).ToList();
             case "rating":
-                return recipesList.OrderByDescending(r=>r.Ratings).ToList();
+                return recipesList.OrderByDescending(r => r.Ratings).ToList();
             case "serving":
-                return recipesList.OrderBy(r=>r.Servings).ToList();
+                return recipesList.OrderBy(r => r.Servings).ToList();
             case "calories":
-                return recipesList.OrderByDescending(r=>r.GetTotalCalories()).ToList();
+                return recipesList.OrderByDescending(r => r.GetTotalCalories()).ToList();
             case "proteins":
-                return recipesList.OrderByDescending(r=>r.GetTotalProteins()).ToList();
+                return recipesList.OrderByDescending(r => r.GetTotalProteins()).ToList();
             case "fats":
-                return recipesList.OrderByDescending(r=>r.GetTotalFats()).ToList();
+                return recipesList.OrderByDescending(r => r.GetTotalFats()).ToList();
             case "carbs":
-                return recipesList.OrderByDescending(r=>r.GetTotalCarbs()).ToList();
+                return recipesList.OrderByDescending(r => r.GetTotalCarbs()).ToList();
             case "cost":
-                return recipesList.OrderBy(r=>r.GetTotalCost()).ToList();
-            
+                return recipesList.OrderBy(r => r.GetTotalCost()).ToList();
+
             default:
                 throw new ArgumentException("Invalid criteria");
         }
+    }
+
+    //Helper method for the method (SearchByIngredients) and (SearchByExactIngredients)
+    /// <summary>
+    /// Checks if a recipe contains all the provided ingredients.
+    /// </summary>
+    /// <param name="recipe">The recipe to check.</param>
+    /// <param name="ingredients">The list of ingredients to check against.</param>
+    /// <returns>True if the recipe contains all provided ingredients, otherwise false.</returns>
+    internal bool RecipesContainsAllIngredients(Recipe recipe, List<String> ingredients)
+    {
+        foreach (string ingredient in ingredients)
+        {
+            bool ingredientFound = false;
+            foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
+            {
+                if (recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
+                {
+                    ingredientFound = true;
+                    break;
+                }
+            }
+            if (!ingredientFound)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }
