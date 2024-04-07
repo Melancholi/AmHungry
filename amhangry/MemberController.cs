@@ -65,18 +65,18 @@ public class MemberController : UserController{
 
     public void ListFavoriteRecipes(){
         Console.Clear();
-        Console.WriteLine(String.Format("------ Favorites of {0} ------",_currentMember));
+        Console.WriteLine(String.Format("------ Favorites of {0} ------",_currentMember.Username));
         Console.WriteLine(_currentMember.ListFavorite());
     }
 
     public void ListOwnedRecipes(){
         Console.Clear();
-        Console.WriteLine(String.Format("------ Owned By {0} ------",_currentMember));
+        Console.WriteLine(String.Format("------ Owned By {0} ------",_currentMember.Username));
         Console.WriteLine(_currentMember.ListOwnedRecipe());
     }
     public void ListRecentSearches(){
         Console.Clear();
-        Console.WriteLine(String.Format("------ History of {0} ------",_currentMember));
+        Console.WriteLine(String.Format("------ History of {0} ------",_currentMember.Username));
         Console.WriteLine(_currentMember.ListRecentSearches());
     }
 
