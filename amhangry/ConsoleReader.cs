@@ -87,7 +87,9 @@ public class ConsoleReader{
                 } else{
                     Console.WriteLine("You have entered a number that's not over 0. Try again!");
                 }
-            } 
+            } else{
+                Console.WriteLine("You have entered string, when an Integer is needed!");
+            }
         }
         return returnedInt;
     }

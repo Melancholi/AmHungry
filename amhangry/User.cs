@@ -239,7 +239,7 @@ namespace UserNameSpace
             }
             string list = "";
             int index = 1;
-            foreach (Recipe recipe in _favoriteRecipes)
+            foreach (Recipe recipe in _ownedRecipes)
             {
                 list += "------------------\n\n";
                 list += String.Format("Recipe",index);
