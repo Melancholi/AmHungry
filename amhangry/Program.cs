@@ -601,6 +601,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///VIEW OWNER RECIPES SECTION
                         ///----------------------
                         memberController.ListOwnedRecipes();
+                        ConsoleWriter.ClearWithEnter();
                         break;
 
                     case "Modify My Account":
@@ -656,6 +657,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///CHECK RECIPE SEARCH HISTORY SECTION
                         ///----------------------
                         memberController.ListRecentSearches();
+                        ConsoleWriter.ClearWithEnter();
                         break;
                     case "Rate a Recipe":
                         ///----------------------
