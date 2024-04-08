@@ -29,7 +29,7 @@ public class UserControllerTests
         //ACT
         mc.CreateMember("Danny","Password");
         //ASSERT
-        Assert.AreEqual("Account created successfully!",((MockWriter)mc.Writer)[0]);
+        Assert.AreEqual("Member account created successfully!",((MockWriter)mc.Writer)[0]);
     }
 
     [TestMethod]
