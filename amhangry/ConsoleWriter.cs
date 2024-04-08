@@ -2,7 +2,10 @@ using System.Xml.Serialization;
 
 public class ConsoleWriter : IConsole
 {
-
+    /// <summary>
+    /// This method prints to the console, no restrictions. Acts like Console.WriteLine
+    /// </summary>
+    /// <param name="message"> Message to print to the console</param>
     public void WriteLine(string? message)
     {
         Console.WriteLine(message);

@@ -6,6 +6,12 @@ public class Program // application (TEST VERSION) for testing purposes
     //----------------//
     // HELPER METHODS //
     //----------------//
+
+    /// <summary>
+    /// get a valid int from the user, Over 0, under the max.
+    /// </summary>
+    /// <param name="max"> Max number the user can input</param>
+    /// <returns>The int the user enters thats valid</returns>
     public static int inputOptionValidator(int max) // to validate the user's choice from a list of options they picked
     {
         bool valid = false;
@@ -35,6 +41,10 @@ public class Program // application (TEST VERSION) for testing purposes
         return input;
     }
 
+    /// <summary>
+    /// This gives you back a valid String, checking if it isnt null or empty.
+    /// </summary>
+    /// <returns>Returns Valid String</returns>
     public static String inputStringValidator()
     {
         String input;
@@ -49,6 +59,10 @@ public class Program // application (TEST VERSION) for testing purposes
         return input;
     }
 
+    /// <summary>
+    /// This method checks if the int is valid, as long as its not a string. 
+    /// </summary>
+    /// <returns>Returns a valid int </returns>
     public static int inputIntValidator()
     {
         int userInput;
@@ -113,7 +127,6 @@ public class Program // application (TEST VERSION) for testing purposes
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         IngredientController ingredientController = new IngredientController(ingredients);
 
-
         bool login;
         bool isExit;
         List<string> userActions = new List<string>();
@@ -136,9 +149,14 @@ public class Program // application (TEST VERSION) for testing purposes
                 {
                     case "Member":
                         Console.Clear();
-                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", "Modify/View Favorite Recipe List (D)", "Update My Recipe (D)", "View My Recipe (D)", "Modify My Account (D)","Check Recipe Search History (D)", "Rate a Recipe (D)", "Exit and Log out (D)" };
+                        userActions = new List<string> { "General Search (D)", "Recipe Creation (D)", 
+                        "Modify/View Favorite Recipe List (D)", 
+                        "Update My Recipe (D)", "View My Recipe (D)", 
+                        "Modify My Account (D)","Check Recipe Search History (D)", 
+                        "Rate a Recipe (D)", 
+                        "Exit and Log out (D)"}; //Member Options.
                         Console.WriteLine("Do you have an account with us?");
-                        List<string> accountOptions = new List<string> { "Yes", "No", "Exit" };
+                        List<string> accountOptions = new List<string> { "Yes", "No", "Exit"};
                         ConsoleWriter.DisplayOptions(accountOptions);
                         input = ConsoleReader.getValidStringFromOptions(accountOptions);
                         string usr;
@@ -172,7 +190,12 @@ public class Program // application (TEST VERSION) for testing purposes
                         break;
                     case "Admin":
                         Console.Clear();
-                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications (D)", "All Ingredients Modifications","All Account Modifications (D)", "All Rating Modifications (D)", "Exit and Log out (D)" };
+                        userActions = new List<string> { "General Search (D)", 
+                        "All Recipe Modifications (D)", 
+                        "All Ingredients Modifications",
+                        "All Account Modifications (D)", 
+                        "All Rating Modifications (D)", 
+                        "Exit and Log out (D)" }; //Admin options
                         writer.WriteLine("Hello Admin.");
                         Console.WriteLine("Enter your username");
                         usr = inputStringValidator();
@@ -301,7 +324,6 @@ public class Program // application (TEST VERSION) for testing purposes
                                         }
                                     } while (!choice.Equals("y") && !choice.Equals("n"));
                                     break;
-
                                 case 8:
                                     Console.WriteLine("Enter a list of tags, type 'done' when you have finished entering everything");
                                     List<string> tags = new List<string>();
@@ -336,7 +358,6 @@ public class Program // application (TEST VERSION) for testing purposes
                                 case 11:
                                     back = true;
                                     break;
-
                             }
 
                             if (back == false)
