@@ -496,8 +496,7 @@ public class Program // application (TEST VERSION) for testing purposes
                                     }
                                 }
                             break;
-                            case 2:
-
+                            case 2: 
                                 List<Recipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
                                 List<string> favoriteRecipesNames = new List<string>();
                                 foreach (Recipe favRecipe in favoriteRecipes){
