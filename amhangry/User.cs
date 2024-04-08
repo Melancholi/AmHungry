@@ -333,7 +333,7 @@ namespace UserNameSpace
     {
         public Admin(string? username, string? password) : base(username, password)
         {
-            //Will figure this out
+            
         }
     }
 }
