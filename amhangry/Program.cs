@@ -172,14 +172,13 @@ public class Program // application (TEST VERSION) for testing purposes
                         break;
                     case "Admin":
                         Console.Clear();
-                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications", "All Ingredients Modifications","All Account Modifications", "All Rating Modifications", "Exit and Log out (D)" };
+                        userActions = new List<string> { "General Search (D)", "All Recipe Modifications (D)", "All Ingredients Modifications","All Account Modifications (D)", "All Rating Modifications (D)", "Exit and Log out (D)" };
                         writer.WriteLine("Hello Admin.");
                         Console.WriteLine("Enter your username");
                         usr = inputStringValidator();
                         Console.WriteLine("Enter your password");
                         pwd = inputStringValidator();
                         validLogin = adminController.VerifyLogin(usr, pwd);
-                        ConsoleWriter.ClearWithEnter();
                         break;
                     case "Exit":
                         Console.Clear();
@@ -891,7 +890,7 @@ public class Program // application (TEST VERSION) for testing purposes
                             }
                         }  while (goback == false);
                     break;
-                    case "All Account Modifications":
+                    case "All Account Modifications (D)":
                         Console.Clear();
                         members = memberController.Members;
                         List<string> memberNames = new List<string>();
@@ -903,52 +902,75 @@ public class Program // application (TEST VERSION) for testing purposes
                         position = ConsoleReader.getValidStringFromOptionsReturnPosition(memberNames);
                         Console.Clear();
                         Member memberToUpdate = members[position];
-                        userAccountOptions = new List<string> {"View All Members", "Ban This Member", "Update This Member Password", "Update This Member Description"};
-                        Console.WriteLine("What do you want to do today?");
-                        ConsoleWriter.DisplayOptions(userAccountOptions);
-                        string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
-                        switch(action){
-                            case "View All Members":
-                                members = memberController.Members;
-                                foreach (Member member in members){
-                                    Console.WriteLine("------------------");
-                                    Console.WriteLine(member);
-                                }
-                            break;
-                            case "Ban This Member":
-                                List<Member> updatedMembers = adminController.BanMember(members, memberToUpdate);
-                                memberController.Members = updatedMembers;
-                                recipes = recipeController.Recipes;
-                                foreach(Recipe recipe in recipes){
-                                    recipeController.CurrentRecipe = recipe;
-                                    recipeController.DeleteRatingRecipe(memberToUpdate.Username);
-                                    if(recipe.Owner.Username == memberToUpdate.Username){
-                                        recipeController.DeleteRecipe(recipe);
+                        bool isExitAccountModification = false;
+                        do{
+                            userAccountOptions = new List<string> {"View All Members", "Ban This Member", "Update This Member Password", "Update This Member Description", "Go back"};
+                            Console.WriteLine("What do you want to do today?");
+                            ConsoleWriter.DisplayOptions(userAccountOptions);
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            switch(action){
+                                case "View All Members":
+                                    Console.Clear();
+                                    members = memberController.Members;
+                                    foreach (Member member in members){
+                                        Console.WriteLine("------------------");
+                                        Console.WriteLine(member);
                                     }
-                                }
-                            break;
-                            case "Update This Member Password":
-                                Console.WriteLine("Enter the new password '" + memberToUpdate.Username + "' will log in with.");
-                                string newPassword = ConsoleReader.getValidString();
-                                memberToUpdate.Password = newPassword;
-                                memberController.Members[position] = memberToUpdate;
-                                Console.WriteLine("You have updated successfully!");
+                                    ConsoleWriter.ClearWithEnter();
+                                break;
+                                case "Ban This Member":
+                                    List<Member> updatedMembers = adminController.BanMember(members, memberToUpdate);
+                                    memberController.Members = updatedMembers;
+                                    recipes = recipeController.Recipes;
+                                    foreach(Recipe recipe in recipes){
+                                        recipeController.CurrentRecipe = recipe;
+                                        recipeController.DeleteRatingRecipe(memberToUpdate.Username);
+                                        if(recipe.Owner.Username == memberToUpdate.Username){
+                                            recipeController.DeleteRecipe(recipe);
+                                        }
+                                    }
+                                    Console.Clear();
+                                    Console.WriteLine("Account Banned!");
+                                    ConsoleWriter.ClearWithEnter();
+                                    isExitAccountModification = true;
+                                break;
+                                case "Update This Member Password":
+                                    bool isValidPassword = false;
+                                    string newPassword = "";
+                                    while(!isValidPassword){
+                                        Console.WriteLine("Enter the new password '" + memberToUpdate.Username + "' will log in with.");
+                                        newPassword = ConsoleReader.getValidString();
+                                        if(memberToUpdate.MatchPasswords(newPassword)){
+                                        Console.WriteLine("You can't set the same password again! Try again.");
+                                        } else {
+                                            isValidPassword = true;
+                                            Console.WriteLine("You successfully updated the password of: " + memberToUpdate.Username);
+                                        }
+                                        ConsoleWriter.ClearWithEnter();
+                                    }
+                                    memberToUpdate.Password = newPassword;
+                                    memberController.Members[position] = memberToUpdate;
                                 break;
                                 case "Update This Member Description":
-                                Console.WriteLine("Enter the new description '" + memberToUpdate.Username + "' will have from now on.");
-                                string newDescription = ConsoleReader.getValidString();
-                                memberToUpdate.UserDescription = newDescription;
-                                memberController.Members[position] = memberToUpdate;
-                            break;
-                        }
-                        ConsoleWriter.ClearWithEnter();
+                                    Console.WriteLine("Enter the new description '" + memberToUpdate.Username + "' will have from now on.");
+                                    string newDescription = ConsoleReader.getValidString();
+                                    memberToUpdate.UserDescription = newDescription;
+                                    memberController.Members[position] = memberToUpdate;
+                                    Console.WriteLine("Description Updated Succesfully!");
+                                    ConsoleWriter.ClearWithEnter();
+                                break;
+                                case "Go back":
+                                    isExitAccountModification = true;
+                                break;
+                            }
+                        } while (!isExitAccountModification);            
                     break;
-                    case "All Rating Modifications":
+                    case "All Rating Modifications (D)":
                         do{
-                            userAccountOptions = new List<string> { "Remove All Ratings Of A Recipe", "Change Specific Rating", "Go Back"};
+                            userAccountOptions = new List<string> { "Remove All Ratings Of A Recipe", "Go Back"};
                             ConsoleWriter.DisplayOptions(userAccountOptions);
                             Console.WriteLine("What would you like to do today?");
-                            action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            string action = ConsoleReader.getValidStringFromOptions(userAccountOptions);
                             goback = false;
                             switch(action){
                                 case "Remove All Ratings Of A Recipe":
@@ -962,20 +984,8 @@ public class Program // application (TEST VERSION) for testing purposes
                                     ConsoleWriter.DisplayOptions(mRecipeNames);
                                     position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
                                     Recipe recipeToChangee = myRecipes[position];
-                                    
+                                    recipeToChangee.ClearRatingList();
                                     Console.Clear();
-                                break;
-                                case "Update Specific Rating":
-                                    myRecipes = recipeController.Recipes;
-                                    mRecipeNames = new List<string>();
-                                    foreach (Recipe recipe in myRecipes)
-                                    {
-                                        mRecipeNames.Add(recipe.Name);
-                                    }
-                                    Console.WriteLine("Which recipe would you like to change a specific rating?");
-                                    ConsoleWriter.DisplayOptions(mRecipeNames);
-                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mRecipeNames);
-                                    Recipe recipeToChange = myRecipes[position];
                                 break;
                                 case "Go Back":
                                 goback = true;
