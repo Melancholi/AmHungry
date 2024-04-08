@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UserNameSpace;
 
 public class Program // application (TEST VERSION) for testing purposes 
@@ -37,7 +38,7 @@ public class Program // application (TEST VERSION) for testing purposes
 
     public static String inputStringValidator()
     {
-        String input;
+        String? input;
         do
         {
             input = Console.ReadLine();
@@ -864,23 +865,119 @@ public class Program // application (TEST VERSION) for testing purposes
                             userAccountOptions = new List<string> { "Update An Ingredient", "Delete An Ingredient", "Go Back"};
                             ConsoleWriter.DisplayOptions(userAccountOptions);
                             string userAction = ConsoleReader.getValidStringFromOptions(userAccountOptions);
+                            List<Ingredient> myIngredients;
                             goback = false;
                             switch(userAction){
                                 case "Update An Ingredient":
-
+                                    myIngredients = ingredientController.Ingredients;
+                                    List<string> mIngredientNames = new List<string>();
+                                    foreach (Ingredient ingredient in myIngredients)
+                                    {
+                                        mIngredientNames.Add(ingredient.Name);
+                                    }
+                                    Console.WriteLine("Which ingredient would you like to update?");
+                                    ConsoleWriter.DisplayOptions(mIngredientNames);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(mIngredientNames);
+                                    Ingredient ingredientToUpdate = myIngredients[position];
+                                    ingredientController.CurrentIngredient = ingredientToUpdate;
+                                    Console.Clear();
+                                    goback = false;
+                                    do
+                                    {
+                                        Console.WriteLine("What would you like to modify?");
+                                        Console.WriteLine("1. Update the ingredient name");
+                                        Console.WriteLine("2. Update the ingredient category");
+                                        Console.WriteLine("3. Update the ingredient protein");
+                                        Console.WriteLine("4. Update the ingredient fat");
+                                        Console.WriteLine("5. Update the ingredient carbs");
+                                        Console.WriteLine("6. Update the ingredient cost");
+                                        Console.WriteLine("7. Update the ingredient amount");
+                                        Console.WriteLine("8. Update the ingredient unit");
+                                        Console.WriteLine("9. Go back");
+                                        int updateOption = inputOptionValidator(9);
+                                        
+                                        switch (updateOption)
+                                        {
+                                            case 1:
+                                                Console.WriteLine("Enter the new ingredient name");
+                                                string name = inputStringValidator();
+                                                ingredientController.UpdateIngredientName(name);
+                                                break;
+                                            case 2:
+                                                Console.WriteLine("Enter the new ingredient category");
+                                                string category = inputStringValidator();
+                                                ingredientController.UpdateIngredientCategory(category);
+                                                break;
+                                            case 3:
+                                                Console.WriteLine("Enter the new ingredient protein");
+                                                int protein = Convert.ToInt32(inputStringValidator());
+                                                ingredientController.UpdateIngredientProtein(protein);
+                                                break;
+                                            case 4:
+                                                Console.WriteLine("Enter the new ingredient fat");
+                                                int fat = Convert.ToInt32(inputStringValidator());
+                                                ingredientController.UpdateIngredientFat(fat);
+                                                break;
+                                            case 5:
+                                                Console.WriteLine("Enter the new ingredient carbs");
+                                                int carbs = Convert.ToInt32(inputStringValidator());
+                                                ingredientController.UpdateIngredientCarbs(carbs);
+                                                break;
+                                            case 6:
+                                                Console.WriteLine("Enter the new ingredient cost");
+                                                double cost = Convert.ToDouble(inputStringValidator());
+                                                ingredientController.UpdateIngredientCost(cost);
+                                                break;
+                                            case 7:
+                                                Console.WriteLine("Enter the new ingredient amount");
+                                                double amount = Convert.ToDouble(inputStringValidator());
+                                                ingredientController.UpdateIngredientAmount(amount);
+                                                break;
+                                            case 8:
+                                                Console.WriteLine("Enter the new ingredient unit");
+                                                List<string> unitOptions = new List<string>{"Grams","Kilograms","Milliliters","Liters"};
+                                                ConsoleWriter.DisplayOptions(unitOptions);
+                                                userAction = ConsoleReader.getValidStringFromOptions(unitOptions);
+                                                //need to put this as default option else compiler freaks
+                                                Unit unitChosen = Unit.Gram;
+                                                switch(userAction){
+                                                    case "Grams":
+                                                        unitChosen = Unit.Gram;
+                                                    break;
+                                                    case "Kilograms":
+                                                        unitChosen = Unit.Kilogram;
+                                                    break;
+                                                    case "Milliliters":
+                                                        unitChosen = Unit.Milliliter;
+                                                    break;
+                                                    case "Liters":
+                                                        unitChosen = Unit.Liter;
+                                                    break;
+                                                }
+                                                Unit unit = unitChosen;
+                                                ingredientController.UpdateIngredientUnit(unit);
+                                                break;
+                                            case 9:
+                                                goback = true;
+                                                break;
+                                        }
+                                        if(goback != true){
+                                            Console.WriteLine("You have updated -- " + ingredientController.CurrentIngredient.Name + " -- successfully!");
+                                            ConsoleWriter.ClearWithEnter();
+                                        }
+                                    } while (goback == false);
                                 break;
                                 case "Delete An Ingredient":
-                                List<Ingredient> myIngredients = ingredientController.Ingredients;
-                                List<string> myIngredientsName = new List<string>();
-                                foreach(Ingredient ing in myIngredients){
-                                    myIngredientsName.Add(ing.Name);
-                                }
-                                ConsoleWriter.DisplayOptions(myIngredientsName);
-                                Console.WriteLine("Enter the name of the ingredient you would like to delete!");
-                                position = ConsoleReader.getValidStringFromOptionsReturnPosition(myIngredientsName);
-                                Ingredient ingredientToDelete = myIngredients[position];
-                                ingredientController.DeleteIngredient(ingredientToDelete);
-                                Console.WriteLine("Successfully removed -- " + ingredientToDelete.Name + " -- from the database!");
+                                    myIngredients = ingredientController.Ingredients;
+                                    List<string> myIngredientsName = new List<string>();
+                                    foreach(Ingredient ing in myIngredients){
+                                        myIngredientsName.Add(ing.Name);
+                                    }
+                                    ConsoleWriter.DisplayOptions(myIngredientsName);
+                                    position = ConsoleReader.getValidStringFromOptionsReturnPosition(myIngredientsName);
+                                    Ingredient ingredientToDelete = myIngredients[position];
+                                    ingredientController.DeleteIngredient(ingredientToDelete);
+                                    Console.WriteLine("Successfully removed -- " + ingredientToDelete.Name + " -- from the database!");
                                 break;
                                 case "Go Back":
                                     goback = true;
