@@ -347,18 +347,29 @@ public class Recipe
                 break;
             }
         }
-        //update the rating if the user has already rated before
+        //delete the user's rating if the user has already rated.
         if (isRated)
         {
-            int indexToRemove = ratedBy.IndexOf(username);
-            ratings.RemoveAt(indexToRemove);
-            ratedBy.RemoveAt(indexToRemove);
+            DeleteRating(username);
         }
 
         ratings.Add(userRating);
         ratedBy.Add(username);
     }
 
+    /// <summary>
+    /// Delete the rating of a user
+    /// </summary>
+    /// <param name="username">The username of the user that's removing their rating.</param>
+    public void DeleteRating(string username)
+    {
+        int indexToRemove = ratedBy.IndexOf(username);
+        if (indexToRemove != 0 && indexToRemove != -1)
+        {
+            ratings.RemoveAt(indexToRemove);
+            ratedBy.RemoveAt(indexToRemove);
+        }
+    }
 
     /// <summary>
     /// Calculates and returns the total calories of the recipe.

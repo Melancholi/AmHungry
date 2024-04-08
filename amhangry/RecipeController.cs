@@ -61,6 +61,15 @@ public class RecipeController
     }
 
     /// <summary>
+    /// Deletes the rating provided by the specified user for the current recipe.
+    /// </summary>
+    /// <param name="username">The username of the user whose rating is to be deleted.</param>
+    public void DeleteRatingRecipe(string username)
+    {
+        CurrentRecipe.DeleteRating(username);
+    }
+
+    /// <summary>
     /// Updates the name of the current recipe.
     /// </summary>
     /// <param name="name">The new name for the recipe.</param>
