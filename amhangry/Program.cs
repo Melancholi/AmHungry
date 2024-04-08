@@ -920,13 +920,14 @@ public class Program // application (TEST VERSION) for testing purposes
                                 memberController.Members = updatedMembers;
                                 recipes = recipeController.Recipes;
                                 foreach(Recipe recipe in recipes){
+                                    recipeController.CurrentRecipe = recipe;
+                                    recipeController.DeleteRatingRecipe(memberToUpdate.Username);
                                     if(recipe.Owner.Username == memberToUpdate.Username){
                                         recipeController.DeleteRecipe(recipe);
                                     }
                                 }
-                                // Will remove their ratings from every recipe.
-                                break;
-                                case "Update This Member Password":
+                            break;
+                            case "Update This Member Password":
                                 Console.WriteLine("Enter the new password '" + memberToUpdate.Username + "' will log in with.");
                                 string newPassword = ConsoleReader.getValidString();
                                 memberToUpdate.Password = newPassword;
