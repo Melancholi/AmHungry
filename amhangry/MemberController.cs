@@ -1,11 +1,23 @@
+using System.Formats.Asn1;
 using UserNameSpace;
 
 public class MemberController : UserController{
     private List<Member> _members;
     private Member _currentMember;
 
-    public MemberController(List<Member> members){
+    private IConsole _writer;
+    public MemberController(List<Member> members, IConsole writer){
         _members = members;
+        _writer = writer;
+    }
+
+    public IConsole Writer{
+        get{
+            return _writer;
+        }
+        set{
+            _writer = value;
+        }
     }
 
     public List<Member> Members{

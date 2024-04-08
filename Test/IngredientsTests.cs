@@ -92,9 +92,9 @@ public class IngredientsTests
     public void TestCarbsSetter()
     {
         //Test the Carbs setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
-        banana.Carbs = 500;
-        Assert.AreEqual(500, banana.Carbs);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 200, 1000, 50.0, Unit.Gram);
+        banana.Carbs = 199;
+        Assert.AreEqual(199, banana.Carbs);
     }
 
     [TestMethod]

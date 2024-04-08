@@ -226,7 +226,7 @@ public class RecipeTests
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
 
         //assert
-        Assert.AreEqual(20, applepie.TotalTime());
+        Assert.AreEqual(20, applepie.TotalTime);
     }
 
     [TestMethod]
@@ -291,8 +291,8 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate("Tommy", 5);
-        applepie.Rate("Thiha", 1);
+        applepie.RateRecipe("Tommy", 5);
+        applepie.RateRecipe("Thiha", 1);
 
         //assert
         Assert.AreEqual(3, applepie.Ratings);
@@ -315,9 +315,9 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate("Tommy", 5);
-        applepie.Rate("Thiha", 1);
-        applepie.Rate("Thiha", 4);
+        applepie.RateRecipe("Tommy", 5);
+        applepie.RateRecipe("Thiha", 1);
+        applepie.RateRecipe("Thiha", 4);
 
         //assert
         Assert.AreEqual(4.5, applepie.Ratings);
@@ -340,7 +340,7 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate("Tommy", 7);
+        applepie.RateRecipe("Tommy", 7);
         //assert
     }
 
@@ -362,7 +362,7 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate(Danny.Username, 5);
+        applepie.RateRecipe(Danny.Username, 5);
         //assert
     }
     [TestMethod]
@@ -703,7 +703,7 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate("Tommy",-1);
+        applepie.RateRecipe("Tommy",-1);
       
     }
 
@@ -725,7 +725,7 @@ public class RecipeTests
 
         //act
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
-        applepie.Rate("danny",1);
+        applepie.RateRecipe("danny",1);
 
     }
 

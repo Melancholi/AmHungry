@@ -907,9 +907,9 @@ public class RecipeControllerTests
         Recipe rating2 = recipes[1];
         Recipe rating3 = recipes[2];
 
-        rating4.Rate("Tommy", 4);
-        rating2.Rate("Tommy", 2);
-        rating3.Rate("Tommy", 3);
+        rating4.RateRecipe("Tommy", 4);
+        rating2.RateRecipe("Tommy", 2);
+        rating3.RateRecipe("Tommy", 3);
 
         List<Recipe> unsortedRecipes = new List<Recipe> { rating4, rating2, rating3 };
 
