@@ -28,6 +28,11 @@ public class ConsoleReader{
         return input;
     }
 
+    /// <summary>
+    /// This method will get a list of strings, and return a valid position.
+    /// </summary>
+    /// <param name="options"> This parameter is the list of options you want to get a position from.</param>
+    /// <returns>Returns valid int</returns>
     public static int getValidStringFromOptionsReturnPosition(List<string> options){
         string? input = "";
         int position = -1;

@@ -224,9 +224,9 @@ public class Recipe
             }
 
             return Math.Round(sum / count, 1);
-
         }
     }
+
 
     /// <summary>
     /// Gets or sets the list of tags associated with the recipe.
