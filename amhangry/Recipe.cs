@@ -13,8 +13,8 @@ public class Recipe
     private List<string> _tags;
     private int _servings;
     private List<RecipeIngredient> _recipeIngredients;
-    private List<double> ratings;
-    private List<string> ratedBy;
+    private List<double> _ratings;
+    private List<string> _ratedBy;
 
     public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
@@ -28,8 +28,8 @@ public class Recipe
         Servings = servings;
         RecipeIngredients = recipeIngredients;
 
-        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
-        ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
+        _ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
+        _ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
         owner.addOwnedRecipe(this);
     }
 
@@ -213,22 +213,22 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = ratings.Count - 1; // to exclude the owner's rating
+            int count = _ratings.Count - 1; // to exclude the owner's rating
 
             if (count == 0) // This means the ratings list contains only the owner's rating.
             {
                 return 1; //return 1 as the default rating
             }
 
-            foreach (double rating in ratings)
+            foreach (double rating in _ratings)
             {
                 sum += rating;
             }
 
             return Math.Round(sum / count, 1);
-
         }
     }
+
 
     /// <summary>
     /// Gets or sets the list of tags associated with the recipe.
@@ -325,7 +325,7 @@ public class Recipe
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
     public void RateRecipe(string username, double userRating)
     {
-        if (ratedBy[0].Equals(username))
+        if (_ratedBy[0].Equals(username))
         {
             throw new ArgumentException("User can't rate their own recipe!");
         }
@@ -341,9 +341,9 @@ public class Recipe
         }
 
         Boolean isRated = false;
-        for (int i = 1; i < ratedBy.Count; i++)
+        for (int i = 1; i < _ratedBy.Count; i++)
         {
-            if (ratedBy[i].Equals(username))
+            if (_ratedBy[i].Equals(username))
             {
                 isRated = true;
                 break;
@@ -352,13 +352,13 @@ public class Recipe
         //update the rating if the user has already rated before
         if (isRated)
         {
-            int indexToRemove = ratedBy.IndexOf(username);
-            ratings.RemoveAt(indexToRemove);
-            ratedBy.RemoveAt(indexToRemove);
+            int indexToRemove = _ratedBy.IndexOf(username);
+            _ratings.RemoveAt(indexToRemove);
+            _ratedBy.RemoveAt(indexToRemove);
         }
 
-        ratings.Add(userRating);
-        ratedBy.Add(username);
+        _ratings.Add(userRating);
+        _ratedBy.Add(username);
     }
 
 

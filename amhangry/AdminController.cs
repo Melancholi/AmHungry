@@ -69,4 +69,9 @@ public class AdminController : UserController{
     {
         throw new NotImplementedException();
     }
+
+    public List<Member> BanMember(List<Member> members, Member member){
+        members.Remove(member);
+        return members;
+    }
 }
