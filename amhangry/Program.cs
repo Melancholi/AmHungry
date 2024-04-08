@@ -84,7 +84,13 @@ public class Program // application (TEST VERSION) for testing purposes
         return -1;
     }
 
-
+    public static bool checkUniqueName(string username,List<string?> names){
+        if (names.Contains(username)){
+            Console.WriteLine("This name already exists, try again");
+            return false;
+        }
+        return true;
+    }
 
 
 
@@ -175,8 +181,12 @@ public class Program // application (TEST VERSION) for testing purposes
                                 break;
                             case "No":
                                 Console.WriteLine("Time to make an account!");
-                                Console.WriteLine("Enter your new username");
-                                usr = ConsoleReader.getValidString();
+                                bool isUnique;
+                                do{
+                                    Console.WriteLine("Enter your new username");
+                                    usr = ConsoleReader.getValidString();
+                                    isUnique = checkUniqueName(usr,members.Select(member =>member.Username).ToList());
+                                }while(isUnique != true);
                                 Console.WriteLine("Enter your new password");
                                 pwd = ConsoleReader.getValidString();
                                 memberController.CreateMember(usr, pwd);
