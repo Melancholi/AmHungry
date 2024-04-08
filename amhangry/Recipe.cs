@@ -376,10 +376,10 @@ public class Recipe
     /// </summary>
     public void ClearRatingList()
     {
-        _ratings.Clear();
-        _ratedBy.Clear();
-        _ratings.Add(0); // Add owner's rating back to the list
-        _ratedBy.Add(_owner.Username); // Add owner's name back to the list
+        ratings.Clear();
+        ratedBy.Clear();
+        ratings.Add(0); // Add owner's rating back to the list
+        ratedBy.Add(_owner.Username); // Add owner's name back to the list
     }
     
     /// <summary>
