@@ -372,6 +372,17 @@ public class Recipe
     }
 
     /// <summary>
+    /// Clears all ratings except the owner's rating.
+    /// </summary>
+    public void ClearRatingList()
+    {
+        ratings.Clear();
+        ratedBy.Clear();
+        ratings.Add(0); // Add owner's rating back to the list
+        ratedBy.Add(_owner.Username); // Add owner's name back to the list
+    }
+    
+    /// <summary>
     /// Calculates and returns the total calories of the recipe.
     /// </summary>
     /// <returns>The total calories of the recipe.</returns>
