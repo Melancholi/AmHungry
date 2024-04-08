@@ -69,16 +69,18 @@ public class RecipeControllerTests
         List<string> expected = new List<string>();
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByName("Rice Bowl");
+        List<Recipe> recipesList = recipeController.SearchByName("Salad");
         foreach (Recipe recipe in recipesList)
         {
             recipeNames.Add(recipe.Name);
         }
-        expected.Add("Rice Bowl");
+        expected.Add("Salad");
+        expected.Add("Tomato Salad");
 
         //Assert
         CollectionAssert.AreEqual(expected, recipeNames);
     }
+
 
     [TestMethod]
     public void SearchByName_NotExist()
@@ -98,6 +100,37 @@ public class RecipeControllerTests
 
         //Assert
         CollectionAssert.AreEqual(expected, recipeNames);
+    }
+
+    [TestMethod]
+    public void SearchByExactName_exist()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+
+        //Act
+        Recipe recipe = recipeController.SearchByExactName("Rice Bowl");
+
+        //Assert
+        Assert.AreEqual("Rice Bowl", recipe.Name);
+    }
+
+    [TestMethod]
+    public void SearchByExactName_NotExist()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        string expected = null;
+        //Act
+        Recipe recipe = recipeController.SearchByExactName("eeeee");
+        if (recipe == null)
+        {
+            expected = "";
+        }
+        //Assert
+        Assert.AreEqual("", expected);
     }
 
     [TestMethod]
@@ -820,6 +853,42 @@ public class RecipeControllerTests
     }
 
     [TestMethod]
+    public void DeleteRatingRecipe_deleteUserRating()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+        recipeController.RateRecipe("Tommy", 5);
+        //Act
+
+        recipeController.DeleteRatingRecipe("Tommy");
+
+        //Assert
+        Assert.AreEqual(1, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
+    public void DeleteRatingRecipe_userNotRated()
+    {
+        //Arrange
+        MockRecipeDatabase database = new MockRecipeDatabase();
+        RecipeController recipeController = new RecipeController(database);
+        List<Recipe> recipes = recipeController.Recipes;
+
+        recipeController.SetCurrentRecipe(recipes[0]);
+        recipeController.RateRecipe("Tommy", 5);
+        //Act
+
+        recipeController.DeleteRatingRecipe("userNotRated");
+
+        //Assert
+        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+    }
+
+    [TestMethod]
 
     public void SortByCriteria_ByName()
     {
@@ -1084,6 +1153,5 @@ public class RecipeControllerTests
         //Act
         List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "INVALIDSORT");
     }
-
 
 }

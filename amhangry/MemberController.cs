@@ -5,8 +5,11 @@ public class MemberController : UserController{
     private List<Member> _members;
     private Member _currentMember;
 
-    private IConsole _writer;
-    public MemberController(List<Member> members, IConsole writer){
+    /// <summary>
+    /// This method is the controller of the class
+    /// </summary>
+    /// <param name="members">The members to be added to the database</param>
+    public MemberController(List<Member> members){
         _members = members;
         _writer = writer;
     }
@@ -20,17 +23,28 @@ public class MemberController : UserController{
         }
     }
 
+    /// <summary>
+    /// Property of the members field
+    /// </summary>
     public List<Member> Members{
         get {return _members;}
         set {_members = value;}
     }
     
+    /// <summary>
+    /// Property of the currentMember field
+    /// </summary>
     public Member CurrentMember{
         get {return _currentMember;}
         set {_currentMember = value;}
     }
 
-     public void AddFavRecipe(Recipe recipe){
+    /// <summary>
+    /// Add a favorite recipe to this user's favorite's list.
+    /// </summary>
+    /// <param name="recipe">Recipe to be added to the list</param>
+    /// <exception cref="ArgumentException">Exception is thrown is the recipe is alrd in the list</exception>
+    public void AddFavRecipe(Recipe recipe){
         if (_currentMember.FavoriteRecipes != null){
             foreach (Recipe favRecipe in _currentMember.FavoriteRecipes)
             {
@@ -43,6 +57,11 @@ public class MemberController : UserController{
         _currentMember.FavoriteRecipes.Add(recipe);
     }
 
+    /// <summary>
+    /// This method creates a member
+    /// </summary>
+    /// <param name="username">The username of the potential member</param>
+    /// <param name="password">The password of the potential member</param>
     public void CreateMember(string username, string password)
     {
         try
@@ -57,6 +76,11 @@ public class MemberController : UserController{
         }
     }
 
+    /// <summary>
+    /// This method 
+    /// </summary>
+    /// <param name="recipe"></param>
+    /// <exception cref="ArgumentException"></exception>
     public void DeleteAFavRecipe(Recipe recipe){
         if (_currentMember.FavoriteRecipes != null){
             foreach (Recipe favRecipe in _currentMember.FavoriteRecipes)
@@ -69,23 +93,37 @@ public class MemberController : UserController{
         }
         _currentMember.FavoriteRecipes.Remove(recipe);
     }
+
+    /// <summary>
+    /// Delete this Member Account.
+    /// </summary>
     public void DeleteMyAccount()
     {
         _members.Remove(_currentMember);
         Console.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
     }
 
+    /// <summary>
+    /// Display the Favourite Recipe List.
+    /// </summary>
     public void ListFavoriteRecipes(){
         Console.Clear();
         Console.WriteLine(String.Format("\n------ Favorites of {0} ------\n",_currentMember.Username));
         Console.WriteLine(_currentMember.ListFavorite());
     }
 
+    /// <summary>
+    /// Display the Owned Recipe List.
+    /// </summary>
     public void ListOwnedRecipes(){
         Console.Clear();
         Console.WriteLine(String.Format("\n------ Owned By {0} ------\n",_currentMember.Username));
         Console.WriteLine(_currentMember.ListOwnedRecipe());
     }
+
+    /// <summary>
+    /// List the Recent Recipe List.
+    /// </summary>
     public void ListRecentSearches(){
         Console.Clear();
         Console.WriteLine(String.Format("\n------ Search History of {0} ------\n",_currentMember.Username));
@@ -105,6 +143,10 @@ public class MemberController : UserController{
         _writer.WriteLine("Removed the profile picture successfully!");
     }
 
+    /// <summary>
+    /// Updates the member password.
+    /// </summary>
+    /// <param name="newPassword">new password to be changed</param>
     public void UpdatePassword(string newPassword)
     {
         try
@@ -119,6 +161,10 @@ public class MemberController : UserController{
         }
     }
 
+    /// <summary>
+    /// Update the member Profile picture=.
+    /// </summary>
+    /// <param name="newProfilePicture">New profile picture string</param>
     public void UpdateProfilePicture(string newProfilePicture)
     {
         try
@@ -149,6 +195,12 @@ public class MemberController : UserController{
         }
     }
 
+    /// <summary>
+    /// This method verifies the login of the method
+    /// </summary>
+    /// <param name="username">The username of the member that wants to login</param>
+    /// <param name="password">The password of the member that wants to login</param>
+    /// <returns></returns>
     public bool VerifyLogin(string username, string password)
     {
         foreach (Member member in _members){
@@ -161,6 +213,9 @@ public class MemberController : UserController{
         return false;
     }
 
+    /// <summary>
+    /// This method is used to check this member account Details.
+    /// </summary>
     public void ViewMyAccountDetails()
     {
         Console.WriteLine(_currentMember);

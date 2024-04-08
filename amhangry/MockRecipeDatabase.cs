@@ -1,17 +1,6 @@
 using UserNameSpace;
 //Mock database for recipes:
-// Recipe ( name, owner, description, preparationTime, CookingTime, instructions, tags, ingredients, servings) -FORMAT
 
-//Summary of the recipes in the list vvvvvvv
-
-// Recipe("Pancakes", user1, "Delicious pancakes recipe", 10.0, 20.0, instructions1, tags1, new List<Ingredient> { ingredient1 }, 4)));
-// Recipe("Salad", user2, "Healthy salad recipe", 5.0, 0.0, instructions2, tags2, new List<Ingredient> { ingredient2 }, 2));
-// Recipe("Tomato Salad", user3, "Simple tomato chicken salad recipe", 3.0, 0.0, instructions3, tags3, new List<Ingredient> { ingredient3 }, 2));
-// Recipe("Grilled Chicken", user1, "Tasty grilled chicken recipe", 15.0, 30.0, instructions4, tags4, new List<Ingredient> { ingredient4 }, 3));
-// Recipe("Rice Bowl", user2, "Quick rice bowl recipe", 10.0, 15.0, instructions5, tags5, new List<Ingredient> { ingredient5 }, 2));
-// Recipe("Spinach Saute and Rice", user3, "Simple spinach saute recipe", 5.0, 10.0, instructions6, tags6, new List<Ingredient> { ingredient5, ingredient6, ingredient4 }, 2));
-// Recipe("Warm Milk", user1, "Warm milk recipe", 5.0, 0.0, instructions7, tags7, new List<Ingredient> { ingredient7 }, 1));
-// Recipe("Cold Milk", user1, "Cold milk recipe", 5.0, 0.0, instructions7, tags7, new List<Ingredient> { ingredient7 }, 1));
 public class MockRecipeDatabase : IDataLoader<Recipe>
 {
     public List<Recipe> RecipeList { get; set; }

@@ -9,6 +9,4 @@ public interface UserController{
 
     //Delete user's account
     public void DeleteMyAccount();
-
-    public void ViewMyAccountDetails();
 }
