@@ -1,5 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Xml.Schema;
 using UserNameSpace;
 public class Recipe
 {
@@ -349,18 +347,29 @@ public class Recipe
                 break;
             }
         }
-        //update the rating if the user has already rated before
+        //delete the user's rating if the user has already rated.
         if (isRated)
         {
-            int indexToRemove = _ratedBy.IndexOf(username);
-            _ratings.RemoveAt(indexToRemove);
-            _ratedBy.RemoveAt(indexToRemove);
+            DeleteRating(username);
         }
 
         _ratings.Add(userRating);
         _ratedBy.Add(username);
     }
 
+    /// <summary>
+    /// Delete the rating of a user
+    /// </summary>
+    /// <param name="username">The username of the user that's removing their rating.</param>
+    public void DeleteRating(string username)
+    {
+        int indexToRemove = _ratedBy.IndexOf(username);
+        if (indexToRemove != 0 && indexToRemove != -1)
+        {
+            _ratings.RemoveAt(indexToRemove);
+            _ratedBy.RemoveAt(indexToRemove);
+        }
+    }
 
     /// <summary>
     /// Calculates and returns the total calories of the recipe.
@@ -427,7 +436,7 @@ public class Recipe
         double totalCost = 0;
         foreach (RecipeIngredient ingredient in RecipeIngredients)
         {
-            totalCost += ingredient.getTotalPrice();
+            totalCost += ingredient.GetTotalPrice();
         }
         return totalCost;
 
