@@ -10,7 +10,7 @@ public class MemberController : UserController{
     /// This method is the controller of the class
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
-    public MemberController(List<Member> members, ConsoleWriter writer){
+    public MemberController(List<Member> members, IConsole writer){
         _members = members;
         _writer = writer;
     }
