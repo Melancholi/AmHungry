@@ -290,7 +290,7 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
         applepie.RateRecipe("Tommy", 5);
         applepie.RateRecipe("Thiha", 1);
 
@@ -314,7 +314,7 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
         applepie.RateRecipe("Tommy", 5);
         applepie.RateRecipe("Thiha", 1);
         applepie.RateRecipe("Thiha", 4);
@@ -339,7 +339,7 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
         applepie.RateRecipe("Tommy", 7);
         //assert
     }
@@ -361,7 +361,7 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
         applepie.RateRecipe(Danny.Username, 5);
         //assert
     }
@@ -730,9 +730,9 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
-        applepie.RateRecipe("Tommy", -1);
-
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
+        applepie.RateRecipe("Tommy",-1);
+      
     }
 
     [TestMethod]
@@ -752,8 +752,8 @@ public class RecipeTests
         List<string> instructions = new List<string> { "put in the oven" };
 
         //act
-        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
-        applepie.RateRecipe("danny", 1);
+        Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1,ingredientsList);
+        applepie.RateRecipe("danny",1);
 
     }
 

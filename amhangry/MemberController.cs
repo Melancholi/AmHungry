@@ -1,3 +1,4 @@
+using System.Formats.Asn1;
 using UserNameSpace;
 
 public class MemberController : UserController{
@@ -10,6 +11,16 @@ public class MemberController : UserController{
     /// <param name="members">The members to be added to the database</param>
     public MemberController(List<Member> members){
         _members = members;
+        _writer = writer;
+    }
+
+    public IConsole Writer{
+        get{
+            return _writer;
+        }
+        set{
+            _writer = value;
+        }
     }
 
     /// <summary>
@@ -56,11 +67,11 @@ public class MemberController : UserController{
         try
         {
             _members.Add(new Member(username, password));
-            Console.WriteLine("Member account created successfully!");
+            _writer.WriteLine("Member account created successfully!");
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to create a member account");
+            _writer.WriteLine("Unable to create a member account");
             Console.WriteLine(e.Message);
         }
     }
@@ -123,13 +134,13 @@ public class MemberController : UserController{
     //Remove user's personal description
     public void RemoveMemberDescription(){
         _currentMember.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
-        Console.WriteLine("Removed the description successfully!");
+        _writer.WriteLine("Removed the description successfully!");
     }
 
     //Remove user's profile picture
     public void RemoveProfilePicture(){
         _currentMember.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-        Console.WriteLine("Removed the profile picture successfully!");
+        _writer.WriteLine("Removed the profile picture successfully!");
     }
 
     /// <summary>
@@ -141,11 +152,11 @@ public class MemberController : UserController{
         try
         {
             _currentMember.Password = newPassword;
-            Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
+            _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update password");
+            _writer.WriteLine("Unable to update password");
             Console.WriteLine(e.Message);
         }
     }
@@ -159,11 +170,11 @@ public class MemberController : UserController{
         try
         {
             _currentMember.ProfilePicture = newProfilePicture;
-            Console.WriteLine("Updated the profile picture successfully!");
+            _writer.WriteLine("Updated the profile picture successfully!");
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update profile picture");
+            _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
@@ -174,12 +185,12 @@ public class MemberController : UserController{
         try
         {
             _currentMember.UserDescription = newDescription;
-            Console.WriteLine("Description updated successfully! Your new description is: ");
+            _writer.WriteLine("Description updated successfully! Your new description is: ");
             Console.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update profile picture");
+            _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
