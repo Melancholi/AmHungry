@@ -132,8 +132,8 @@ public class Program // application (TEST VERSION) for testing purposes
             new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, Unit.Gram),
             new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, Unit.Gram)
         };
-
-        MemberController memberController = new MemberController(members);
+       //IConsole writer = new ConsoleWriter();
+        MemberController memberController = new MemberController(members,writer);
         AdminController adminController = new AdminController(admins);
         RecipeController recipeController = new RecipeController(new MockRecipeDatabase());
         IngredientController ingredientController = new IngredientController(ingredients);

@@ -1,15 +1,27 @@
+using System.Formats.Asn1;
 using UserNameSpace;
 
 public class MemberController : UserController{
     private List<Member>? _members;
     private Member? _currentMember;
-
+    private IConsole _writer;
+    
     /// <summary>
     /// This method is the controller of the class
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
-    public MemberController(List<Member> members){
+    public MemberController(List<Member> members, ConsoleWriter writer){
         _members = members;
+        _writer = writer;
+    }
+
+    public IConsole Writer{
+        get{
+            return _writer;
+        }
+        set{
+            _writer = value;
+        }
     }
 
     /// <summary>
@@ -85,7 +97,7 @@ public class MemberController : UserController{
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to create a member account");
+            _writer.WriteLine("Unable to create a member account");
             Console.WriteLine(e.Message);
         }
     }
@@ -202,7 +214,7 @@ public class MemberController : UserController{
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update password");
+            _writer.WriteLine("Unable to update password");
             Console.WriteLine(e.Message);
         }
     }
@@ -224,7 +236,7 @@ public class MemberController : UserController{
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update profile picture");
+            _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
@@ -244,7 +256,7 @@ public class MemberController : UserController{
         }
         catch (ArgumentException e)
         {
-            Console.WriteLine("Unable to update profile picture");
+            _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
