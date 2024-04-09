@@ -16,18 +16,19 @@ public class Recipe
 
     public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
-        Name = name;
-        Owner = owner;
-        Description = description;
-        PreparationTime = preparationTime;
-        CookingTime = cookingTime;
-        Instructions = instructions;
-        Tags = tags;
-        Servings = servings;
-        RecipeIngredients = recipeIngredients;
+        _name = name;
+        _owner = owner;
+        _description = description;
+        _instructions = instructions;
+        _tags = tags;
+        _recipeIngredients = recipeIngredients;
 
         ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
-        ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
+        if(owner.Username != null){
+             ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
+        } else{
+            throw new ArgumentNullException("The owner username field cannot be null!");
+        }
         owner.addOwnedRecipe(this);
     }
 
@@ -379,9 +380,13 @@ public class Recipe
         ratings.Clear();
         ratedBy.Clear();
         ratings.Add(0); // Add owner's rating back to the list
-        ratedBy.Add(_owner.Username); // Add owner's name back to the list
+        if(_owner.Username != null){
+            ratedBy.Add(_owner.Username); // Add owner's name back to the list
+        } else{
+            throw new ArgumentNullException("The owner username field is null!");
+        }
     }
-    
+
     /// <summary>
     /// Calculates and returns the total calories of the recipe.
     /// </summary>
@@ -458,7 +463,7 @@ public class Recipe
     /// </summary>
     /// <param name="obj">The object to compare with the current recipe object</param>
     /// <returns>True if the specified object's name is the same as the current recipe's name</returns>
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj == null || GetType() != obj.GetType())
         {
@@ -486,5 +491,11 @@ public class Recipe
         builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories();
         return builder;
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotImplementedException();
+        //Will have warning if this method isnt put here.
     }
 }

@@ -2,7 +2,7 @@ using UserNameSpace;
 
 public class AdminController : UserController{
     private List<Admin> _admins;
-    private Admin _currentAdmin;
+    private Admin? _currentAdmin;
 
     public AdminController(List<Admin> admins){
         _admins = admins;
@@ -20,7 +20,13 @@ public class AdminController : UserController{
     /// Property of the field _currentAdmin
     /// </summary>
     public Admin CurrentAdmin{
-        get {return _currentAdmin;}
+        get {
+            if(_currentAdmin != null){
+                return _currentAdmin;
+            }else{
+                throw new Exception("The current admin is null!");
+            }
+        }
         set {_currentAdmin = value;}
     }
 
@@ -49,9 +55,13 @@ public class AdminController : UserController{
     /// </summary>
     public void DeleteMyAccount()
     {
-        _admins.Remove(_currentAdmin);
-        Console.WriteLine("Deleted your account successfully!"); 
-        //makes it so it logs out? or do it in another class
+        if(_currentAdmin != null){
+            _admins.Remove(_currentAdmin);
+            Console.WriteLine("Deleted your account successfully!"); 
+        } else {
+            Console.WriteLine("The current admin is null!");
+        }
+        
     }
 
     /// <summary>
@@ -62,8 +72,12 @@ public class AdminController : UserController{
     {
         try
             {
-                _currentAdmin.Password = newPassword;
+                if(_currentAdmin != null){
+                    _currentAdmin.Password = newPassword;
                 Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
+                } else {
+                    Console.WriteLine("The current admin is null!");
+                }
             }
             catch (ArgumentException e)
             {

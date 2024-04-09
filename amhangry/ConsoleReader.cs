@@ -17,7 +17,7 @@ public class ConsoleReader{
                     Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
                 }
             } else{
-                if(!options.Contains(input) || input == "" || input == null){
+                if(input != null && !options.Contains(input) || input == ""){
                 Console.WriteLine("You have given an option that wasn't shown. Try again!");
 
                 } else{
@@ -25,7 +25,11 @@ public class ConsoleReader{
                 }
             }
         }
-        return input;
+        if(input != null){
+            return input;
+        } else {
+            throw new Exception("The user cannot input a null string!");
+        }
     }
 
     /// <summary>
@@ -48,7 +52,7 @@ public class ConsoleReader{
                     Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
                 }
             } else{
-                if(!options.Contains(input) || input == "" || input == null){
+                if(input != null && !options.Contains(input) || input == ""){
                 Console.WriteLine("You have given an option that wasn't shown. Try again!");
 
                 } else{
@@ -75,7 +79,11 @@ public class ConsoleReader{
                 Console.WriteLine("You have given a null or empty string. Try again!");
             }
         }
-        return input;
+        if (input != null){
+            return input;
+        } else {
+            throw new Exception("The string being inputed by the user cannot be null!");
+        }
     }
 
     //Get a valid int from the user.

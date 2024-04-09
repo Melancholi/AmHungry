@@ -11,7 +11,7 @@ public class RecipeIngredient
     /// <summary>
     /// Gets or sets the ingredient object.
     /// </summary>
-    public Ingredient IngredientProperty { get; set; }
+    public Ingredient? IngredientProperty { get; set; }
 
     /// <summary>
     /// Calculates and returns the total calories contributed by the ingredient based on its quantity.
@@ -19,6 +19,10 @@ public class RecipeIngredient
     /// <returns>The total calories contributed by the ingredient.</returns>
     public int GetCalories()
     {
+        if (IngredientProperty == null)
+        {
+            throw new ArgumentException("IngredientProperty cannot be null.");
+        }
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Calories);
     }
 
@@ -28,6 +32,10 @@ public class RecipeIngredient
     /// <returns>The total proteins contributed by the ingredient.</returns>
     public int GetTotalProteins()
     {
+        if (IngredientProperty == null)
+        {
+            throw new ArgumentException("IngredientProperty cannot be null.");
+        }
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Protein);
     }
 
@@ -37,6 +45,10 @@ public class RecipeIngredient
     /// <returns>The total fats contributed by the ingredient.</returns>
     public int GetTotalFats()
     {
+        if (IngredientProperty == null)
+        {
+            throw new ArgumentException("IngredientProperty cannot be null.");
+        }
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Fat);
     }
 
@@ -46,6 +58,10 @@ public class RecipeIngredient
     /// <returns>The total carbs contributed by the ingredient.</returns>
     public int GetTotalCarbs()
     {
+        if (IngredientProperty == null)
+        {
+            throw new ArgumentException("IngredientProperty cannot be null.");
+        }
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Carbs);
     }
 
@@ -55,6 +71,10 @@ public class RecipeIngredient
     /// <returns>The total cost of the ingredient.</returns>
     public double GetTotalPrice()
     {
+        if (IngredientProperty == null)
+        {
+            throw new ArgumentException("IngredientProperty cannot be null.");
+        }
         return (int)Math.Round((Quantity / IngredientProperty.Amount) * IngredientProperty.Cost);
     }
 }
