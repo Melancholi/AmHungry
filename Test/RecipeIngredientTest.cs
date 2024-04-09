@@ -130,7 +130,7 @@ public class RecipeIngredientTest
 
         //Arrange
 
-        double totalCost = chicken.getTotalPrice();
+        double totalCost = chicken.GetTotalPrice();
 
         int expected = 2 ;
 
