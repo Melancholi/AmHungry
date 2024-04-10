@@ -1,22 +1,31 @@
-using System.ComponentModel;
 using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
 
 namespace UserNameSpace
 {
-    // Getting user details front end
-    // Confirm user data business end
-    // add user database end
-
-
-    //Maybe add password validation (minimum 10 letters, 1 number and one special character)
-
+    /// <summary>
+    /// Abstract class representing a user, with a username and a password
+    /// </summary>
     public abstract class User
     {
+        /// <summary>
+        /// The username of the user.
+        /// </summary>
         private string _username;
+        /// <summary>
+        /// The hashed password of the user.
+        /// </summary>
         private string _password;
+        /// <summary>
+        /// The salt used for password hashing.
+        /// </summary>
         private byte[] _salt;
+
+        /// <summary>
+        ///   Gets or sets the username of the user.
+        /// </summary>
+        /// <remarks>
+        ///    The username must be more than 3 characters and less than 20 characters.
+        /// </remarks>
         public string? Username
         {
             get { return _username; }
@@ -38,7 +47,9 @@ namespace UserNameSpace
                 _username = value;
             }
         }
-
+        /// <summary>
+        /// Gets or sets the salt used for password hashing.
+        /// </summary>
         private byte[] Salt
         {
             get { return _salt; }
@@ -47,7 +58,12 @@ namespace UserNameSpace
                 _salt = value;
             }
         }
-
+        /// <summary>
+        /// Gets or sets the hashed password of the user.
+        /// </summary>
+        /// <remarks>
+        /// The password must be more than 5 characters and less than 20 characters.
+        /// </remarks>
         public string? Password
         {
             get { return _password; }
@@ -90,7 +106,7 @@ namespace UserNameSpace
         }
 
         /// <summary>
-        /// This method is to compare the password given to compare to the password field of this user instance
+        /// This method is to compare the password given to compared to the password field of this user instance
         /// </summary>
         /// <param name="password"> The value to be transformed into an hash and compared</param>
         /// <returns> true if it is equal to the field hashed, false if it is not the case or the parameter is null </returns>
@@ -107,6 +123,11 @@ namespace UserNameSpace
             return Convert.ToBase64String(hash).Equals(Password);
         }
 
+        /// <summary>
+        /// Initializes an instance of the user class with the username and password given
+        /// </summary>
+        /// <param name="username">Username of user</param>
+        /// <param name="password">Password of user</param>
         public User(string? username, string? password)
         {
             Username = username;
@@ -114,15 +135,42 @@ namespace UserNameSpace
         }
     }
 
+    /// <summary>
+    /// Represents a member user with profile information and recipe lists.
+    /// </summary>
     public class Member : User
     {
 
+        /// <summary>
+        /// The profile picture URL of the member.
+        /// </summary>
         private string? _profilePicture;
+
+        /// <summary>
+        /// The description of the member.
+        /// </summary>
         private string? _userDescription;
+
+        /// <summary>
+        /// The list of recipes owned by the member.
+        /// </summary>
         private List<Recipe>? _ownedRecipes;
+
+        /// <summary>
+        /// The list of recipes favorited by the member.
+        /// </summary>
         private List<Recipe>? _favoriteRecipes;
+
+        /// <summary>
+        /// The list of recipes recently searched by the member.
+        /// </summary>
         private List<Recipe>? _recentRecipeSearches;
 
+        /// <summary>
+        /// Initializes a new instance of the Member class with the username and password given.
+        /// </summary>
+        /// <param name="username">The username of the member.</param>
+        /// <param name="password">The password of the member.</param>
         public Member(string? username, string? password) : base(username, password)
         {
             _ownedRecipes = new List<Recipe>();
@@ -133,6 +181,12 @@ namespace UserNameSpace
 
         }
 
+        /// <summary>
+        /// Gets or sets the profile picture URL of the member.
+        /// </summary>
+        /// <remarks>
+        /// The URL must not be empty or null.
+        /// </remarks>
         public string? ProfilePicture
         {
             get { return _profilePicture; }
@@ -147,6 +201,12 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Gets or sets the description of the member.
+        /// </summary>
+        /// <remarks>
+        /// The description must not be empty or null and must not exceed 100 characters.
+        /// </remarks>
         public string? UserDescription
         {
             get { return _userDescription; }
@@ -164,7 +224,10 @@ namespace UserNameSpace
             }
         }
 
-        public List<Recipe> OwnedRecipes
+        /// <summary>
+        /// Gets or sets the list of recipes owned by the member.
+        /// </summary>
+        public List<Recipe>? OwnedRecipes
         {
             get
             {
@@ -182,7 +245,9 @@ namespace UserNameSpace
                 }
             }
         }
-
+        /// <summary>
+        /// Gets or sets the list of recipes favorited by the member.
+        /// </summary>
         public List<Recipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
@@ -199,6 +264,9 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Gets or sets the list of recipes recently searched by the member.
+        /// </summary>
         public List<Recipe>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
@@ -214,6 +282,10 @@ namespace UserNameSpace
                 }
             }
         }
+        /// <summary>
+        /// Lists the member's favorite recipes in a formatted string.
+        /// </summary>
+        /// <returns>A formatted string of the member's favorite recipes.</returns>
         public string? ListFavorite()
         {
             if (_favoriteRecipes == null)
@@ -225,12 +297,16 @@ namespace UserNameSpace
             foreach (Recipe recipe in _favoriteRecipes)
             {
                 list += "------------------\n\n";
-                list += String.Format("Recipe",index);
+                list += String.Format("Recipe", index);
                 list += recipe + "\n";
                 index++;
             }
             return list;
         }
+        /// <summary>
+        /// Lists the member's owned recipes in a formatted string.
+        /// </summary>
+        /// <returns>A formatted string of the member's owned recipes.</returns>
         public string? ListOwnedRecipe()
         {
             if (_ownedRecipes == null)
@@ -242,12 +318,16 @@ namespace UserNameSpace
             foreach (Recipe recipe in _ownedRecipes)
             {
                 list += "------------------\n\n";
-                list += String.Format("Recipe",index);
+                list += String.Format("Recipe", index);
                 list += recipe + "\n";
                 index++;
             }
             return list;
         }
+        /// <summary>
+        /// Lists the member's recent recipe searches in a formatted string.
+        /// </summary>
+        /// <returns>A formatted string of the member's recent recipe searches.</returns>
         public string? ListRecentSearches()
         {
             if (_favoriteRecipes == null)
@@ -259,12 +339,16 @@ namespace UserNameSpace
             foreach (Recipe recipe in _recentRecipeSearches)
             {
                 list += "------------------\n";
-                list += String.Format("Recipe {0}\n",index);
+                list += String.Format("Recipe {0}\n", index);
                 list += recipe + "\n";
                 index++;
             }
             return list;
         }
+        /// <summary>
+        /// Adds a recipe to the member's recent searches list.
+        /// </summary>
+        /// <param name="recipe">The recipe to add.</param>
         public void addSearchRecipe(Recipe recipe)
         {
             _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
@@ -275,6 +359,10 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Adds a recipe to the member's owned recipes list.
+        /// </summary>
+        /// <param name="recipe">The recipe to add.</param>
         public void addOwnedRecipe(Recipe recipe)
         {
 
@@ -290,6 +378,10 @@ namespace UserNameSpace
             }
             _ownedRecipes.Add(recipe);
         }
+        /// <summary>
+        /// Removes a recipe from the member's owned recipes list by index.
+        /// </summary>
+        /// <param name="index">The index of the recipe to remove.</param>
         public void DeleteOwnedRecipe(int index)
         {
             if (!_ownedRecipes[index].Equals(null))
@@ -301,6 +393,10 @@ namespace UserNameSpace
                 throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
             }
         }
+        /// <summary>
+        /// Removes a recipe from the member's favorite recipes list by index.
+        /// </summary>
+        /// <param name="index">The index of the recipe to remove.</param>
         public void RemoveFavorite(int index)
         {
             if (!_favoriteRecipes[index].Equals(null))
@@ -313,6 +409,10 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Returns a string representation of the member's information.
+        /// </summary>
+        /// <returns>A string containing the member's username, profile picture, description, and owned recipes.</returns>
         public override string ToString()
         {
             string builder = "Username: " + Username + "\n"
@@ -324,7 +424,6 @@ namespace UserNameSpace
             {
                 builder += recipe.Name + "\n";
             }
-            //Not sure if I should show the favourites. Might be a lil too private and shi
             return builder;
         }
     }
@@ -333,7 +432,7 @@ namespace UserNameSpace
     {
         public Admin(string? username, string? password) : base(username, password)
         {
-            
+
         }
     }
 }
