@@ -14,9 +14,25 @@ namespace UserNameSpace
     /// </summary>
     public abstract class User
     {
+        /// <summary>
+        /// The username of the user.
+        /// </summary>
         private string _username;
+        /// <summary>
+        /// The hashed password of the user.
+        /// </summary>
         private string _password;
+        /// <summary>
+        /// The salt used for password hashing.
+        /// </summary>
         private byte[] _salt;
+
+        /// <summary>
+        ///   Gets or sets the username of the user.
+        /// </summary>
+        /// <remarks>
+        ///    The username must be more than 3 characters and less than 20 characters.
+        /// </remarks>
         public string? Username
         {
             get { return _username; }
@@ -38,7 +54,9 @@ namespace UserNameSpace
                 _username = value;
             }
         }
-
+        /// <summary>
+        /// Gets or sets the salt used for password hashing.
+        /// </summary>
         private byte[] Salt
         {
             get { return _salt; }
@@ -47,7 +65,12 @@ namespace UserNameSpace
                 _salt = value;
             }
         }
-
+        /// <summary>
+        /// Gets or sets the hashed password of the user.
+        /// </summary>
+        /// <remarks>
+        /// The password must be more than 5 characters and less than 20 characters.
+        /// </remarks>
         public string? Password
         {
             get { return _password; }
@@ -90,7 +113,7 @@ namespace UserNameSpace
         }
 
         /// <summary>
-        /// This method is to compare the password given to compare to the password field of this user instance
+        /// This method is to compare the password given to compared to the password field of this user instance
         /// </summary>
         /// <param name="password"> The value to be transformed into an hash and compared</param>
         /// <returns> true if it is equal to the field hashed, false if it is not the case or the parameter is null </returns>
@@ -106,7 +129,7 @@ namespace UserNameSpace
             byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash).Equals(Password);
         }
-        
+
         /// <summary>
         /// Initializes an instance of the user class with the username and password given
         /// </summary>
@@ -125,12 +148,31 @@ namespace UserNameSpace
     public class Member : User
     {
 
+        /// <summary>
+        /// The profile picture URL of the member.
+        /// </summary>
         private string? _profilePicture;
+
+        /// <summary>
+        /// The description of the member.
+        /// </summary>
         private string? _userDescription;
+
+        /// <summary>
+        /// The list of recipes owned by the member.
+        /// </summary>
         private List<Recipe>? _ownedRecipes;
+
+        /// <summary>
+        /// The list of recipes favorited by the member.
+        /// </summary>
         private List<Recipe>? _favoriteRecipes;
+
+        /// <summary>
+        /// The list of recipes recently searched by the member.
+        /// </summary>
         private List<Recipe>? _recentRecipeSearches;
-        
+
         /// <summary>
         /// Initializes a new instance of the Member class with the username and password given.
         /// </summary>
@@ -146,6 +188,12 @@ namespace UserNameSpace
 
         }
 
+        /// <summary>
+        /// Gets or sets the profile picture URL of the member.
+        /// </summary>
+        /// <remarks>
+        /// The URL must not be empty or null.
+        /// </remarks>
         public string? ProfilePicture
         {
             get { return _profilePicture; }
@@ -160,6 +208,12 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Gets or sets the description of the member.
+        /// </summary>
+        /// <remarks>
+        /// The description must not be empty or null and must not exceed 100 characters.
+        /// </remarks>
         public string? UserDescription
         {
             get { return _userDescription; }
@@ -177,6 +231,9 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Gets or sets the list of recipes owned by the member.
+        /// </summary>
         public List<Recipe>? OwnedRecipes
         {
             get
@@ -195,7 +252,9 @@ namespace UserNameSpace
                 }
             }
         }
-
+        /// <summary>
+        /// Gets or sets the list of recipes favorited by the member.
+        /// </summary>
         public List<Recipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
@@ -212,6 +271,9 @@ namespace UserNameSpace
             }
         }
 
+        /// <summary>
+        /// Gets or sets the list of recipes recently searched by the member.
+        /// </summary>
         public List<Recipe>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
@@ -242,7 +304,7 @@ namespace UserNameSpace
             foreach (Recipe recipe in _favoriteRecipes)
             {
                 list += "------------------\n\n";
-                list += String.Format("Recipe",index);
+                list += String.Format("Recipe", index);
                 list += recipe + "\n";
                 index++;
             }
@@ -263,7 +325,7 @@ namespace UserNameSpace
             foreach (Recipe recipe in _ownedRecipes)
             {
                 list += "------------------\n\n";
-                list += String.Format("Recipe",index);
+                list += String.Format("Recipe", index);
                 list += recipe + "\n";
                 index++;
             }
@@ -284,7 +346,7 @@ namespace UserNameSpace
             foreach (Recipe recipe in _recentRecipeSearches)
             {
                 list += "------------------\n";
-                list += String.Format("Recipe {0}\n",index);
+                list += String.Format("Recipe {0}\n", index);
                 list += recipe + "\n";
                 index++;
             }
@@ -338,7 +400,7 @@ namespace UserNameSpace
                 throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
             }
         }
-         /// <summary>
+        /// <summary>
         /// Removes a recipe from the member's favorite recipes list by index.
         /// </summary>
         /// <param name="index">The index of the recipe to remove.</param>
@@ -354,7 +416,7 @@ namespace UserNameSpace
             }
         }
 
-         /// <summary>
+        /// <summary>
         /// Returns a string representation of the member's information.
         /// </summary>
         /// <returns>A string containing the member's username, profile picture, description, and owned recipes.</returns>
@@ -378,7 +440,7 @@ namespace UserNameSpace
     {
         public Admin(string? username, string? password) : base(username, password)
         {
-            
+
         }
     }
 }
