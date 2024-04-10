@@ -1,16 +1,20 @@
 
 public class IngredientController
 {
-    private Ingredient _currentIngredient;
+    private Ingredient? _currentIngredient;
 
-    private List<Ingredient> _ingredients;
+    private List<Ingredient>? _ingredients;
 
     public List<Ingredient> Ingredients
     {
 
         get
         {
-            return _ingredients;
+            if(_ingredients != null){
+                return _ingredients;
+            } else {
+                throw new Exception("The list of ingredients is null!");
+            }
         }
         set
         {
@@ -22,7 +26,11 @@ public class IngredientController
 
         get
         {
-            return _currentIngredient;
+            if(_currentIngredient != null){
+                return _currentIngredient;
+            } else {
+                throw new Exception("The current ingredient is null!");
+            }
         }
         set
         {
@@ -291,11 +299,15 @@ public class IngredientController
     }
 
     public void DeleteIngredient(Ingredient ingredientToDelete){
-        foreach(Ingredient ingredient in _ingredients){
-            if(ingredient == ingredientToDelete){
-                _ingredients.Remove(ingredient);
-                break;
+        if(_ingredients != null){
+            foreach(Ingredient ingredient in _ingredients){
+                if(ingredient == ingredientToDelete){
+                    _ingredients.Remove(ingredient);
+                    break;
+                }
             }
+        } else {
+            throw new Exception("The ingredient list is null!");
         }
     }
 }

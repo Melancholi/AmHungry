@@ -4,7 +4,7 @@ public class RecipeController
 {
     //property
     public List<Recipe> Recipes { get; set; }
-    public Recipe CurrentRecipe { get; set; }
+    public Recipe? CurrentRecipe { get; set; }
 
     //constructor
     public RecipeController(IDataLoader<Recipe> databaseManager)
@@ -49,15 +49,16 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the rating is invalid (Invalid int rating, owner rating their own recipe).</exception>
     public void RateRecipe(string username, int rating)
     {
-        try
-        {
-            CurrentRecipe.RateRecipe(username, rating);
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The rating is invalid");
-        }
+        if (CurrentRecipe != null)
+            try
+            {
+                CurrentRecipe.RateRecipe(username, rating);
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The rating is invalid");
+            }
     }
 
     /// <summary>
@@ -66,7 +67,14 @@ public class RecipeController
     /// <param name="username">The username of the user whose rating is to be deleted.</param>
     public void DeleteRatingRecipe(string username)
     {
-        CurrentRecipe.DeleteRating(username);
+        if (CurrentRecipe != null)
+        {
+            CurrentRecipe.DeleteRating(username);
+        }
+        else
+        {
+            Console.WriteLine("Current recipe not selected");
+        }
     }
 
     /// <summary>
@@ -76,24 +84,29 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new name already exists in the database or if the new name doesn't meet the criteria.</exception>
     public void UpdateRecipeName(string name)
     {
-        foreach (Recipe recipe in Recipes)
+        if (CurrentRecipe != null)
         {
-            if (recipe.Name.Equals(name))
+            foreach (Recipe recipe in Recipes)
             {
-                throw new ArgumentException("This new recipe name already exists in the database!");
+                if (recipe.Name.Equals(name))
+                {
+                    throw new ArgumentException("This new recipe name already exists in the database!");
+                }
+            }
+
+
+            try
+            {
+                CurrentRecipe.Name = name;
+
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
             }
         }
 
-        try
-        {
-            CurrentRecipe.Name = name;
-
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
-        }
     }
 
     /// <summary>
@@ -103,16 +116,20 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new description doesn't meet the criteria.</exception>
     public void UpdateRecipeDescription(string description)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.Description = description;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.Description = description;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
+            }
         }
     }
+
 
     /// <summary>
     /// Updates the preparation time of the current recipe.
@@ -121,14 +138,17 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria.</exception>
     public void UpdatePreparationTime(double preparationTime)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.PreparationTime = preparationTime;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.PreparationTime = preparationTime;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            }
         }
     }
 
@@ -139,15 +159,19 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new cooking time doesn't meet the criteria.</exception>
     public void UpdateCookingTime(double cookingTime)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.CookingTime = cookingTime;
+            try
+            {
+                CurrentRecipe.CookingTime = cookingTime;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
+            }
         }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
-        }
+
     }
 
     /// <summary>
@@ -157,14 +181,17 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria.</exception>
     public void UpdateRecipeInstructions(List<string> instructions)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.Instructions = instructions;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.Instructions = instructions;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
+            }
         }
     }
 
@@ -175,14 +202,17 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria.</exception>
     public void UpdateRecipeTags(List<string> tags)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.Tags = tags;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.Tags = tags;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+            }
         }
     }
 
@@ -193,14 +223,17 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria.</exception>
     public void UpdateRecipeServing(int servings)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.Servings = servings;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.Servings = servings;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            }
         }
     }
 
@@ -210,14 +243,17 @@ public class RecipeController
     /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria.</exception>
     public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
     {
-        try
+        if (CurrentRecipe != null)
         {
-            CurrentRecipe.RecipeIngredients = recipeIngredients;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
+            try
+            {
+                CurrentRecipe.RecipeIngredients = recipeIngredients;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
+            }
         }
     }
 
@@ -259,9 +295,9 @@ public class RecipeController
     /// </summary>
     /// <param name="name">The exact name of the recipe to search for.</param>
     /// <returns>The recipe with the exact specified name, or null if not found.</returns>
-    public Recipe SearchByExactName(string name)
+    public Recipe? SearchByExactName(string name)
     {
-        Recipe searchRecipe = null;
+        Recipe? searchRecipe = null;
 
         foreach (Recipe recipe in Recipes)
         {
@@ -284,7 +320,7 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.Owner.Username.Equals(username))
+            if (recipe.Owner != null && recipe.Owner.Username != null && recipe.Owner.Username.Equals(username))
             {
                 searchRecipes.Add(recipe);
             }
@@ -343,8 +379,10 @@ public class RecipeController
         {
             bool containsEveryTag = true;
             foreach (string tag in tags)
-            {
-
+            {  
+                if(recipe.Tags == null){
+                    throw new ArgumentNullException("The tags field of this recipe is null!");
+                }
                 if (!recipe.Tags.Contains(tag))
                 {
                     containsEveryTag = false;
@@ -410,6 +448,10 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
+            if(recipe.RecipeIngredients == null){
+                throw new ArgumentNullException("The recipeIngredients field is null!");
+            }
+
             //check if the amount of ingredients in the recipe matches the amount of provided ingredients
             if (recipe.RecipeIngredients.Count() == ingredients.Count())
             {
@@ -506,9 +548,12 @@ public class RecipeController
         foreach (string ingredient in ingredients)
         {
             bool ingredientFound = false;
+            if(recipe.RecipeIngredients == null){
+                throw new ArgumentNullException("The recipeIngredients field is null!");
+            }
             foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
             {
-                if (recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
+                if (recipeIngredient.IngredientProperty != null && recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
                 {
                     ingredientFound = true;
                     break;

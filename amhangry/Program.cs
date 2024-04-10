@@ -32,7 +32,7 @@ public class Program // application (TEST VERSION) for testing purposes
                     Console.WriteLine("Invalid Selection. Please enter a number between 1 and " + max + ".");
                 }
             }
-            catch (FormatException e)
+            catch (FormatException)
             {
                 Console.WriteLine("Invalid input. Please enter a valid number.");
                 valid = false;
@@ -57,7 +57,11 @@ public class Program // application (TEST VERSION) for testing purposes
                 Console.WriteLine("Please enter a valid input!");
             }
         } while (input == null | input == "");
-        return input;
+        if(input != null){
+            return input;
+        } else{
+            throw new Exception("The input cannot be null!");
+        }
     }
 
     /// <summary>
@@ -71,7 +75,7 @@ public class Program // application (TEST VERSION) for testing purposes
 
         while (!isValid)
         {
-            string input = Console.ReadLine();
+            string? input = Console.ReadLine();
             isValid = int.TryParse(input, out userInput) && userInput > 0;
             if (!isValid)
             {
@@ -464,7 +468,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         }
                         catch (Exception e)
                         {
-                            Console.WriteLine("One of the field contains invalid input! Therefore, the recipe isn't created");
+                            Console.WriteLine("One of the field contains invalid input! Therefore, the recipe isn't created: " + e);
                         }
                         ConsoleWriter.ClearWithEnter();
 
@@ -502,25 +506,29 @@ public class Program // application (TEST VERSION) for testing purposes
                                             memberController.AddFavRecipe(recipe);
                                         } catch(ArgumentException e){
                                             Console.Clear();
-                                            Console.WriteLine("This recipe is already in the favorite list!");
+                                            Console.WriteLine("This recipe is already in the favorite list! : " + e);
                                         }
                                     }
                                 }
                             break;
-                            case 2: 
-                                List<Recipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
-                                List<string> favoriteRecipesNames = new List<string>();
-                                foreach (Recipe favRecipe in favoriteRecipes){
-                                    favoriteRecipesNames.Add(favRecipe.Name);
+                            case 2:
+                                if(memberController.CurrentMember.FavoriteRecipes != null){
+                                    List<Recipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
+                                    List<string> favoriteRecipesNames = new List<string>();
+                                    foreach (Recipe favRecipe in favoriteRecipes){
+                                        favoriteRecipesNames.Add(favRecipe.Name);
+                                    }
+                                    ConsoleWriter.DisplayOptions(favoriteRecipesNames);
+                                    int recipePosition = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
+                                    Console.WriteLine("------------------------");
+                                    Console.WriteLine("Enter which recipe you would like to delete!");
+                                    memberController.CurrentMember.RemoveFavorite(recipePosition);
+                                    Console.Clear();
+                                    Console.WriteLine("You have succesfully removed the recipe from your list!");
+                                } else{
+                                    throw new ArgumentNullException("The currentMember favoriteRecipes field cannot be null!");
                                 }
-                                ConsoleWriter.DisplayOptions(favoriteRecipesNames);
-                                int recipePosition = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
-                                Console.WriteLine("------------------------");
-                                Console.WriteLine("Enter which recipe you would like to delete!");
-                                memberController.CurrentMember.RemoveFavorite(recipePosition);
-                                Console.Clear();
-                                Console.WriteLine("You have succesfully removed the recipe from your list!");
-                                break;
+                            break;  
                             case 3:
                                 memberController.ListFavoriteRecipes();
                                 break;
@@ -533,6 +541,9 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///----------------------
                         ///
                         Console.Clear();
+                        if(memberController.CurrentMember.OwnedRecipes == null){
+                            throw new ArgumentNullException("The owned recipes of the current member is null!");
+                        }
                         List<Recipe> myRecipes = memberController.CurrentMember.OwnedRecipes;
                         List<string> myRecipeNames = new List<string>();
                         foreach (Recipe myRecipe in myRecipes){
@@ -735,8 +746,14 @@ public class Program // application (TEST VERSION) for testing purposes
                         recipeController.SetCurrentRecipe(recipeToRate);
                         Console.WriteLine("Enter your rating for the recipe");
                         int rating = Convert.ToInt32(inputStringValidator());
+                        
+                        if(memberController.CurrentMember.Username != null){
+                            recipeController.RateRecipe(memberController.CurrentMember.Username, rating);
+                        } else{
+                            throw new ArgumentNullException("The current member username cannot be null!");
+                        }
 
-                        recipeController.RateRecipe(memberController.CurrentMember.Username, rating);
+
                         Console.WriteLine("Your rating is inserted into the recipe");
                     
                         ConsoleWriter.ClearWithEnter();
@@ -1022,7 +1039,11 @@ public class Program // application (TEST VERSION) for testing purposes
                         members = memberController.Members;
                         List<string> memberNames = new List<string>();
                         foreach (Member member in members){
-                            memberNames.Add(member.Username);
+                            if(member.Username != null){
+                                memberNames.Add(member.Username);
+                            } else{
+                                throw new ArgumentNullException("The member username is null!");
+                            }
                         }
                         ConsoleWriter.DisplayOptions(memberNames);
                         Console.WriteLine("Enter the Username you would like to perform an action on.");
@@ -1051,7 +1072,11 @@ public class Program // application (TEST VERSION) for testing purposes
                                     recipes = recipeController.Recipes;
                                     foreach(Recipe recipe in recipes){
                                         recipeController.CurrentRecipe = recipe;
-                                        recipeController.DeleteRatingRecipe(memberToUpdate.Username);
+                                        if(memberToUpdate.Username != null){
+                                            recipeController.DeleteRatingRecipe(memberToUpdate.Username);
+                                        } else{
+                                            throw new ArgumentNullException("The member to update username cannot be null!");
+                                        }
                                         if(recipe.Owner.Username == memberToUpdate.Username){
                                             recipeController.DeleteRecipe(recipe);
                                         }
