@@ -2,13 +2,6 @@ using System.Security.Cryptography;
 
 namespace UserNameSpace
 {
-    // Getting user details front end
-    // Confirm user data business end
-    // add user database end
-
-
-    //Maybe add password validation (minimum 10 letters, 1 number and one special character)
-
     /// <summary>
     /// Abstract class representing a user, with a username and a password
     /// </summary>
@@ -431,7 +424,6 @@ namespace UserNameSpace
             {
                 builder += recipe.Name + "\n";
             }
-            //Not sure if I should show the favourites. Might be a lil too private and shi
             return builder;
         }
     }
