@@ -56,7 +56,6 @@ public class RecipeControllerTests
 
         //Act
         recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
-
     }
 
     [TestMethod]

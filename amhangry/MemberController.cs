@@ -89,7 +89,7 @@ public class MemberController : UserController{
         {
             if(_members != null){
                 _members.Add(new Member(username, password));
-                Console.WriteLine("Member account created successfully!");
+                _writer.WriteLine("Member account created successfully!");
             } else {
                 throw new ArgumentNullException("The members field cannot be null!");
             }
@@ -98,7 +98,7 @@ public class MemberController : UserController{
         catch (ArgumentException e)
         {
             _writer.WriteLine("Unable to create a member account");
-            Console.WriteLine(e.Message);
+            _writer.WriteLine(e.Message);
         }
     }
 
@@ -131,7 +131,7 @@ public class MemberController : UserController{
     {
         if(_members != null && _currentMember != null){
             _members.Remove(_currentMember);
-        Console.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+        _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
         } else{
             throw new ArgumentNullException("The members field or the current member is null!");
         }
@@ -143,7 +143,7 @@ public class MemberController : UserController{
     public void ListFavoriteRecipes(){
         Console.Clear();
         if(_currentMember != null){
-            Console.WriteLine(string.Format("\n------ Favorites of {0} ------\n",_currentMember.Username));
+            _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n",_currentMember.Username));
             Console.WriteLine(_currentMember.ListFavorite());
         } else{
             throw new ArgumentNullException("The current member field cannot be null!");
@@ -182,7 +182,7 @@ public class MemberController : UserController{
     public void RemoveMemberDescription(){
         if(_currentMember != null){
             _currentMember.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
-            Console.WriteLine("Removed the description successfully!");
+            _writer.WriteLine("Removed the description successfully!");
         } else{
             throw new ArgumentNullException("The current member field cannot be null!");
         }
@@ -192,7 +192,7 @@ public class MemberController : UserController{
     public void RemoveProfilePicture(){
         if(_currentMember != null){
             _currentMember.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-            Console.WriteLine("Removed the profile picture successfully!");
+            _writer.WriteLine("Removed the profile picture successfully!");
         } else{
             throw new ArgumentNullException("The current member field cannot be null!");
         }
@@ -207,7 +207,7 @@ public class MemberController : UserController{
         try
         {   if(_currentMember != null){
                 _currentMember.Password = newPassword;
-                Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
+                _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
             } else{
             throw new ArgumentNullException("The current member field cannot be null!");
             }
@@ -229,7 +229,7 @@ public class MemberController : UserController{
         {
             if(_currentMember != null){
                 _currentMember.ProfilePicture = newProfilePicture;
-                Console.WriteLine("Updated the profile picture successfully!");
+                _writer.WriteLine("Updated the profile picture successfully!");
             } else{
             throw new ArgumentNullException("The current member field cannot be null!");
             }
@@ -248,8 +248,8 @@ public class MemberController : UserController{
         {
             if(_currentMember != null){
                 _currentMember.UserDescription = newDescription;
-                Console.WriteLine("Description updated successfully! Your new description is: ");
-                Console.WriteLine("' " + newDescription + " '");
+                _writer.WriteLine("Description updated successfully! Your new description is: ");
+                _writer.WriteLine("' " + newDescription + " '");
             } else{
             throw new ArgumentNullException("The current member field cannot be null!");
             }
