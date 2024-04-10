@@ -379,8 +379,9 @@ public class RecipeController
         {
             bool containsEveryTag = true;
             foreach (string tag in tags)
-            {  
-                if(recipe.Tags == null){
+            {
+                if (recipe.Tags == null)
+                {
                     throw new ArgumentNullException("The tags field of this recipe is null!");
                 }
                 if (!recipe.Tags.Contains(tag))
@@ -448,7 +449,8 @@ public class RecipeController
 
         foreach (Recipe recipe in Recipes)
         {
-            if(recipe.RecipeIngredients == null){
+            if (recipe.RecipeIngredients == null)
+            {
                 throw new ArgumentNullException("The recipeIngredients field is null!");
             }
 
@@ -545,12 +547,14 @@ public class RecipeController
     /// <returns>True if the recipe contains all provided ingredients, otherwise false.</returns>
     internal bool RecipesContainsAllIngredients(Recipe recipe, List<String> ingredients)
     {
+        if (recipe.RecipeIngredients == null)
+        {
+            throw new ArgumentNullException("The recipe's recipeIngredients field is null!");
+        }
+
         foreach (string ingredient in ingredients)
         {
             bool ingredientFound = false;
-            if(recipe.RecipeIngredients == null){
-                throw new ArgumentNullException("The recipeIngredients field is null!");
-            }
             foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
             {
                 if (recipeIngredient.IngredientProperty != null && recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
