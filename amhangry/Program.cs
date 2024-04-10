@@ -541,6 +541,9 @@ public class Program // application (TEST VERSION) for testing purposes
                         ///----------------------
                         ///
                         Console.Clear();
+                        if(memberController.CurrentMember.OwnedRecipes == null){
+                            throw new ArgumentNullException("The owned recipes of the current member is null!");
+                        }
                         List<Recipe> myRecipes = memberController.CurrentMember.OwnedRecipes;
                         List<string> myRecipeNames = new List<string>();
                         foreach (Recipe myRecipe in myRecipes){
