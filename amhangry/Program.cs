@@ -759,7 +759,7 @@ public class Program // application (TEST VERSION) for testing purposes
                         ConsoleWriter.ClearWithEnter();
                     break;
 
-                    case "All Recipe Modifications":
+                    case "All Recipe Modifications (D)":
                         userAccountOptions = new List<string> { "Update A Recipe", "Delete A Recipe (D)", "Go back" };
                         ConsoleWriter.DisplayOptions(userAccountOptions);
                         input = ConsoleReader.getValidStringFromOptions(userAccountOptions);
