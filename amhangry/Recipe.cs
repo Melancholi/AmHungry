@@ -17,6 +17,12 @@ public class Recipe
     private List<string> _tags;
     private List<Ingredient> _ingredientsList;
     private int _servings;
+
+    public int RecipeId;
+
+    private Recipe(){
+
+    }
     //properties with validations
     public string Name
     {

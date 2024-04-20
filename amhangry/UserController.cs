@@ -21,6 +21,7 @@ public class UserController
         get { return _currentUser;}
         set { _currentUser = value;}
     }
+    
 
     public ConsoleWriter Writer{
         get {return _writer; }

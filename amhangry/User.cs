@@ -1,5 +1,8 @@
+using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.EntityFrameworkCore.Metadata;
+
 
 namespace UserNameSpace
 {
@@ -55,7 +58,10 @@ namespace UserNameSpace
                 _username = value;
             }
         }
-
+        
+        public User(){
+            
+        }
         public string? ProfilePicture
         {
             get { return _profilePicture; }
@@ -264,12 +270,21 @@ namespace UserNameSpace
         {
             //Will figure this out
         }
+        public int MemberId;
+        public Member() : base(){
+
+        }
     }
 
     public class Admin : User{
+        private Admin() : base(){
+
+        }
         public Admin(string? username, string? password) : base(username, password)
         {
             //Will figure this out
         }
+        public int AdminId;
+    
     }
 }

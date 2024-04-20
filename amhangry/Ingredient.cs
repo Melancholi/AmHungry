@@ -11,6 +11,12 @@ public class Ingredient
     private string _amount;
     private const int character_limit = 50; //Subject to change
 
+    public int IngredientId;
+
+
+    private Ingredient(){
+
+    }
     public Ingredient(string name, string category, int protein, int fat, int sugar, int carbs, string amount)
     {
         if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || sugar < 0 || carbs < 0 || string.IsNullOrEmpty(amount))
