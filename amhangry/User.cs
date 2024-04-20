@@ -7,6 +7,10 @@ namespace UserNameSpace
     /// </summary>
     public abstract class User
     {
+        public int UserId;
+        public User(){
+
+        }
         /// <summary>
         /// The username of the user.
         /// </summary>
@@ -147,9 +151,13 @@ namespace UserNameSpace
     public class Member : User
     {
 
+        private Member(){
+
+        }
         /// <summary>
         /// The profile picture URL of the member.
         /// </summary>
+        public int MemberId;
         private string? _profilePicture;
 
         /// <summary>
@@ -460,6 +468,11 @@ namespace UserNameSpace
 
     public class Admin : User
     {
+
+        public int AdminId;
+        private Admin(){
+
+        }
         public Admin(string? username, string? password) : base(username, password)
         {
 

@@ -1,5 +1,8 @@
 public class RecipeIngredient
 {
+    public RecipeIngredient(){
+
+    }
 
     //properties
 

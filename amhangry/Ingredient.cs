@@ -15,6 +15,10 @@ public class Ingredient
     private const int MAX_FAT = 200; //Subject to change
     private const int MAX_CARBS = 200; //Subject to change
 
+    public int IngredientId;
+    private Ingredient(){
+
+    }
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
     {
         if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount <= 0 || !Enum.IsDefined(typeof(Unit), unit))
