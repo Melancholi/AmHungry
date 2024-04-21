@@ -1,6 +1,7 @@
 using UserNameSpace;
 public class FavoriteRecipe
 {
+    public int FavoriteRecipeId { get; set; }
     public int UserId { get; set; }
     public User User { get; set; }
 

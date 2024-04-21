@@ -1,13 +1,16 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using UserNameSpace;
 public class Recipe
 {
-    private Recipe(){}
-    public int RecipeId{get;set;}
-    public int OwnerId{get;set;}
+    private Recipe() { }
+    public int RecipeId { get; set; }
+    public int OwnerId { get; set; }
+    public List<FavoriteRecipe> FavoritedBy { get; set; }
+    public List<RecentRecipeSearch> RecentRecipeSearches { get; set; }
 
     //fields
     private string? _name;
-    private User? _owner;
+    private Member? _owner;
     private string? _description;
     private double? _preparationTime;
     private double? _cookingTime;
@@ -81,7 +84,8 @@ public class Recipe
     /// Gets or sets the owner of the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
-    public User Owner
+    [ForeignKey("OwnerId")]
+    public Member Owner
     {
         get
         {
@@ -433,7 +437,7 @@ public class Recipe
 
         if (_owner != null && _owner.Username != null)
         {
-            _ratings.Add(new Rate(_owner.Username,0)); // Add owner's name back to the list
+            _ratings.Add(new Rate(_owner.Username, 0)); // Add owner's name back to the list
         }
         else
         {

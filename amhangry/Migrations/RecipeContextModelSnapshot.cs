@@ -21,6 +21,34 @@ namespace amhangry.Migrations
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("FavoriteRecipe", b =>
+                {
+                    b.Property<int>("FavoriteRecipeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavoriteRecipeId"));
+
+                    b.Property<int?>("MemberUserId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.HasKey("FavoriteRecipeId");
+
+                    b.HasIndex("MemberUserId");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("favoriteRecipes");
+                });
+
             modelBuilder.Entity("Ingredient", b =>
                 {
                     b.Property<int>("IngredientId")
@@ -107,6 +135,34 @@ namespace amhangry.Migrations
                     b.ToTable("Rates");
                 });
 
+            modelBuilder.Entity("RecentRecipeSearch", b =>
+                {
+                    b.Property<int>("RecentRecipeSearchId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecentRecipeSearchId"));
+
+                    b.Property<int?>("MemberUserId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.HasKey("RecentRecipeSearchId");
+
+                    b.HasIndex("MemberUserId");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RecentRecipeSearch");
+                });
+
             modelBuilder.Entity("Recipe", b =>
                 {
                     b.Property<int>("RecipeId")
@@ -122,15 +178,6 @@ namespace amhangry.Migrations
                         .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
 
-                    b.Property<int?>("IngredientId")
-                        .HasColumnType("NUMBER(10)");
-
-                    b.Property<int?>("MemberUserId")
-                        .HasColumnType("NUMBER(10)");
-
-                    b.Property<int?>("MemberUserId1")
-                        .HasColumnType("NUMBER(10)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
@@ -145,12 +192,6 @@ namespace amhangry.Migrations
                         .HasColumnType("NUMBER(10)");
 
                     b.HasKey("RecipeId");
-
-                    b.HasIndex("IngredientId");
-
-                    b.HasIndex("MemberUserId");
-
-                    b.HasIndex("MemberUserId1");
 
                     b.HasIndex("OwnerId");
 
@@ -254,6 +295,9 @@ namespace amhangry.Migrations
                 {
                     b.HasBaseType("UserNameSpace.User");
 
+                    b.Property<int>("MemberId")
+                        .HasColumnType("NUMBER(10)");
+
                     b.Property<string>("ProfilePicture")
                         .HasColumnType("NVARCHAR2(2000)");
 
@@ -261,6 +305,29 @@ namespace amhangry.Migrations
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.HasDiscriminator().HasValue("Member");
+                });
+
+            modelBuilder.Entity("FavoriteRecipe", b =>
+                {
+                    b.HasOne("UserNameSpace.Member", null)
+                        .WithMany("FavoriteRecipes")
+                        .HasForeignKey("MemberUserId");
+
+                    b.HasOne("Recipe", "Recipe")
+                        .WithMany("FavoritedBy")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UserNameSpace.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Instruction", b =>
@@ -285,21 +352,32 @@ namespace amhangry.Migrations
                     b.Navigation("Recipe");
                 });
 
-            modelBuilder.Entity("Recipe", b =>
+            modelBuilder.Entity("RecentRecipeSearch", b =>
                 {
-                    b.HasOne("Ingredient", null)
-                        .WithMany("Recipes")
-                        .HasForeignKey("IngredientId");
-
-                    b.HasOne("UserNameSpace.Member", null)
-                        .WithMany("FavoriteRecipes")
-                        .HasForeignKey("MemberUserId");
-
                     b.HasOne("UserNameSpace.Member", null)
                         .WithMany("RecentRecipeSearches")
-                        .HasForeignKey("MemberUserId1");
+                        .HasForeignKey("MemberUserId");
 
-                    b.HasOne("UserNameSpace.User", "Owner")
+                    b.HasOne("Recipe", "Recipe")
+                        .WithMany("RecentRecipeSearches")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UserNameSpace.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Recipe", b =>
+                {
+                    b.HasOne("UserNameSpace.Member", "Owner")
                         .WithMany("OwnedRecipes")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -342,26 +420,22 @@ namespace amhangry.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Ingredient", b =>
-                {
-                    b.Navigation("Recipes");
-                });
-
             modelBuilder.Entity("Recipe", b =>
                 {
+                    b.Navigation("FavoritedBy");
+
                     b.Navigation("Instructions");
 
-                    b.Navigation("RecipeIngredients");
-                });
+                    b.Navigation("RecentRecipeSearches");
 
-            modelBuilder.Entity("UserNameSpace.User", b =>
-                {
-                    b.Navigation("OwnedRecipes");
+                    b.Navigation("RecipeIngredients");
                 });
 
             modelBuilder.Entity("UserNameSpace.Member", b =>
                 {
                     b.Navigation("FavoriteRecipes");
+
+                    b.Navigation("OwnedRecipes");
 
                     b.Navigation("RecentRecipeSearches");
                 });

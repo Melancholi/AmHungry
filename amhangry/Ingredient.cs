@@ -16,7 +16,6 @@ public class Ingredient
     private const int MAX_CARBS = 200; //Subject to change
 
     public int IngredientId {get;set;}
-    public List<Recipe> Recipes { get; } = new List<Recipe>();
 
     public Ingredient(){}
 

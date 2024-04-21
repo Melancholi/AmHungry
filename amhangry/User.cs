@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Security.Cryptography;
 
 namespace UserNameSpace
@@ -10,8 +11,11 @@ namespace UserNameSpace
     public abstract class User
     {
         public User() { }
-        public ICollection<Recipe> OwnedRecipes { get; set; }
-        public int UserId{get;set;}
+
+        public int UserId { get; set; }
+
+
+
         /// <summary>
         /// The username of the user.
         /// </summary>
@@ -155,6 +159,10 @@ namespace UserNameSpace
     /// </summary>
     public class Member : User
     {
+        public int MemberId { get; set; }
+
+        //public List<Recipe> Recipes { get; set; } = new List<Recipe>();
+
         //public int MemberId { get; set; }
         //public List<Recipe> Recipes { get; set; } = new List<Recipe>();
         public Member() { }
@@ -181,7 +189,7 @@ namespace UserNameSpace
         /// <summary>
         /// The list of recipes recently searched by the member.
         /// </summary>
-        private List<Recipe>? _recentRecipeSearches;
+        private List<RecentRecipeSearch>? _recentRecipeSearches;
 
         /// <summary>
         /// Initializes a new instance of the Member class with the username and password given.
@@ -192,7 +200,7 @@ namespace UserNameSpace
         {
             _ownedRecipes = new List<Recipe>();
             _favoriteRecipes = new List<FavoriteRecipe>();
-            _recentRecipeSearches = new List<Recipe>();
+            _recentRecipeSearches = new List<RecentRecipeSearch>();
             _profilePicture = "placeholder, this will be a default pfp.";
             _userDescription = "This user's description is empty. Update it to add information!";
 
@@ -277,7 +285,7 @@ namespace UserNameSpace
             get { return _favoriteRecipes; }
             set
             {
-                if (value is List<Recipe>)
+                if (value is List<FavoriteRecipe>)
                 {
                     _favoriteRecipes = value;
                 }
@@ -291,12 +299,12 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public List<Recipe>? RecentRecipeSearches
+        public List<RecentRecipeSearch>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
             set
             {
-                if (value is List<Recipe>)
+                if (value is List<RecentRecipeSearch>)
                 {
                     _recentRecipeSearches = value;
                 }
@@ -362,11 +370,11 @@ namespace UserNameSpace
             {
                 string list = "";
                 int index = 1;
-                foreach (Recipe recipe in _recentRecipeSearches)
+                foreach (RecentRecipeSearch recipe in _recentRecipeSearches)
                 {
                     list += "------------------\n";
                     list += String.Format("Recipe {0}\n", index);
-                    list += recipe + "\n";
+                    list += recipe.Recipe + "\n";
                     index++;
                 }
                 return list;
@@ -385,7 +393,9 @@ namespace UserNameSpace
             if (_recentRecipeSearches != null)
             {
                 _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
-                _recentRecipeSearches.Insert(0, recipe);
+                RecentRecipeSearch searchRecipe = new RecentRecipeSearch();
+                searchRecipe.Recipe = recipe;
+                _recentRecipeSearches.Insert(0, searchRecipe);
                 while (_recentRecipeSearches.Count > 20)
                 {
                     _recentRecipeSearches.RemoveAt(_recentRecipeSearches.Count - 1);
@@ -494,7 +504,7 @@ namespace UserNameSpace
 
     public class Admin : User
     {
-      //  public int AdmintId { get; set; }
+        //  public int AdmintId { get; set; }
         public Admin() { }
         public Admin(string? username, string? password) : base(username, password)
         {
