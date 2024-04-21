@@ -12,10 +12,6 @@ namespace UserNameSpace
     {
         public User() { }
 
-        public int UserId { get; set; }
-
-
-
         /// <summary>
         /// The username of the user.
         /// </summary>
@@ -161,10 +157,6 @@ namespace UserNameSpace
     {
         public int MemberId { get; set; }
 
-        //public List<Recipe> Recipes { get; set; } = new List<Recipe>();
-
-        //public int MemberId { get; set; }
-        //public List<Recipe> Recipes { get; set; } = new List<Recipe>();
         public Member() { }
         /// <summary>
         /// The profile picture URL of the member.
@@ -280,7 +272,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes favorited by the member.
         /// </summary>
-        public List<FavoriteRecipe>? FavoriteRecipes
+        public virtual List<FavoriteRecipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
             set
@@ -299,7 +291,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public List<RecentRecipeSearch>? RecentRecipeSearches
+        public virtual List<RecentRecipeSearch>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
             set
@@ -505,6 +497,7 @@ namespace UserNameSpace
     public class Admin : User
     {
         //  public int AdmintId { get; set; }
+        public int AdminId{get;set;}
         public Admin() { }
         public Admin(string? username, string? password) : base(username, password)
         {

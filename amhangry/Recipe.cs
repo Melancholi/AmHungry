@@ -5,8 +5,8 @@ public class Recipe
     private Recipe() { }
     public int RecipeId { get; set; }
     public int OwnerId { get; set; }
-    public List<FavoriteRecipe> FavoritedBy { get; set; }
-    public List<RecentRecipeSearch> RecentRecipeSearches { get; set; }
+
+    
 
     //fields
     private string? _name;
@@ -84,7 +84,7 @@ public class Recipe
     /// Gets or sets the owner of the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
-    [ForeignKey("OwnerId")]
+    
     public Member Owner
     {
         get
