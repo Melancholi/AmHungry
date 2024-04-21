@@ -1,20 +1,26 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using UserNameSpace;
 public class Recipe
 {
+    private Recipe() { }
+    public int RecipeId { get; set; }
+    public int OwnerId { get; set; }
+
+    
+
     //fields
     private string? _name;
-    private User? _owner;
+    private Member? _owner;
     private string? _description;
     private double? _preparationTime;
     private double? _cookingTime;
-    private List<string>? _instructions;
-    private List<string>? _tags;
+    private List<Instruction>? _instructions;
+    private List<Tag>? _tags;
     private int _servings;
     private List<RecipeIngredient>? _recipeIngredients;
-    private List<double> ratings;
-    private List<string> ratedBy;
+    private List<Rate> _ratings;
 
-    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
+    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         Name = name;
         Owner = owner;
@@ -26,12 +32,9 @@ public class Recipe
         Servings = servings;
         RecipeIngredients = recipeIngredients;
 
-        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
-        if (owner.Username != null)
-        {
-            ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
-        }
-        else
+        _ratings = new List<Rate> { };
+        _ratings.Add(new Rate(owner.Username, 0));
+        if (owner.Username == null)
         {
             throw new ArgumentNullException("The owner username field cannot be null!");
         }
@@ -81,7 +84,8 @@ public class Recipe
     /// Gets or sets the owner of the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
-    public User Owner
+    
+    public Member Owner
     {
         get
         {
@@ -209,7 +213,7 @@ public class Recipe
     /// Gets or sets the list of instructions for preparing the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the instructions list is null, empty, or contains steps that are null, shorter than 4 characters, or longer than 300 characters.</exception>
-    public List<string>? Instructions
+    public List<Instruction>? Instructions
     {
         get { return _instructions; }
         set
@@ -220,19 +224,19 @@ public class Recipe
             }
 
             //validate that each step isn't null/empty && isn't too short/long
-            foreach (string step in value)
+            foreach (Instruction instruction in value)
             {
-                if (string.IsNullOrEmpty(step))
+                if (instruction == null)
                 {
                     throw new ArgumentException("A step in the instructions can't be null or empty!");
                 }
 
-                if (step.Length < 4)
+                if (instruction.Step.Length < 4)
                 {
                     throw new ArgumentException("A step in the instructions is too short!");
                 }
                 //maximum length can be changed 
-                if (step.Length > 300)
+                if (instruction.Step.Length > 300)
                 {
                     throw new ArgumentException("A step in the instructions is too long!");
                 }
@@ -252,16 +256,16 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = ratings.Count - 1; // to exclude the owner's rating
+            int count = _ratings.Count - 1; // to exclude the owner's rating
 
             if (count == 0) // This means the ratings list contains only the owner's rating.
             {
                 return 1; //return 1 as the default rating
             }
 
-            foreach (double rating in ratings)
+            foreach (Rate rating in _ratings)
             {
-                sum += rating;
+                sum += rating.Value;
             }
 
             return Math.Round(sum / count, 1);
@@ -273,7 +277,7 @@ public class Recipe
     /// Gets or sets the list of tags associated with the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the list of tags is null, empty, or contains tags that are null, shorter than 3 characters, or longer than 20 characters.</exception>
-    public List<string>? Tags
+    public List<Tag>? Tags
     {
         get { return _tags; }
         set
@@ -284,20 +288,22 @@ public class Recipe
                 throw new ArgumentException("The list of Tags can't be null or empty");
             }
 
+
             //check if there's a tag in the list that's null/empty && too short/long
-            foreach (string tag in value)
+            foreach (Tag tag in value)
             {
-                if (string.IsNullOrEmpty(tag))
+
+                if (string.IsNullOrEmpty(tag.Name))
                 {
-                    throw new ArgumentException("Tag can't be null or empty");
+                    throw new ArgumentException("Tag's name can't be null or empty");
                 }
 
-                if (tag.Length < 3)
+                if (tag.Name.Length < 3)
                 {
                     throw new ArgumentException("Tag's name is too short");
                 }
 
-                if (tag.Length > 20)
+                if (tag.Name.Length > 20)
                 {
                     throw new ArgumentException("Tag's name is too long");
                 }
@@ -371,38 +377,33 @@ public class Recipe
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
     public void RateRecipe(string username, double userRating)
     {
-        if (ratedBy[0].Equals(username))
+        if (Owner.Username.Equals(username))
         {
             throw new ArgumentException("User can't rate their own recipe!");
         }
 
-        if (userRating < 1)
+        if (userRating < 1 || userRating > 5)
         {
-            throw new ArgumentException("Rating cant be below 1 star");
-        }
-
-        if (userRating > 5)
-        {
-            throw new ArgumentException("Rating cant be above 5 stars");
+            throw new ArgumentException("Rating must be between 1 and 5 star");
         }
 
         Boolean isRated = false;
-        for (int i = 1; i < ratedBy.Count; i++)
+
+        foreach (Rate rate in _ratings)
         {
-            if (ratedBy[i].Equals(username))
+            if (rate.RatedBy.Equals(username))
             {
                 isRated = true;
                 break;
             }
         }
+
         //delete the user's rating if the user has already rated.
         if (isRated)
         {
             DeleteRating(username);
         }
-
-        ratings.Add(userRating);
-        ratedBy.Add(username);
+        _ratings.Add(new Rate(username, userRating));
     }
 
     /// <summary>
@@ -411,11 +412,19 @@ public class Recipe
     /// <param name="username">The username of the user that's removing their rating.</param>
     public void DeleteRating(string username)
     {
-        int indexToRemove = ratedBy.IndexOf(username);
-        if (indexToRemove != 0 && indexToRemove != -1)
+        int indexToRemove = -1;
+        for (int i = 1; i < _ratings.Count; i++)
         {
-            ratings.RemoveAt(indexToRemove);
-            ratedBy.RemoveAt(indexToRemove);
+            if (_ratings[i].RatedBy.Equals(username))
+            {
+                indexToRemove = i;
+                break;
+            }
+        }
+
+        if (indexToRemove != -1)
+        {
+            _ratings.RemoveAt(indexToRemove);
         }
     }
 
@@ -424,13 +433,11 @@ public class Recipe
     /// </summary>
     public void ClearRatingList()
     {
-        ratings.Clear();
-        ratedBy.Clear();
-        ratings.Add(0); // Add owner's rating back to the list
+        _ratings.Clear();
 
         if (_owner != null && _owner.Username != null)
         {
-            ratedBy.Add(_owner.Username); // Add owner's name back to the list
+            _ratings.Add(new Rate(_owner.Username, 0)); // Add owner's name back to the list
         }
         else
         {
@@ -566,9 +573,9 @@ public class Recipe
         {
             throw new ArgumentNullException("The tags field is null!");
         }
-        foreach (string tag in Tags)
+        foreach (Tag tag in Tags)
         {
-            tags += tag + " ";
+            tags += tag.Name + " ";
         }
         string builder = "";
         builder += " ------ " + Name + "------\n";

@@ -1,0 +1,6 @@
+using UserNameSpace;
+public class RecentRecipeSearch
+{
+    public int RecentRecipeSearchId { get; set; }
+    public Recipe Recipe { get; set; }
+}

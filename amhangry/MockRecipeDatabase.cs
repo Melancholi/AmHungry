@@ -66,22 +66,23 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
 
 
         // Create some dummy data for instructions
-        List<string> instructions1 = new List<string> { "Step 1 flour", "Step 2 grains", "Step 3" };
-        List<string> instructions2 = new List<string> { "Step 1 flour", "Step 2 grains" };
-        List<string> instructions3 = new List<string> { "Step 1 cut tomatoes", "Step 2 mix with other ingredients" };
-        List<string> instructions4 = new List<string> { "Step 1 marinate chicken", "Step 2 grill chicken" };
-        List<string> instructions5 = new List<string> { "Step 1 cook rice", "Step 2 serve hot" };
-        List<string> instructions6 = new List<string> { "Step 1 wash spinach", "Step 2 cook spinach" };
-        List<string> instructions7 = new List<string> { "Step 1 pour milk into a pan", "Step 2 heat until warm" };
+        List<Instruction> instructions1 = new List<Instruction> { new Instruction("Step 1 flour"), new Instruction("Step 2 grains"), new Instruction("Step 3") };
+        List<Instruction> instructions2 = new List<Instruction> { new Instruction("Step 1 flour"), new Instruction("Step 2 grains") };
+        List<Instruction> instructions3 = new List<Instruction> { new Instruction("Step 1 cut tomatoes"), new Instruction("Step 2 mix with other ingredients") };
+        List<Instruction> instructions4 = new List<Instruction> { new Instruction("Step 1 marinate chicken"), new Instruction("Step 2 grill chicken") };
+        List<Instruction> instructions5 = new List<Instruction> { new Instruction("Step 1 cook rice"), new Instruction("Step 2 serve hot") };
+        List<Instruction> instructions6 = new List<Instruction> { new Instruction("Step 1 wash spinach"), new Instruction("Step 2 cook spinach") };
+        List<Instruction> instructions7 = new List<Instruction> { new Instruction("Step 1 pour milk into a pan"), new Instruction("Step 2 heat until warm") };
+
 
         // Create some dummy data for tags
-        List<string> tags1 = new List<string> { "Breakfast", "Easy" };
-        List<string> tags2 = new List<string> { "Dinner", "Healthy" };
-        List<string> tags3 = new List<string> { "Lunch", "Vegetarian" };
-        List<string> tags4 = new List<string> { "Dinner", "Protein" };
-        List<string> tags5 = new List<string> { "Lunch", "Simple" };
-        List<string> tags6 = new List<string> { "Dinner", "Light" };
-        List<string> tags7 = new List<string> { "Breakfast", "Warm" };
+        List<Tag> tags1 = new List<Tag> { new Tag("Breakfast"), new Tag("Easy") };
+        List<Tag> tags2 = new List<Tag> { new Tag("Dinner"), new Tag("Healthy") };
+        List<Tag> tags3 = new List<Tag> { new Tag("Lunch"), new Tag("Vegetarian") };
+        List<Tag> tags4 = new List<Tag> { new Tag("Dinner"), new Tag("Protein") };
+        List<Tag> tags5 = new List<Tag> { new Tag("Lunch"), new Tag("Simple") };
+        List<Tag> tags6 = new List<Tag> { new Tag("Dinner"), new Tag("Light") };
+        List<Tag> tags7 = new List<Tag> { new Tag("Breakfast"), new Tag("Warm") };
 
 
         // Add more instances of Recipe

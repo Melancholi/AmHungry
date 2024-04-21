@@ -1,12 +1,17 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Security.Cryptography;
 
 namespace UserNameSpace
 {
+
+
     /// <summary>
     /// Abstract class representing a user, with a username and a password
     /// </summary>
     public abstract class User
     {
+        public User() { }
+
         /// <summary>
         /// The username of the user.
         /// </summary>
@@ -52,10 +57,14 @@ namespace UserNameSpace
         /// </summary>
         private byte[] Salt
         {
-            get { 
-                if(_salt != null){
+            get
+            {
+                if (_salt != null)
+                {
                     return _salt;
-                } else {
+                }
+                else
+                {
                     throw new Exception("The _salt field is null!");
                 }
             }
@@ -146,7 +155,9 @@ namespace UserNameSpace
     /// </summary>
     public class Member : User
     {
+        public int MemberId { get; set; }
 
+        public Member() { }
         /// <summary>
         /// The profile picture URL of the member.
         /// </summary>
@@ -165,12 +176,12 @@ namespace UserNameSpace
         /// <summary>
         /// The list of recipes favorited by the member.
         /// </summary>
-        private List<Recipe>? _favoriteRecipes;
+        private List<FavoriteRecipe>? _favoriteRecipes;
 
         /// <summary>
         /// The list of recipes recently searched by the member.
         /// </summary>
-        private List<Recipe>? _recentRecipeSearches;
+        private List<RecentRecipeSearch>? _recentRecipeSearches;
 
         /// <summary>
         /// Initializes a new instance of the Member class with the username and password given.
@@ -180,8 +191,8 @@ namespace UserNameSpace
         public Member(string? username, string? password) : base(username, password)
         {
             _ownedRecipes = new List<Recipe>();
-            _favoriteRecipes = new List<Recipe>();
-            _recentRecipeSearches = new List<Recipe>();
+            _favoriteRecipes = new List<FavoriteRecipe>();
+            _recentRecipeSearches = new List<RecentRecipeSearch>();
             _profilePicture = "placeholder, this will be a default pfp.";
             _userDescription = "This user's description is empty. Update it to add information!";
 
@@ -237,9 +248,12 @@ namespace UserNameSpace
         {
             get
             {
-                if(_ownedRecipes != null){
+                if (_ownedRecipes != null)
+                {
                     return _ownedRecipes;
-                } else {
+                }
+                else
+                {
                     throw new Exception("The _ownedRecipes list field is null!");
                 }
             }
@@ -258,12 +272,12 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes favorited by the member.
         /// </summary>
-        public List<Recipe>? FavoriteRecipes
+        public virtual List<FavoriteRecipe>? FavoriteRecipes
         {
             get { return _favoriteRecipes; }
             set
             {
-                if (value is List<Recipe>)
+                if (value is List<FavoriteRecipe>)
                 {
                     _favoriteRecipes = value;
                 }
@@ -277,12 +291,12 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public List<Recipe>? RecentRecipeSearches
+        public virtual List<RecentRecipeSearch>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
             set
             {
-                if (value is List<Recipe>)
+                if (value is List<RecentRecipeSearch>)
                 {
                     _recentRecipeSearches = value;
                 }
@@ -304,11 +318,11 @@ namespace UserNameSpace
             }
             string list = "";
             int index = 1;
-            foreach (Recipe recipe in _favoriteRecipes)
+            foreach (FavoriteRecipe favoriteRecipe in _favoriteRecipes)
             {
                 list += "------------------\n\n";
                 list += String.Format("Recipe", index);
-                list += recipe + "\n";
+                list += favoriteRecipe.Recipe + "\n";
                 index++;
             }
             return list;
@@ -343,19 +357,22 @@ namespace UserNameSpace
             if (_favoriteRecipes == null)
             {
                 throw new ArgumentNullException("Empty Recent Searches list");
-            } 
-            if(_recentRecipeSearches != null){
+            }
+            if (_recentRecipeSearches != null)
+            {
                 string list = "";
                 int index = 1;
-                foreach (Recipe recipe in _recentRecipeSearches)
+                foreach (RecentRecipeSearch recipe in _recentRecipeSearches)
                 {
                     list += "------------------\n";
-                    list += String.Format("Recipe {0}\n",index);
-                    list += recipe + "\n";
+                    list += String.Format("Recipe {0}\n", index);
+                    list += recipe.Recipe + "\n";
                     index++;
                 }
                 return list;
-            } else{
+            }
+            else
+            {
                 throw new ArgumentNullException("The _recentRecipeSearhes field cannot be null!");
             }
         }
@@ -365,14 +382,19 @@ namespace UserNameSpace
         /// <param name="recipe">The recipe to add.</param>
         public void addSearchRecipe(Recipe recipe)
         {
-            if(_recentRecipeSearches != null){
+            if (_recentRecipeSearches != null)
+            {
                 _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
-                _recentRecipeSearches.Insert(0, recipe);
+                RecentRecipeSearch searchRecipe = new RecentRecipeSearch();
+                searchRecipe.Recipe = recipe;
+                _recentRecipeSearches.Insert(0, searchRecipe);
                 while (_recentRecipeSearches.Count > 20)
                 {
                     _recentRecipeSearches.RemoveAt(_recentRecipeSearches.Count - 1);
                 }
-            } else{
+            }
+            else
+            {
                 throw new ArgumentNullException("The _recentRecipeSearches cannot be null!");
             }
         }
@@ -383,7 +405,8 @@ namespace UserNameSpace
         /// <param name="recipe">The recipe to add.</param>
         public void addOwnedRecipe(Recipe recipe)
         {
-            if(_ownedRecipes != null){
+            if (_ownedRecipes != null)
+            {
                 if (_favoriteRecipes != null)
                 {
                     foreach (Recipe ownedRecipe in _ownedRecipes)
@@ -395,7 +418,9 @@ namespace UserNameSpace
                     }
                 }
                 _ownedRecipes.Add(recipe);
-            } else{
+            }
+            else
+            {
                 throw new ArgumentNullException("The _ownedRecipes field cannot be null!");
             }
         }
@@ -405,17 +430,22 @@ namespace UserNameSpace
         /// <param name="index">The index of the recipe to remove.</param>
         public void DeleteOwnedRecipe(int index)
         {
-            if(_ownedRecipes != null){
-                if (!_ownedRecipes[index].Equals(null)){
+            if (_ownedRecipes != null)
+            {
+                if (!_ownedRecipes[index].Equals(null))
+                {
                     _ownedRecipes.RemoveAt(index);
                 }
-                else{
+                else
+                {
                     throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _ownedRecipes[index], index));
                 }
-            } else {
+            }
+            else
+            {
                 throw new ArgumentNullException("The _ownedRecipes field is null!");
             }
-            
+
         }
         /// <summary>
         /// Removes a recipe from the member's favorite recipes list by index.
@@ -423,17 +453,22 @@ namespace UserNameSpace
         /// <param name="index">The index of the recipe to remove.</param>
         public void RemoveFavorite(int index)
         {
-            if(_favoriteRecipes != null){
-                if (!_favoriteRecipes[index].Equals(null)){
-                _favoriteRecipes.RemoveAt(index);
+            if (_favoriteRecipes != null)
+            {
+                if (!_favoriteRecipes[index].Equals(null))
+                {
+                    _favoriteRecipes.RemoveAt(index);
                 }
-                else{
+                else
+                {
                     throw new ArgumentNullException(string.Format("{0} recipe at {1} is null", _favoriteRecipes[index], index));
                 }
-            } else{
+            }
+            else
+            {
                 throw new Exception("The _facoriteRecipes list field is null!");
             }
-            
+
         }
 
         /// <summary>
@@ -446,7 +481,8 @@ namespace UserNameSpace
             + "Profile Picture: " + ProfilePicture + "\n"
             + "Description: " + UserDescription + "\n"
             + "Owned Recipes: \n";
-            if(OwnedRecipes == null){
+            if (OwnedRecipes == null)
+            {
                 throw new ArgumentNullException("The owned recipes field is null!");
             }
             List<Recipe> ownedRecipes = OwnedRecipes;
@@ -460,6 +496,9 @@ namespace UserNameSpace
 
     public class Admin : User
     {
+        //  public int AdmintId { get; set; }
+        public int AdminId{get;set;}
+        public Admin() { }
         public Admin(string? username, string? password) : base(username, password)
         {
 

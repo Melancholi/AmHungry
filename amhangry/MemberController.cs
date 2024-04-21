@@ -61,15 +61,17 @@ public class MemberController : UserController{
     public void AddFavRecipe(Recipe recipe){
         if(_currentMember != null){
             if (_currentMember.FavoriteRecipes != null){
-                foreach (Recipe favRecipe in _currentMember.FavoriteRecipes){
-                    if (favRecipe.Equals(recipe))
+                foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes){
+                    if (favRecipe.Recipe.Equals(recipe))
                     {
                         throw new ArgumentException("Recipe already exists in favorite list");
                     }
                 }
             }
             if(_currentMember.FavoriteRecipes != null){
-                _currentMember.FavoriteRecipes.Add(recipe);
+                FavoriteRecipe favRecipe=new FavoriteRecipe();
+                favRecipe.Recipe=recipe;
+                _currentMember.FavoriteRecipes.Add(favRecipe);
             }else{
                 throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
             }
@@ -109,16 +111,18 @@ public class MemberController : UserController{
     /// <exception cref="ArgumentException"></exception>
     public void DeleteAFavRecipe(Recipe recipe){
         if (_currentMember != null && _currentMember.FavoriteRecipes != null){
-            foreach (Recipe favRecipe in _currentMember.FavoriteRecipes)
+            foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes)
             {
-                if (favRecipe.Equals(recipe))
+                if (favRecipe.Recipe.Equals(recipe))
                 {
                     throw new ArgumentException("Recipe already exists in favorite list");
                 }
             }
         }
         if(_currentMember != null && _currentMember.FavoriteRecipes != null){
-            _currentMember.FavoriteRecipes.Remove(recipe);
+            FavoriteRecipe removeFavRecipe = new FavoriteRecipe();
+            removeFavRecipe.Recipe=recipe;
+            _currentMember.FavoriteRecipes.Remove(removeFavRecipe);
         } else{
             throw new ArgumentNullException("The current member favoriteRecipes field cannot be null!");
         }
