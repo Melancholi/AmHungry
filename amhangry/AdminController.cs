@@ -1,11 +1,16 @@
 using UserNameSpace;
 
 public class AdminController : UserController{
-    private List<Admin> _admins;
+    private List<Admin>? _admins;
     private Admin? _currentAdmin;
+    private RecipeContext? _context;
 
     public AdminController(List<Admin> admins){
         _admins = admins;
+    }  
+
+    public AdminController(RecipeContext recipeContext){
+        _context = recipeContext;
     }
 
     /// <summary>
@@ -50,6 +55,12 @@ public class AdminController : UserController{
         }
     }
 
+    public void CreateAdminDB(string username, string password){
+        var admin = new Admin(username, password);
+        _context.Admins.Add(admin);
+        _context.SaveChanges();
+    }
+
     /// <summary>
     /// This method deletes this user's account.
     /// </summary>
@@ -61,7 +72,13 @@ public class AdminController : UserController{
         } else {
             Console.WriteLine("The current admin is null!");
         }
-        
+    }
+
+    public void DeleteMyAccountDB(){
+        if(_context != null && _currentAdmin != null){
+            _context.Admins.Remove(_currentAdmin);
+            _context.SaveChanges();
+        }
     }
 
     /// <summary>

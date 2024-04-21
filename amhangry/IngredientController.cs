@@ -5,6 +5,8 @@ public class IngredientController
 
     private List<Ingredient>? _ingredients;
 
+    private RecipeContext _context;
+
     public List<Ingredient> Ingredients
     {
 
@@ -42,6 +44,10 @@ public class IngredientController
     {
         Ingredients = ingredients;
         CurrentIngredient = ingredients[0];
+    }
+
+    public IngredientController(RecipeContext recipeContext){
+        _context = recipeContext;
     }
 
     public void CreateIngredient(string name, string category, int protein, int fat,
