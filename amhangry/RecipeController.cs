@@ -19,7 +19,7 @@ public class RecipeController
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if the recipe name already exists in the recipes list.</exception>
     public void CreateRecipe(string name, Member owner, string description, double preparationTime, double cookingTime,
-                            List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
+                            List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         foreach (Recipe recipe in Recipes)
         {
@@ -47,19 +47,19 @@ public class RecipeController
     /// <param name="username">The username of the user providing the rating.</param>
     /// <param name="rating">The rating provided by the user.</param>
     /// <exception cref="ArgumentException">Thrown if the rating is invalid (Invalid int rating, owner rating their own recipe).</exception>
-    public void RateRecipe(string username, int rating)
-    {
-        if (CurrentRecipe != null)
-            try
-            {
-                CurrentRecipe.RateRecipe(username, rating);
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                Console.WriteLine("The rating is invalid");
-            }
-    }
+    // public void RateRecipe(string username, int rating)
+    // {
+    //     if (CurrentRecipe != null)
+    //         try
+    //         {
+    //             CurrentRecipe.RateRecipe(username, rating);
+    //         }
+    //         catch (ArgumentException e)
+    //         {
+    //             Console.WriteLine(e.Message);
+    //             Console.WriteLine("The rating is invalid");
+    //         }
+    // }
 
     /// <summary>
     /// Deletes the rating provided by the specified user for the current recipe.
@@ -179,13 +179,13 @@ public class RecipeController
     /// </summary>
     /// <param name="instructions">The new list of instructions for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria.</exception>
-    public void UpdateRecipeInstructions(List<string> instructions)
+    public void UpdateRecipeInstructions(List<Instruction> instructions)
     {
         if (CurrentRecipe != null)
         {
             try
             {
-                CurrentRecipe.Instructions = instructions;
+                CurrentRecipe._Instructions = instructions;
             }
             catch (ArgumentException e)
             {
@@ -200,13 +200,13 @@ public class RecipeController
     /// </summary>
     /// <param name="tags">The new list of tags for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria.</exception>
-    public void UpdateRecipeTags(List<string> tags)
+    public void UpdateRecipeTags(List<Tag> tags)
     {
         if (CurrentRecipe != null)
         {
             try
             {
-                CurrentRecipe.Tags = tags;
+                CurrentRecipe._Tags = tags;
             }
             catch (ArgumentException e)
             {
@@ -371,20 +371,20 @@ public class RecipeController
     /// </summary>
     /// <param name="tags">The list of tags to search for.</param>
     /// <returns>A list of recipes containing all of the provided tags.</returns>
-    public List<Recipe> SearchByTag(List<string> tags)
+    public List<Recipe> SearchByTag(List<Tag> tags)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
             bool containsEveryTag = true;
-            foreach (string tag in tags)
+            foreach (Tag tag in tags)
             {
-                if (recipe.Tags == null)
+                if (recipe._Tags == null)
                 {
                     throw new ArgumentNullException("The tags field of this recipe is null!");
                 }
-                if (!recipe.Tags.Contains(tag))
+                if (!recipe._Tags.Contains(tag))
                 {
                     containsEveryTag = false;
                     break;
@@ -475,10 +475,10 @@ public class RecipeController
     public List<Recipe> SearchByRating(int rating)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+    
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe.Ratings >= rating)
+            if (recipe._ratings.Average(r => r.Value) >= rating)
             {
                 searchRecipesList.Add(recipe);
             }
@@ -519,7 +519,7 @@ public class RecipeController
             case "time":
                 return recipesList.OrderBy(r => r.TotalTime).ToList();
             case "rating":
-                return recipesList.OrderByDescending(r => r.Ratings).ToList();
+                return recipesList.OrderByDescending(r => r._ratings).ToList();
             case "serving":
                 return recipesList.OrderBy(r => r.Servings).ToList();
             case "calories":

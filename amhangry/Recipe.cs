@@ -1,4 +1,6 @@
 using UserNameSpace;
+
+
 public class Recipe
 {
     //fields
@@ -7,33 +9,34 @@ public class Recipe
     private string? _description;
     private double? _preparationTime;
     private double? _cookingTime;
-    private List<string>? _instructions;
-    private List<string>? _tags;
+
+    public List<Instruction> _Instructions { get; set; } = new List<Instruction>();
+    public List<Tag>? _Tags;
     private int _servings;
     private List<RecipeIngredient>? _recipeIngredients;
-    private List<double> ratings;
+    public List<Rating> _ratings;
     private List<string> ratedBy;
 
-    public int RecipeId{get; set;}
-    
-    public List<Ingredient> Ingredients {get; } = new();
+    public int RecipeId { get; set; }
 
-    private Recipe(){
+
+
+    private Recipe()
+    {
 
     }
-    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
+    public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         Name = name;
         Owner = owner;
         Description = description;
         PreparationTime = preparationTime;
         CookingTime = cookingTime;
-        Instructions = instructions;
-        Tags = tags;
+        _Instructions = instructions;
+        _Tags = tags;
         Servings = servings;
         RecipeIngredients = recipeIngredients;
-
-        ratings = new List<double> { 0 }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
+        _ratings = new List<Rating> { }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
         if (owner.Username != null)
         {
             ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
@@ -216,37 +219,37 @@ public class Recipe
     /// Gets or sets the list of instructions for preparing the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the instructions list is null, empty, or contains steps that are null, shorter than 4 characters, or longer than 300 characters.</exception>
-    public List<string>? Instructions
-    {
-        get { return _instructions; }
-        set
-        {
-            if (value == null || value.Count == 0)
-            {
-                throw new ArgumentException("Instructions can't be null or empty!");
-            }
+    // public List<string>? Instructions
+    // {
+    //     get { return _Instructions; }
+    //     set
+    //     {
+    //         if (value == null || value.Count == 0)
+    //         {
+    //             throw new ArgumentException("Instructions can't be null or empty!");
+    //         }
 
-            //validate that each step isn't null/empty && isn't too short/long
-            foreach (string step in value)
-            {
-                if (string.IsNullOrEmpty(step))
-                {
-                    throw new ArgumentException("A step in the instructions can't be null or empty!");
-                }
+    //         //validate that each step isn't null/empty && isn't too short/long
+    //         foreach (string step in value)
+    //         {
+    //             if (string.IsNullOrEmpty(step))
+    //             {
+    //                 throw new ArgumentException("A step in the instructions can't be null or empty!");
+    //             }
 
-                if (step.Length < 4)
-                {
-                    throw new ArgumentException("A step in the instructions is too short!");
-                }
-                //maximum length can be changed 
-                if (step.Length > 300)
-                {
-                    throw new ArgumentException("A step in the instructions is too long!");
-                }
-            }
-            _instructions = value;
-        }
-    }
+    //             if (step.Length < 4)
+    //             {
+    //                 throw new ArgumentException("A step in the instructions is too short!");
+    //             }
+    //             //maximum length can be changed 
+    //             if (step.Length > 300)
+    //             {
+    //                 throw new ArgumentException("A step in the instructions is too long!");
+    //             }
+    //         }
+    //         _Instructions = value;
+    //     }
+    // }
 
     /// <summary>
     /// Gets the average rating of the recipe.
@@ -254,64 +257,65 @@ public class Recipe
     /// <remarks>
     /// The average rating is calculated by averaging the ratings provided by users.
     /// </remarks>
-    public double Ratings
-    {
-        get
-        {
-            double sum = 0;
-            int count = ratings.Count - 1; // to exclude the owner's rating
+    /// 
+    // public double Ratings
+    // {
+    //     get
+    //     {
+    //         double sum = 0;
+    //         int count = ratings.Count - 1; // to exclude the owner's rating
 
-            if (count == 0) // This means the ratings list contains only the owner's rating.
-            {
-                return 1; //return 1 as the default rating
-            }
+    //         if (count == 0) // This means the ratings list contains only the owner's rating.
+    //         {
+    //             return 1; //return 1 as the default rating
+    //         }
 
-            foreach (double rating in ratings)
-            {
-                sum += rating;
-            }
+    //         foreach (double rating in ratings)
+    //         {
+    //             sum += rating;
+    //         }
 
-            return Math.Round(sum / count, 1);
-        }
-    }
+    //         return Math.Round(sum / count, 1);
+    //     }
+    // }
 
 
     /// <summary>
     /// Gets or sets the list of tags associated with the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the list of tags is null, empty, or contains tags that are null, shorter than 3 characters, or longer than 20 characters.</exception>
-    public List<string>? Tags
-    {
-        get { return _tags; }
-        set
-        {
+    // public List<string>? Tags
+    // {
+    //     get { return _tags; }
+    //     set
+    //     {
 
-            if (value == null || value.Count() == 0)
-            {
-                throw new ArgumentException("The list of Tags can't be null or empty");
-            }
+    //         if (value == null || value.Count() == 0)
+    //         {
+    //             throw new ArgumentException("The list of Tags can't be null or empty");
+    //         }
 
-            //check if there's a tag in the list that's null/empty && too short/long
-            foreach (string tag in value)
-            {
-                if (string.IsNullOrEmpty(tag))
-                {
-                    throw new ArgumentException("Tag can't be null or empty");
-                }
+    //         //check if there's a tag in the list that's null/empty && too short/long
+    //         foreach (string tag in value)
+    //         {
+    //             if (string.IsNullOrEmpty(tag))
+    //             {
+    //                 throw new ArgumentException("Tag can't be null or empty");
+    //             }
 
-                if (tag.Length < 3)
-                {
-                    throw new ArgumentException("Tag's name is too short");
-                }
+    //             if (tag.Length < 3)
+    //             {
+    //                 throw new ArgumentException("Tag's name is too short");
+    //             }
 
-                if (tag.Length > 20)
-                {
-                    throw new ArgumentException("Tag's name is too long");
-                }
-            }
-            _tags = value;
-        }
-    }
+    //             if (tag.Length > 20)
+    //             {
+    //                 throw new ArgumentException("Tag's name is too long");
+    //             }
+    //         }
+    //         _tags = value;
+    //     }
+    // }
 
     /// <summary>
     /// Gets or sets the number of servings the recipe yields.
@@ -376,41 +380,41 @@ public class Recipe
     /// If the user has already rated the recipe before, their previous rating will be replaced.
     /// </remarks>
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
-    public void RateRecipe(string username, double userRating)
-    {
-        if (ratedBy[0].Equals(username))
-        {
-            throw new ArgumentException("User can't rate their own recipe!");
-        }
+    // public void RateRecipe(string username, double userRating)
+    // {
+    //     if (ratedBy[0].Equals(username))
+    //     {
+    //         throw new ArgumentException("User can't rate their own recipe!");
+    //     }
 
-        if (userRating < 1)
-        {
-            throw new ArgumentException("Rating cant be below 1 star");
-        }
+    //     if (userRating < 1)
+    //     {
+    //         throw new ArgumentException("Rating cant be below 1 star");
+    //     }
 
-        if (userRating > 5)
-        {
-            throw new ArgumentException("Rating cant be above 5 stars");
-        }
+    //     if (userRating > 5)
+    //     {
+    //         throw new ArgumentException("Rating cant be above 5 stars");
+    //     }
 
-        Boolean isRated = false;
-        for (int i = 1; i < ratedBy.Count; i++)
-        {
-            if (ratedBy[i].Equals(username))
-            {
-                isRated = true;
-                break;
-            }
-        }
-        //delete the user's rating if the user has already rated.
-        if (isRated)
-        {
-            DeleteRating(username);
-        }
+    //     Boolean isRated = false;
+    //     for (int i = 1; i < ratedBy.Count; i++)
+    //     {
+    //         if (ratedBy[i].Equals(username))
+    //         {
+    //             isRated = true;
+    //             break;
+    //         }
+    //     }
+    //     //delete the user's rating if the user has already rated.
+    //     if (isRated)
+    //     {
+    //         DeleteRating(username);
+    //     }
 
-        ratings.Add(userRating);
-        ratedBy.Add(username);
-    }
+    //     ratings.Add(userRating);
+    //     ratedBy.Add(username);
+    // }
 
     /// <summary>
     /// Delete the rating of a user
@@ -421,7 +425,7 @@ public class Recipe
         int indexToRemove = ratedBy.IndexOf(username);
         if (indexToRemove != 0 && indexToRemove != -1)
         {
-            ratings.RemoveAt(indexToRemove);
+            _ratings.RemoveAt(indexToRemove);
             ratedBy.RemoveAt(indexToRemove);
         }
     }
@@ -429,21 +433,21 @@ public class Recipe
     /// <summary>
     /// Clears all ratings except the owner's rating.
     /// </summary>
-    public void ClearRatingList()
-    {
-        ratings.Clear();
-        ratedBy.Clear();
-        ratings.Add(0); // Add owner's rating back to the list
+    // public void ClearRatingList()
+    // {
+    //     ratings.Clear();
+    //     ratedBy.Clear();
+    //     ratings.Add(0); // Add owner's rating back to the list
 
-        if (_owner != null && _owner.Username != null)
-        {
-            ratedBy.Add(_owner.Username); // Add owner's name back to the list
-        }
-        else
-        {
-            throw new ArgumentNullException("The owner username field is null!");
-        }
-    }
+    //     if (_owner != null && _owner.Username != null)
+    //     {
+    //         ratedBy.Add(_owner.Username); // Add owner's name back to the list
+    //     }
+    //     else
+    //     {
+    //         throw new ArgumentNullException("The owner username field is null!");
+    //     }
+    // }
 
     /// <summary>
     /// Calculates and returns the total calories of the recipe.
@@ -568,23 +572,23 @@ public class Recipe
 
     public override string ToString()
     {
-        string tags = "";
-        if (Tags == null)
-        {
-            throw new ArgumentNullException("The tags field is null!");
-        }
-        foreach (string tag in Tags)
-        {
-            tags += tag + " ";
-        }
+        // string tags = "";
+        // if (Tags == null)
+        // {
+        //     throw new ArgumentNullException("The tags field is null!");
+        // }
+        // foreach (string tag in Tags)
+        // {
+        //     tags += tag + " ";
+        // }
         string builder = "";
         builder += " ------ " + Name + "------\n";
         builder += "Owner: " + Owner.Username + "\n";
         builder += "Description: " + Description + "\n";
         builder += "Time: " + TotalTime + "mins" + "\n";
-        builder += "Rating: " + Ratings + "\n";
+        //builder += "Rating: " + Ratings + "\n";
         builder += "Servings: " + Servings + "\n";
-        builder += "Tags: " + tags + "\n";
+        // builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories();
         return builder;
     }
