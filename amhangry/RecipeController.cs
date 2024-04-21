@@ -374,9 +374,11 @@ public class RecipeController
     public List<Recipe> SearchByTag(List<Tag> tags)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        Boolean containsEveryTag = true;
+
         foreach (Recipe recipe in Recipes)
         {
+            Boolean containsEveryTag = true;
+
             if (recipe.Tags == null)
             {
                 throw new ArgumentNullException("The tags field of the recipe is null!");
@@ -400,16 +402,13 @@ public class RecipeController
                     containsEveryTag = false;
                     break;
                 }
-
             }
 
             if (containsEveryTag)
             {
                 searchRecipesList.Add(recipe);
             }
-
         }
-
         return searchRecipesList;
     }
 
