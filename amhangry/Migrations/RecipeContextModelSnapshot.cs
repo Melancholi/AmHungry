@@ -78,7 +78,12 @@ namespace amhangry.Migrations
                     b.Property<int>("Protein")
                         .HasColumnType("NUMBER(10)");
 
+                    b.Property<int>("UnitEntityId")
+                        .HasColumnType("NUMBER(10)");
+
                     b.HasKey("IngredientId");
+
+                    b.HasIndex("UnitEntityId");
 
                     b.ToTable("Ingredients");
                 });
@@ -246,6 +251,22 @@ namespace amhangry.Migrations
                     b.ToTable("Tags");
                 });
 
+            modelBuilder.Entity("UnitEntity", b =>
+                {
+                    b.Property<int>("UnitEntityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UnitEntityId"));
+
+                    b.Property<int>("Unit")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.HasKey("UnitEntityId");
+
+                    b.ToTable("UnitEntities");
+                });
+
             modelBuilder.Entity("UserNameSpace.Admin", b =>
                 {
                     b.Property<int>("AdminId")
@@ -303,6 +324,17 @@ namespace amhangry.Migrations
                         .IsRequired();
 
                     b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("Ingredient", b =>
+                {
+                    b.HasOne("UnitEntity", "UnitEntity")
+                        .WithMany()
+                        .HasForeignKey("UnitEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UnitEntity");
                 });
 
             modelBuilder.Entity("Instruction", b =>
