@@ -1,6 +1,10 @@
 using UserNameSpace;
 public class Recipe
 {
+    private Recipe(){}
+    public int RecipeId{get;set;}
+    public int OwnerId{get;set;}
+
     //fields
     private string? _name;
     private User? _owner;

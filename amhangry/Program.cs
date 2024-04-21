@@ -526,11 +526,11 @@ public class Program // application (TEST VERSION) for testing purposes
                             case 2:
                                 if (memberController.CurrentMember.FavoriteRecipes != null)
                                 {
-                                    List<Recipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
+                                    List<FavoriteRecipe> favoriteRecipes = memberController.CurrentMember.FavoriteRecipes;
                                     List<string> favoriteRecipesNames = new List<string>();
-                                    foreach (Recipe favRecipe in favoriteRecipes)
+                                    foreach (FavoriteRecipe favRecipe in favoriteRecipes)
                                     {
-                                        favoriteRecipesNames.Add(favRecipe.Name);
+                                        favoriteRecipesNames.Add(favRecipe.Recipe.Name);
                                     }
                                     ConsoleWriter.DisplayOptions(favoriteRecipesNames);
                                     int recipePosition = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
