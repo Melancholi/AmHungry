@@ -16,7 +16,7 @@ public class RecipeContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         //put your info
-        optionsBuilder.UseOracle(@"User Id=;Password=;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
+        optionsBuilder.UseOracle(@"User Id=A2245136;Password=sytmm12345T;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
     }
 
 
