@@ -15,7 +15,8 @@ public class RecipeContext : DbContext
     public DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseOracle(@"User Id=A1435162;Password=edwinedwin;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
+        //put your info
+        optionsBuilder.UseOracle(@"User Id=;Password=;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
     }
 
 
