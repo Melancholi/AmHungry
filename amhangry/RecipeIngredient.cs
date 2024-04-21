@@ -1,6 +1,10 @@
 public class RecipeIngredient
 {
+ public int RecipeIngredientId{get;set;}
 
+ public RecipeIngredient(){
+    
+ }
     //properties
 
     /// <summary>

@@ -7,6 +7,11 @@ namespace UserNameSpace
     /// </summary>
     public abstract class User
     {
+        public int Userid {get;set;}
+
+        public User(){
+            
+        }
         /// <summary>
         /// The username of the user.
         /// </summary>

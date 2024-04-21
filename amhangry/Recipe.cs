@@ -14,6 +14,13 @@ public class Recipe
     private List<double> ratings;
     private List<string> ratedBy;
 
+    public int RecipeId{get; set;}
+    
+    public List<Ingredient> Ingredients {get; } = new();
+
+    private Recipe(){
+
+    }
     public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<string> instructions, List<string> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         Name = name;
