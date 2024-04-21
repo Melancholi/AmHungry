@@ -185,7 +185,7 @@ public class RecipeController
         {
             try
             {
-                CurrentRecipe._Instructions = instructions;
+                CurrentRecipe.Instructions = instructions;
             }
             catch (ArgumentException e)
             {
@@ -206,7 +206,7 @@ public class RecipeController
         {
             try
             {
-                CurrentRecipe._Tags = tags;
+                CurrentRecipe.Tags = tags;
             }
             catch (ArgumentException e)
             {
@@ -380,11 +380,11 @@ public class RecipeController
             bool containsEveryTag = true;
             foreach (Tag tag in tags)
             {
-                if (recipe._Tags == null)
+                if (recipe.Tags == null)
                 {
                     throw new ArgumentNullException("The tags field of this recipe is null!");
                 }
-                if (!recipe._Tags.Contains(tag))
+                if (!recipe.Tags.Contains(tag))
                 {
                     containsEveryTag = false;
                     break;
@@ -478,7 +478,7 @@ public class RecipeController
     
         foreach (Recipe recipe in Recipes)
         {
-            if (recipe._ratings.Average(r => r.Value) >= rating)
+            if (recipe.Ratings.Average(r => r.Value) >= rating)
             {
                 searchRecipesList.Add(recipe);
             }
@@ -519,7 +519,7 @@ public class RecipeController
             case "time":
                 return recipesList.OrderBy(r => r.TotalTime).ToList();
             case "rating":
-                return recipesList.OrderByDescending(r => r._ratings).ToList();
+                return recipesList.OrderByDescending(r => r.Ratings).ToList();
             case "serving":
                 return recipesList.OrderBy(r => r.Servings).ToList();
             case "calories":

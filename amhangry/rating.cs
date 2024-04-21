@@ -7,7 +7,13 @@ public class Rating
     public string UserId { get; set; } // ID of the user who gave the rating
     public int RecipeId { get; set; } // ID of the recipe that was rated
 
+    public Recipe recipe{get; set;}
+    
+
     // Navigation properties
     public User User { get; set; }
-    public Recipe Recipe { get; set; }
+
+    private Rating(){
+
+    }
 }

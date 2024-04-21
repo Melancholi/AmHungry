@@ -10,11 +10,14 @@ public class Recipe
     private double? _preparationTime;
     private double? _cookingTime;
 
-    public List<Instruction> _Instructions { get; set; } = new List<Instruction>();
-    public List<Tag>? _Tags;
+    public List<Instruction> Instructions { get; set; } 
+    public List<Tag>? Tags{get;set;}
+
+    public List<RecipeTag> RecipeTags { get; set; } = new List<RecipeTag>();
+
     private int _servings;
     private List<RecipeIngredient>? _recipeIngredients;
-    public List<Rating> _ratings;
+    public List<Rating> Ratings{get;set;}
     private List<string> ratedBy;
 
     public int RecipeId { get; set; }
@@ -32,11 +35,11 @@ public class Recipe
         Description = description;
         PreparationTime = preparationTime;
         CookingTime = cookingTime;
-        _Instructions = instructions;
-        _Tags = tags;
+        Instructions = instructions;
+        Tags = tags;
         Servings = servings;
         RecipeIngredients = recipeIngredients;
-        _ratings = new List<Rating> { }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
+        Ratings = new List<Rating> { }; //Add 0 to the ratings list. Represents the owner's rating. Value 0 to not affect the calculation for the average rating.
         if (owner.Username != null)
         {
             ratedBy = new List<string> { owner.Username }; //Add owner's name to the ratedBy list so they can't rate their own recipe.
@@ -425,7 +428,7 @@ public class Recipe
         int indexToRemove = ratedBy.IndexOf(username);
         if (indexToRemove != 0 && indexToRemove != -1)
         {
-            _ratings.RemoveAt(indexToRemove);
+            Ratings.RemoveAt(indexToRemove);
             ratedBy.RemoveAt(indexToRemove);
         }
     }

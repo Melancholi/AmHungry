@@ -6,17 +6,19 @@ using UserNameSpace;
 using System.Collections.Generic;
 
 public class amHangryContext : DbContext
-
 {
     public DbSet<Ingredient> Ingredients { get; set; }
-    
     public DbSet<Recipe> Recipes { get; set; }
-
     public DbSet<Member> Members { get; set; }
-
     public DbSet<Admin> Admins { get; set; }
+    public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<Instruction> Instructions { get; set; }
+    public DbSet<Rating> Ratings { get; set; }
+    public DbSet<RecipeTag> RecipeTags { get; set; } // Added this line
 
-    public DbSet<RecipeIngredient> RecipeIngredients {get;set;}
+
+
     //public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
 
     // public string DbPath { get; }
@@ -27,17 +29,18 @@ public class amHangryContext : DbContext
     // var path = Environment.GetFolderPath(folder);
     // DbPath = System.IO.Path.Join(path, "blogging.db");
     // }
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){
-    optionsBuilder.UseOracle(
-        @"User Id=A2131305;
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseOracle(
+            @"User Id=A2131305;
 		Password= A2131305;
 		Data Source= 198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
-        }
     }
+}
 
 
-    // The following configures EF to create a Sqlite database file in the
-    // special "local" folder for your platform.
+// The following configures EF to create a Sqlite database file in the
+// special "local" folder for your platform.
 
-    
+
 

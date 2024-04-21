@@ -165,18 +165,20 @@ namespace UserNameSpace
         /// <summary>
         /// The list of recipes owned by the member.
         /// </summary>
-        private List<Recipe>? _ownedRecipes;
+        //private List<Recipe>? _ownedRecipes;
 
         /// <summary>
         /// The list of recipes favorited by the member.
         /// </summary>
-        private List<Recipe>? _favoriteRecipes;
+       // private List<Recipe>? _favoriteRecipes;
 
         /// <summary>
         /// The list of recipes recently searched by the member.
         /// </summary>
-        private List<Recipe>? _recentRecipeSearches;
-
+        //private List<Recipe>? _recentRecipeSearches;
+        public List<Recipe> _ownedRecipes { get; set; }
+        public List<Recipe> _favoriteRecipes { get; set; }
+        public List<Recipe> _recentRecipeSearches { get; set; }
         /// <summary>
         /// Initializes a new instance of the Member class with the username and password given.
         /// </summary>
