@@ -145,14 +145,11 @@ namespace amhangry.Migrations
                     b.Property<int?>("MemberUserid4")
                         .HasColumnType("NUMBER(10)");
 
-                    b.Property<int?>("MemberUserid5")
-                        .HasColumnType("NUMBER(10)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
 
-                    b.Property<int>("OwnerUserid")
+                    b.Property<int>("OwnerId")
                         .HasColumnType("NUMBER(10)");
 
                     b.Property<double?>("PreparationTime")
@@ -175,9 +172,7 @@ namespace amhangry.Migrations
 
                     b.HasIndex("MemberUserid4");
 
-                    b.HasIndex("MemberUserid5");
-
-                    b.HasIndex("OwnerUserid");
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("Recipes");
                 });
@@ -342,28 +337,26 @@ namespace amhangry.Migrations
                         .HasForeignKey("MemberUserid");
 
                     b.HasOne("UserNameSpace.Member", null)
-                        .WithMany("OwnedRecipes")
-                        .HasForeignKey("MemberUserid1");
-
-                    b.HasOne("UserNameSpace.Member", null)
-                        .WithMany("RecentRecipeSearches")
-                        .HasForeignKey("MemberUserid2");
-
-                    b.HasOne("UserNameSpace.Member", null)
                         .WithMany("_favoriteRecipes")
-                        .HasForeignKey("MemberUserid3");
-
-                    b.HasOne("UserNameSpace.Member", null)
-                        .WithMany("_ownedRecipes")
-                        .HasForeignKey("MemberUserid4");
+                        .HasForeignKey("MemberUserid1")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("UserNameSpace.Member", null)
                         .WithMany("_recentRecipeSearches")
-                        .HasForeignKey("MemberUserid5");
+                        .HasForeignKey("MemberUserid2")
+                        .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("UserNameSpace.User", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerUserid")
+                    b.HasOne("UserNameSpace.Member", null)
+                        .WithMany("RecentRecipeSearches")
+                        .HasForeignKey("MemberUserid3");
+
+                    b.HasOne("UserNameSpace.Member", null)
+                        .WithMany("OwnedRecipes")
+                        .HasForeignKey("MemberUserid4");
+
+                    b.HasOne("UserNameSpace.Member", "Owner")
+                        .WithMany("_ownedRecipes")
+                        .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

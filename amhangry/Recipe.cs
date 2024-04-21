@@ -5,7 +5,7 @@ public class Recipe
 {
     //fields
     private string? _name;
-    private User? _owner;
+    private Member? _owner;
     private string? _description;
     private double? _preparationTime;
     private double? _cookingTime;
@@ -22,7 +22,7 @@ public class Recipe
 
     public int RecipeId { get; set; }
 
-
+    public int OwnerId{get;set;}
 
     private Recipe()
     {
@@ -94,7 +94,7 @@ public class Recipe
     /// Gets or sets the owner of the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
-    public User Owner
+    public Member Owner
     {
         get
         {

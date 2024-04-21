@@ -36,6 +36,28 @@ public class amHangryContext : DbContext
 		Password= A2131305;
 		Data Source= 198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
     }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity<Member>()
+        .HasMany(m => m._ownedRecipes)
+        .WithOne(r => r.Owner)
+        .HasForeignKey(r => r.OwnerId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    modelBuilder.Entity<Member>()
+        .HasMany(m => m._favoriteRecipes)
+        .WithOne() // No navigation property in Recipe for this relationship
+        .HasForeignKey("MemberUserid1") // Replace with actual foreign key property name
+        .OnDelete(DeleteBehavior.Cascade);
+
+    modelBuilder.Entity<Member>()
+        .HasMany(m => m._recentRecipeSearches)
+        .WithOne() // No navigation property in Recipe for this relationship
+        .HasForeignKey("MemberUserid2") // Replace with actual foreign key property name
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Repeat the above for each relationship between Recipe and Member
+}
 }
 
 
