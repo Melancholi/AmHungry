@@ -5,6 +5,7 @@ public class MemberController : UserController{
     private List<Member>? _members;
     private Member? _currentMember;
     private IConsole _writer;
+    private RecipeContext _context;
     
     /// <summary>
     /// This method is the controller of the class
@@ -13,6 +14,10 @@ public class MemberController : UserController{
     public MemberController(List<Member> members, IConsole writer){
         _members = members;
         _writer = writer;
+    }
+
+    public MemberController(RecipeContext recipeContext){
+        _context = recipeContext;
     }
 
     public IConsole Writer{

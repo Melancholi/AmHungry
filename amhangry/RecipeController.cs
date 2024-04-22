@@ -5,11 +5,16 @@ public class RecipeController
     //property
     public List<Recipe> Recipes { get; set; }
     public Recipe? CurrentRecipe { get; set; }
+    private RecipeContext _context;
 
     //constructor
     public RecipeController(IDataLoader<Recipe> databaseManager)
     {
         Recipes = databaseManager.LoadFromDatabase();
+    }
+
+    public RecipeController(RecipeContext recipeContext){
+        _context = recipeContext;
     }
 
     //methods
