@@ -9,6 +9,8 @@ public class Ingredient
     private double _cost;
     private double _amount;
     private Unit _unit;
+    
+
 
     private const int CHARACTER_LIMIT = 50; //Subject to change
     private const int MAX_PROTEIN = 200; //Subject to change
@@ -16,6 +18,10 @@ public class Ingredient
     private const int MAX_CARBS = 200; //Subject to change
 
     public int IngredientId {get;set;}
+
+    public int UnitEntityId { get; set; } // Foreign key for UnitEntity
+
+    public UnitEntity UnitEntity { get; set; } // Navigation property for UnitEntity
 
     public Ingredient(){}
 
