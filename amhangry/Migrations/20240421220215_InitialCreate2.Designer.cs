@@ -11,8 +11,8 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace amhangry.Migrations
 {
     [DbContext(typeof(RecipeContext))]
-    [Migration("20240421102203_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20240421220215_InitialCreate2")]
+    partial class InitialCreate2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -247,6 +247,22 @@ namespace amhangry.Migrations
                     b.HasKey("TagId");
 
                     b.ToTable("Tags");
+                });
+
+            modelBuilder.Entity("UnitEntity", b =>
+                {
+                    b.Property<int>("UnitEntityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UnitEntityId"));
+
+                    b.Property<int>("Unit")
+                        .HasColumnType("NUMBER(10)");
+
+                    b.HasKey("UnitEntityId");
+
+                    b.ToTable("UnitEntities");
                 });
 
             modelBuilder.Entity("UserNameSpace.Admin", b =>
