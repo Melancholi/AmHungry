@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Formats.Asn1;
 using UserNameSpace;
 
@@ -107,6 +108,13 @@ public class MemberController : UserController{
             _writer.WriteLine("Unable to create a member account");
             _writer.WriteLine(e.Message);
         }
+    }
+
+    public void CreateMemberDB(string username, string password){
+        Member memberToAdd = new Member(username, password);
+        _context.Members.Add(memberToAdd);
+        _currentMember = memberToAdd;
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -290,7 +298,17 @@ public class MemberController : UserController{
         } else{
             throw new ArgumentNullException("The _members field cannot be null!");
         }
-       
+    }
+
+    public bool VerifyLoginDB(string username, string password){
+        var dbMembers = _context.Members
+            .Where(m => m.Username == username && m.MatchPasswords(password))
+            .ToList();
+        if(dbMembers.Count == 0){
+            return false;
+        } else{
+            return true;
+        }
     }
 
     /// <summary>

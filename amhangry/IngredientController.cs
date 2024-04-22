@@ -1,4 +1,6 @@
 
+using Microsoft.EntityFrameworkCore;
+
 public class IngredientController
 {
     private Ingredient? _currentIngredient;
@@ -55,6 +57,12 @@ public class IngredientController
     {
         Ingredient newIngredient = new Ingredient(name, category, protein, fat, carbs, cost, amount, unit);
         Ingredients.Add(newIngredient);
+    }
+
+    public void CreateIngredientDB(Ingredient ingredient)
+    {
+        _context.Ingredients.Add(ingredient);
+        _context.SaveChanges();
     }
 
     public void SetCurrentIngredient(Ingredient ingredient)
@@ -198,6 +206,15 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
+
+    public List<Ingredient> SearchByExactNameDB(string name){
+        var ingredientsWithExactName = _context.Ingredients
+            .Where(w => w.Name.Contains(name))
+            .ToList();
+        return ingredientsWithExactName;
+    }
+
+
 
     public List<Ingredient> SearchByCategory(string category)
     {

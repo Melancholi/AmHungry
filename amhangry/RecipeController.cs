@@ -37,6 +37,12 @@ public class RecipeController
         Recipes.Add(newRecipe);
     }
 
+    public void CreateRecipeDB(string name, Member owner, string description, double preparationTime, double cookingTime,
+    List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients){
+        _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients));
+        _context.SaveChanges(); 
+    }
+
     /// <summary>
     /// Sets the current recipe to the provided recipe.
     /// </summary>
@@ -331,6 +337,15 @@ public class RecipeController
             }
         }
         return searchRecipes;
+    }
+
+    public List<Recipe> SearchByUserDB(int userId){
+        var userRecipes = _context.Recipes
+            .Where(r => r.OwnerId == userId)
+            .ToList();
+        
+        return userRecipes;
+
     }
 
     /// <summary>
