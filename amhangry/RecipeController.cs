@@ -575,7 +575,7 @@ public class RecipeController
             bool ingredientFound = false;
             foreach (RecipeIngredient recipeIngredient in recipe.RecipeIngredients)
             {
-                if (recipeIngredient.IngredientProperty != null && recipeIngredient.IngredientProperty.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
+                if (recipeIngredient.Ingredient != null && recipeIngredient.Ingredient.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase))
                 {
                     ingredientFound = true;
                     break;

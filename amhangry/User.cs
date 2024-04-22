@@ -272,7 +272,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes favorited by the member.
         /// </summary>
-        public virtual List<FavoriteRecipe>? FavoriteRecipes
+        public List<FavoriteRecipe> FavoriteRecipes
         {
             get { return _favoriteRecipes; }
             set
@@ -291,7 +291,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public virtual List<RecentRecipeSearch>? RecentRecipeSearches
+        public List<RecentRecipeSearch>? RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
             set

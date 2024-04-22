@@ -35,7 +35,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -57,7 +57,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -81,7 +81,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -104,7 +104,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -127,7 +127,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -149,7 +149,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -172,7 +172,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -194,7 +194,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -217,7 +217,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -239,7 +239,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -261,7 +261,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -284,7 +284,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -308,7 +308,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -333,7 +333,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -355,7 +355,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -375,7 +375,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -397,7 +397,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -420,7 +420,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -442,7 +442,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -451,10 +451,10 @@ public class RecipeTests
         Recipe applepie = new Recipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredientsList);
         List<Ingredient> newIngredientsList = new List<Ingredient>();
         Ingredient orange = new Ingredient("orange", "fruit", 1, 2, 3, 4, 1, Unit.Gram);
-        applepie.RecipeIngredients[0].IngredientProperty = orange;
+        applepie.RecipeIngredients[0].Ingredient = orange;
 
         //assert
-        Assert.AreEqual(applepie.RecipeIngredients[0].IngredientProperty, orange);
+        Assert.AreEqual(applepie.RecipeIngredients[0].Ingredient, orange);
     }
 
     [TestMethod]
@@ -467,7 +467,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -485,7 +485,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -515,7 +515,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -535,7 +535,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -555,7 +555,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -576,7 +576,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -597,7 +597,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string>();
@@ -619,7 +619,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "pu" };
@@ -641,7 +641,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -663,7 +663,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -702,7 +702,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -724,7 +724,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };
@@ -746,7 +746,7 @@ public class RecipeTests
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
         RecipeIngredient applerecipe = new RecipeIngredient();
-        applerecipe.IngredientProperty = apple;
+        applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
         ingredientsList.Add(applerecipe);
         List<string> instructions = new List<string> { "put in the oven" };

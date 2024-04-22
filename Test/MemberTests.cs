@@ -82,7 +82,7 @@ public class UserTests
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
         RecipeIngredient appleIngredient = new RecipeIngredient();
         appleIngredient.Quantity = 10;
-        appleIngredient.IngredientProperty = apple;
+        appleIngredient.Ingredient = apple;
         ingredients.Add(appleIngredient);
         List<string> instructions = new List<string> { "put in the oven" };
         Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
@@ -104,7 +104,7 @@ public class UserTests
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
         RecipeIngredient appleIngredient = new RecipeIngredient();
         appleIngredient.Quantity = 10;
-        appleIngredient.IngredientProperty = apple;
+        appleIngredient.Ingredient = apple;
         ingredients.Add(appleIngredient);
         List<string> instructions = new List<string> { "put in the oven" };
         Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
@@ -128,7 +128,7 @@ public class UserTests
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
         RecipeIngredient appleIngredient = new RecipeIngredient();
         appleIngredient.Quantity = 10;
-        appleIngredient.IngredientProperty = apple;
+        appleIngredient.Ingredient = apple;
         ingredients.Add(appleIngredient);
         List<string> instructions = new List<string> { "put in the oven" };
         Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
