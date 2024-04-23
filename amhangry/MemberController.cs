@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Formats.Asn1;
+using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using UserNameSpace;
 
@@ -374,20 +375,16 @@ public class MemberController : UserController
 
     public bool VerifyLoginDB(string username, string password)
     {
-        // Retrieve all members with the matching username
-        var dbMembers = _context.Members
-            .Where(m => m.Username == username)
-            .ToList();
-
-        // Use the MatchPasswords method on the retrieved objects
-        foreach (var member in dbMembers)
+        Console.WriteLine(password);
+        foreach (var member in _context.Members)
         {
-            if (member.MatchPasswords(password))
+            member.SetSalt();
+            Console.WriteLine($"{member.Username}, {member.Password}");
+            if (member.Username == username && member.MatchPasswords(password))
             {
                 return true;
             }
         }
-
         return false;
     }
 

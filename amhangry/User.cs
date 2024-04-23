@@ -115,10 +115,19 @@ namespace UserNameSpace
                 Salt = salt;
             }
             int iterations = 100;
-            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);
-            byte[] hash = key.GetBytes(32);
+            Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);            byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash);
         }
+        public void SetSalt()
+        {
+            byte[] salt = new byte[16];
+            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
+            {
+                rng.GetBytes(salt);
+                Salt = salt;
+            }
+        }
+
 
         /// <summary>
         /// This method is to compare the password given to compared to the password field of this user instance
@@ -135,6 +144,7 @@ namespace UserNameSpace
             int iterations = 100;
             Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);
             byte[] hash = key.GetBytes(32);
+
             return Convert.ToBase64String(hash).Equals(Password);
         }
 
@@ -497,7 +507,7 @@ namespace UserNameSpace
     public class Admin : User
     {
         //  public int AdmintId { get; set; }
-        public int AdminId{get;set;}
+        public int AdminId { get; set; }
         public Admin() { }
         public Admin(string? username, string? password) : base(username, password)
         {
