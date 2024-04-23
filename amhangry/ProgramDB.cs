@@ -6,19 +6,32 @@ public class ProgramDB{
         MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
+        UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
-        // List<Ingredient> ingredients = new List<Ingredient>{
-        //     new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, Unit.Gram),
-        //     new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, Unit.Gram),
-        //     new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, Unit.Gram),
-        //     new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, Unit.Gram),
-        //     new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, Unit.Gram),
-        //     new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, Unit.Gram),
-        //     new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, Unit.Gram),
-        // };
-        // foreach(Ingredient ingredient in ingredients){
-        //     ingredientService.CreateIngredientDB(ingredient);
+
+        List<UnitEntity> unitEntities = new List<UnitEntity>{
+            new UnitEntity(Unit.Gram),
+            new UnitEntity(Unit.Kilogram),
+            new UnitEntity(Unit.Liter),
+            new UnitEntity(Unit.Milliliter)
+        };
+        // foreach(UnitEntity unit in unitEntities){
+        //     ingredientService.CreateUnitDB(unit);
         // }
+        ingredientService.Test();
+
+        List<Ingredient> ingredients = new List<Ingredient>{
+            new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, myUnit),
+            new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, myUnit),
+            new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, myUnit),
+            new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, myUnit),
+            new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, myUnit),
+            new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, myUnit),
+            new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, myUnit),
+        };
+        foreach(Ingredient ingredient in ingredients){
+            ingredientService.CreateIngredientDB(ingredient);
+        }
 
         string action;
         List<string> userActions;

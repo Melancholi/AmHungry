@@ -8,10 +8,7 @@ public class Ingredient
     private int _carbs;
     private double _cost;
     private double _amount;
-    private Unit _unit;
-    
-
-
+    private UnitEntity _unit;
     private const int CHARACTER_LIMIT = 50; //Subject to change
     private const int MAX_PROTEIN = 200; //Subject to change
     private const int MAX_FAT = 200; //Subject to change
@@ -25,7 +22,7 @@ public class Ingredient
 
     public Ingredient(){}
 
-    public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, Unit unit)
+    public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, UnitEntity unit)
     {
         if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount <= 0 || !Enum.IsDefined(typeof(Unit), unit))
         {
@@ -160,7 +157,7 @@ public class Ingredient
     /// Gets or sets the unit of measurement for the ingredient's amount.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
-    public Unit IngredientUnit
+    public UnitEntity IngredientUnit
     {
         get { return _unit; }
         set
@@ -206,7 +203,7 @@ public class Ingredient
     /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
     public double UnitConversion()
     {
-        switch (_unit)
+        switch (_unit.Unit)
         {
             case Unit.Gram:
                 return Math.Round(_amount / 1000, 2); // round to 2 decimal

@@ -53,7 +53,7 @@ public class IngredientController
     }
 
     public void CreateIngredient(string name, string category, int protein, int fat,
-                                int carbs, double cost, double amount, Unit unit)
+                                int carbs, double cost, double amount, UnitEntity unit)
     {
         Ingredient newIngredient = new Ingredient(name, category, protein, fat, carbs, cost, amount, unit);
         Ingredients.Add(newIngredient);
@@ -62,6 +62,17 @@ public class IngredientController
     public void CreateIngredientDB(Ingredient ingredient)
     {
         _context.Ingredients.Add(ingredient);
+        _context.SaveChanges();
+    }
+
+    public void CreateUnitDB(UnitEntity unit){
+        _context.UnitEntities.Add(unit);
+        _context.SaveChanges();
+    }
+
+    public void Test(){
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        _context.UnitEntities.Add(unit);
         _context.SaveChanges();
     }
 
@@ -165,7 +176,7 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientUnit(Unit unit)
+    public void UpdateIngredientUnit(UnitEntity unit)
     {
         try
         {
@@ -307,7 +318,7 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
-    public List<Ingredient> SearchByUnit(Unit unit)
+    public List<Ingredient> SearchByUnit(UnitEntity unit)
     {
         List<Ingredient> searchIngredientsList = new List<Ingredient>();
 

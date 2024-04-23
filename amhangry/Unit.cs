@@ -15,4 +15,8 @@ public class UnitEntity
     public Unit Unit { get; set; }
 
     private UnitEntity(){}
+
+    public UnitEntity(Unit unit){
+        Unit = unit;
+    }
 }

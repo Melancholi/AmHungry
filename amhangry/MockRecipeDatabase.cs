@@ -22,13 +22,13 @@ public class MockRecipeDatabase : IDataLoader<Recipe>
         Member user3 = new Member("Bobby", "cccccc");
 
         // Create some dummy data for ingredients
-        Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, Unit.Gram);
-        Ingredient ingredient2 = new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, Unit.Gram);
-        Ingredient ingredient3 = new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, Unit.Gram);
-        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, Unit.Gram);
-        Ingredient ingredient5 = new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, Unit.Gram);
-        Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, Unit.Gram);
-        Ingredient ingredient7 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, new UnitEntity(Unit.Gram));
+        Ingredient ingredient2 = new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, new UnitEntity(Unit.Gram));
+        Ingredient ingredient3 = new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, new UnitEntity(Unit.Gram));
+        Ingredient ingredient4 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, new UnitEntity(Unit.Gram));
+        Ingredient ingredient5 = new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, new UnitEntity(Unit.Gram));
+        Ingredient ingredient6 = new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, new UnitEntity(Unit.Gram));
+        Ingredient ingredient7 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, new UnitEntity(Unit.Gram));
 
         // Create some dummy data for RecipeIngredients 
         RecipeIngredient recipeIngredient1 = new RecipeIngredient();
