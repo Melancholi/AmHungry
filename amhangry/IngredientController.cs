@@ -1,4 +1,6 @@
 
+using Microsoft.EntityFrameworkCore;
+
 public class IngredientController
 {
     private Ingredient? _currentIngredient;
@@ -51,10 +53,35 @@ public class IngredientController
     }
 
     public void CreateIngredient(string name, string category, int protein, int fat,
-                                int carbs, double cost, double amount, Unit unit)
+                                int carbs, double cost, double amount, UnitEntity unit)
     {
         Ingredient newIngredient = new Ingredient(name, category, protein, fat, carbs, cost, amount, unit);
         Ingredients.Add(newIngredient);
+    }
+
+    public void CreateIngredientDB(Ingredient ingredient)
+    {
+        _context.Ingredients.Add(ingredient);
+        _context.SaveChanges();
+    }
+
+    public void CreateUnitDB(UnitEntity unit){
+        
+        //query if it exist
+        var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit.Unit);
+        
+        if(existingUnit != null){
+            throw new ArgumentException("Unit already exist");
+        }
+
+        _context.UnitEntities.Add(unit);
+        _context.SaveChanges();
+    }
+
+    public void Test(){
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        _context.UnitEntities.Add(unit);
+        _context.SaveChanges();
     }
 
     public void SetCurrentIngredient(Ingredient ingredient)
@@ -157,11 +184,11 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientUnit(Unit unit)
+    public void UpdateIngredientUnit(UnitEntity unit)
     {
         try
         {
-            CurrentIngredient.IngredientUnit = unit;
+            CurrentIngredient.UnitEntity = unit;
         }
         catch (ArgumentException e)
         {
@@ -198,6 +225,15 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
+
+    public List<Ingredient> SearchByExactNameDB(string name){
+        var ingredientsWithExactName = _context.Ingredients
+            .Where(w => w.Name.Contains(name))
+            .ToList();
+        return ingredientsWithExactName;
+    }
+
+
 
     public List<Ingredient> SearchByCategory(string category)
     {
@@ -290,13 +326,13 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
-    public List<Ingredient> SearchByUnit(Unit unit)
+    public List<Ingredient> SearchByUnit(UnitEntity unit)
     {
         List<Ingredient> searchIngredientsList = new List<Ingredient>();
 
         foreach (Ingredient ingredient in Ingredients)
         {
-            if (ingredient.IngredientUnit == unit)
+            if (ingredient.UnitEntity == unit)
             {
                 searchIngredientsList.Add(ingredient);
             }
@@ -315,5 +351,10 @@ public class IngredientController
         } else {
             throw new Exception("The ingredient list is null!");
         }
+    }
+
+    public UnitEntity GetUnitByName(Unit unit){
+            var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
+            return existingUnit;
     }
 }

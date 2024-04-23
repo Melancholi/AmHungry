@@ -586,7 +586,7 @@ public class Recipe
         builder += "Time: " + TotalTime + "mins" + "\n";
         builder += "Rating: " + Ratings + "\n";
         builder += "Servings: " + Servings + "\n";
-        builder += "Tags: " + tags + "\n";
+        // builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories();
         return builder;
     }
