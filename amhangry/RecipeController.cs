@@ -1,3 +1,6 @@
+using System.ComponentModel;
+using System.Data.Common;
+using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
 
 public class RecipeController
@@ -13,11 +16,31 @@ public class RecipeController
         Recipes = databaseManager.LoadFromDatabase();
     }
 
-    public RecipeController(RecipeContext recipeContext){
+    public RecipeController(RecipeContext recipeContext)
+    {
         _context = recipeContext;
+
     }
 
     //methods
+
+    public void LoadAllRecipesFromDB()
+    {
+        Recipes = _context.Recipes.Include(recipe => recipe.Owner)
+            .Include(recipe => recipe.Instructions)
+            .Include(recipe => recipe.Tags)
+            .Include(recipe => recipe.RecipeIngredients)
+            .ThenInclude(ri => ri.Ingredient)
+            .Include(recipe => recipe.Rates)
+            .ToList<Recipe>();
+    }
+
+    public void UpdateRecipeNameDB()
+    {
+        var ob=_context.Recipes.OrderBy(b=>b.RecipeId).First();
+        ob.Name="test";
+        _context.SaveChanges();
+    }
 
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
@@ -38,9 +61,10 @@ public class RecipeController
     }
 
     public void CreateRecipeDB(string name, Member owner, string description, double preparationTime, double cookingTime,
-    List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients){
+    List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
+    {
         _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients));
-        _context.SaveChanges(); 
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -339,11 +363,12 @@ public class RecipeController
         return searchRecipes;
     }
 
-    public List<Recipe> SearchByUserDB(int userId){
+    public List<Recipe> SearchByUserDB(int userId)
+    {
         var userRecipes = _context.Recipes
             .Where(r => r.OwnerId == userId)
             .ToList();
-        
+
         return userRecipes;
 
     }

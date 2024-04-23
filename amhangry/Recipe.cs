@@ -6,9 +6,20 @@ public class Recipe
     public int RecipeId { get; set; }
     public int OwnerId { get; set; }
 
-    public List<FavoriteRecipe> FavoriteRecipes{get;}=new List<FavoriteRecipe>();
-    public List<RecentRecipeSearch> RecentRecipeSearch{get;}=new List<RecentRecipeSearch>();
-    
+    public List<FavoriteRecipe> FavoriteRecipes { get; } = new List<FavoriteRecipe>();
+    public List<RecentRecipeSearch> RecentRecipeSearch { get; } = new List<RecentRecipeSearch>();
+
+    public List<Rate> Rates
+    {
+        get
+        {
+            return _ratings;
+        }
+        set
+        {
+            _ratings = value;
+        }
+    }
 
     //fields
     private string? _name;
@@ -34,7 +45,7 @@ public class Recipe
         Servings = servings;
         RecipeIngredients = recipeIngredients;
 
-        _ratings = new List<Rate> { };
+        Rates = new List<Rate>();
         _ratings.Add(new Rate(owner.Username, 0));
         if (owner.Username == null)
         {
@@ -86,7 +97,7 @@ public class Recipe
     /// Gets or sets the owner of the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
-    
+
     public Member? Owner
     {
         get
@@ -586,7 +597,7 @@ public class Recipe
         builder += "Time: " + TotalTime + "mins" + "\n";
         builder += "Rating: " + Ratings + "\n";
         builder += "Servings: " + Servings + "\n";
-        // builder += "Tags: " + tags + "\n";
+        builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories();
         return builder;
     }
