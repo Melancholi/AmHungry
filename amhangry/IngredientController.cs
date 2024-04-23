@@ -180,7 +180,7 @@ public class IngredientController
     {
         try
         {
-            CurrentIngredient.IngredientUnit = unit;
+            CurrentIngredient.UnitEntity = unit;
         }
         catch (ArgumentException e)
         {
@@ -324,7 +324,7 @@ public class IngredientController
 
         foreach (Ingredient ingredient in Ingredients)
         {
-            if (ingredient.IngredientUnit == unit)
+            if (ingredient.UnitEntity == unit)
             {
                 searchIngredientsList.Add(ingredient);
             }

@@ -8,8 +8,6 @@ public class Ingredient
     private int _carbs;
     private double _cost;
     private double _amount;
-    private UnitEntity _unit;
-
     private const int CHARACTER_LIMIT = 50; //Subject to change
     private const int MAX_PROTEIN = 200; //Subject to change
     private const int MAX_FAT = 200; //Subject to change
@@ -26,7 +24,7 @@ public class Ingredient
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, UnitEntity unit)
     {
-        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount <= 0 || !Enum.IsDefined(typeof(Unit), unit))
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(category) || protein < 0 || fat < 0 || cost < 0 || carbs < 0 || amount <= 0 || !Enum.IsDefined(typeof(Unit), unit.Unit))
         {
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
@@ -37,7 +35,7 @@ public class Ingredient
         _carbs = carbs;
         _cost = cost;
         _amount = amount;
-        _unit = unit;
+        UnitEntity = unit;
     }
 
     /// <summary>
@@ -159,23 +157,23 @@ public class Ingredient
     /// Gets or sets the unit of measurement for the ingredient's amount.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
-    public UnitEntity IngredientUnit
-    {
-        get { return _unit; }
-        set
-        {
+    // public UnitEntity IngredientUnit
+    // {
+    //     get { return _unit; }
+    //     set
+    //     {
 
-            if (Enum.IsDefined(typeof(Unit), value)) // Check if the value is a valid Unit enum value
-            {
-                _unit = value;
-            }
-            else
-            {
-                throw new ArgumentException("Error setting up the unit field");
-            }
+    //         if (Enum.IsDefined(typeof(Unit), value)) // Check if the value is a valid Unit enum value
+    //         {
+    //             _unit = value;
+    //         }
+    //         else
+    //         {
+    //             throw new ArgumentException("Error setting up the unit field");
+    //         }
 
-        }
-    }
+    //     }
+    // }
 
     /// <summary>
     /// Gets the total calories of the ingredient.
@@ -205,7 +203,7 @@ public class Ingredient
     /// <exception cref="ArgumentException">Thrown when the specified unit is not a valid value of the <see cref="Unit"/> enum.</exception>
     public double UnitConversion()
     {
-        switch (_unit.Unit)
+        switch (UnitEntity.Unit)
         {
             case Unit.Gram:
                 return Math.Round(_amount / 1000, 2); // round to 2 decimal
@@ -292,7 +290,7 @@ public class Ingredient
         builder += "Carb: " + _carbs + "\n";
         builder += "Calories: " + Calories + "\n";
         builder += "Cost: " + _cost + "$\n";
-        builder += "Amount: " + _amount + " " + _unit + "\n";
+        builder += "Amount: " + _amount + " " + UnitEntity + "\n";
         return builder;
     }
 
