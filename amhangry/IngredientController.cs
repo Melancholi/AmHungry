@@ -441,6 +441,9 @@ public class IngredientController
     public UnitEntity ReturnExistingEntitiyUnit(Unit unit)
     {
         var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
+        if(existingUnit ==null){
+            throw new ArgumentException("Unit does not exist");
+        }
         return existingUnit;
     }
 
@@ -449,6 +452,9 @@ public class IngredientController
         var ingredientsWithExactName = _context.Ingredients
             .Where(w => w.Name.Contains(name))
             .ToList();
+        if(ingredientsWithExactName== null){
+            throw new ArgumentException("Empty search by exactname DB");
+        }
         return ingredientsWithExactName;
     }
 
