@@ -13,7 +13,7 @@ public class RecipeIngredientTest
         Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, Unit.Gram); //200 grams in db
         RecipeIngredient flour = new RecipeIngredient();
         flour.Quantity = 400;
-        flour.IngredientProperty = ingredient1;
+        flour.Ingredient = ingredient1;
 
         //Arrange
 
@@ -35,7 +35,7 @@ public class RecipeIngredientTest
         Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //150 grams in db
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 50;
-        chicken.IngredientProperty = ingredient1;
+        chicken.Ingredient = ingredient1;
 
         //Arrange
 
@@ -58,7 +58,7 @@ public class RecipeIngredientTest
         
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 200;
-        chicken.IngredientProperty = ingredient1;
+        chicken.Ingredient = ingredient1;
 
         //Arrange
 
@@ -81,7 +81,7 @@ public class RecipeIngredientTest
         
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 300;
-        chicken.IngredientProperty = ingredient1;
+        chicken.Ingredient = ingredient1;
 
         //Arrange
 
@@ -104,7 +104,7 @@ public class RecipeIngredientTest
         
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 150;
-        chicken.IngredientProperty = ingredient1;
+        chicken.Ingredient = ingredient1;
 
         //Arrange
 
@@ -126,7 +126,7 @@ public class RecipeIngredientTest
         
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 300;
-        chicken.IngredientProperty = ingredient1;
+        chicken.Ingredient = ingredient1;
 
         //Arrange
 

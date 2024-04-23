@@ -6,6 +6,8 @@ public class Recipe
     public int RecipeId { get; set; }
     public int OwnerId { get; set; }
 
+    public List<FavoriteRecipe> FavoriteRecipes{get;}=new List<FavoriteRecipe>();
+    public List<RecentRecipeSearch> RecentRecipeSearch{get;}=new List<RecentRecipeSearch>();
     
 
     //fields
@@ -85,7 +87,7 @@ public class Recipe
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
     
-    public Member Owner
+    public Member? Owner
     {
         get
         {

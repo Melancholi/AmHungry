@@ -19,7 +19,7 @@ public class RecipeControllerTests
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
 
         RecipeIngredient recipeIngredient1 = new RecipeIngredient();
-        recipeIngredient1.IngredientProperty = apple;
+        recipeIngredient1.Ingredient = apple;
         recipeIngredient1.Quantity = 1;
 
         ingredients.Add(recipeIngredient1);
@@ -49,7 +49,7 @@ public class RecipeControllerTests
         Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
 
         RecipeIngredient recipeIngredient1 = new RecipeIngredient();
-        recipeIngredient1.IngredientProperty = apple;
+        recipeIngredient1.Ingredient = apple;
         recipeIngredient1.Quantity = 1;
 
         ingredients.Add(recipeIngredient1);
@@ -686,11 +686,11 @@ public class RecipeControllerTests
         List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
 
         RecipeIngredient ingredient1 = new RecipeIngredient();
-        ingredient1.IngredientProperty = banana;
+        ingredient1.Ingredient = banana;
         ingredient1.Quantity = 1;
 
         RecipeIngredient ingredient2 = new RecipeIngredient();
-        ingredient2.IngredientProperty = orange;
+        ingredient2.Ingredient = orange;
         ingredient2.Quantity = 2;
 
         ingredients.Add(ingredient1);

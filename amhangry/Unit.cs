@@ -11,7 +11,7 @@ public enum Unit
 public class UnitEntity
 {
     public int UnitEntityId { get; set; }
-
+    
     public Unit Unit { get; set; }
 
     private UnitEntity(){}
