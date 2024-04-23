@@ -9,18 +9,20 @@ public class Ingredient
     private double _cost;
     private double _amount;
     private UnitEntity _unit;
+
     private const int CHARACTER_LIMIT = 50; //Subject to change
     private const int MAX_PROTEIN = 200; //Subject to change
     private const int MAX_FAT = 200; //Subject to change
     private const int MAX_CARBS = 200; //Subject to change
 
-    public int IngredientId {get;set;}
+    public int IngredientId { get; set; }
 
     public int UnitEntityId { get; set; } // Foreign key for UnitEntity
 
     public UnitEntity UnitEntity { get; set; } // Navigation property for UnitEntity
+    public List<RecipeIngredient> RecipeIngredients { get; } = new List<RecipeIngredient>(); //Nav property for RecipeIngredient
 
-    public Ingredient(){}
+    public Ingredient() { }
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, UnitEntity unit)
     {

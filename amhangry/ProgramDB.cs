@@ -127,7 +127,7 @@ public class ProgramDB{
 
                                 RecipeIngredient recipeIngredient = new RecipeIngredient();
                                 recipeIngredient.Quantity = quantity;
-                                recipeIngredient.IngredientProperty = ingredientDB[0];
+                                recipeIngredient.Ingredient = ingredientDB[0];
 
                                 recipeIngredients.Add(recipeIngredient);
                                 valid = true;
