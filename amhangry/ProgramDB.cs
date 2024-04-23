@@ -6,7 +6,9 @@ public class ProgramDB{
         MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
-        UnitEntity myUnit = new UnitEntity(Unit.Gram);
+        //UnitEntity myUnit = new UnitEntity(Unit.Gram);
+
+        UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
 
         // List<UnitEntity> unitEntities = new List<UnitEntity>{
         //     new UnitEntity(Unit.Gram),
@@ -15,13 +17,13 @@ public class ProgramDB{
         //     new UnitEntity(Unit.Milliliter)
         // };
         // foreach(UnitEntity unit in unitEntities){
-        //     ingredientService.CreateUnitDB(unit);
+        
         // }
+       Console.WriteLine(existing.UnitEntityId);
 
-        // ingredientService.CreateUnitDB(new UnitEntity(Unit.Gram));
-
-        UnitEntity myunit = new UnitEntity(Unit.Liter);
-        ingredientService.CreateIngredientDB(new Ingredient("Avocado", "Grains", 5, 2, 0, 20, 200, myUnit));
+        //UnitEntity myUnit = new UnitEntity(Unit.Kilogram);
+       // ingredientService.CreateUnitDB(myUnit);
+        ingredientService.CreateIngredientDB(new Ingredient("Avocado", "Grains", 5, 2, 0, 20, 200, existing));
     }
 }
     // List<Ingredient> ingredients = new List<Ingredient>{

@@ -66,6 +66,14 @@ public class IngredientController
     }
 
     public void CreateUnitDB(UnitEntity unit){
+        
+        //query if it exist
+        var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit.Unit);
+        
+        if(existingUnit != null){
+            throw new ArgumentException("Unit already exist");
+        }
+
         _context.UnitEntities.Add(unit);
         _context.SaveChanges();
     }
@@ -343,5 +351,10 @@ public class IngredientController
         } else {
             throw new Exception("The ingredient list is null!");
         }
+    }
+
+    public UnitEntity GetUnitByName(Unit unit){
+            var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
+            return existingUnit;
     }
 }
