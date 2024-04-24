@@ -18,7 +18,7 @@ public class MemberController : UserController
         _writer = writer;
     }
 
-    public MemberController(RecipeContext recipeContext,IConsole writer)
+    public MemberController(RecipeContext recipeContext, IConsole writer)
     {
         _context = recipeContext;
         _writer = writer;
@@ -387,16 +387,17 @@ public class MemberController : UserController
 
     public bool VerifyLoginDB(string username, string password)
     {
-        var dbMembers = _context.Members
-            .Where(m => m.Username == username && m.MatchPasswords(password))
-            .ToList();
-        if (dbMembers.Count == 0)
+        var member = _context.Members
+            .AsEnumerable() // Switch to client-side evaluation
+            .FirstOrDefault(m => m.Username == username);
+
+        if (member == null)
         {
             return false;
         }
         else
         {
-            return true;
+            return member.MatchPasswords(password);
         }
     }
     public void AddFavRecipeDb(Recipe recipe)
