@@ -434,16 +434,6 @@ public class MemberController : UserController
     {
         if (_currentMember != null && _currentMember.FavoriteRecipes != null)
         {
-            foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes)
-            {
-                if (favRecipe.Recipe.Equals(recipe))
-                {
-                    throw new ArgumentException("Recipe already exists in favorite list");
-                }
-            }
-        }
-        if (_currentMember != null && _currentMember.FavoriteRecipes != null)
-        {
             FavoriteRecipe removeFavRecipe = new FavoriteRecipe();
             removeFavRecipe.Recipe = recipe;
             _currentMember.FavoriteRecipes.Remove(removeFavRecipe);

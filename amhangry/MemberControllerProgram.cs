@@ -10,8 +10,7 @@ MemberController mc = new MemberController(recipeContext, consoleWriter);
 //mc.CreateMemberDB("Danny", "123456");
 //read 
 mc.CurrentMember = mc.GetMember("Danny");
-Member Danny = mc.CurrentMember;
-mc.UpdateUserDescriptionDb("New Description on the database!");
+//mc.UpdateUserDescriptionDb("New Description on the database!");
 Instruction instruction = new Instruction("Step 1: Cut the apples");
 Instruction instruction2 = new Instruction("Step 2: Mix the apples with sugar");
 List<Instruction> instructions = new List<Instruction>();
@@ -32,11 +31,10 @@ recipeIngredient.Ingredient = apple;
 
 List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
 recipeIngredients.Add(recipeIngredient);
- 
-Recipe ApplePieRecipe = new Recipe("ApplePie", Danny, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients); 
+Member Kevin = new Member();
+// Kevin.Username = "Kevin";   
+// Kevin.Password = "123456";
+mc.CurrentMember.OwnedRecipes = new List<Recipe>();
+Recipe ApplePieRecipe = new Recipe("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients); 
 
 recipeContext.Recipes.Add(ApplePieRecipe);   
-
-
-
-mc.ViewMyAccountDetails();
