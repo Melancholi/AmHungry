@@ -103,6 +103,13 @@ public class AdminController : UserController{
             }
     }
 
+    public void UpdatePasswordDB(string newPassword){
+        if(_context != null && _currentAdmin != null){
+            _currentAdmin.Password = newPassword;
+            _context.SaveChanges();
+        }
+    }
+
     /// <summary>
     /// This method verifies the login of the admin.
     /// </summary>
@@ -121,6 +128,15 @@ public class AdminController : UserController{
         return false;
     }
 
+    public bool VerifyLoginDB(string username, string password){
+        var admin = _context.Admins.FirstOrDefault(a => a.Username == username);
+        if(admin != null && admin.MatchPasswords(password)){
+            _currentAdmin = admin;
+            return true;
+        }
+        return false;
+    }
+
     /// <summary>
     /// This method Bans a specified member.
     /// </summary>
@@ -130,5 +146,11 @@ public class AdminController : UserController{
     public List<Member> BanMember(List<Member> members, Member member){
         members.Remove(member);
         return members;
+    }
+
+    public List<Member> BanMemberDB(List<Member> members, Member member){
+        _context.Members.Remove(member);
+        _context.SaveChanges();
+        return _context.Members.ToList();
     }
 }
