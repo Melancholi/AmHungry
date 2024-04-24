@@ -42,6 +42,8 @@ public class ProgramDB
             Console.WriteLine(x);
         }
 
+        
+        recipeService.UpdateRecipeServingDB(3);
         //UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
         //UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);

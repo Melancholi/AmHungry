@@ -177,8 +177,6 @@ public class RecipeController
     }
 
 
-
-
     public void UpdateRecipeNameDB(string name)
     {
         if (CurrentRecipe != null)
@@ -191,10 +189,10 @@ public class RecipeController
                 }
             }
 
-
             try
             {
                 CurrentRecipe.Name = name;
+                _context.SaveChanges();
 
             }
             catch (ArgumentException e)
@@ -228,6 +226,24 @@ public class RecipeController
     }
 
 
+    public void UpdateRecipeDescriptionDB(string description)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.Description = description;
+                _context.SaveChanges();
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
+            }
+        }
+    }
+
+
     /// <summary>
     /// Updates the preparation time of the current recipe.
     /// </summary>
@@ -240,7 +256,25 @@ public class RecipeController
             try
             {
                 CurrentRecipe.PreparationTime = preparationTime;
+
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            }
+        }
+    }
+
+    public void UpdatePreparationTimeDB(double preparationTime)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.PreparationTime = preparationTime;
                 _context.SaveChanges();
+
             }
             catch (ArgumentException e)
             {
@@ -272,6 +306,24 @@ public class RecipeController
 
     }
 
+    public void UpdateCookingTimeDB(double cookingTime)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.CookingTime = cookingTime;
+                _context.SaveChanges();
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
+            }
+        }
+
+    }
+
     /// <summary>
     /// Updates the instructions of the current recipe.
     /// </summary>
@@ -284,6 +336,24 @@ public class RecipeController
             try
             {
                 CurrentRecipe.Instructions = instructions;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
+            }
+        }
+    }
+
+
+    public void UpdateRecipeInstructionsDB(List<Instruction> instructions)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.Instructions = instructions;
+                _context.SaveChanges();
             }
             catch (ArgumentException e)
             {
@@ -314,6 +384,24 @@ public class RecipeController
         }
     }
 
+
+    public void UpdateRecipeTagsDB(List<Tag> tags)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.Tags = tags;
+                _context.SaveChanges();
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+            }
+        }
+    }
+
     /// <summary>
     /// Updates the servings of the current recipe.
     /// </summary>
@@ -326,6 +414,23 @@ public class RecipeController
             try
             {
                 CurrentRecipe.Servings = servings;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+            }
+        }
+    }
+
+    public void UpdateRecipeServingDB(int servings)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.Servings = servings;
+                _context.SaveChanges();
             }
             catch (ArgumentException e)
             {
