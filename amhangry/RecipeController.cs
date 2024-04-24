@@ -20,11 +20,13 @@ public class RecipeController
     public RecipeController(RecipeContext recipeContext)
     {
         _context = recipeContext;
+        LoadAllRecipesFromDB();
 
     }
 
     //methods
 
+    //loads all the recipes to the Recipes field. 
     public void LoadAllRecipesFromDB()
     {
         Recipes = _context.Recipes.Include(recipe => recipe.Owner)
@@ -66,6 +68,7 @@ public class RecipeController
     {
         _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients));
         _context.SaveChanges();
+        LoadAllRecipesFromDB();
     }
 
     /// <summary>

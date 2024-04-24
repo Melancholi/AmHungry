@@ -23,32 +23,27 @@ public class ProgramDB
         recipeIngredient.Quantity = 1;
         List<RecipeIngredient> rList = new List<RecipeIngredient> { recipeIngredient };
 
-        //recipeService.CreateRecipeDB("What",member,"dadwawa",10,10,instructions,tags,1,rList);
-        //recipeService.CreateRecipeDB("Banana",member,"what",10,10,instructions,tags,1,rList);
+
         // Recipe recipe = new Recipe("Slush",member,"banana",10,10,instructions,tags,1,rList);
         // Console.WriteLine(recipe.Ratings);
 
-        recipeService.LoadAllRecipesFromDB();
         List<Recipe> a = recipeService.Recipes;
         Console.WriteLine(a.Count());
+        recipeService.CreateRecipeDB("aaaaaaa", member, "dadwawa", 10, 10, instructions, tags, 1, rList);
+        recipeService.CreateRecipeDB("bbbbbbb", member, "what", 10, 10, instructions, tags, 1, rList);
+        a = recipeService.Recipes;
         foreach (Recipe x in a)
         {
             Console.WriteLine(x);
         }
-        recipeService.SetCurrentRecipe(a[1]);
+        // Ingredient ingredient2 = new Ingredient("spinach", "food", 7, 7, 7, 7, 1, unit);
+        // RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        // recipeIngredient.Ingredient = ingredient2;
+        // recipeIngredient.Quantity = 2;
+        // List<RecipeIngredient> rList2 = new List<RecipeIngredient> { recipeIngredient2 };
 
-        Ingredient ingredient2 = new Ingredient("spinach", "food", 7, 7, 7, 7, 1, unit);
-        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
-        recipeIngredient.Ingredient = ingredient2;
-        recipeIngredient.Quantity = 2;
-        List<RecipeIngredient> rList2 = new List<RecipeIngredient> { recipeIngredient2 };
+        // recipeService.DeleteRecipeDB(a[1]);
 
-        recipeService.DeleteRecipeDB(a[1]);
-
-        foreach (Recipe x in a)
-        {
-            Console.WriteLine(x);
-        }
         //UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
         //UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
