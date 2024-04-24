@@ -753,6 +753,20 @@ public class RecipeController
         }
     }
 
+    public void DeleteRecipeDB(Recipe recipe)
+    {
+        foreach (Recipe curRecipe in Recipes)
+        {
+            if (curRecipe == recipe)
+            {
+                Recipes.Remove(recipe);
+                _context.Recipes.Remove(recipe);
+                _context.SaveChanges();
+                break;
+            }
+        }
+    }
+
     /// <summary>
     /// Sorts the list of recipes based on the specified criteria.
     /// </summary>
@@ -802,7 +816,11 @@ public class RecipeController
         {
             throw new ArgumentNullException("The recipe's recipeIngredients field is null!");
         }
-
+        return ingredients.All(ingredient =>
+        recipe.RecipeIngredients.Any(recipeIngredient =>
+            recipeIngredient.Ingredient != null &&
+            recipeIngredient.Ingredient.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase)));
+        /*    
         foreach (string ingredient in ingredients)
         {
             bool ingredientFound = false;
@@ -819,6 +837,6 @@ public class RecipeController
                 return false;
             }
         }
-        return true;
+        return true;*/
     }
 }
