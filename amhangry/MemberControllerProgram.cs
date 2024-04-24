@@ -36,7 +36,7 @@ mc.CurrentMember = mc.GetMember("Danny");
 
 
 mc.Members = recipeContext.Members.ToList();
-Console.WriteLine(mc.VerifyLogin("Danny", "1233456")); 
-Console.WriteLine(mc.VerifyLogin("Danny", "NewPassword")); 
+Console.WriteLine(mc.VerifyLoginDB("Danny", "1233456")); 
+Console.WriteLine(mc.VerifyLoginDB("Danny", "NewPassword")); 
 
 
