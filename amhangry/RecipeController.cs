@@ -497,7 +497,8 @@ public class RecipeController
     /// <returns>A list of recipes whose name contains the provided keyword.</returns>
     public List<Recipe> SearchByName(string name)
     {
-        List<Recipe> recipesByName = Recipes.Where(recipe => recipe.Name.Equals(name)).ToList<Recipe>();
+        List<Recipe> recipesByName = new List<Recipe>();
+        recipesByName = Recipes.Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
         return recipesByName;
     }
 
@@ -508,7 +509,12 @@ public class RecipeController
     /// <returns>The recipe with the exact specified name, or null if not found.</returns>
     public Recipe? SearchByExactName(string name)
     {
-        Recipe? searchRecipe = null;
+
+        Recipe recipeByExactName = null;
+        recipeByExactName = Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
+
+        return recipeByExactName;
+        /*Recipe? searchRecipe = null;
 
         foreach (Recipe recipe in Recipes)
         {
@@ -517,7 +523,7 @@ public class RecipeController
                 return recipe;
             }
         }
-        return searchRecipe;
+        return searchRecipe;*/
     }
 
     /// <summary>
@@ -528,7 +534,9 @@ public class RecipeController
     public List<Recipe> SearchByUser(string username)
     {
         List<Recipe> searchRecipes = new List<Recipe>();
-
+        searchRecipes = Recipes.Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
+        return searchRecipes;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.Owner != null && recipe.Owner.Username != null && recipe.Owner.Username.Equals(username))
@@ -536,17 +544,7 @@ public class RecipeController
                 searchRecipes.Add(recipe);
             }
         }
-        return searchRecipes;
-    }
-
-    public List<Recipe> SearchByUserDB(int userId)
-    {
-        var userRecipes = _context.Recipes
-            .Where(r => r.OwnerId == userId)
-            .ToList();
-
-        return userRecipes;
-
+        return searchRecipes;*/
     }
 
     /// <summary>
@@ -557,7 +555,9 @@ public class RecipeController
     public List<Recipe> SearchByDescription(string keyword)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.Description.Contains(keyword))
@@ -565,7 +565,7 @@ public class RecipeController
                 searchRecipesList.Add(recipe);
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -576,7 +576,9 @@ public class RecipeController
     public List<Recipe> SearchByTime(int minutes)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => recipe.TotalTime <= minutes).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.TotalTime <= minutes)
@@ -584,7 +586,7 @@ public class RecipeController
                 searchRecipesList.Add(recipe);
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -594,8 +596,14 @@ public class RecipeController
     /// <returns>A list of recipes containing all of the provided tags.</returns>
     public List<Recipe> SearchByTag(List<Tag> tags)
     {
-        List<Recipe> searchRecipesList = new List<Recipe>();
 
+        List<Recipe> searchRecipesList = new List<Recipe>();
+        searchRecipesList = Recipes
+        .Where(recipe => tags.All(tag => recipe.Tags.Any(recipeTag => recipeTag.Name.Equals(tag.Name)))) // Check if all tags are present in recipe
+        .ToList();
+
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             Boolean containsEveryTag = true;
@@ -631,6 +639,7 @@ public class RecipeController
             }
         }
         return searchRecipesList;
+        */
     }
 
     // <summary>
@@ -641,7 +650,9 @@ public class RecipeController
     public List<Recipe> SearchByServings(int servings)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.Servings >= servings)
@@ -649,7 +660,7 @@ public class RecipeController
                 searchRecipesList.Add(recipe);
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -660,7 +671,9 @@ public class RecipeController
     public List<Recipe> SearchByIngredients(List<String> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             bool containsEverySpecifiedIngredients = RecipesContainsAllIngredients(recipe, ingredients);
@@ -669,7 +682,7 @@ public class RecipeController
                 searchRecipesList.Add(recipe);
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -680,7 +693,9 @@ public class RecipeController
     public List<Recipe> SearchByExactIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.RecipeIngredients == null)
@@ -698,7 +713,7 @@ public class RecipeController
                 }
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -709,7 +724,9 @@ public class RecipeController
     public List<Recipe> SearchByRating(int rating)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-
+        searchRecipesList = Recipes.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
+        return searchRecipesList;
+        /*
         foreach (Recipe recipe in Recipes)
         {
             if (recipe.Ratings >= rating)
@@ -717,7 +734,7 @@ public class RecipeController
                 searchRecipesList.Add(recipe);
             }
         }
-        return searchRecipesList;
+        return searchRecipesList;*/
     }
 
     /// <summary>
