@@ -38,13 +38,6 @@ public class RecipeController
             .ToList<Recipe>();
     }
 
-    public void UpdateRecipeNameDB()
-    {
-        var ob = _context.Recipes.OrderBy(b => b.RecipeId).First();
-        ob.Name = "test";
-        _context.SaveChanges();
-    }
-
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
     /// </summary>
