@@ -1,14 +1,50 @@
-public class ProgramDB{
-    static void Main(string[] args){
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using UserNameSpace;
+
+public class ProgramDB
+{
+    static void Main(string[] args)
+    {
         Console.WriteLine("Welcome to AmHangry!");
 
         RecipeContext db = new RecipeContext();
         MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
+
+        Member member = new Member("Tommy", "aaaaeeea");
+        Instruction instruction = new Instruction("Step a");
+        List<Instruction> instructions = new List<Instruction> { instruction };
+        List<Tag> tags = new List<Tag> { new Tag("Easy"), new Tag("Healthy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> rList = new List<RecipeIngredient> { recipeIngredient };
+
+        //recipeService.CreateRecipeDB("What",member,"dadwawa",10,10,instructions,tags,1,rList);
+        //recipeService.CreateRecipeDB("Banana",member,"what",10,10,instructions,tags,1,rList);
+        // Recipe recipe = new Recipe("Slush",member,"banana",10,10,instructions,tags,1,rList);
+        // Console.WriteLine(recipe.Ratings);
+
+        recipeService.LoadAllRecipesFromDB();
+        List<Recipe> a = recipeService.Recipes;
+        Console.WriteLine(a.Count());
+        foreach (Recipe x in a)
+        {
+            Console.WriteLine(x);
+        }
+        recipeService.SetCurrentRecipe(a[1]);
+
+        foreach (Recipe x in a)
+        {
+            Console.WriteLine(x);
+        }
+
         //UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
-        UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
+        //UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
 
         // List<UnitEntity> unitEntities = new List<UnitEntity>{
         //     new UnitEntity(Unit.Gram),
@@ -17,27 +53,27 @@ public class ProgramDB{
         //     new UnitEntity(Unit.Milliliter)
         // };
         // foreach(UnitEntity unit in unitEntities){
-        
-        // }
-       Console.WriteLine(existing.UnitEntityId);
 
-        //UnitEntity myUnit = new UnitEntity(Unit.Kilogram);
-       // ingredientService.CreateUnitDB(myUnit);
-        ingredientService.CreateIngredientDB(new Ingredient("Avocado", "Grains", 5, 2, 0, 20, 200, existing));
+        // }
+        //    Console.WriteLine(existing.UnitEntityId);
+
+        //     //UnitEntity myUnit = new UnitEntity(Unit.Kilogram);
+        //    // ingredientService.CreateUnitDB(myUnit);
+        //     ingredientService.CreateIngredientDB(new Ingredient("Avocado", "Grains", 5, 2, 0, 20, 200, existing));
     }
 }
-    // List<Ingredient> ingredients = new List<Ingredient>{
-        //     new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, myunit),
-        //     new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, myunit),
-        //     new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, myunit),
-        //     new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, myunit),
-        //     new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, myunit),
-        //     new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, myunit),
-        //     new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, myunit),
-        // };
-        // foreach(Ingredient ingredient in ingredients){
-            
-        // }
+// List<Ingredient> ingredients = new List<Ingredient>{
+//     new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, myunit),
+//     new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, myunit),
+//     new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, myunit),
+//     new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 10, 150, myunit),
+//     new Ingredient("Rice", "Grains", 4, 1, 0, 20, 150, myunit),
+//     new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, myunit),
+//     new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, myunit),
+// };
+// foreach(Ingredient ingredient in ingredients){
+
+// }
 
 //         string action;
 //         List<string> userActions;

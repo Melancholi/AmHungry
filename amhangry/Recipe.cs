@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Drawing.Printing;
 using UserNameSpace;
 public class Recipe
 {
@@ -390,6 +391,7 @@ public class Recipe
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
     public void RateRecipe(string username, double userRating)
     {
+
         if (Owner.Username.Equals(username))
         {
             throw new ArgumentException("User can't rate their own recipe!");
@@ -401,7 +403,6 @@ public class Recipe
         }
 
         Boolean isRated = false;
-
         foreach (Rate rate in _ratings)
         {
             if (rate.RatedBy.Equals(username))
@@ -425,11 +426,14 @@ public class Recipe
     /// <param name="username">The username of the user that's removing their rating.</param>
     public void DeleteRating(string username)
     {
+        
         int indexToRemove = -1;
         for (int i = 1; i < _ratings.Count; i++)
         {
+
             if (_ratings[i].RatedBy.Equals(username))
             {
+                Console.WriteLine(_ratings[1].RatedBy);
                 indexToRemove = i;
                 break;
             }

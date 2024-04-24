@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
+using System.Linq;
 
 public class RecipeController
 {
@@ -37,8 +38,8 @@ public class RecipeController
 
     public void UpdateRecipeNameDB()
     {
-        var ob=_context.Recipes.OrderBy(b=>b.RecipeId).First();
-        ob.Name="test";
+        var ob = _context.Recipes.OrderBy(b => b.RecipeId).First();
+        ob.Name = "test";
         _context.SaveChanges();
     }
 
@@ -76,6 +77,7 @@ public class RecipeController
         CurrentRecipe = recipe;
     }
 
+
     /// <summary>
     /// Adds or updates the rating for the current recipe.
     /// </summary>
@@ -96,6 +98,23 @@ public class RecipeController
             }
     }
 
+    public void RateRecipeDB(string username, int rating)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.RateRecipe(username, rating);
+                _context.SaveChanges();
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The rating is invalid");
+            }
+        }
+    }
+
     /// <summary>
     /// Deletes the rating provided by the specified user for the current recipe.
     /// </summary>
@@ -112,12 +131,55 @@ public class RecipeController
         }
     }
 
+    public void DeleteRatingRecipeDB(string username)
+    {
+        if (CurrentRecipe != null)
+        {
+            CurrentRecipe.DeleteRating(username);
+            _context.SaveChanges();
+        }
+        else
+        {
+            Console.WriteLine("Current recipe not selected");
+        }
+    }
+
     /// <summary>
     /// Updates the name of the current recipe.
     /// </summary>
     /// <param name="name">The new name for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new name already exists in the database or if the new name doesn't meet the criteria.</exception>
     public void UpdateRecipeName(string name)
+    {
+        if (CurrentRecipe != null)
+        {
+            foreach (Recipe recipe in Recipes)
+            {
+                if (recipe.Name.Equals(name))
+                {
+                    throw new ArgumentException("This new recipe name already exists in the database!");
+                }
+            }
+
+
+            try
+            {
+                CurrentRecipe.Name = name;
+
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
+            }
+        }
+
+    }
+
+
+
+
+    public void UpdateRecipeNameDB(string name)
     {
         if (CurrentRecipe != null)
         {
@@ -178,6 +240,7 @@ public class RecipeController
             try
             {
                 CurrentRecipe.PreparationTime = preparationTime;
+                _context.SaveChanges();
             }
             catch (ArgumentException e)
             {
@@ -313,7 +376,19 @@ public class RecipeController
     /// <returns>A list of recipes whose name contains the provided keyword.</returns>
     public List<Recipe> SearchByName(string name)
     {
-        List<Recipe> searchRecipesList = new List<Recipe>();
+        List<Recipe> recipesByName =
+            Recipes/*_context.Recipes.Include(recipe => recipe.Owner)
+            .Include(recipe => recipe.Instructions)
+            .Include(recipe => recipe.Tags)
+            .Include(recipe => recipe.RecipeIngredients)
+            .ThenInclude(ri => ri.Ingredient)
+            .Include(recipe => recipe.Rates)*/
+            .Where(recipe => recipe.Name.Equals(name)).ToList<Recipe>();
+
+
+        // recipesByName[0].Name="Cake";
+        //_context.SaveChanges();
+        /*List<Recipe> searchRecipesList = new List<Recipe>();
 
         foreach (Recipe recipe in Recipes)
         {
@@ -321,8 +396,8 @@ public class RecipeController
             {
                 searchRecipesList.Add(recipe);
             }
-        }
-        return searchRecipesList;
+        }*/
+        return recipesByName;
     }
 
     /// <summary>
