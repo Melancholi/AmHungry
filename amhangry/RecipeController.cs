@@ -494,7 +494,7 @@ public class RecipeController
     public List<Recipe> SearchByName(string name)
     {
         List<Recipe> recipesByName = new List<Recipe>();
-        recipesByName = Recipes.Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
+        recipesByName = _context.Recipes.Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
         return recipesByName;
     }
 
@@ -507,7 +507,7 @@ public class RecipeController
     {
 
         Recipe recipeByExactName = null;
-        recipeByExactName = Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
+        recipeByExactName = _context.Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
 
         return recipeByExactName;
         /*Recipe? searchRecipe = null;
@@ -530,7 +530,7 @@ public class RecipeController
     public List<Recipe> SearchByUser(string username)
     {
         List<Recipe> searchRecipes = new List<Recipe>();
-        searchRecipes = Recipes.Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
+        searchRecipes = _context.Recipes.Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
         return searchRecipes;
         /*
         foreach (Recipe recipe in Recipes)
@@ -551,7 +551,7 @@ public class RecipeController
     public List<Recipe> SearchByDescription(string keyword)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -572,7 +572,7 @@ public class RecipeController
     public List<Recipe> SearchByTime(int minutes)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.TotalTime <= minutes).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => recipe.TotalTime <= minutes).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -594,7 +594,7 @@ public class RecipeController
     {
 
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes
+        searchRecipesList = _context.Recipes
         .Where(recipe => tags.All(tag => recipe.Tags.Any(recipeTag => recipeTag.Name.Equals(tag.Name)))) // Check if all tags are present in recipe
         .ToList();
 
@@ -646,7 +646,7 @@ public class RecipeController
     public List<Recipe> SearchByServings(int servings)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -667,7 +667,7 @@ public class RecipeController
     public List<Recipe> SearchByIngredients(List<String> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -689,7 +689,7 @@ public class RecipeController
     public List<Recipe> SearchByExactIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -720,7 +720,7 @@ public class RecipeController
     public List<Recipe> SearchByRating(int rating)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
