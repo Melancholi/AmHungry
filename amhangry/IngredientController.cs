@@ -1,5 +1,6 @@
 
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Microsoft.EntityFrameworkCore;
 
 public class IngredientController
@@ -222,19 +223,6 @@ public class IngredientController
         }
         return searchIngredientsList;
     }
-    public List<Ingredient> SearchByExactCategory(string category)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Category.Equals(category))
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
     public List<Ingredient> SearchByProtein(int protein)
     {
         List<Ingredient> searchIngredientsList = new List<Ingredient>();
@@ -334,7 +322,118 @@ public class IngredientController
     }
 
     //====================Database============================
+    
+    public void UpdateIngredientProteinDb(int protein)
+    {
+        try
+        {
+            CurrentIngredient.Protein = protein;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
+        }
+    }
+    public void UpdateIngredientFatDb(int fat)
+    {
+        try
+        {
+            CurrentIngredient.Fat = fat;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's fat value isn't updated because the new value doesn't meet the criteria.");
+        }
+    }
 
+    public void UpdateIngredientCarbsDb(int carbs)
+    {
+        try
+        {
+            CurrentIngredient.Carbs = carbs;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's carbs value isn't updated because the new value doesn't meet the criteria.");
+        }
+    }
+
+    public void UpdateIngredientCostDb(double cost)
+    {
+        try
+        {
+            CurrentIngredient.Cost = cost;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's cost isn't updated because the new cost doesn't meet the criteria.");
+        }
+    }
+
+    public void UpdateIngredientAmountDb(double amount)
+    {
+        try
+        {
+            CurrentIngredient.Amount = amount;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's amount isn't updated because the new amount doesn't meet the criteria.");
+        }
+    }
+
+    public void UpdateIngredientCategoryDb(string category){
+        try{
+            CurrentIngredient.Category = category;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
+        
+        }
+    }
+    
+    
+    public void UpdateCurrentIngredientNameDb(string name)
+    {
+        try
+        {
+            CurrentIngredient.Name = name;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
+        }
+    }
+
+    public void UpdateIngredientUnitDb(UnitEntity unit)
+    {
+        try
+        {
+            CurrentIngredient.UnitEntity = unit;
+            _context.SaveChanges();
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
+            Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
+        }
+    }
+    
     public List<Ingredient> SearchByAmountDb(double amount)
     {
     var ingredientsList = _context.Ingredients
@@ -394,7 +493,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByExactCategoryDb(string category)
+    public List<Ingredient> SearchByCategoryDb(string category)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Category == category)
@@ -447,15 +546,28 @@ public class IngredientController
         return existingUnit;
     }
 
+    //Specific keyword
     public List<Ingredient> SearchByExactNameDB(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
-            .Where(w => w.Name.Contains(name))
+            .Where(w => w.Name.Equals(name))
             .ToList();
         if(ingredientsWithExactName== null){
             throw new ArgumentException("Empty search by exactname DB");
         }
         return ingredientsWithExactName;
+    }
+    //Contains keyword
+    public List<Ingredient> SearchByNameDb(string name)
+    {
+        var ingredientsList = _context.Ingredients
+            .Where(i => i.Name.Contains(name))
+            .ToList();
+        if (ingredientsList == null)
+        {
+            throw new ArgumentException("No ingredients of that name");
+        }
+        return ingredientsList;
     }
 
     public void CreateIngredientDB(Ingredient ingredient)
