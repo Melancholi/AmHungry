@@ -71,14 +71,16 @@ public class IngredientController
     {
         CurrentIngredient = ingredient;
     }
-    public void SetCurrentIngredient(int index)
-    {
-        if (Ingredients.Count <= index || index < 0)
-        {
-            throw new ArgumentException("Invalid index, over or equal to list count or under 0");
-        }
-        CurrentIngredient = Ingredients[index];
-    }
+
+    //DO WE NEED THIS?
+    // public void SetCurrentIngredient(int index)
+    // {
+    //     if (Ingredients.Count <= index || index < 0)
+    //     {
+    //         throw new ArgumentException("Invalid index, over or equal to list count or under 0");
+    //     }
+    //     CurrentIngredient = Ingredients[index];
+    // }
 
     public void UpdateIngredientName(string name)
     {
