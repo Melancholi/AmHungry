@@ -388,9 +388,10 @@ public class MemberController : UserController
     public bool VerifyLoginDB(string username, string password)
     {
         var member = _context.Members
-            .AsEnumerable() // Switch to client-side evaluation
+            .AsEnumerable() 
             .FirstOrDefault(m => m.Username == username);
-
+        //First or default returns the first element of the sequence 
+        //or a default value (NULL in this case) if no element is found. 
         if (member == null)
         {
             return false;
