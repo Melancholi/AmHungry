@@ -483,7 +483,7 @@ namespace UserNameSpace
             + "Owned Recipes: \n";
             if (OwnedRecipes == null)
             {
-                throw new ArgumentNullException("The owned recipes field is null!");
+                Console.WriteLine("No owned recipes found");
             }
             List<Recipe> ownedRecipes = OwnedRecipes;
             foreach (Recipe recipe in ownedRecipes)
