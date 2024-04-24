@@ -322,7 +322,7 @@ public class IngredientController
     }
 
     //====================Database============================
-    
+    //UPDATEEE
     public void UpdateIngredientProteinDb(int protein)
     {
         try
@@ -405,7 +405,6 @@ public class IngredientController
         }
     }
     
-    
     public void UpdateCurrentIngredientNameDb(string name)
     {
         try
@@ -433,7 +432,7 @@ public class IngredientController
             Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
         }
     }
-    
+    //SEARCHHH
     public List<Ingredient> SearchByAmountDb(double amount)
     {
     var ingredientsList = _context.Ingredients
@@ -518,25 +517,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public void DeleteIngredientDb(Ingredient ingredient)
-    {
-        // Check if the ingredient already exists in the database
-        var existingIngredient = _context.Ingredients
-            .FirstOrDefault(i => i.Name == ingredient.Name);
-
-        if (existingIngredient != null)
-        {
-            _context.Ingredients.Remove(ingredient);
-            _context.SaveChanges();
-
-        }
-        else
-        {
-            throw new ArgumentException("An ingredient does not exist.");
-
-        }
-
-    }
+    
     public UnitEntity ReturnExistingEntitiyUnit(Unit unit)
     {
         var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
@@ -598,5 +579,27 @@ public class IngredientController
 
         _context.UnitEntities.Add(unit);
         _context.SaveChanges();
+    }
+
+
+    //DELETE
+    public void DeleteIngredientDb(Ingredient ingredient)
+    {
+        // Check if the ingredient already exists in the database
+        var existingIngredient = _context.Ingredients
+            .FirstOrDefault(i => i.Name == ingredient.Name);
+
+        if (existingIngredient != null)
+        {
+            _context.Ingredients.Remove(ingredient);
+            _context.SaveChanges();
+
+        }
+        else
+        {
+            throw new ArgumentException("An ingredient does not exist.");
+
+        }
+
     }
 }
