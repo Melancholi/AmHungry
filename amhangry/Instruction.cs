@@ -8,7 +8,6 @@ public class Instruction
     public Instruction(string step)
     {
         Step = step;
-
     }
 
     private Instruction(){}
