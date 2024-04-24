@@ -1,5 +1,3 @@
-using System.Drawing;
-using System.Formats.Asn1;
 using UserNameSpace;
 
 
@@ -20,9 +18,10 @@ public class MemberController : UserController
         _writer = writer;
     }
 
-    public MemberController(RecipeContext recipeContext)
+    public MemberController(RecipeContext recipeContext,IConsole writer)
     {
         _context = recipeContext;
+        _writer = writer;
     }
 
     public IConsole Writer
@@ -563,6 +562,22 @@ public class MemberController : UserController
             _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
+
+
+
+    }
+
+    public Member GetMember(string username)
+    {
+        // Retrieve the member from the DbContext
+        var member = _context.Members.FirstOrDefault(m => m.Username == username);
+
+        if (member == null)
+        {
+            throw new ArgumentException("A member with this username does not exist.");
+        }
+
+        return member;
     }
 }
 
