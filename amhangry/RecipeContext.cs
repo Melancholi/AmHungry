@@ -3,17 +3,17 @@ using UserNameSpace;
 
 public class RecipeContext : DbContext
 {
-    public DbSet<Recipe> Recipes { get; set; }
-    public DbSet<Ingredient> Ingredients { get; set; }
-    public DbSet<Member> Members { get; set; }
-    public DbSet<Admin> Admins { get; set; }
-    public DbSet<Instruction> Instructions { get; set; }
-    public DbSet<Tag> Tags { get; set; }
-    public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
-    public DbSet<Rate> Rates { get; set; }
-    public DbSet<FavoriteRecipe> FavoriteRecipes { get; set; }
-    public DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; }
-    public DbSet<UnitEntity> UnitEntities{get;set;}
+    public virtual DbSet<Recipe> Recipes { get; set; }
+    public virtual DbSet<Ingredient> Ingredients { get; set; }
+    public virtual DbSet<Member> Members { get; set; }
+    public virtual DbSet<Admin> Admins { get; set; }
+    public virtual DbSet<Instruction> Instructions { get; set; }
+    public virtual DbSet<Tag> Tags { get; set; }
+    public virtual DbSet<RecipeIngredient> RecipeIngredients { get; set; }
+    public virtual DbSet<Rate> Rates { get; set; }
+    public virtual DbSet<FavoriteRecipe> FavoriteRecipes { get; set; }
+    public virtual DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; }
+    public virtual DbSet<UnitEntity> UnitEntities{get;set;}
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         //put your info
