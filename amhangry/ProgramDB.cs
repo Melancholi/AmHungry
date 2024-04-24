@@ -42,8 +42,19 @@ public class ProgramDB
             Console.WriteLine(x);
         }
 
+
+        Ingredient ingredient2 = new Ingredient("spinach", "food", 7, 7, 7, 7, 1, unit);
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient2;
+        recipeIngredient.Quantity = 2;
+        List<RecipeIngredient> rList2 = new List<RecipeIngredient> { recipeIngredient2 };
         
-        recipeService.UpdateRecipeServingDB(3);
+        recipeService.UpdateRecipeIngredientsDB(rList2);
+
+        foreach (Recipe x in a)
+        {
+            Console.WriteLine(x);
+        }
         //UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
         //UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);

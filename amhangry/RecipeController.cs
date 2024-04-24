@@ -460,6 +460,22 @@ public class RecipeController
         }
     }
 
+    public void UpdateRecipeIngredientsDB(List<RecipeIngredient> recipeIngredients)
+    {
+        if (CurrentRecipe != null)
+        {
+            try
+            {
+                CurrentRecipe.RecipeIngredients = recipeIngredients;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
+            }
+        }
+    }
+
     /// <summary>
     /// Confirms the update of the current recipe to the list of recipes
     /// </summary>
@@ -481,27 +497,7 @@ public class RecipeController
     /// <returns>A list of recipes whose name contains the provided keyword.</returns>
     public List<Recipe> SearchByName(string name)
     {
-        List<Recipe> recipesByName =
-            Recipes/*_context.Recipes.Include(recipe => recipe.Owner)
-            .Include(recipe => recipe.Instructions)
-            .Include(recipe => recipe.Tags)
-            .Include(recipe => recipe.RecipeIngredients)
-            .ThenInclude(ri => ri.Ingredient)
-            .Include(recipe => recipe.Rates)*/
-            .Where(recipe => recipe.Name.Equals(name)).ToList<Recipe>();
-
-
-        // recipesByName[0].Name="Cake";
-        //_context.SaveChanges();
-        /*List<Recipe> searchRecipesList = new List<Recipe>();
-
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Name.Contains(name))
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }*/
+        List<Recipe> recipesByName = Recipes.Where(recipe => recipe.Name.Equals(name)).ToList<Recipe>();
         return recipesByName;
     }
 

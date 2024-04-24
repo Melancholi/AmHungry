@@ -586,6 +586,7 @@ public class Recipe
     public override string ToString()
     {
         string tags = "";
+        string ingredients="";
         if (Tags == null)
         {
             throw new ArgumentNullException("The tags field is null!");
@@ -593,6 +594,10 @@ public class Recipe
         foreach (Tag tag in Tags)
         {
             tags += tag.Name + " ";
+        }
+        foreach (RecipeIngredient i in RecipeIngredients)
+        {
+            ingredients += i.Ingredient.Name + " ";
         }
         string builder = "";
         builder += " ------ " + Name + "------\n";
@@ -602,7 +607,8 @@ public class Recipe
         builder += "Rating: " + Ratings + "\n";
         builder += "Servings: " + Servings + "\n";
         builder += "Tags: " + tags + "\n";
-        builder += "Calories: " + GetTotalCalories();
+        builder += "Calories: " + GetTotalCalories() + "\n";
+        builder += "Ingredients: " + ingredients;
         return builder;
     }
 
