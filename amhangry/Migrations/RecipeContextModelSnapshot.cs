@@ -29,10 +29,10 @@ namespace amhangry.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavoriteRecipeId"));
 
-                    b.Property<int?>("MemberId")
+                    b.Property<int>("MemberId")
                         .HasColumnType("NUMBER(10)");
 
-                    b.Property<int?>("RecipeId")
+                    b.Property<int>("RecipeId")
                         .HasColumnType("NUMBER(10)");
 
                     b.HasKey("FavoriteRecipeId");
@@ -320,11 +320,15 @@ namespace amhangry.Migrations
                 {
                     b.HasOne("UserNameSpace.Member", "Member")
                         .WithMany("FavoriteRecipes")
-                        .HasForeignKey("MemberId");
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Recipe", "Recipe")
                         .WithMany("FavoriteRecipes")
-                        .HasForeignKey("RecipeId");
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Member");
 
