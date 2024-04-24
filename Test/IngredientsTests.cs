@@ -247,4 +247,20 @@ public class IngredientsTests
         Assert.AreEqual(1500, ml);
 
     }
+
+    [TestMethod]
+    public void TestCreatingIngredient(){
+        //Arrange
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingrendient).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+
+        //Act
+        Ingredient ingredient = new Ingredient("apple","fruit",1,2,3,4.50,2,UnitEntity.Unit.Gram);
+        mockService.CreateIngredientDB(Ingredient);
+
+        mockSet.Verify(m => m.Add(It.IsAny<Ingredient>()), Times.Once());
+        mockContext.Verify(m => m.SaveChanges(), Times.Once());
+    }
 }

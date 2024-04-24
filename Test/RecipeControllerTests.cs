@@ -10,6 +10,7 @@ public class RecipeControllerTests
     public void CreateRecipe_validInputs()
     {
         //Arrange
+        
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
         Member Danny = new Member("danny", "no password");
