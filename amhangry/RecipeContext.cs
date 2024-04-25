@@ -23,6 +23,8 @@ public class RecipeContext : DbContext
         optionsBuilder.UseOracle(string.Format(@"User Id={0};Password={1};Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;",user,password));
     }
 
-
-
+    internal Recipe? FirstOrDefault(Func<object, bool> value)
+    {
+        throw new NotImplementedException();
+    }
 }

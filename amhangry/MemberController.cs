@@ -1,3 +1,5 @@
+using System.Data.Common;
+using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
 
 
@@ -18,10 +20,9 @@ public class MemberController : UserController
         _writer = writer;
     }
 
-    public MemberController(RecipeContext recipeContext,IConsole writer)
+    public MemberController(RecipeContext recipeContext)
     {
         _context = recipeContext;
-        _writer = writer;
     }
 
     public IConsole Writer
@@ -98,7 +99,7 @@ public class MemberController : UserController
             {
                 FavoriteRecipe favRecipe = new FavoriteRecipe();
                 favRecipe.Recipe = recipe;
-                _currentMember.FavoriteRecipes.Add(favRecipe);
+                _context.FavoriteRecipes.Add(favRecipe);
             }
             else
             {
@@ -387,16 +388,18 @@ public class MemberController : UserController
 
     public bool VerifyLoginDB(string username, string password)
     {
-        var dbMembers = _context.Members
-            .Where(m => m.Username == username && m.MatchPasswords(password))
-            .ToList();
-        if (dbMembers.Count == 0)
+        var member = _context.Members
+            .AsEnumerable() 
+            .FirstOrDefault(m => m.Username == username);
+        //First or default returns the first element of the sequence 
+        //or a default value (NULL in this case) if no element is found. 
+        if (member == null)
         {
             return false;
         }
         else
         {
-            return true;
+            return member.MatchPasswords(password);
         }
     }
     public void AddFavRecipeDb(Recipe recipe)
@@ -417,7 +420,9 @@ public class MemberController : UserController
             {
                 FavoriteRecipe favRecipe = new FavoriteRecipe();
                 favRecipe.Recipe = recipe;
-                _currentMember.FavoriteRecipes.Add(favRecipe);
+                favRecipe.MemberId = _currentMember.MemberId;
+                favRecipe.RecipeId = recipe.RecipeId;
+                _context.FavoriteRecipes.Add(favRecipe);
                 _context.SaveChanges();
             }
             else
@@ -560,7 +565,10 @@ public class MemberController : UserController
     public Member GetMember(string username)
     {
         // Retrieve the member from the DbContext
-        var member = _context.Members.FirstOrDefault(m => m.Username == username);
+        var member = _context.Members.Include(member => member.FavoriteRecipes)
+        .Include(member => member.OwnedRecipes)
+        .Include(member => member.RecentRecipeSearches)   
+        .FirstOrDefault(m => m.Username == username);
 
         if (member == null)
         {
