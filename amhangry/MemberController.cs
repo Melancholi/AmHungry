@@ -388,7 +388,7 @@ public class MemberController : UserController
     public bool VerifyLoginDB(string username, string password)
     {
         var dbMembers = _context.Members
-            .Where(m => m.Username == username && m.MatchPasswords(password))
+            .Where(m => m.Username == username)
             .ToList();
         if (dbMembers.Count == 0)
         {
@@ -396,7 +396,15 @@ public class MemberController : UserController
         }
         else
         {
-            return true;
+            Member? possibleMember = _context.Members
+            .SingleOrDefault(m => m.Username == username);
+            bool isvalid = possibleMember.MatchPasswords(password);
+            if(isvalid){
+                _currentMember = _context.Members.FirstOrDefault(m => m.Username == username);
+                return true;
+            } else{
+                return false;
+            }
         }
     }
     public void AddFavRecipeDb(Recipe recipe)
