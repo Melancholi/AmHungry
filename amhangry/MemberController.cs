@@ -100,6 +100,7 @@ public class MemberController : UserController
                 FavoriteRecipe favRecipe = new FavoriteRecipe();
                 favRecipe.Recipe = recipe;
                 _context.FavoriteRecipes.Add(favRecipe);
+                _context.SaveChanges();
             }
             else
             {
@@ -200,7 +201,6 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException("The current member field cannot be null!");
         }
-
     }
 
     /// <summary>
@@ -401,8 +401,10 @@ public class MemberController : UserController
         {   
             if(member.MatchPasswords(password))
             {
-                _currentMember = _context.Members
-                .SingleOrDefault(m => m.Username == username);
+                _currentMember = _context.Members.Include(member => member.FavoriteRecipes)
+                .Include(member => member.OwnedRecipes)
+                .Include(member => member.RecentRecipeSearches)   
+                .FirstOrDefault(m => m.Username == username);
                 return true;
             } else
             {

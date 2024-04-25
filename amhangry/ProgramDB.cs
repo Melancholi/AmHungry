@@ -279,7 +279,7 @@ public class ProgramDB{
                                 {
                                     Console.WriteLine("-------------------");
                                     Console.WriteLine(recipe);
-                                    // memberService.CurrentMember.addSearchRecipe(recipe);
+                                    memberService.CurrentMember.addSearchRecipe(recipe);
                                 }
                                 ConsoleWriter.ClearWithEnter();
                             } else
@@ -332,7 +332,8 @@ public class ProgramDB{
                         ///----------------------
                         ///
                         bigAction = false;
-                        do{
+                        do
+                        {
                             Console.Clear();
                             userActions = new List<string>{"Add a recipe to your favorite list", "Delete a recipe from your favorite list", "Show your favorite list", "Go back"};
                             ConsoleWriter.DisplayOptions(userActions);
