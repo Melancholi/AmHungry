@@ -14,17 +14,18 @@ public class ProgramDB
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
 
-       
+        // List<Recipe> Recipes = db.Recipes.ToList<Recipe>();
+        // Console.WriteLine(Recipes.Count);
         memberService.CreateMemberDB("Danny","aaaaaa");
-        // Instruction instruction = new Instruction("Step a");
-        // List<Instruction> instructions = new List<Instruction> { instruction };
-        // List<Tag> tags = new List<Tag> { new Tag("Easy"), new Tag("Healthy") };
-        // UnitEntity unit = new UnitEntity(Unit.Gram);
-        // Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
-        // RecipeIngredient recipeIngredient = new RecipeIngredient();
-        // recipeIngredient.Ingredient = ingredient;
-        // recipeIngredient.Quantity = 1;
-        // List<RecipeIngredient> rList = new List<RecipeIngredient> { recipeIngredient };
+        Instruction instruction = new Instruction("Step a");
+        List<Instruction> instructions = new List<Instruction> { instruction };
+        List<Tag> tags = new List<Tag> { new Tag("Easy"), new Tag("Healthy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> rList = new List<RecipeIngredient> { recipeIngredient };
 
 
         // Recipe recipe = new Recipe("Slush",member,"banana",10,10,instructions,tags,1,rList);

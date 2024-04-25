@@ -177,12 +177,20 @@ public class RecipeController
     {
         if (CurrentRecipe != null)
         {
+            bool nameExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
+
+            /*Recipes = _context.Recipes.ToList<Recipe>();
+
             foreach (Recipe recipe in Recipes)
             {
                 if (recipe.Name.Equals(name))
                 {
                     throw new ArgumentException("This new recipe name already exists in the database!");
                 }
+            }*/
+            if (nameExist)
+            {
+                throw new ArgumentException("This new recipe name already exists in the database ");
             }
 
             try
@@ -755,7 +763,7 @@ public class RecipeController
         {
             if (curRecipe == recipe)
             {
-                Recipes.Remove(recipe);
+                //Recipes.Remove(recipe);
                 _context.Recipes.Remove(recipe);
                 _context.SaveChanges();
                 break;
