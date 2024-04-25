@@ -18,7 +18,9 @@ public class RecipeContext : DbContext
     {
         //put your info
         //A2131305
-        optionsBuilder.UseOracle(@"User Id=A2131305;Password=A2131305;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
+        string? user = Environment.GetEnvironmentVariable("ORA_USER");
+        string? password = Environment.GetEnvironmentVariable("ORA_PASSWORD");
+        optionsBuilder.UseOracle(string.Format(@"User Id={0};Password={1};Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;",user,password));
     }
 
 
