@@ -23,7 +23,7 @@ namespace UserNameSpace
         /// <summary>
         /// The salt used for password hashing.
         /// </summary>
-        private byte[]? _salt;
+        public byte[]? _salt;
 
         /// <summary>
         ///   Gets or sets the username of the user.
@@ -55,7 +55,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the salt used for password hashing.
         /// </summary>
-        private byte[] Salt
+        public byte[] Salt
         {
             get
             {
@@ -99,6 +99,7 @@ namespace UserNameSpace
                 _password = GetPasswordHash(value);
             }
         }
+
 
         /// <summary>
         /// This method is to generate the password of the user instance from an hashing algorithm
@@ -497,7 +498,7 @@ namespace UserNameSpace
     public class Admin : User
     {
         //  public int AdmintId { get; set; }
-        public int AdminId{get;set;}
+        public int AdminId { get; set; }
         public Admin() { }
         public Admin(string? username, string? password) : base(username, password)
         {

@@ -21,7 +21,6 @@ public class RecipeController
     {
         _context = recipeContext;
         LoadAllRecipesFromDB();
-
     }
 
     //methods

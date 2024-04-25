@@ -4,22 +4,20 @@ public class ProgramDB{
 
         RecipeContext db = new RecipeContext();
         ConsoleWriter writer = new ConsoleWriter();
-        MemberController memberService = new MemberController(db, writer);
+        MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
-        //UnitEntity myUnit = new UnitEntity(Unit.Gram);
 
-       // UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
+        // UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
 
         // List<UnitEntity> unitEntities = new List<UnitEntity>{
-        //     new UnitEntity(Unit.Gram),
         //     new UnitEntity(Unit.Kilogram),
         //     new UnitEntity(Unit.Milliliter),
         //     new UnitEntity(Unit.Liter),
         // };
 
-        // foreach(UnitEntity myUnit in unitEntities){
-        //     ingredientService.CreateUnitDB(myUnit);
+        // foreach(UnitEntity singleUnit in unitEntities){
+        //     ingredientService.CreateUnitDB(singleUnit);
         // }
 
     //    Console.WriteLine(existing.UnitEntityId);
@@ -84,7 +82,7 @@ public class ProgramDB{
                 do{
                     Console.Clear();
                     Console.WriteLine("What would you like to do today?");
-                    userActions = new List<string>{"Create Recipe", "Search Recipe", "Account Modification", "Exit and Log Out"};
+                    userActions = new List<string>{"Create Recipe", "Search Recipe", "My Recipe(s) Modification", "Account Modification", "Modify/View Favorite Recipe List", "Exit and Log Out"};
                     bool bigAction = false;
                     ConsoleWriter.DisplayOptions(userActions);
                     action = ConsoleReader.getValidStringFromOptions(userActions);
@@ -169,14 +167,130 @@ public class ProgramDB{
                             ConsoleWriter.ClearWithEnter();
                     break;
                     case "Search Recipe":
-                        Console.WriteLine("Enter the user ID of the person you want to see their recipe(s).");
-                        int userId = ConsoleReader.getValidInt();
-                        List<Recipe> userRecipes = recipeService.SearchByUser(userId);
-                        Console.WriteLine(userRecipes.Count);
-                        foreach(Recipe recipe in userRecipes){
-                            Console.WriteLine(recipe);
-                        }
-                        ConsoleWriter.ClearWithEnter();
+                        bigAction = false;
+                        do
+                        {
+                            Console.WriteLine("How do you want to search?");
+                            userActions = new List<string>{"Recipe name", "Username", "Description", "Time", "Rating", "Serving", "Ingredient", "Tag", "Show All Recipes", "Show All Ingredients", "Exit"};
+                            ConsoleWriter.DisplayOptions(userActions);
+                            action = ConsoleReader.getValidStringFromOptions(userActions);
+                            List<Recipe> recipelist = new List<Recipe>();
+                            switch (action)
+                            {
+                                case "Recipe name":
+                                    Console.WriteLine("Enter the recipe name");
+                                    string input = ConsoleReader.getValidString();
+                                    recipelist = recipeService.SearchByName(input);
+                                    break;
+                                case "Username":
+                                    Console.WriteLine("Enter the user's name");
+                                    string user = ConsoleReader.getValidString();
+                                    recipelist = recipeService.SearchByUser(user);
+                                    break;
+                                case "Description":
+                                    Console.WriteLine("Enter the description");
+                                    string description = ConsoleReader.getValidString();
+                                    recipelist = recipeService.SearchByDescription(description);
+                                    break;
+                                case "Time":
+                                    Console.WriteLine("Enter the maximum time");
+                                    int time = ConsoleReader.getValidInt();
+                                    recipelist = recipeService.SearchByTime(time);
+                                    break;
+                                case "Rating":
+                                    Console.WriteLine("Enter the minimum rating (1-5)");
+                                    int byRating = ConsoleReader.getValidInt();
+                                    recipelist = recipeService.SearchByRating(byRating);
+                                    break;
+                                case "Serving":
+                                    Console.WriteLine("Enter the minimum servings (min 1)");
+                                    int servings = ConsoleReader.getValidInt();
+                                    recipelist = recipeService.SearchByServings(servings);
+                                    break;
+                                case "Ingredient":
+                                    Console.WriteLine("Enter a list of ingredients, type 'done' when you have entered everything");
+                                    List<string> inputIngredients = new List<string>();
+                                    bool done = false;
+                                    while (done == false)
+                                    {
+                                        string ingredient = ConsoleReader.getValidString();
+                                        if (ingredient.Equals("done"))
+                                        {
+                                            done = true;
+                                        }
+                                        else
+                                        {
+                                            inputIngredients.Add(ingredient);
+                                        }
+                                    }
+
+                                    Console.WriteLine("Do you want to search recipes with exact ingredients only?");
+                                    userActions = new List<string>{"Yes", "No"};
+                                    ConsoleWriter.DisplayOptions(userActions);
+                                    action = ConsoleReader.getValidStringFromOptions(userActions);
+                                    switch(action){
+                                        case "Yes":
+                                            recipelist = recipeService.SearchByExactIngredients(inputIngredients);
+                                        break;
+                                        case "No":
+                                            recipelist = recipeService.SearchByIngredients(inputIngredients);
+                                        break;
+                                    }
+                                break;
+                                case "Tag":
+                                    Console.WriteLine("Enter a list of tags, type 'done' when you have finished entering everything");
+                                    List<Tag> tags = new List<Tag>();
+                                    bool isTagsDone = false;
+                                    while (isTagsDone == false)
+                                    {
+                                        string tag = ConsoleReader.getValidString();
+                                        if (tag.Equals("done"))
+                                        {
+                                            isTagsDone = true;
+                                        }
+                                        else
+                                        {
+                                            tags.Add(new Tag(tag));
+                                        }
+                                    }
+
+                                    recipelist = recipeService.SearchByTag(tags);
+                                    break;
+                                case "Show All Recipes":
+                                    recipelist = recipeService.Recipes;
+                                    break;
+                                case "Show All Ingredients":
+                                    List<Ingredient> ings = ingredientService.Ingredients;
+                                    Console.WriteLine("------------- ALL INGREDIENTS-----------");
+                                    foreach (Ingredient ing in ings)
+                                    {
+                                        Console.WriteLine("----------------------------------------");
+                                        Console.WriteLine(ing);
+                                    }
+                                break;
+                                case "Exit":
+                                    bigAction = true;
+                                 break;
+                            }
+
+                            if (bigAction == false)
+                            {
+                                foreach (Recipe recipe in recipelist)
+                                {
+                                    Console.WriteLine("-------------------");
+                                    Console.WriteLine(recipe);
+                                    // memberService.CurrentMember.addSearchRecipe(recipe);
+                                }
+                                ConsoleWriter.ClearWithEnter();
+                            } else
+                            {
+                            ConsoleWriter.ClearWithEnter();                                
+                            }
+                        } while (!bigAction);
+
+                    break;
+                    case "My Recipe(s) Modification":
+
                     break;
                     case "Account Modification":
                         userActions = new List<string>{"Change Password", "Delete My Account", "Exit"};
@@ -185,14 +299,103 @@ public class ProgramDB{
                             action = ConsoleReader.getValidStringFromOptions(userActions);
                             switch(action){
                                 case "Change Password":
+                                    Console.WriteLine("Enter the new password!");
+                                    string newPassword = ConsoleReader.getValidString();
+                                    memberService.UpdatePasswordDb(newPassword);
                                 break;
                                 case "Delete My Account":
+                                    Console.WriteLine("Are you sure? This cannot be undone.");
+                                    userActions = new List<string>{"Yes", "No"};
+                                    ConsoleWriter.DisplayOptions(userActions);
+                                    action = ConsoleReader.getValidStringFromOptions(userActions);
+                                    switch(action){
+                                        case "Yes":
+                                            memberService.DeleteMyAccountDb();
+                                            ConsoleWriter.ClearWithEnter();
+                                            exit = true;
+                                        break;
+                                        case "No":
+                                            Console.WriteLine("You cancelled your account deletion!");
+                                            ConsoleWriter.ClearWithEnter();
+                                        break;
+                                    }
                                 break;
                                 case "Exit":
                                     bigAction = true;
                                 break;
                             }
                         }
+                    break;
+                    case "Modify/View Favorite Recipe List":
+                        ///----------------------
+                        ///MODIFY/VIEW YOUR FAVORITE RECIPE LIST SECTION
+                        ///----------------------
+                        ///
+                        bigAction = false;
+                        do{
+                            Console.Clear();
+                            userActions = new List<string>{"Add a recipe to your favorite list", "Delete a recipe from your favorite list", "Show your favorite list", "Go back"};
+                            ConsoleWriter.DisplayOptions(userActions);
+                            action = ConsoleReader.getValidStringFromOptions(userActions);
+                            switch (action)
+                            {
+                                case "Add a recipe to your favorite list":
+                                    List<Recipe> listRecipes = recipeService.Recipes;
+                                    List<string> listRecipeNames = new List<string>();
+                                    foreach (Recipe recipe in listRecipes)
+                                    {
+                                        listRecipeNames.Add(recipe.Name);
+                                    }
+                                    ConsoleWriter.DisplayOptions(listRecipeNames);
+                                    Console.WriteLine("Enter which recipe you would like to add to your favourites!");
+                                    string nameSelected = ConsoleReader.getValidStringFromOptions(listRecipeNames);
+                                    foreach (Recipe recipe in listRecipes)
+                                    {
+                                        if (nameSelected == recipe.Name)
+                                        {
+                                            try
+                                            {
+                                                memberService.AddFavRecipe(recipe);
+                                            }
+                                            catch (ArgumentException e)
+                                            {
+                                                Console.Clear();
+                                                Console.WriteLine("This recipe is already in the favorite list! : " + e);
+                                            }
+                                        }
+                                    }
+                                break;
+                                case "Delete a recipe from your favorite list":
+                                    if (memberService.CurrentMember.FavoriteRecipes != null)
+                                    {
+                                        List<FavoriteRecipe> favoriteRecipes = memberService.CurrentMember.FavoriteRecipes;
+                                        List<string> favoriteRecipesNames = new List<string>();
+                                        foreach (FavoriteRecipe favRecipe in favoriteRecipes)
+                                        {
+                                            favoriteRecipesNames.Add(favRecipe.Recipe.Name);   
+                                        }
+                                        ConsoleWriter.DisplayOptions(favoriteRecipesNames);
+                                        int recipePosition = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
+                                        Console.WriteLine("------------------------");
+                                        Console.WriteLine("Enter which recipe you would like to delete!");
+                                        memberService.CurrentMember.RemoveFavorite(recipePosition);
+                                        Console.Clear();
+                                        Console.WriteLine("You have succesfully removed the recipe from your list!");
+                                    }
+                                    else
+                                    {
+                                        throw new ArgumentNullException("The currentMember favoriteRecipes field cannot be null!");
+                                    }
+                                break;
+                                case "Show your favorite list":
+                                    memberService.ListFavoriteRecipes();
+                                break;
+                                case "Go Back":
+                                    bigAction = true;
+                                break;
+                            }
+                            ConsoleWriter.ClearWithEnter();
+                        } while(!bigAction);
                     break;
                     case "Exit and Log Out":
                         exit = true;

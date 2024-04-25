@@ -5,7 +5,7 @@
 namespace amhangry.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCraete : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,6 +17,7 @@ namespace amhangry.Migrations
                     AdminId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
                     Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
+                    Salt = table.Column<byte[]>(type: "RAW(2000)", nullable: false),
                     Password = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true)
                 },
                 constraints: table =>
@@ -33,6 +34,7 @@ namespace amhangry.Migrations
                     ProfilePicture = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
                     UserDescription = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
                     Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
+                    Salt = table.Column<byte[]>(type: "RAW(2000)", nullable: false),
                     Password = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true)
                 },
                 constraints: table =>
@@ -122,8 +124,8 @@ namespace amhangry.Migrations
                 {
                     FavoriteRecipeId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
-                    RecipeId = table.Column<int>(type: "NUMBER(10)", nullable: true),
-                    MemberId = table.Column<int>(type: "NUMBER(10)", nullable: true)
+                    RecipeId = table.Column<int>(type: "NUMBER(10)", nullable: false),
+                    MemberId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -132,12 +134,14 @@ namespace amhangry.Migrations
                         name: "FK_FavoriteRecipes_Members_MemberId",
                         column: x => x.MemberId,
                         principalTable: "Members",
-                        principalColumn: "MemberId");
+                        principalColumn: "MemberId",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_FavoriteRecipes_Recipes_RecipeId",
                         column: x => x.RecipeId,
                         principalTable: "Recipes",
-                        principalColumn: "RecipeId");
+                        principalColumn: "RecipeId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(

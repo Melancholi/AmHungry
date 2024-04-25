@@ -56,6 +56,10 @@ public class IngredientController
         CurrentIngredient = ingredients[0];
     }
 
+    public IngredientController(){
+
+    }
+
     public IngredientController(RecipeContext recipeContext)
     {
         _context = recipeContext;
