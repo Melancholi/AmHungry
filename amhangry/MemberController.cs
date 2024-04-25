@@ -20,9 +20,11 @@ public class MemberController : UserController
         _writer = writer;
     }
 
-    public MemberController(RecipeContext recipeContext)
+    public MemberController(RecipeContext recipeContext, IConsole writer)
     {
         _context = recipeContext;
+        _writer = writer;
+        LoadAllMembersFromDB();
     }
 
     public IConsole Writer
@@ -74,6 +76,13 @@ public class MemberController : UserController
 
         }
         set { _currentMember = value; }
+    }
+
+    public void LoadAllMembersFromDB(){
+        Members = _context.Members.Include(member => member.FavoriteRecipes)
+        .Include(member => member.OwnedRecipes)
+        .Include(member => member.RecentRecipeSearches)
+        .ToList<Member>();
     }
 
     /// <summary>
@@ -191,7 +200,7 @@ public class MemberController : UserController
     /// </summary>
     public void ListFavoriteRecipes()
     {
-        Console.Clear();
+        // Console.Clear();
         if (_currentMember != null)
         {
             _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n", _currentMember.Username));
@@ -464,6 +473,7 @@ public class MemberController : UserController
         if (_members != null && _currentMember != null)
         {
             _members.Remove(_currentMember);
+            _context.Members.Remove(_currentMember);
             _context.SaveChanges();
             _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
         }
