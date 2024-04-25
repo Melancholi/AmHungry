@@ -322,6 +322,7 @@ public class Recipe
                     throw new ArgumentException("Tag's name is too long");
                 }
             }
+            
             _tags = value;
         }
     }
@@ -351,7 +352,7 @@ public class Recipe
     /// Each RecipeIngredient object represents an ingredient along with its quantity required for the recipe.
     /// </remarks>
     /// <exception cref="ArgumentException">Thrown when the list contains a null RecipeIngredient object.</exception>
-    public List<RecipeIngredient>? RecipeIngredients
+    public List<RecipeIngredient> RecipeIngredients
     {
         get
         {
@@ -426,14 +427,13 @@ public class Recipe
     /// <param name="username">The username of the user that's removing their rating.</param>
     public void DeleteRating(string username)
     {
-        
+
         int indexToRemove = -1;
         for (int i = 1; i < _ratings.Count; i++)
         {
 
             if (_ratings[i].RatedBy.Equals(username))
             {
-                Console.WriteLine(_ratings[1].RatedBy);
                 indexToRemove = i;
                 break;
             }
@@ -586,7 +586,8 @@ public class Recipe
     public override string ToString()
     {
         string tags = "";
-        string ingredients="";
+        string ingredients = "";
+        string instructions = "";
         if (Tags == null)
         {
             throw new ArgumentNullException("The tags field is null!");
@@ -599,6 +600,10 @@ public class Recipe
         {
             ingredients += i.Ingredient.Name + " ";
         }
+        foreach (Instruction i in Instructions)
+        {
+            instructions += i.Step + " | ";
+        }
         string builder = "";
         builder += " ------ " + Name + "------\n";
         builder += "Owner: " + Owner.Username + "\n";
@@ -608,7 +613,8 @@ public class Recipe
         builder += "Servings: " + Servings + "\n";
         builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories() + "\n";
-        builder += "Ingredients: " + ingredients;
+        builder += "Ingredients: " + ingredients + "\n";
+        builder += "instructions: " + instructions;
         return builder;
     }
 
@@ -617,4 +623,5 @@ public class Recipe
         throw new NotImplementedException();
         //Will have warning if this method isnt put here.
     }
+    
 }
