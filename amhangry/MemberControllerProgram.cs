@@ -9,16 +9,23 @@
 // // //create 
 // // //mc.CreateMemberDB("Danny", "123456");
 // // //read 
+// RecipeContext recipeContext = new RecipeContext();  
+// ConsoleWriter consoleWriter = new ConsoleWriter();
+// MemberController mc = new MemberController(recipeContext);
+// RecipeController rc = new RecipeController(recipeContext);
+// // //create 
+// // //mc.CreateMemberDB("Danny", "123456");
+// // //read 
 
-// //mc.UpdateUserDescriptionDb("New Description on the database!");
-// Instruction instruction = new Instruction("Step 1: Cut the apples");
-// Instruction instruction2 = new Instruction("Step 2: Mix the apples with sugar");
-// List<Instruction> instructions = new List<Instruction>();
-// instructions.Add(instruction);  
-// instructions.Add(instruction2);
-// Tag tag = new Tag("Fruity");
-// List<Tag> tags = new List<Tag>();   
-// tags.Add(tag);
+//mc.UpdateUserDescriptionDb("New Description on the database!");
+Instruction instruction = new Instruction("Step 1: Cut the apples");
+Instruction instruction2 = new Instruction("Step 2: Mix the apples with sugar");
+List<Instruction> instructions = new List<Instruction>();
+instructions.Add(instruction);  
+instructions.Add(instruction2);
+Tag tag = new Tag("Fruity");
+List<Tag> tags = new List<Tag>();   
+tags.Add(tag);
 
 
 // mc.CurrentMember = mc.GetMember("Danny");
