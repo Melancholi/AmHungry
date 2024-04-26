@@ -9,6 +9,13 @@
 // // //create 
 // // //mc.CreateMemberDB("Danny", "123456");
 // // //read 
+// RecipeContext recipeContext = new RecipeContext();  
+// ConsoleWriter consoleWriter = new ConsoleWriter();
+// MemberController mc = new MemberController(recipeContext);
+// RecipeController rc = new RecipeController(recipeContext);
+// // //create 
+// // //mc.CreateMemberDB("Danny", "123456");
+// // //read 
 
 // //mc.UpdateUserDescriptionDb("New Description on the database!");
 // Instruction instruction = new Instruction("Step 1: Cut the apples");
