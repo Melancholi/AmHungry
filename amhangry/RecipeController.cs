@@ -65,7 +65,33 @@ public class RecipeController
             throw new ArgumentException("This recipe name already exists in the database!");
         }
 
-        _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients));
+        List<Tag> dbTags = _context.Tags.ToList<Tag>();
+
+        List<Tag> tagsToAdd = new List<Tag>();
+
+        //Add existing tags from database to the list
+        foreach (Tag tag in dbTags)
+        {
+            bool dbTagExist = tags.Any(t => t.Name.Equals(tag.Name));
+
+            if (dbTagExist)
+            {
+                tagsToAdd.Add(tag);
+            }
+        }
+
+        //Add non-existing tags to the list
+        foreach (Tag tag in tags)
+        {
+            bool dbTagExist = dbTags.Any(t => t.Name.Equals(tag.Name));
+
+            if (!dbTagExist && !tagsToAdd.Any(t => t.Name.Equals(tag.Name)))
+            {
+                tagsToAdd.Add(tag);
+            }
+        }
+
+        _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tagsToAdd, servings, recipeIngredients));
         _context.SaveChanges();
     }
 

@@ -23,7 +23,7 @@ public class ProgramDB
         Instruction instruction = new Instruction("Step a");
         List<Instruction> instructions = new List<Instruction> { instruction };
         List<Instruction> instructions2 = new List<Instruction> { new Instruction("Step B"), new Instruction("Step C") };
-        List<Tag> tags = new List<Tag> { new Tag("Easy"), new Tag("Healthy") };
+        List<Tag> tags = new List<Tag> { new Tag("Easy"), new Tag("Healthy"),new Tag("Test") };
         List<Tag> tags2 = new List<Tag> { new Tag("Test3"), new Tag("Test4") };
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
@@ -50,7 +50,7 @@ public class ProgramDB
         // Console.WriteLine(a.Count());
         //ADDING
 
-        //recipeService.CreateRecipeDB("Cake", danny, "dadwawa", 10, 10, instructions, tags, 1, rList2);
+        recipeService.CreateRecipeDB("yyyyyyyyyyyyyy", danny, "dadwawa", 10, 10, instructions, tags, 1, rList2);
 
         // List<String> s = new List<String>();
         // s.Add("tomato");
