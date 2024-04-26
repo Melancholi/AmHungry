@@ -47,7 +47,8 @@ public class Recipe
         RecipeIngredients = recipeIngredients;
 
         Rates = new List<Rate>();
-        _ratings.Add(new Rate(owner.Username, 0));
+        
+        //_ratings.Add(new Rate(owner.Username, 0));
         if (owner.Username == null)
         {
             throw new ArgumentNullException("The owner username field cannot be null!");
@@ -270,9 +271,9 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = _ratings.Count - 1; // to exclude the owner's rating
+            int count = _ratings.Count; // to exclude the owner's rating
 
-            if (count == 0) // This means the ratings list contains only the owner's rating.
+            if (count == 0) // 
             {
                 return 1; //return 1 as the default rating
             }
@@ -322,6 +323,7 @@ public class Recipe
                     throw new ArgumentException("Tag's name is too long");
                 }
             }
+            
             _tags = value;
         }
     }
@@ -351,7 +353,7 @@ public class Recipe
     /// Each RecipeIngredient object represents an ingredient along with its quantity required for the recipe.
     /// </remarks>
     /// <exception cref="ArgumentException">Thrown when the list contains a null RecipeIngredient object.</exception>
-    public List<RecipeIngredient>? RecipeIngredients
+    public List<RecipeIngredient> RecipeIngredients
     {
         get
         {
@@ -426,14 +428,13 @@ public class Recipe
     /// <param name="username">The username of the user that's removing their rating.</param>
     public void DeleteRating(string username)
     {
-        
+
         int indexToRemove = -1;
-        for (int i = 1; i < _ratings.Count; i++)
+        for (int i = 0; i < _ratings.Count; i++)
         {
 
             if (_ratings[i].RatedBy.Equals(username))
             {
-                Console.WriteLine(_ratings[1].RatedBy);
                 indexToRemove = i;
                 break;
             }
@@ -452,14 +453,14 @@ public class Recipe
     {
         _ratings.Clear();
 
-        if (_owner != null && _owner.Username != null)
-        {
-            _ratings.Add(new Rate(_owner.Username, 0)); // Add owner's name back to the list
-        }
-        else
-        {
-            throw new ArgumentNullException("The owner username field is null!");
-        }
+        // if (_owner != null && _owner.Username != null)
+        // {
+        //     _ratings.Add(new Rate(_owner.Username, 0)); // Add owner's name back to the list
+        // }
+        // else
+        // {
+        //     throw new ArgumentNullException("The owner username field is null!");
+        // }
     }
 
     /// <summary>
@@ -586,7 +587,8 @@ public class Recipe
     public override string ToString()
     {
         string tags = "";
-        string ingredients="";
+        string ingredients = "";
+        string instructions = "";
         if (Tags == null)
         {
             throw new ArgumentNullException("The tags field is null!");
@@ -599,6 +601,10 @@ public class Recipe
         {
             ingredients += i.Ingredient.Name + " ";
         }
+        foreach (Instruction i in Instructions)
+        {
+            instructions += i.Step + " | ";
+        }
         string builder = "";
         builder += " ------ " + Name + "------\n";
         builder += "Owner: " + Owner.Username + "\n";
@@ -608,7 +614,8 @@ public class Recipe
         builder += "Servings: " + Servings + "\n";
         builder += "Tags: " + tags + "\n";
         builder += "Calories: " + GetTotalCalories() + "\n";
-        builder += "Ingredients: " + ingredients;
+        builder += "Ingredients: " + ingredients + "\n";
+        builder += "instructions: " + instructions;
         return builder;
     }
 
@@ -617,4 +624,5 @@ public class Recipe
         throw new NotImplementedException();
         //Will have warning if this method isnt put here.
     }
+    
 }

@@ -534,15 +534,15 @@ public class IngredientController
     }
 
     //Specific keyword
-    public List<Ingredient> SearchByExactNameDB(string name)
+    public Ingredient SearchByExactNameDB(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
-            .Where(w => w.Name.Equals(name))
-            .ToList();
-        if(ingredientsWithExactName== null){
+            .Where(w => w.Name.Equals(name)).ToList();
+            
+        if(ingredientsWithExactName == null){
             throw new ArgumentException("Empty search by exactname DB");
         }
-        return ingredientsWithExactName;
+        return ingredientsWithExactName[0];
     }
     //Contains keyword
     public List<Ingredient> SearchByNameDb(string name)
@@ -562,7 +562,7 @@ public class IngredientController
         // Query if ingredient already exists 
         var existingIngredient = _context.Ingredients
             .FirstOrDefault(i => i.Name == ingredient.Name);
-
+        Console.WriteLine(existingIngredient);
         if (existingIngredient != null)
         {
             throw new ArgumentException("An ingredient with this name already exists.");
