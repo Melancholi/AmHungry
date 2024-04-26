@@ -407,7 +407,7 @@ public class IngredientController
         }
     }
     
-    public void UpdateCurrentIngredientNameDb(string name)
+    public void UpdateIngredientNameDb(string name)
     {
         try
         {
