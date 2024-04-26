@@ -889,15 +889,11 @@ public class RecipeController
 
     public void DeleteRecipeDB(Recipe recipe)
     {
-        foreach (Recipe curRecipe in Recipes)
+        var existingRecipe = _context.Recipes.FirstOrDefault(r => r.RecipeId == recipe.RecipeId);
+        if (existingRecipe != null)
         {
-            if (curRecipe == recipe)
-            {
-                //Recipes.Remove(recipe);
-                _context.Recipes.Remove(recipe);
-                _context.SaveChanges();
-                break;
-            }
+            _context.Recipes.Remove(existingRecipe);
+            _context.SaveChanges();
         }
     }
 
