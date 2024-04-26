@@ -12,10 +12,6 @@ public class RecipeController
     private RecipeContext _context;
 
     //constructor
-    public RecipeController(IDataLoader<Recipe> databaseManager)
-    {
-        Recipes = databaseManager.LoadFromDatabase();
-    }
 
     public RecipeController(RecipeContext recipeContext)
     {
@@ -59,8 +55,8 @@ public class RecipeController
     public void CreateRecipeDB(string name, Member owner, string description, double preparationTime, double cookingTime,
     List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
-        bool recipeExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
-        if (recipeExist)
+        var existingRecipe = _context.Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
+        if (existingRecipe!=null)
         {
             throw new ArgumentException("This recipe name already exists in the database!");
         }
