@@ -20,14 +20,14 @@ public class RecipeController
     public RecipeController(RecipeContext recipeContext)
     {
         _context = recipeContext;
-        LoadAllRecipesFromDB();
+        Recipes = new List<Recipe>();
 
     }
 
     //methods
 
     //loads all the recipes to the Recipes field. 
-    public void LoadAllRecipesFromDB()
+    /*public void LoadAllRecipesFromDB()
     {
         Recipes = _context.Recipes.Include(recipe => recipe.Owner)
             .Include(recipe => recipe.Instructions)
@@ -36,7 +36,7 @@ public class RecipeController
             .ThenInclude(ri => ri.Ingredient)
             .Include(recipe => recipe.Rates)
             .ToList<Recipe>();
-    }
+    }*/
 
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
@@ -59,9 +59,40 @@ public class RecipeController
     public void CreateRecipeDB(string name, Member owner, string description, double preparationTime, double cookingTime,
     List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
-        _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tags, servings, recipeIngredients));
+        bool recipeExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
+        if (recipeExist)
+        {
+            throw new ArgumentException("This recipe name already exists in the database!");
+        }
+
+        List<Tag> dbTags = _context.Tags.ToList<Tag>();
+
+        List<Tag> tagsToAdd = new List<Tag>();
+
+        //Add existing tags from database to the list
+        foreach (Tag tag in dbTags)
+        {
+            bool dbTagExist = tags.Any(t => t.Name.Equals(tag.Name));
+
+            if (dbTagExist)
+            {
+                tagsToAdd.Add(tag);
+            }
+        }
+
+        //Add non-existing tags to the list
+        foreach (Tag tag in tags)
+        {
+            bool dbTagExist = dbTags.Any(t => t.Name.Equals(tag.Name));
+
+            if (!dbTagExist && !tagsToAdd.Any(t => t.Name.Equals(tag.Name)))
+            {
+                tagsToAdd.Add(tag);
+            }
+        }
+
+        _context.Recipes.Add(new Recipe(name, owner, description, preparationTime, cookingTime, instructions, tagsToAdd, servings, recipeIngredients));
         _context.SaveChanges();
-        LoadAllRecipesFromDB();
     }
 
     /// <summary>
@@ -71,6 +102,7 @@ public class RecipeController
     public void SetCurrentRecipe(Recipe recipe)
     {
         CurrentRecipe = recipe;
+
     }
 
 
@@ -177,20 +209,17 @@ public class RecipeController
     {
         if (CurrentRecipe != null)
         {
-            foreach (Recipe recipe in Recipes)
-            {
-                if (recipe.Name.Equals(name))
-                {
-                    throw new ArgumentException("This new recipe name already exists in the database!");
-                }
-            }
-
+            bool nameExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
             try
             {
+                if (nameExist)
+                {
+                    throw new ArgumentException("This new recipe name already exists in the database ");
+                }
                 CurrentRecipe.Name = name;
                 _context.SaveChanges();
-
             }
+
             catch (ArgumentException e)
             {
                 Console.WriteLine(e.Message);
@@ -385,9 +414,35 @@ public class RecipeController
     {
         if (CurrentRecipe != null)
         {
+            List<Tag> dbTags = _context.Tags.ToList<Tag>();
+
+            List<Tag> tagsToAdd = new List<Tag>();
+
+            //Add existing tags from database to the list
+            foreach (Tag tag in dbTags)
+            {
+                bool dbTagExist = tags.Any(t => t.Name.Equals(tag.Name));
+
+                if (dbTagExist)
+                {
+                    tagsToAdd.Add(tag);
+                }
+            }
+
+            //Add non-existing tags to the list
+            foreach (Tag tag in tags)
+            {
+                bool dbTagExist = dbTags.Any(t => t.Name.Equals(tag.Name));
+
+                if (!dbTagExist && !tagsToAdd.Any(t => t.Name.Equals(tag.Name)))
+                {
+                    tagsToAdd.Add(tag);
+                }
+            }
+
             try
             {
-                CurrentRecipe.Tags = tags;
+                CurrentRecipe.Tags = tagsToAdd;
                 _context.SaveChanges();
             }
             catch (ArgumentException e)
@@ -463,6 +518,7 @@ public class RecipeController
             try
             {
                 CurrentRecipe.RecipeIngredients = recipeIngredients;
+                _context.SaveChanges();
             }
             catch (ArgumentException e)
             {
@@ -475,7 +531,7 @@ public class RecipeController
     /// <summary>
     /// Confirms the update of the current recipe to the list of recipes
     /// </summary>
-    public void ConfirmUpdate()
+    /*public void ConfirmUpdate()
     {
         for (int i = 0; i < Recipes.Count(); i++)
         {
@@ -484,7 +540,7 @@ public class RecipeController
                 Recipes[i] = CurrentRecipe;
             }
         }
-    }
+    }*/
 
     /// <summary>
     /// Searches for recipes whose name contains the provided keyword.
@@ -494,7 +550,14 @@ public class RecipeController
     public List<Recipe> SearchByName(string name)
     {
         List<Recipe> recipesByName = new List<Recipe>();
-        recipesByName = Recipes.Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
+        recipesByName = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
         return recipesByName;
     }
 
@@ -506,8 +569,15 @@ public class RecipeController
     public Recipe? SearchByExactName(string name)
     {
 
-        Recipe recipeByExactName = null;
-        recipeByExactName = Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
+        Recipe? recipeByExactName = null;
+        recipeByExactName = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .FirstOrDefault(recipe => recipe.Name.Equals(name));
 
         return recipeByExactName;
         /*Recipe? searchRecipe = null;
@@ -530,7 +600,14 @@ public class RecipeController
     public List<Recipe> SearchByUser(string username)
     {
         List<Recipe> searchRecipes = new List<Recipe>();
-        searchRecipes = Recipes.Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
+        searchRecipes = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
         return searchRecipes;
         /*
         foreach (Recipe recipe in Recipes)
@@ -551,7 +628,13 @@ public class RecipeController
     public List<Recipe> SearchByDescription(string keyword)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
+        searchRecipesList = _context.Recipes.Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates).
+        Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -572,7 +655,14 @@ public class RecipeController
     public List<Recipe> SearchByTime(int minutes)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.TotalTime <= minutes).ToList<Recipe>();
+        searchRecipesList = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .Where(recipe => recipe.PreparationTime + recipe.CookingTime <= minutes).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -593,10 +683,18 @@ public class RecipeController
     public List<Recipe> SearchByTag(List<Tag> tags)
     {
 
-        List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes
-        .Where(recipe => tags.All(tag => recipe.Tags.Any(recipeTag => recipeTag.Name.Equals(tag.Name)))) // Check if all tags are present in recipe
+        var recipesWithTags = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
         .ToList();
+
+        var searchRecipesList = recipesWithTags
+            .Where(recipe => tags.All(tag => recipe.Tags.Any(recipeTag => recipeTag.Name.Equals(tag.Name, StringComparison.OrdinalIgnoreCase))))
+            .ToList();
 
         return searchRecipesList;
         /*
@@ -646,7 +744,14 @@ public class RecipeController
     public List<Recipe> SearchByServings(int servings)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
+        searchRecipesList = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
         return searchRecipesList;
         /*
         foreach (Recipe recipe in Recipes)
@@ -667,8 +772,20 @@ public class RecipeController
     public List<Recipe> SearchByIngredients(List<String> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
-        return searchRecipesList;
+        searchRecipesList = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .ToList<Recipe>();
+
+
+        List<Recipe> recipesWithIngredients =
+        searchRecipesList.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+
+        return recipesWithIngredients;
         /*
         foreach (Recipe recipe in Recipes)
         {
@@ -689,8 +806,19 @@ public class RecipeController
     public List<Recipe> SearchByExactIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
-        return searchRecipesList;
+        searchRecipesList = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .ToList<Recipe>();
+
+        List<Recipe> recipesWithExactIngredients =
+        searchRecipesList.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
+
+        return recipesWithExactIngredients;
         /*
         foreach (Recipe recipe in Recipes)
         {
@@ -720,8 +848,18 @@ public class RecipeController
     public List<Recipe> SearchByRating(int rating)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = Recipes.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
-        return searchRecipesList;
+        searchRecipesList = _context.Recipes
+        .Include(recipe => recipe.Owner)
+        .Include(recipe => recipe.Instructions)
+        .Include(recipe => recipe.Tags)
+        .Include(recipe => recipe.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(recipe => recipe.Rates)
+        .ToList<Recipe>();
+
+        List<Recipe> recipesByRating = searchRecipesList.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
+
+        return recipesByRating;
         /*
         foreach (Recipe recipe in Recipes)
         {
@@ -751,15 +889,11 @@ public class RecipeController
 
     public void DeleteRecipeDB(Recipe recipe)
     {
-        foreach (Recipe curRecipe in Recipes)
+        var existingRecipe = _context.Recipes.FirstOrDefault(r => r.RecipeId == recipe.RecipeId);
+        if (existingRecipe != null)
         {
-            if (curRecipe == recipe)
-            {
-                Recipes.Remove(recipe);
-                _context.Recipes.Remove(recipe);
-                _context.SaveChanges();
-                break;
-            }
+            _context.Recipes.Remove(existingRecipe);
+            _context.SaveChanges();
         }
     }
 
