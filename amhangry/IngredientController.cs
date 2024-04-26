@@ -544,7 +544,8 @@ public class IngredientController
     public Ingredient SearchByExactNameDB(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
-            .Where(w => w.Name.Equals(name)).ToList();
+            .Where(w => w.Name.Equals(name))
+            .FirstOrDefault();
             
         if(ingredientsWithExactName == null){
             throw new ArgumentException("Empty search by exactname DB");
