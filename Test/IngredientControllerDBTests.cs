@@ -336,5 +336,139 @@ public class IngredientControllerDBTests
         Assert.AreEqual(0,result.Count);
     }
     
-    
+    [TestMethod]
+    public void TestSearchByCostDb_Returns2Items_UnderOrEqual10()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 50, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 2, 3, 10, 100, new UnitEntity(Unit.Gram)),
+            new Ingredient("orange", "fruit", 1, 2, 3, 20, 200, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByCostDb(10);
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("pear")));
+    }
+    [TestMethod]
+    public void TestSearchByCarbsDb_ReturnsIngredientsWithCarbsUnderOrEqual20()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 2, 10, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 2, 20, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("orange", "fruit", 1, 2, 30, 4.50, 10, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByCarbsDb(20);
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("pear")));
+    }
+    [TestMethod]
+    public void TestSearchByFatDb_ReturnsIngredientsWithFatUnderOrEqual10()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 5, 10, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 10, 20, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("orange", "fruit", 1, 15, 30, 4.50, 10, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByFatDb(10);
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("pear")));
+    }
+    [TestMethod]
+    public void TestSearchByProteinDb_ReturnsIngredientsWithProteinUnderOrEqual15()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 10, 2, 10, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 15, 2, 20, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("orange", "fruit", 20, 2, 30, 4.50, 10, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByProteinDb(15);
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("pear")));
+    }
+
+    [TestMethod]
+    public void TestSearchByCategoryDb_ReturnsIngredientsByCategoryFruit()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 2, 10, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 2, 20, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("orange", "fruit", 1, 2, 30, 4.50, 10, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByCategoryDb("fruit");
+
+        // Assert
+        Assert.AreEqual(3, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("pear")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("orange")));
+    }
+    [TestMethod]
+    public void TestSearchByUnitDb_ReturnsIngredientsByUnitGram()
+    {
+        // Arrange
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 2, 10, 4.50, 10, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 2, 20, 4.50, 10, new UnitEntity(Unit.Kilogram)),
+            new Ingredient("orange", "fruit", 1, 2, 30, 4.50, 10, new UnitEntity(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+
+        // Act
+        var result = mockService.SearchByUnitDb(new UnitEntity(Unit.Gram));
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Any(i => i.Name.Equals("apple")));
+        Assert.IsTrue(result.Any(i => i.Name.Equals("orange")));
+    }
+
 }
