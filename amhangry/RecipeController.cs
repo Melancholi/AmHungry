@@ -104,6 +104,19 @@ public class RecipeController
 
     }
 
+    public List<Recipe> getAllRecipesDB(){
+        List<Recipe> searchRecipesList = new List<Recipe>();
+        searchRecipesList = _context.Recipes
+        .Include(r => r.Owner)
+        .Include(r => r.Instructions)
+        .Include(r => r.Tags)
+        .Include(r => r.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(r => r.Rates)
+        .ToList();
+        return searchRecipesList;
+    }
+
 
     /// <summary>
     /// Adds or updates the rating for the current recipe.
@@ -768,7 +781,7 @@ public class RecipeController
     /// </summary>
     /// <param name="ingredients">The list of ingredients to search for.</param>
     /// <returns>A list of recipes containing the provided ingredients.</returns>
-    public List<Recipe> SearchByIngredients(List<String> ingredients)
+    public List<Recipe> SearchByIngredients(List<string> ingredients)
     {
         List<Recipe> searchRecipesList = new List<Recipe>();
         searchRecipesList = _context.Recipes

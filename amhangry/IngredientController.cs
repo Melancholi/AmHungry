@@ -86,6 +86,13 @@ public class IngredientController
     //     CurrentIngredient = Ingredients[index];
     // }
 
+    public List<Ingredient> GetAllIngredientsDB(){
+        List<Ingredient> allIngredients = _context.Ingredients
+        .Include(i => i.UnitEntity)
+        .ToList();
+        return allIngredients;
+    }
+
     public void UpdateIngredientName(string name)
     {
         try

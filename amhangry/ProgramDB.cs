@@ -1,3 +1,5 @@
+using System.DirectoryServices.ActiveDirectory;
+
 public class ProgramDB{
     static void Main(string[] args){
         Console.WriteLine("Welcome to AmHangry!");
@@ -68,10 +70,10 @@ public class ProgramDB{
                         login = memberService.VerifyLoginDB(loginUsername, loginPassword);
                         if(login){
                             Console.WriteLine("You have logged in successfully!");
-                            //ConsoleWriter.ClearWithEnter();
+                            ConsoleWriter.ClearWithEnter();
                         } else{
                             Console.WriteLine("Failed to log in! Try again.");
-                            //ConsoleWriter.ClearWithEnter();
+                            ConsoleWriter.ClearWithEnter();
                         }
                     }
                 break;
@@ -83,7 +85,7 @@ public class ProgramDB{
             if(!exitProgram){
                 exit = false;
                 do{
-                    //Console.Clear();
+                    Console.Clear();
                     Console.WriteLine("What would you like to do today?");
                     userActions = new List<string>{"Create Recipe", "Search Recipe", "My Recipe(s) Modification", "Account Modification", "Modify/View Favorite Recipe List", "Exit and Log Out"};
                     bool bigAction = false;
@@ -125,35 +127,39 @@ public class ProgramDB{
                                 recipeTags.Add(new Tag(tag));
                             }
 
-                            List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
-                            Console.WriteLine("How many ingredients does your recipe need ?");
-                            int qty = ConsoleReader.getValidInt();
-
-                            for (int i = 0; i < qty; i++)
-                            {
-                                bool valid = false;
-                                while (!valid)
-                                {
-                                    Console.WriteLine("Enter ingredient #" + (i + 1));
-                                    string ingredient = ConsoleReader.getValidString();
-                                    List<Ingredient> ingredientDB = ingredientService.SearchByExactNameDB(ingredient); //
-                                    if (ingredientDB.Count() != 0)
-                                    {
-                                        Console.WriteLine("Enter the quantity in " + ingredientDB[0].UnitEntity.ToString());
-                                        int quantity = ConsoleReader.getValidInt();
-
-                                        RecipeIngredient recipeIngredient = new RecipeIngredient();
-                                        recipeIngredient.Quantity = quantity;
-                                        recipeIngredient.Ingredient = ingredientDB[0];
-
-                                        recipeIngredients.Add(recipeIngredient);
-                                        valid = true;
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("This ingredient name doesnt exist in the db");
-                                    }
+                            Console.WriteLine("How many ingredients would you like to have?");
+                            bool validNum = false;
+                            int numIng = 0;
+                            while(!validNum){
+                                numIng = ConsoleReader.getValidInt();
+                                if(numIng <= 0){
+                                    Console.WriteLine("You need to at least have 1 ingredient to create a recipe. Try again.");
+                                } else{
+                                    validNum = true;
                                 }
+                            }
+                            List<Ingredient> ingredients = ingredientService.GetAllIngredientsDB();
+                            List<string> ingredientNames = new List<string>();
+                            List<string> ingredientToSearch = new List<string>();
+                            foreach(Ingredient ing in ingredients){
+                                ingredientNames.Add(ing.Name);
+                            }
+                            List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
+
+                            for(int i = 0; i < numIng; i++){
+                                Console.WriteLine("Ingredient #" + (i + 1) + ":");
+                                ConsoleWriter.DisplayOptions(ingredientNames);
+                                int pos = ConsoleReader.getValidStringFromOptionsReturnPosition(ingredientNames);
+                                Ingredient myIng = ingredients[pos];
+
+                                Console.WriteLine("Enter the quantity in " + myIng.UnitEntity.ToString());
+                                int quantity = ConsoleReader.getValidInt();
+                                RecipeIngredient recipeIngredient = new RecipeIngredient
+                                {
+                                    Quantity = quantity,
+                                    Ingredient = myIng
+                                };
+                                recipeIngredients.Add(recipeIngredient);
                             }
 
                             Console.WriteLine("Enter the amount of servings");
@@ -167,7 +173,7 @@ public class ProgramDB{
                             {
                                 Console.WriteLine("One of the field contains invalid input! Therefore, the recipe isn't created: " + e);
                             }
-                            //ConsoleWriter.ClearWithEnter();
+                            ConsoleWriter.ClearWithEnter();
                     break;
                     case "Search Recipe":
                         bigAction = false;
@@ -211,33 +217,33 @@ public class ProgramDB{
                                     recipelist = recipeService.SearchByServings(servings);
                                     break;
                                 case "Ingredient":
-                                    Console.WriteLine("Enter a list of ingredients, type 'done' when you have entered everything");
-                                    List<string> inputIngredients = new List<string>();
-                                    bool done = false;
-                                    while (done == false)
-                                    {
-                                        string ingredient = ConsoleReader.getValidString();
-                                        if (ingredient.Equals("done"))
-                                        {
-                                            done = true;
-                                        }
-                                        else
-                                        {
-                                            inputIngredients.Add(ingredient);
+                                    Console.WriteLine("How many ingredients would you like to have?");
+                                    validNum = false;
+                                    numIng = 0;
+                                    while(!validNum){
+                                        numIng = ConsoleReader.getValidInt();
+                                        if(numIng <= 0){
+                                            Console.WriteLine("You need to at least have 1 ingredient. Try again.");
+                                        } else{
+                                            validNum = true;
                                         }
                                     }
-
-                                    Console.WriteLine("Do you want to search recipes with exact ingredients only?");
-                                    userActions = new List<string>{"Yes", "No"};
-                                    ConsoleWriter.DisplayOptions(userActions);
-                                    action = ConsoleReader.getValidStringFromOptions(userActions);
-                                    switch(action){
-                                        case "Yes":
-                                            recipelist = recipeService.SearchByExactIngredients(inputIngredients);
-                                        break;
-                                        case "No":
-                                            recipelist = recipeService.SearchByIngredients(inputIngredients);
-                                        break;
+                                    ingredients = ingredientService.GetAllIngredientsDB();
+                                    ingredientNames = new List<string>();
+                                    ingredientToSearch = new List<string>();
+                                    foreach(Ingredient ing in ingredients){
+                                        ingredientNames.Add(ing.Name);
+                                    }
+                                    for(int i = 0; i < numIng; i++){
+                                        Console.WriteLine("Ingredient #" + i + ":");
+                                        ConsoleWriter.DisplayOptions(ingredientNames);
+                                        int pos = ConsoleReader.getValidStringFromOptionsReturnPosition(ingredientNames);
+                                        ingredientToSearch.Add(ingredientNames[pos]);
+                                    }
+                                    if(numIng == 1){
+                                        recipelist = recipeService.SearchByExactIngredients(ingredientToSearch);
+                                    } else {
+                                        recipelist = recipeService.SearchByIngredients(ingredientToSearch);
                                     }
                                 break;
                                 case "Tag":
@@ -260,10 +266,10 @@ public class ProgramDB{
                                     recipelist = recipeService.SearchByTag(tags);
                                     break;
                                 case "Show All Recipes":
-                                    recipelist = recipeService.Recipes;
+                                    recipelist = recipeService.getAllRecipesDB();
                                     break;
                                 case "Show All Ingredients":
-                                    List<Ingredient> ings = ingredientService.Ingredients;
+                                    List<Ingredient> ings = ingredientService.GetAllIngredientsDB();
                                     Console.WriteLine("------------- ALL INGREDIENTS-----------");
                                     foreach (Ingredient ing in ings)
                                     {
@@ -284,10 +290,10 @@ public class ProgramDB{
                                     Console.WriteLine(recipe);
                                     memberService.CurrentMember.addSearchRecipe(recipe);
                                 }
-                                //ConsoleWriter.ClearWithEnter();
+                                ConsoleWriter.ClearWithEnter();
                             } else
                             {
-                            //ConsoleWriter.ClearWithEnter();                                
+                            ConsoleWriter.ClearWithEnter();                                
                             }
                         } while (!bigAction);
 
@@ -297,7 +303,7 @@ public class ProgramDB{
                     ///UPDATE RECIPE SECTION
                     ///----------------------
                     ///
-                        //Console.Clear();
+                        Console.Clear();
                         if (memberService.CurrentMember.OwnedRecipes == null)
                         {
                             throw new ArgumentNullException("The owned recipes of the current member is null!");
@@ -310,7 +316,7 @@ public class ProgramDB{
                         }
                         if(myRecipeNames.Count == 0){
                             Console.WriteLine("You currently don't owe any recipes!");
-                            //ConsoleWriter.ClearWithEnter();
+                            ConsoleWriter.ClearWithEnter();
                             break;
                         }
                         ConsoleWriter.DisplayOptions(myRecipeNames);
@@ -330,7 +336,7 @@ public class ProgramDB{
                             "Update the recipe ingredients",
                             "Go Back"
                             };
-                            //Console.Clear();
+                            Console.Clear();
                             ConsoleWriter.DisplayOptions(userActions);
                             action = ConsoleReader.getValidStringFromOptions(userActions);
                             switch (action)
@@ -385,9 +391,10 @@ public class ProgramDB{
                                     recipeService.UpdateRecipeTagsDB(recipeTags);
                                     break;
                                 case "Update the recipe ingredients":
+
                                     recipeIngredients = new List<RecipeIngredient>();
                                     Console.WriteLine("How many ingredients does your recipe need ?");
-                                    qty = ConsoleReader.getValidInt();
+                                    int qty = ConsoleReader.getValidInt();
                                     for (int i = 0; i < qty; i++)
                                     {
                                         bool valid = false;
@@ -395,27 +402,29 @@ public class ProgramDB{
                                         {
                                             Console.WriteLine("Enter ingredient #" + (i + 1));
                                             string ingredient = ConsoleReader.getValidString();
-                                            List<Ingredient> ingredientDB = ingredientService.SearchByExactNameDB(ingredient); 
-                                            if (ingredientDB.Count() != 0)
-                                            {
-                                                Console.WriteLine("Enter the quantity in " + ingredientDB[0].UnitEntity.ToString());
-                                                int quantity = ConsoleReader.getValidInt();
-
-                                                    RecipeIngredient recipeIngredient = new RecipeIngredient
-                                                    {
-                                                        Quantity = quantity,
-                                                        Ingredient = ingredientDB[0]
-                                                    };
-                                                    recipeIngredients.Add(recipeIngredient);
-                                                valid = true;
+                                            bool validIngredient = false;
+                                            Ingredient ingredientDB = new Ingredient();
+                                            while(!validIngredient){
+                                                try{
+                                                    ingredientDB = ingredientService.SearchByExactNameDB(ingredient);
+                                                    validIngredient = true;
+                                                } catch (ArgumentException e){
+                                                    Console.WriteLine("Error, Try Again: " + e);
+                                                }
                                             }
-                                            else
+                                            ingredientService.CurrentIngredient = ingredientDB;
+                                            Console.WriteLine("Enter the quantity in " + ingredientDB.UnitEntity.ToString());
+                                            int quantity = ConsoleReader.getValidInt();
+                                            RecipeIngredient recipeIngredient = new RecipeIngredient
                                             {
-                                                Console.WriteLine("This ingredient name doesnt exist in the db");
-                                            }
+                                                Quantity = quantity,
+                                                Ingredient = ingredientDB
+                                            };
+                                            recipeIngredients.Add(recipeIngredient);
+                                            valid = true;
                                         }
                                     }
-                                    //ConsoleWriter.ClearWithEnter();
+                                    ConsoleWriter.ClearWithEnter();
                                     recipeService.UpdateRecipeIngredientsDB(recipeIngredients);
                                     break;
                                 case "Go Back":
@@ -425,7 +434,7 @@ public class ProgramDB{
                             if (goback != true)
                             {
                                 Console.WriteLine("You have updated your recipe successfully!");
-                                //ConsoleWriter.ClearWithEnter();
+                                ConsoleWriter.ClearWithEnter();
                             }
                         } while (goback == false);
                     break;
@@ -448,13 +457,13 @@ public class ProgramDB{
                                     switch(action){
                                         case "Yes":
                                             memberService.DeleteMyAccountDb();
-                                            //ConsoleWriter.ClearWithEnter();
+                                            ConsoleWriter.ClearWithEnter();
                                             bigAction = true;
                                             exit = true;
                                         break;
                                         case "No":
                                             Console.WriteLine("You cancelled your account deletion!");
-                                            //ConsoleWriter.ClearWithEnter();
+                                            ConsoleWriter.ClearWithEnter();
                                         break;
                                     }
                                 break;
@@ -472,7 +481,7 @@ public class ProgramDB{
                         bigAction = false;
                         while(!bigAction)
                         {
-                            //Console.Clear();
+                            Console.Clear();
                             userActions = new List<string>{"Add a recipe to your favorite list", "Delete a recipe from your favorite list", "Show your favorite list", "View Another Member's Favourite list", "Go Back"};
                             ConsoleWriter.DisplayOptions(userActions);
                             action = ConsoleReader.getValidStringFromOptions(userActions);
@@ -499,11 +508,11 @@ public class ProgramDB{
                                             }
                                             catch (ArgumentException e)
                                             {
-                                                //Console.Clear();
+                                                Console.Clear();
                                                 Console.WriteLine("This recipe is already in the favorite list!");
                                             }
                                         }
-                                        //ConsoleWriter.ClearWithEnter();
+                                        ConsoleWriter.ClearWithEnter();
                                     }
                                 break;
                                 case "Delete a recipe from your favorite list":
@@ -520,18 +529,18 @@ public class ProgramDB{
                                         Console.WriteLine("------------------------");
                                         Console.WriteLine("Enter which recipe you would like to delete!");
                                         memberService.CurrentMember.RemoveFavorite(recipePosition);
-                                        //Console.Clear();
+                                        Console.Clear();
                                         Console.WriteLine("You have succesfully removed the recipe from your list!");
                                     }
                                     else
                                     {
                                         throw new ArgumentNullException("The currentMember favoriteRecipes field cannot be null!");
                                     }
-                                    //ConsoleWriter.ClearWithEnter();
+                                    ConsoleWriter.ClearWithEnter();
                                 break;
                                 case "Show your favorite list":
                                     memberService.ListFavoriteRecipes();
-                                    //ConsoleWriter.ClearWithEnter();
+                                    ConsoleWriter.ClearWithEnter();
                                 break;
                                 case "View Another Member's Favourite list":
 
