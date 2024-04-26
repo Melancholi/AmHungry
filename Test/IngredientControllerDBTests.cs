@@ -1,3 +1,4 @@
+using System.Numerics;
 using Microsoft.EntityFrameworkCore;
 
 namespace Test;
@@ -147,5 +148,206 @@ public class IngredientControllerDBTests
 
         // Act and Assert
         mockService.DeleteIngredientDb(nonExistingIngredient);
+    }
+
+    [TestMethod]
+    public void TestUpdateIngredientProteinDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientProteinDb(10);
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientFatDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientFatDb(10);
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientCarbsDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientCarbsDb(10);
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientCostDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientCostDb(10);
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientAmountDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientAmountDb(10);
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientCategoryDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientCategoryDb("Meat");
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientNameDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientNameDb("Pear");
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+    }
+    [TestMethod]
+    public void TestUpdateIngredientUnitDb_Success(){
+
+        //Arrange
+        var dataSet = new List<Ingredient>().AsQueryable();
+        var mockSet = new Mock<DbSet<Ingredient>>();
+        
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<Ingredient>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.Ingredients).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        //Act
+        mockService.CreateIngredientDB(ingredientToUpdate);
+        mockService.SetCurrentIngredient(ingredientToUpdate);
+        mockService.UpdateIngredientUnitDb(new UnitEntity(Unit.Kilogram));
+
+        //Assert
+        //this is twice because I had to also create the column in the database
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
     }
 }
