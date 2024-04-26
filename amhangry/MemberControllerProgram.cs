@@ -1,11 +1,11 @@
-// // using System.Data.Common;
-// // using Microsoft.EntityFrameworkCore.Infrastructure;
-// // using UserNameSpace;
+// using System.Data.Common;
+// using Microsoft.EntityFrameworkCore.Infrastructure;
+// using UserNameSpace;
 
-// RecipeContext recipeContext = new RecipeContext();  
-// ConsoleWriter consoleWriter = new ConsoleWriter();
-// MemberController mc = new MemberController(recipeContext);
-// RecipeController rc = new RecipeController(recipeContext);
+RecipeContext recipeContext = new RecipeContext();  
+ConsoleWriter consoleWriter = new ConsoleWriter();
+MemberController mc = new MemberController(recipeContext);
+RecipeController rc = new RecipeController(recipeContext);
 // //create 
 // //mc.CreateMemberDB("Danny", "123456");
 // //read 
@@ -31,9 +31,9 @@
 
 // List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
 // recipeIngredients.Add(recipeIngredient);
-// //mc.CurrentMember.OwnedRecipes = new List<Recipe>();
+// mc.CurrentMember.OwnedRecipes = new List<Recipe>();
 
-// //rc.CreateRecipeDB("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients);
+// rc.CreateRecipeDB("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients);
 
 
 // //mc.Members = recipeContext.Members.ToList();
