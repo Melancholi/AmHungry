@@ -309,7 +309,7 @@ public class IngredientController
 
     public UnitEntity ReturnExistingEntitiyUnit(Unit unit)
     {
-        var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
+        var existingUnit = _context.UnitEntities.Where(u => u.Unit == unit).FirstOrDefault();
         if (existingUnit == null)
         {
             throw new ArgumentException("Unit does not exist");
