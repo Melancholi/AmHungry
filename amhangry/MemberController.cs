@@ -224,7 +224,7 @@ public class MemberController : UserController
     /// <exception cref="ArgumentException">Exception is thrown is the recipe is alrd in the list</exception>
     public void AddFavRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if (recipe == null || memberToUpdate == null)
+        if (recipe != null && memberToUpdate != null)
         {
             if (memberToUpdate.FavoriteRecipes != null)
             {

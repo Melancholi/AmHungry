@@ -150,7 +150,7 @@ public class MemberControllerDBTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    [ExpectedException(typeof(Exception))]
     public void TestAddFavoriteRecipeEmptyMemberException()
     {
         //Arrange
