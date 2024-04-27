@@ -212,37 +212,35 @@ public class MemberController : UserController
     /// <exception cref="ArgumentException">Exception is thrown is the recipe is alrd in the list</exception>
     public void AddFavRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if (memberToUpdate != null)
+        if (recipe == null || memberToUpdate == null)
         {
-            if (memberToUpdate.FavoriteRecipes != null)
+            throw new ArgumentNullException("Arguments cannot be null!");
+        }
+
+        foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
+        {
+            if (favRecipe.Recipe.Equals(recipe))
             {
-                foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
-                {
-                    if (favRecipe.Recipe.Equals(recipe))
-                    {
-                        throw new ArgumentException("Recipe already exists in favorite list");
-                    }
-                }
+                throw new ArgumentException("Recipe already exists in favorite list");
             }
-            if (memberToUpdate.FavoriteRecipes != null)
-            {
-                FavoriteRecipe favRecipe = new FavoriteRecipe();
-                favRecipe.Recipe = recipe;
-                favRecipe.MemberId = memberToUpdate.MemberId;
-                favRecipe.RecipeId = recipe.RecipeId;
-                _context.FavoriteRecipes.Add(favRecipe);
-                _context.SaveChanges();
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
-            }
+        }
+
+        if (memberToUpdate.FavoriteRecipes != null)
+        {
+            FavoriteRecipe favRecipe = new FavoriteRecipe();
+            favRecipe.Recipe = recipe;
+            favRecipe.MemberId = memberToUpdate.MemberId;
+            favRecipe.RecipeId = recipe.RecipeId;
+            _context.FavoriteRecipes.Add(favRecipe);
+            _context.SaveChanges();
         }
         else
         {
-            throw new Exception("The current member field is null!");
+            throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
         }
     }
+
+
 
     /// <summary>
     /// This method 
@@ -315,6 +313,34 @@ public class MemberController : UserController
         }
     }
 
+    public void UpdateUserName(string newUsername, Member memberToUpdate)
+    {
+        if (memberToUpdate == null)
+        {
+            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
+        }
+        if (String.IsNullOrEmpty(newUsername))
+        {
+            throw new ArgumentNullException(nameof(newUsername), "The new username cannot be null or empty!");
+        }
+        if (_context.Members.Any(m => m.Username == newUsername))
+        {
+            throw new ArgumentException("Username is already taken");
+        }
+
+        try
+        {
+            memberToUpdate.Username = newUsername;
+            _context.SaveChanges();
+            _writer.WriteLine("Username changed successfully!");
+        }
+        catch (ArgumentException e)
+        {
+            _writer.WriteLine("Unable to update username");
+            Console.WriteLine(e.Message);
+        }
+    }
+
     /// <summary>
     /// Updates the member password.
     /// </summary>
@@ -325,6 +351,14 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
+        if(memberToUpdate.MatchPasswords(newPassword))
+        {
+            throw new ArgumentException("The new password cannot be the same as the old password!");
+        }
+        if(String.IsNullOrEmpty(newPassword))
+        {
+            throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
+        }   
 
         try
         {

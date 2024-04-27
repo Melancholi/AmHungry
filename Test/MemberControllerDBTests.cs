@@ -150,7 +150,7 @@ public class MemberControllerDBTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(Exception))]
+    [ExpectedException(typeof(ArgumentNullException))]
     public void TestAddFavoriteRecipeEmptyMemberException()
     {
         //Arrange
@@ -184,6 +184,7 @@ public class MemberControllerDBTests
         var mockService = new MemberController(mockContext.Object, mockWrite);
         //Act
         mockService.AddFavRecipe(recipe, null);
+
     }
 
     [TestMethod]
@@ -215,7 +216,10 @@ public class MemberControllerDBTests
 
         //Act
         mockService.DeleteAFavRecipe(existingRecipe, existingMembers);
+        //Assert
+        mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestDeleteAFavRecipeMemberIsNull()
@@ -350,7 +354,7 @@ public class MemberControllerDBTests
         var mockContext = setUpMockContext(mockSet);
         var mockService = new MemberController(mockContext.Object, mockWrite);
         //Act
-        mockService.UpdatePassword("123456",existingMembers );
+        mockService.UpdatePassword("123f456", existingMembers);
         //Assert
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
@@ -367,6 +371,20 @@ public class MemberControllerDBTests
         var mockService = new MemberController(mockContext.Object, mockWrite);
         //Act
         mockService.UpdatePassword("123456", null);
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestUpdatePasswordSamePassword()
+    {
+        //Arrange
+        var existingMembers = new Member("Danny  ", "123456");
+        var dataSet = new List<Member> { existingMembers }.AsQueryable();
+        var mockSet = setUpMockSetMember(dataSet);
+        IConsole mockWrite = new MockWriter();
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new MemberController(mockContext.Object, mockWrite);
+        //Act
+        mockService.UpdatePassword("123456", existingMembers);
     }
 
     [TestMethod]
@@ -457,7 +475,7 @@ public class MemberControllerDBTests
         mockService.UpdateProfilePicture("test", existingMembers);
         //Assert
         Assert.AreEqual("test", existingMembers.ProfilePicture);
-    }   
+    }
     [TestMethod]
     public void TestUpdatePasswordValue()
     {
@@ -473,5 +491,48 @@ public class MemberControllerDBTests
         //Assert
         Assert.IsTrue(existingMembers.MatchPasswords("newPassword"));
     }
-
+    [TestMethod]
+    public void TestUpdateUserNameValue()
+    {
+        //Arrange
+        var existingMembers = new Member("Danny", "123456   ");
+        var dataSet = new List<Member> { existingMembers }.AsQueryable();
+        var mockSet = setUpMockSetMember(dataSet);
+        IConsole mockWrite = new MockWriter();
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new MemberController(mockContext.Object, mockWrite);
+        //Act
+        mockService.UpdateUserName("newName", existingMembers);
+        //Assert
+        Assert.AreEqual("newName", existingMembers.Username);
+    }
+    [TestMethod]
+    public void TestUpdateUserName_UpdatesUserName_Once()
+    {
+        //Arrange
+        var existingMembers = new Member("Danny", "123456   ");
+        var dataSet = new List<Member> { existingMembers }.AsQueryable();
+        var mockSet = setUpMockSetMember(dataSet);
+        IConsole mockWrite = new MockWriter();
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new MemberController(mockContext.Object, mockWrite);
+        //Act
+        mockService.UpdateUserName("newName", existingMembers);
+        //Assert
+        mockContext.Verify(m => m.SaveChanges(), Times.Once());
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TestUpdateUserNameMemberIsNull()
+    {
+        //Arrange
+        var existingMembers = new Member("Danny", "123456   ");
+        var dataSet = new List<Member> { existingMembers }.AsQueryable();
+        var mockSet = setUpMockSetMember(dataSet);
+        IConsole mockWrite = new MockWriter();
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new MemberController(mockContext.Object, mockWrite);
+        //Act
+        mockService.UpdateUserName("newName", null);
+    }
 }
