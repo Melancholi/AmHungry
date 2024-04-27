@@ -7,8 +7,6 @@ public class RecipeIngredientTest
     public void GetTotalCalories_doubleQuantity()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, unit); //200 grams in db
         RecipeIngredient flour = new RecipeIngredient();
@@ -29,8 +27,6 @@ public class RecipeIngredientTest
     public void GetTotalCalories_1ThirdIngredient()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150,unit); //150 grams in db
         RecipeIngredient chicken = new RecipeIngredient();
@@ -51,8 +47,6 @@ public class RecipeIngredientTest
     public void GetTotalCalories_wholeIngredient()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, unit); //200ml
 
@@ -74,8 +68,6 @@ public class RecipeIngredientTest
     public void GetTotalProtein_doubleQuantity()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, unit); //25 proteins
 
@@ -97,8 +89,6 @@ public class RecipeIngredientTest
     public void GetTotalProtein_SameQuantity()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, unit); //25 proteins
 
@@ -119,8 +109,6 @@ public class RecipeIngredientTest
     public void GetTotalMoney()
     {
         //Act
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
         UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 150, unit); //25 proteins
 
