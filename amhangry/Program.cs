@@ -2,8 +2,8 @@
 // using System.Runtime.CompilerServices;
 // using UserNameSpace;
 
-// public class Program // application (TEST VERSION) for testing purposes 
-// {
+public class Program // application (TEST VERSION) for testing purposes 
+{
 //     //----------------//
 //     // HELPER METHODS //
 //     //----------------//
@@ -103,8 +103,10 @@
 
 
 
-//     public static void Main(string[] args)
-//     {
+    public static void Main(string[] args)
+    {
+
+    }
 //         ConsoleWriter writer = new ConsoleWriter();
 //         List<Member> members = new List<Member> // Mock
 //         {
@@ -1209,4 +1211,4 @@
 //         Console.Clear();
 //         Console.WriteLine("Thank you for using Amhangry! Have a nice day.");
 //     }
-// }
+}
