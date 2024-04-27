@@ -81,7 +81,19 @@ public class MemberController : UserController
         List<Member> allMembersDb = new List<Member>();
         allMembersDb = _context.Members
         .Include(m => m.OwnedRecipes)
-        .Include(m => m.FavoriteRecipes)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .Include(m => m.RecentRecipeSearches)
         .ToList();
         return allMembersDb;
@@ -389,7 +401,20 @@ public class MemberController : UserController
     public Member GetMember(string username)
     {
         // Retrieve the member from the DbContext
-        var member = _context.Members.Include(member => member.FavoriteRecipes)
+        var member = _context.Members
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .Include(member => member.OwnedRecipes)
         .Include(member => member.RecentRecipeSearches)   
         .FirstOrDefault(m => m.Username == username);

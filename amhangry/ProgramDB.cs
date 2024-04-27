@@ -100,7 +100,7 @@ public class ProgramDB
                 {
                     Console.Clear();
                     Console.WriteLine("What would you like to do today?");
-                    userActions = new List<string> { "Create Recipe", "Search Recipe", "My Recipe(s) Modification", "Account Modification", "Modify/View Favorite Recipe List", "Exit and Log Out" };
+                    userActions = new List<string> { "Create Recipe", "Search Recipe", "My Recipe(s) Modification", "Account Modification", "Favorite Recipe List Actions", "Exit and Log Out" };
                     bool bigAction = false;
                     ConsoleWriter.DisplayOptions(userActions);
                     action = ConsoleReader.getValidStringFromOptions(userActions);
@@ -508,7 +508,7 @@ public class ProgramDB
                                 }
                             }
                             break;
-                        case "Modify/View Favorite Recipe List":
+                        case "Favorite Recipe List Actions":
                             ///----------------------
                             ///MODIFY/VIEW YOUR FAVORITE RECIPE LIST SECTION
                             ///----------------------
@@ -517,7 +517,7 @@ public class ProgramDB
                             while (!bigAction)
                             {
                                 Console.Clear();
-                                userActions = new List<string> { "Add a recipe to your favorite list", "Delete a recipe from your favorite list", "Show your favorite list", "View Another Member's Favourite list", "Go Back" };
+                                userActions = new List<string> { "Add a recipe to your favorite list", "Delete a recipe from your favorite list", "Show your favorite list", "View Another Member's Favourite list", "View Members Who Favorite'd A Specific Recipe", "Go Back" };
                                 ConsoleWriter.DisplayOptions(userActions);
                                 action = ConsoleReader.getValidStringFromOptions(userActions);
                                 switch (action)
@@ -547,7 +547,6 @@ public class ProgramDB
                                                     Console.WriteLine("This recipe is already in the favorite list!");
                                                 }
                                             }
-                                            ConsoleWriter.ClearWithEnter();
                                         }
                                         break;
                                     case "Delete a recipe from your favorite list":
@@ -587,9 +586,24 @@ public class ProgramDB
                                         ConsoleWriter.DisplayOptions(memberUsernames);
                                         int pos = ConsoleReader.getValidStringFromOptionsReturnPosition(memberUsernames);
                                         Member memberToSpy = members[pos];
-                                        memberToSpy.ListFavorite();
+                                        Console.WriteLine(memberToSpy.ListFavorite());
                                         ConsoleWriter.ClearWithEnter();
                                         break;
+                                    case "View Members Who Favorite'd A Specific Recipe":
+                                        List<Recipe> recipes = recipeService.getAllRecipesDB();
+                                        List<string> recipeNames = new List<string>();
+                                        foreach(Recipe r in recipes){
+                                            recipeNames.Add(r.Name);
+                                        }
+                                        ConsoleWriter.DisplayOptions(recipeNames);
+                                        pos = ConsoleReader.getValidStringFromOptionsReturnPosition(recipeNames);
+                                        Recipe recipeToSearch = recipes[pos];
+                                        List<Member> membersWhoFav = recipeService.GetMembersWhoFavorited(recipeToSearch);
+                                        foreach(Member m in membersWhoFav){
+                                            Console.WriteLine(m);
+                                        } 
+                                        ConsoleWriter.ClearWithEnter();
+                                    break;
                                     case "Go Back":
                                         bigAction = true;
                                         break;
