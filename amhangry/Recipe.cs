@@ -48,7 +48,6 @@ public class Recipe
 
         Rates = new List<Rate>();
         
-        //_ratings.Add(new Rate(owner.Username, 0));
         if (owner.Username == null)
         {
             throw new ArgumentNullException("The owner username field cannot be null!");

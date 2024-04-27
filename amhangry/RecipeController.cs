@@ -552,14 +552,17 @@ public class RecipeController
     /// <param name="recipe">The recipe to be deleted.</param>
     public void DeleteRecipeDB(Recipe recipe)
     {
-        var existingRecipe = _context.Recipes.FirstOrDefault(r => r.RecipeId == recipe.RecipeId);
-        if (existingRecipe != null)
+        if (recipe != null)
         {
-            _context.Recipes.Remove(existingRecipe);
-            _context.SaveChanges();
+            var existingRecipe = _context.Recipes.FirstOrDefault(r => r.RecipeId == recipe.RecipeId);
+            if (existingRecipe != null)
+            {
+                _context.Recipes.Remove(existingRecipe);
+                _context.SaveChanges();
+            }
         }
-    }
 
+    }
     /// <summary>
     /// Sorts the list of recipes based on the specified criteria.
     /// </summary>
@@ -615,7 +618,8 @@ public class RecipeController
             recipeIngredient.Ingredient.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase)));
     }
 
-    public List<Member> GetMembersWhoFavorited(Recipe recipe){
+    public List<Member> GetMembersWhoFavorited(Recipe recipe)
+    {
         var members = _context.Members
             .Include(m => m.FavoriteRecipes)
                 .ThenInclude(fr => fr.Recipe)
