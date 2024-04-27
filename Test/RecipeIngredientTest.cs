@@ -9,8 +9,8 @@ public class RecipeIngredientTest
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-
-        Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, Unit.Gram); //200 grams in db
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, unit); //200 grams in db
         RecipeIngredient flour = new RecipeIngredient();
         flour.Quantity = 400;
         flour.Ingredient = ingredient1;
@@ -19,10 +19,10 @@ public class RecipeIngredientTest
 
         int calories = flour.GetCalories();
 
-        int expected = ((5 * 4) + (2 * 9) + (0 * 4)) *2;
+        int expected = ((5 * 4) + (2 * 9) + (0 * 4)) * 2;
 
         //Assert
-        Assert.AreEqual(expected,calories);
+        Assert.AreEqual(expected, calories);
     }
 
     [TestMethod]
@@ -31,8 +31,8 @@ public class RecipeIngredientTest
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
-
-        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //150 grams in db
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150,unit); //150 grams in db
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 50;
         chicken.Ingredient = ingredient1;
@@ -41,10 +41,10 @@ public class RecipeIngredientTest
 
         int calories = chicken.GetCalories();
 
-        int expected = ((25 * 4) + (3 * 9) + (0 * 4))/3;
+        int expected = ((25 * 4) + (3 * 9) + (0 * 4)) / 3;
 
         //Assert
-        Assert.AreEqual(expected,calories);
+        Assert.AreEqual(expected, calories);
     }
 
     [TestMethod]
@@ -53,9 +53,9 @@ public class RecipeIngredientTest
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, unit); //200ml
 
-        Ingredient ingredient1 = new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, Unit.Milliliter); //200ml
-        
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 200;
         chicken.Ingredient = ingredient1;
@@ -67,7 +67,7 @@ public class RecipeIngredientTest
         int expected = (3 * 4) + (2 * 9) + (4 * 4);
 
         //Assert
-        Assert.AreEqual(expected,calories);
+        Assert.AreEqual(expected, calories);
     }
 
     [TestMethod]
@@ -76,9 +76,9 @@ public class RecipeIngredientTest
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, unit); //25 proteins
 
-        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //25 proteins
-        
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 300;
         chicken.Ingredient = ingredient1;
@@ -90,18 +90,18 @@ public class RecipeIngredientTest
         int expected = 25 * 2;
 
         //Assert
-        Assert.AreEqual(expected,calories);
+        Assert.AreEqual(expected, calories);
     }
 
-   [TestMethod]
+    [TestMethod]
     public void GetTotalProtein_SameQuantity()
     {
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, unit); //25 proteins
 
-        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 0, 150, Unit.Gram); //25 proteins
-        
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 150;
         chicken.Ingredient = ingredient1;
@@ -110,10 +110,10 @@ public class RecipeIngredientTest
 
         int calories = chicken.GetTotalProteins();
 
-        int expected = 25 ;
+        int expected = 25;
 
         //Assert
-        Assert.AreEqual(expected,calories);
+        Assert.AreEqual(expected, calories);
     }
     [TestMethod]
     public void GetTotalMoney()
@@ -121,9 +121,9 @@ public class RecipeIngredientTest
         //Act
         MockRecipeDatabase database = new MockRecipeDatabase();
         RecipeController recipeController = new RecipeController(database);
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 150, unit); //25 proteins
 
-        Ingredient ingredient1 = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 150, Unit.Gram); //25 proteins
-        
         RecipeIngredient chicken = new RecipeIngredient();
         chicken.Quantity = 300;
         chicken.Ingredient = ingredient1;
@@ -132,10 +132,10 @@ public class RecipeIngredientTest
 
         double totalCost = chicken.GetTotalPrice();
 
-        int expected = 2 ;
+        int expected = 2;
 
         //Assert
-        Assert.AreEqual(expected,totalCost);
+        Assert.AreEqual(expected, totalCost);
     }
 
 }

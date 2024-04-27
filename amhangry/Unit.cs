@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-
 public enum Unit
 {
     Gram = 0,
