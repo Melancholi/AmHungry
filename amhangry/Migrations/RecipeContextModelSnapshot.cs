@@ -2,7 +2,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Oracle.EntityFrameworkCore.Metadata;
 
@@ -11,11 +10,9 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace amhangry.Migrations
 {
     [DbContext(typeof(RecipeContext))]
-    [Migration("20240425005518_InitialCreate")]
-    partial class InitialCreate
+    partial class RecipeContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -143,10 +140,10 @@ namespace amhangry.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecentRecipeSearchId"));
 
-                    b.Property<int?>("MemberId")
+                    b.Property<int>("MemberId")
                         .HasColumnType("NUMBER(10)");
 
-                    b.Property<int?>("RecipeId")
+                    b.Property<int>("RecipeId")
                         .HasColumnType("NUMBER(10)");
 
                     b.HasKey("RecentRecipeSearchId");
@@ -375,11 +372,15 @@ namespace amhangry.Migrations
                 {
                     b.HasOne("UserNameSpace.Member", "Member")
                         .WithMany("RecentRecipeSearches")
-                        .HasForeignKey("MemberId");
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Recipe", "Recipe")
                         .WithMany("RecentRecipeSearch")
-                        .HasForeignKey("RecipeId");
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Member");
 
