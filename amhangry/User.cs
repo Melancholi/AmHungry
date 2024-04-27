@@ -292,7 +292,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public List<RecentRecipeSearch>? RecentRecipeSearches
+        public List<RecentRecipeSearch> RecentRecipeSearches
         {
             get { return _recentRecipeSearches; }
             set
@@ -313,9 +313,9 @@ namespace UserNameSpace
         /// <returns>A formatted string of the member's favorite recipes.</returns>
         public string? ListFavorite()
         {
-            if (_favoriteRecipes == null)
+            if (_favoriteRecipes == null || _favoriteRecipes.Count == 0)
             {
-                throw new ArgumentException("Empty favorite list");
+                throw new ArgumentException("Empty favorite list!");
             }
             string list = "";
             int index = 1;
@@ -375,28 +375,6 @@ namespace UserNameSpace
             else
             {
                 throw new ArgumentNullException("The _recentRecipeSearhes field cannot be null!");
-            }
-        }
-        /// <summary>
-        /// Adds a recipe to the member's recent searches list.
-        /// </summary>
-        /// <param name="recipe">The recipe to add.</param>
-        public void addSearchRecipe(Recipe recipe)
-        {
-            if (_recentRecipeSearches != null)
-            {
-                _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
-                RecentRecipeSearch searchRecipe = new RecentRecipeSearch();
-                searchRecipe.Recipe = recipe;
-                _recentRecipeSearches.Insert(0, searchRecipe);
-                while (_recentRecipeSearches.Count > 20)
-                {
-                    _recentRecipeSearches.RemoveAt(_recentRecipeSearches.Count - 1);
-                }
-            }
-            else
-            {
-                throw new ArgumentNullException("The _recentRecipeSearches cannot be null!");
             }
         }
 
