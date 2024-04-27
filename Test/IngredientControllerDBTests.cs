@@ -273,6 +273,7 @@ public class IngredientControllerDBTests
         //Assert
         //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        mockSet.Verify(m => m.Update(It.IsAny<Ingredient>()),Times.Once());
     }
     [TestMethod]
     public void TestUpdateIngredientUnitDb_Success(){
@@ -472,3 +473,6 @@ public class IngredientControllerDBTests
     }
 
 }
+
+//To do
+//Complete search methods(find way to confirm data change)
