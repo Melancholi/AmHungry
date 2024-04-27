@@ -191,8 +191,8 @@ namespace amhangry.Migrations
                 {
                     RecentRecipeSearchId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
-                    RecipeId = table.Column<int>(type: "NUMBER(10)", nullable: true),
-                    MemberId = table.Column<int>(type: "NUMBER(10)", nullable: true)
+                    RecipeId = table.Column<int>(type: "NUMBER(10)", nullable: false),
+                    MemberId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -201,12 +201,14 @@ namespace amhangry.Migrations
                         name: "FK_RecentRecipeSearches_Members_MemberId",
                         column: x => x.MemberId,
                         principalTable: "Members",
-                        principalColumn: "MemberId");
+                        principalColumn: "MemberId",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_RecentRecipeSearches_Recipes_RecipeId",
                         column: x => x.RecipeId,
                         principalTable: "Recipes",
-                        principalColumn: "RecipeId");
+                        principalColumn: "RecipeId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(

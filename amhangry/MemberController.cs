@@ -81,7 +81,19 @@ public class MemberController : UserController
         List<Member> allMembersDb = new List<Member>();
         allMembersDb = _context.Members
         .Include(m => m.OwnedRecipes)
-        .Include(m => m.FavoriteRecipes)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .Include(m => m.RecentRecipeSearches)
         .ToList();
         return allMembersDb;
@@ -242,6 +254,39 @@ public class MemberController : UserController
     }
 
     /// <summary>
+    /// Adds a recipe to the member's recent searches list.
+    /// </summary>
+    /// <param name="recipe">The recipe to add.</param>
+    public void AddSearchRecipe(Recipe recipe, Member memberToUpdate)
+    {
+        if(memberToUpdate != null)
+        {
+            if(memberToUpdate.RecentRecipeSearches != null)
+            {
+                memberToUpdate.RecentRecipeSearches.RemoveAll(i => i.Equals(recipe));
+                RecentRecipeSearch searchRecipe = new RecentRecipeSearch
+                {
+                    Recipe = recipe
+                };
+                memberToUpdate.RecentRecipeSearches.Insert(0, searchRecipe);
+                while (memberToUpdate.RecentRecipeSearches.Count > 20)
+                {
+                    memberToUpdate.RecentRecipeSearches.RemoveAt(memberToUpdate.RecentRecipeSearches.Count - 1);
+                }
+                _context.SaveChanges();
+            }
+            else
+            {
+                throw new NullReferenceException("The recent recipe of this member is null!");
+            }
+        }
+        else
+        {
+            throw new Exception("The current member field is null!");
+        }
+    }
+
+    /// <summary>
     /// This method 
     /// </summary>
     /// <param name="recipe"></param>
@@ -389,9 +434,34 @@ public class MemberController : UserController
     public Member GetMember(string username)
     {
         // Retrieve the member from the DbContext
-        var member = _context.Members.Include(member => member.FavoriteRecipes)
+        var member = _context.Members
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.FavoriteRecipes)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .Include(member => member.OwnedRecipes)
-        .Include(member => member.RecentRecipeSearches)   
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(rrs => rrs.Recipe)
+        //         .ThenInclude(r => r.Tags)
+        // .Include(member => member.RecentRecipeSearches)
+        //     .ThenInclude(fr => fr.Recipe)
+        //         .ThenInclude(r => r.RecipeIngredients)
+        //             .ThenInclude(ri => ri.Ingredient)
+        // .Include(member => member.RecentRecipeSearches)
+        //     .ThenInclude(fr => fr.Recipe)
+        //         .ThenInclude(r => r.Instructions)
+        // .Include(member => member.RecentRecipeSearches)
+        //     .ThenInclude(fr => fr.Recipe)
+        //         .ThenInclude(r => r.Rates)
         .FirstOrDefault(m => m.Username == username);
 
         if (member == null)

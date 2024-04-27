@@ -614,4 +614,15 @@ public class RecipeController
             recipeIngredient.Ingredient != null &&
             recipeIngredient.Ingredient.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase)));
     }
+
+    public List<Member> GetMembersWhoFavorited(Recipe recipe){
+        var members = _context.Members
+            .Include(m => m.FavoriteRecipes)
+                .ThenInclude(fr => fr.Recipe)
+            .Where(m => m.FavoriteRecipes.Any(fr => fr.Recipe == recipe))
+            .Include(m => m.OwnedRecipes)
+            .Include(m => m.RecentRecipeSearches)
+            .ToList();
+        return members;
+    }
 }
