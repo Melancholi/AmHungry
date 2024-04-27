@@ -389,6 +389,20 @@ public class MemberController : UserController
 
     public void CreateMemberDB(string username, string password)
     {
+
+    if (string.IsNullOrEmpty(username))
+    {
+        throw new ArgumentException("Username cannot be null or empty");
+    }
+
+    if (string.IsNullOrEmpty(password))
+    {
+        throw new ArgumentException("Password cannot be null or empty");
+    }
+        if (_context.Members.Any(m => m.Username == username))
+    {
+        throw new ArgumentException("Username is already taken");
+    }
         Member memberToAdd = new Member(username, password);
         _context.Members.Add(memberToAdd);
         _currentMember = memberToAdd;

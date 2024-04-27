@@ -550,7 +550,7 @@ public class IngredientController
         if(ingredientsWithExactName == null){
             throw new ArgumentException("Empty search by exactname DB");
         }
-        return ingredientsWithExactName[0];
+        return ingredientsWithExactName;
     }
     //Contains keyword
     public List<Ingredient> SearchByNameDb(string name)
