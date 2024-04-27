@@ -315,7 +315,8 @@ namespace UserNameSpace
         {
             if (_favoriteRecipes == null || _favoriteRecipes.Count == 0)
             {
-                throw new ArgumentException("Empty favorite list!");
+                Console.WriteLine(Username + " does not have anything in their favorites.");
+                return "";
             }
             string list = "";
             int index = 1;
@@ -459,15 +460,21 @@ namespace UserNameSpace
             string builder = "Username: " + Username + "\n"
             + "Profile Picture: " + ProfilePicture + "\n"
             + "Description: " + UserDescription + "\n"
-            + "Owned Recipes: \n";
+            + "Owned Recipes: ";
             if (OwnedRecipes == null)
             {
                 Console.WriteLine("No owned recipes found");
             }
-            List<Recipe> ownedRecipes = OwnedRecipes;
-            foreach (Recipe recipe in ownedRecipes)
+            if(OwnedRecipes.Count == 0){
+                builder += "None!";
+            }
+            else
             {
-                builder += recipe.Name + "\n";
+                List<Recipe> ownedRecipes = OwnedRecipes;
+                foreach (Recipe recipe in ownedRecipes)
+                {
+                    builder += recipe.Name + ", ";
+                }
             }
             return builder;
         }
