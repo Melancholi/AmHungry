@@ -79,31 +79,31 @@ public class MemberControllerDBTests
     [TestMethod]
     public void TestAddFavoriteRecipe_AddsRecipeToMember_Once()
     {
-        //Arrange
-        var existingMembers = new Member("Danny", "123456");
-        var dataSet = new List<Member> { existingMembers }.AsQueryable();
-        var mockSet = setUpMockSet(dataSet);
-        var mockContext = setUpMockContext(mockSet);
-        var mockService = new MemberController(mockContext.Object);
-        mockService.CurrentMember = mockService.GetMember("Danny");
-        Ingredient ingredient = new Ingredient("Apple", "fruit", 10, 10, 10, 1, 1, new UnitEntity(Unit.Gram));
-        List<Ingredient> ingredients = new List<Ingredient>();
-        ingredients.Add(ingredient);
-        RecipeIngredient recipeIngredient = new RecipeIngredient();
-        recipeIngredient.Quantity = 10;
-        recipeIngredient.Ingredient = ingredient;
-        List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
-        recipeIngredients.Add(recipeIngredient);
-        Tag tag = new Tag("Fruity");
-        List<Tag> tags = new List<Tag>();
-        tags.Add(tag);
-        List<Instruction> instructions = new List<Instruction>();
-        instructions.Add(new Instruction("Step 1: Cut the apples"));
-        var recipe = new Recipe("ApplePie", existingMembers, "A hot apple pie", 20, 20, instructions, tags, 5, recipeIngredients);
-        //Act
-        mockService.AddFavRecipeDb(recipe);
-        //Assert
-        mockSet.Verify(m => m.Update(It.IsAny<Member>()), Times.Once());
-    }
+    //Arrange
+    var existingMembers = new Member("Danny", "123456");
+    var dataSet = new List<Member> { existingMembers }.AsQueryable();
+    var mockSet = setUpMockSet(dataSet);
+    var mockContext = setUpMockContext(mockSet);
+    var mockService = new MemberController(mockContext.Object);
+    mockService.CurrentMember = mockService.GetMember("Danny");
+    Ingredient ingredient = new Ingredient("Apple", "fruit", 10, 10, 10, 1, 1, new UnitEntity(Unit.Gram));
+    List<Ingredient> ingredients = new List<Ingredient>();
+    ingredients.Add(ingredient);
+    RecipeIngredient recipeIngredient = new RecipeIngredient();
+    recipeIngredient.Quantity = 10;
+    recipeIngredient.Ingredient = ingredient;
+    List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
+    recipeIngredients.Add(recipeIngredient);
+    Tag tag = new Tag("Fruity");
+    List<Tag> tags = new List<Tag>();
+    tags.Add(tag);
+    List<Instruction> instructions = new List<Instruction>();
+    instructions.Add(new Instruction("Step 1: Cut the apples"));
+    var recipe = new Recipe("ApplePie", existingMembers, "A hot apple pie", 20, 20, instructions, tags, 5, recipeIngredients);
+    //Act
+    mockService.AddFavRecipeDb(recipe);
+    //Assert
+    mockContext.Verify(m => m.SaveChanges(), Times.Once());
+}
     
 }
