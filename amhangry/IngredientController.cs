@@ -76,17 +76,6 @@ public class IngredientController
     {
         CurrentIngredient = ingredient;
     }
-
-    //DO WE NEED THIS?
-    // public void SetCurrentIngredient(int index)
-    // {
-    //     if (Ingredients.Count <= index || index < 0)
-    //     {
-    //         throw new ArgumentException("Invalid index, over or equal to list count or under 0");
-    //     }
-    //     CurrentIngredient = Ingredients[index];
-    // }
-
     public List<Ingredient> GetAllIngredientsDB()
     {
         List<Ingredient> allIngredients = _context.Ingredients
@@ -100,6 +89,7 @@ public class IngredientController
         try
         {
             CurrentIngredient.Name = name;
+            _context.SaveChanges();
         }
         catch (ArgumentException e)
         {
@@ -107,9 +97,6 @@ public class IngredientController
             Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
         }
     }
-
-    //====================Database============================
-    //UPDATEEE
     public void UpdateIngredientProtein(int protein, Ingredient ingredient)
     {
         try
@@ -221,7 +208,7 @@ public class IngredientController
             Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
         }
     }
-    //SEARCHHH
+    //Query by field methods
     public List<Ingredient> SearchByAmount(double amount)
     {
         var ingredientsList = _context.Ingredients
