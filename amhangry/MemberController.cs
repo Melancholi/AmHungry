@@ -24,7 +24,6 @@ public class MemberController : UserController
     {
         _context = recipeContext;
         _writer = writer;
-        LoadAllMembersFromDB();
     }
 
     public IConsole Writer
@@ -78,11 +77,14 @@ public class MemberController : UserController
         set { _currentMember = value; }
     }
 
-    public void LoadAllMembersFromDB(){
-        Members = _context.Members.Include(member => member.FavoriteRecipes)
-        .Include(member => member.OwnedRecipes)
-        .Include(member => member.RecentRecipeSearches)
-        .ToList<Member>();
+    public List<Member> GetAllMembersDB(){
+        List<Member> allMembersDb = new List<Member>();
+        allMembersDb = _context.Members
+        .Include(m => m.OwnedRecipes)
+        .Include(m => m.FavoriteRecipes)
+        .Include(m => m.RecentRecipeSearches)
+        .ToList();
+        return allMembersDb;
     }
 
     /// <summary>
@@ -548,13 +550,13 @@ public class MemberController : UserController
     }
 
 
-    public void UpdateProfilePictureDb(string newProfilePicture)
+    public void UpdateProfilePictureDb(string newProfilePicture, Member memberToUpdate)
     {
         try
         {
-            if (_currentMember != null)
+            if (memberToUpdate != null)
             {
-                _currentMember.ProfilePicture = newProfilePicture;
+                memberToUpdate.ProfilePicture = newProfilePicture;
                 _context.SaveChanges();
                 _writer.WriteLine("Updated the profile picture successfully!");
             }
