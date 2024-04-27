@@ -6,7 +6,6 @@ using System.Linq;
 
 public class RecipeController
 {
-    //property
     private RecipeContext _context;
 
     //constructor
@@ -18,17 +17,24 @@ public class RecipeController
 
     //methods
 
-    //loads all the recipes to the Recipes field. 
-    /*public void LoadAllRecipesFromDB()
+
+    /// <summary>
+    /// Gets all recipes from the database
+    /// </summary>
+    /// <returns>List of recipes from the database</returns>
+    public List<Recipe> getAllRecipesDB()
     {
-        Recipes = _context.Recipes.Include(recipe => recipe.Owner)
-            .Include(recipe => recipe.Instructions)
-            .Include(recipe => recipe.Tags)
-            .Include(recipe => recipe.RecipeIngredients)
-            .ThenInclude(ri => ri.Ingredient)
-            .Include(recipe => recipe.Rates)
-            .ToList<Recipe>();
-    }*/
+        List<Recipe> searchRecipesList = new List<Recipe>();
+        searchRecipesList = _context.Recipes
+        .Include(r => r.Owner)
+        .Include(r => r.Instructions)
+        .Include(r => r.Tags)
+        .Include(r => r.RecipeIngredients)
+        .ThenInclude(ri => ri.Ingredient)
+        .Include(r => r.Rates)
+        .ToList();
+        return searchRecipesList;
+    }
 
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
@@ -73,23 +79,8 @@ public class RecipeController
         _context.SaveChanges();
     }
 
-    public List<Recipe> getAllRecipesDB()
-    {
-        List<Recipe> searchRecipesList = new List<Recipe>();
-        searchRecipesList = _context.Recipes
-        .Include(r => r.Owner)
-        .Include(r => r.Instructions)
-        .Include(r => r.Tags)
-        .Include(r => r.RecipeIngredients)
-        .ThenInclude(ri => ri.Ingredient)
-        .Include(r => r.Rates)
-        .ToList();
-        return searchRecipesList;
-    }
-
-
     /// <summary>
-    /// Adds or updates the rating for the current recipe.
+    /// Adds or updates the rating for the provided recipe.
     /// </summary>
     /// <param name="username">The username of the user providing the rating.</param>
     /// <param name="rating">The rating provided by the user.</param>
@@ -112,7 +103,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Deletes the rating provided by the specified user for the current recipe.
+    /// Deletes the rating provided by the specified user for the provided recipe.
     /// </summary>
     /// <param name="username">The username of the user whose rating is to be deleted.</param>
     public void DeleteRatingRecipeDB(string username, Recipe recipeToUpdate)
@@ -122,14 +113,10 @@ public class RecipeController
             recipeToUpdate.DeleteRating(username);
             _context.SaveChanges();
         }
-        else
-        {
-            Console.WriteLine("Current recipe not selected");
-        }
     }
 
     /// <summary>
-    /// Updates the name of the current recipe.
+    /// Updates the name of the provided recipe.
     /// </summary>
     /// <param name="name">The new name for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new name already exists in the database or if the new name doesn't meet the criteria.</exception>
@@ -158,7 +145,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the description of the current recipe.
+    /// Updates the description of the provided recipe.
     /// </summary>
     /// <param name="description">The new description for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new description doesn't meet the criteria.</exception>
@@ -181,7 +168,7 @@ public class RecipeController
 
 
     /// <summary>
-    /// Updates the preparation time of the current recipe.
+    /// Updates the preparation time of the provided recipe.
     /// </summary>
     /// <param name="preparationTime">The new preparation time for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria.</exception>
@@ -204,7 +191,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the cooking time of the current recipe.
+    /// Updates the cooking time of the provided recipe.
     /// </summary>
     /// <param name="cookingTime">The new cooking time for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new cooking time doesn't meet the criteria.</exception>
@@ -226,7 +213,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the instructions of the current recipe.
+    /// Updates the instructions of the provided recipe.
     /// </summary>
     /// <param name="instructions">The new list of instructions for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria.</exception>
@@ -248,7 +235,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the tags of the current recipe.
+    /// Updates the tags of the provided recipe.
     /// </summary>
     /// <param name="tags">The new list of tags for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria.</exception>
@@ -296,7 +283,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the servings of the current recipe.
+    /// Updates the servings of the provided recipe.
     /// </summary>
     /// <param name="servings">The new number of servings for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria.</exception>
@@ -318,7 +305,7 @@ public class RecipeController
     }
 
     /// <summary>
-    /// Updates the recipe ingredients of the current recipe.
+    /// Updates the recipe ingredients of the provided recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria.</exception>
     public void UpdateRecipeIngredientsDB(List<RecipeIngredient> recipeIngredients, Recipe recipeToUpdate)
@@ -618,6 +605,11 @@ public class RecipeController
             recipeIngredient.Ingredient.Name.Equals(ingredient, StringComparison.OrdinalIgnoreCase)));
     }
 
+    /// <summary>
+    /// Get members who favorited a specific recipe
+    /// </summary>
+    /// <param name="recipe">The recipe to check.</param>
+    /// <returns>List of all members that favorited the recipe</returns>
     public List<Member> GetMembersWhoFavorited(Recipe recipe)
     {
         var members = _context.Members
