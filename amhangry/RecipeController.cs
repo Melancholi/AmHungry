@@ -56,7 +56,7 @@ public class RecipeController
     List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
         var existingRecipe = _context.Recipes.FirstOrDefault(recipe => recipe.Name.Equals(name));
-        if (existingRecipe!=null)
+        if (existingRecipe != null)
         {
             throw new ArgumentException("This recipe name already exists in the database!");
         }
@@ -184,7 +184,6 @@ public class RecipeController
                     throw new ArgumentException("This new recipe name already exists in the database!");
                 }
             }
-
 
             try
             {
