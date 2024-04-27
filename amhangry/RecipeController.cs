@@ -80,7 +80,8 @@ public class RecipeController
         _context.SaveChanges();
     }
 
-    public List<Recipe> getAllRecipesDB(){
+    public List<Recipe> getAllRecipesDB()
+    {
         List<Recipe> searchRecipesList = new List<Recipe>();
         searchRecipesList = _context.Recipes
         .Include(r => r.Owner)
@@ -191,7 +192,7 @@ public class RecipeController
     /// </summary>
     /// <param name="preparationTime">The new preparation time for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria.</exception>
-    public void UpdatePreparationTimeDB(double preparationTime,  Recipe recipeToUpdate)
+    public void UpdatePreparationTimeDB(double preparationTime, Recipe recipeToUpdate)
     {
         if (recipeToUpdate != null)
         {
@@ -306,22 +307,6 @@ public class RecipeController
     /// </summary>
     /// <param name="servings">The new number of servings for the recipe.</param>
     /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria.</exception>
-    public void UpdateRecipeServing(int servings)
-    {
-        if (CurrentRecipe != null)
-        {
-            try
-            {
-                CurrentRecipe.Servings = servings;
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-            }
-        }
-    }
-
     public void UpdateRecipeServingDB(int servings, Recipe recipeToUpdate)
     {
         if (recipeToUpdate != null)
@@ -343,22 +328,6 @@ public class RecipeController
     /// Updates the recipe ingredients of the current recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria.</exception>
-    public void UpdateRecipeIngredients(List<RecipeIngredient> recipeIngredients)
-    {
-        if (CurrentRecipe != null)
-        {
-            try
-            {
-                CurrentRecipe.RecipeIngredients = recipeIngredients;
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
-            }
-        }
-    }
-
     public void UpdateRecipeIngredientsDB(List<RecipeIngredient> recipeIngredients, Recipe recipeToUpdate)
     {
         if (recipeToUpdate != null)
@@ -375,20 +344,6 @@ public class RecipeController
             }
         }
     }
-
-    /// <summary>
-    /// Confirms the update of the current recipe to the list of recipes
-    /// </summary>
-    /*public void ConfirmUpdate()
-    {
-        for (int i = 0; i < Recipes.Count(); i++)
-        {
-            if (Recipes[i] == CurrentRecipe)
-            {
-                Recipes[i] = CurrentRecipe;
-            }
-        }
-    }*/
 
     /// <summary>
     /// Searches for recipes whose name contains the provided keyword.
@@ -428,16 +383,6 @@ public class RecipeController
         .FirstOrDefault(recipe => recipe.Name.Equals(name));
 
         return recipeByExactName;
-        /*Recipe? searchRecipe = null;
-
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Name.Equals(name))
-            {
-                return recipe;
-            }
-        }
-        return searchRecipe;*/
     }
 
     /// <summary>
@@ -457,15 +402,6 @@ public class RecipeController
         .Include(recipe => recipe.Rates)
         .Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
         return searchRecipes;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Owner != null && recipe.Owner.Username != null && recipe.Owner.Username.Equals(username))
-            {
-                searchRecipes.Add(recipe);
-            }
-        }
-        return searchRecipes;*/
     }
 
     /// <summary>
@@ -484,15 +420,6 @@ public class RecipeController
         .Include(recipe => recipe.Rates).
         Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
         return searchRecipesList;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Description.Contains(keyword))
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -512,15 +439,6 @@ public class RecipeController
         .Include(recipe => recipe.Rates)
         .Where(recipe => recipe.PreparationTime + recipe.CookingTime <= minutes).ToList<Recipe>();
         return searchRecipesList;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.TotalTime <= minutes)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -545,43 +463,6 @@ public class RecipeController
             .ToList();
 
         return searchRecipesList;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            Boolean containsEveryTag = true;
-
-            if (recipe.Tags == null)
-            {
-                throw new ArgumentNullException("The tags field of the recipe is null!");
-            }
-
-            foreach (Tag recipeTag in recipe.Tags)
-            {
-
-                bool tagFound = false;
-
-                foreach (Tag tag in tags)
-                {
-                    if (recipeTag.Name.Equals(tag.Name))
-                    {
-                        tagFound = true;
-                        break;
-                    }
-                }
-                if (!tagFound)
-                {
-                    containsEveryTag = false;
-                    break;
-                }
-            }
-
-            if (containsEveryTag)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;
-        */
     }
 
     // <summary>
@@ -601,15 +482,6 @@ public class RecipeController
         .Include(recipe => recipe.Rates)
         .Where(recipe => recipe.Servings >= servings).ToList<Recipe>();
         return searchRecipesList;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Servings >= servings)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -634,16 +506,6 @@ public class RecipeController
         searchRecipesList.Where(recipe => RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
 
         return recipesWithIngredients;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            bool containsEverySpecifiedIngredients = RecipesContainsAllIngredients(recipe, ingredients);
-            if (containsEverySpecifiedIngredients)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -667,25 +529,6 @@ public class RecipeController
         searchRecipesList.Where(recipe => recipe.RecipeIngredients != null && recipe.RecipeIngredients.Count == ingredients.Count && RecipesContainsAllIngredients(recipe, ingredients)).ToList<Recipe>();
 
         return recipesWithExactIngredients;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.RecipeIngredients == null)
-            {
-                throw new ArgumentNullException("The recipeIngredients field is null!");
-            }
-
-            //check if the amount of ingredients in the recipe matches the amount of provided ingredients
-            if (recipe.RecipeIngredients.Count() == ingredients.Count())
-            {
-                bool containsExactIngredients = RecipesContainsAllIngredients(recipe, ingredients);
-                if (containsExactIngredients)
-                {
-                    searchRecipesList.Add(recipe);
-                }
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
@@ -708,33 +551,12 @@ public class RecipeController
         List<Recipe> recipesByRating = searchRecipesList.Where(recipe => recipe.Ratings >= rating).ToList<Recipe>();
 
         return recipesByRating;
-        /*
-        foreach (Recipe recipe in Recipes)
-        {
-            if (recipe.Ratings >= rating)
-            {
-                searchRecipesList.Add(recipe);
-            }
-        }
-        return searchRecipesList;*/
     }
 
     /// <summary>
     /// Deletes the specified recipe from the list of recipes.
     /// </summary>
     /// <param name="recipe">The recipe to be deleted.</param>
-    public void DeleteRecipe(Recipe recipe)
-    {
-        foreach (Recipe curRecipe in Recipes)
-        {
-            if (curRecipe == recipe)
-            {
-                Recipes.Remove(recipe);
-                break;
-            }
-        }
-    }
-
     public void DeleteRecipeDB(Recipe recipe)
     {
         var existingRecipe = _context.Recipes.FirstOrDefault(r => r.RecipeId == recipe.RecipeId);

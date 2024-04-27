@@ -56,7 +56,8 @@ public class IngredientController
         CurrentIngredient = ingredients[0];
     }
 
-    public IngredientController(){
+    public IngredientController()
+    {
 
     }
 
@@ -86,7 +87,8 @@ public class IngredientController
     //     CurrentIngredient = Ingredients[index];
     // }
 
-    public List<Ingredient> GetAllIngredientsDB(){
+    public List<Ingredient> GetAllIngredientsDB()
+    {
         List<Ingredient> allIngredients = _context.Ingredients
         .Include(i => i.UnitEntity)
         .ToList();
@@ -106,241 +108,13 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientCategory(string category)
-    {
-        try
-        {
-            CurrentIngredient.Category = category;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
-        }
-    }
-
-    public void UpdateIngredientProtein(int protein)
-    {
-        try
-        {
-            CurrentIngredient.Protein = protein;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
-        }
-    }
-    public void UpdateIngredientFat(int fat)
-    {
-        try
-        {
-            CurrentIngredient.Fat = fat;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's fat value isn't updated because the new value doesn't meet the criteria.");
-        }
-    }
-    public void UpdateIngredientCarbs(int carbs)
-    {
-        try
-        {
-            CurrentIngredient.Carbs = carbs;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's carbs value isn't updated because the new value doesn't meet the criteria.");
-        }
-    }
-    public void UpdateIngredientCost(double cost)
-    {
-        try
-        {
-            CurrentIngredient.Cost = cost;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's cost isn't updated because the new cost doesn't meet the criteria.");
-        }
-    }
-    public void UpdateIngredientAmount(double amount)
-    {
-        try
-        {
-            CurrentIngredient.Amount = amount;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's amount isn't updated because the new amount doesn't meet the criteria.");
-        }
-    }
-
-    public void UpdateIngredientUnit(UnitEntity unit)
-    {
-        try
-        {
-            CurrentIngredient.UnitEntity = unit;
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
-        }
-    }
-
-    public List<Ingredient> SearchByName(string name)
-    {
-
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Name.Contains(name))
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-
-    public List<Ingredient> SearchByExactName(string name) //If ingredient name is unique, should it return the ingredient instead of list?
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Name.Equals(name))
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-
-
-    public List<Ingredient> SearchByCategory(string category)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Category.Equals(category))
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByProtein(int protein)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Protein <= protein)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByFat(int fat)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Fat <= fat)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByCarbs(int carbs)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Carbs <= carbs)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByCost(int cost)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Cost <= cost)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByAmount(double amount)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.Amount <= amount)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-    public List<Ingredient> SearchByUnit(UnitEntity unit)
-    {
-        List<Ingredient> searchIngredientsList = new List<Ingredient>();
-
-        foreach (Ingredient ingredient in Ingredients)
-        {
-            if (ingredient.UnitEntity == unit)
-            {
-                searchIngredientsList.Add(ingredient);
-            }
-        }
-        return searchIngredientsList;
-    }
-
-    public void DeleteIngredient(Ingredient ingredientToDelete)
-    {
-        if (_ingredients != null)
-        {
-            foreach (Ingredient ingredient in _ingredients)
-            {
-                if (ingredient == ingredientToDelete)
-                {
-                    _ingredients.Remove(ingredient);
-                    break;
-                }
-            }
-        }
-        else
-        {
-            throw new Exception("The ingredient list is null!");
-        }
-    }
-
     //====================Database============================
     //UPDATEEE
-    public void UpdateIngredientProteinDb(int protein)
+    public void UpdateIngredientProtein(int protein, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Protein = protein;
+            ingredient.Protein = protein;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -349,11 +123,11 @@ public class IngredientController
             Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
         }
     }
-    public void UpdateIngredientFatDb(int fat)
+    public void UpdateIngredientFat(int fat, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Fat = fat;
+            ingredient.Fat = fat;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -363,11 +137,11 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientCarbsDb(int carbs)
+    public void UpdateIngredientCarbs(int carbs, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Carbs = carbs;
+            ingredient.Carbs = carbs;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -377,11 +151,11 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientCostDb(double cost)
+    public void UpdateIngredientCost(double cost, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Cost = cost;
+            ingredient.Cost = cost;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -391,11 +165,11 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientAmountDb(double amount)
+    public void UpdateIngredientAmount(double amount, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Amount = amount;
+            ingredient.Amount = amount;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -405,24 +179,26 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientCategoryDb(string category){
-        try{
-            CurrentIngredient.Category = category;
+    public void UpdateIngredientCategory(string category, Ingredient ingredient)
+    {
+        try
+        {
+            ingredient.Category = category;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
         {
             Console.WriteLine(e.Message);
             Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
-        
+
         }
     }
-    
-    public void UpdateCurrentIngredientNameDb(string name)
+
+    public void UpdateCurrentIngredientName(string name, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.Name = name;
+            ingredient.Name = name;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -432,11 +208,11 @@ public class IngredientController
         }
     }
 
-    public void UpdateIngredientUnitDb(UnitEntity unit)
+    public void UpdateIngredientUnit(UnitEntity unit, Ingredient ingredient)
     {
         try
         {
-            CurrentIngredient.UnitEntity = unit;
+            ingredient.UnitEntity = unit;
             _context.SaveChanges();
         }
         catch (ArgumentException e)
@@ -446,18 +222,18 @@ public class IngredientController
         }
     }
     //SEARCHHH
-    public List<Ingredient> SearchByAmountDb(double amount)
+    public List<Ingredient> SearchByAmount(double amount)
     {
-    var ingredientsList = _context.Ingredients
-    .Where(i => i.Amount <= amount)
-    .ToList();
+        var ingredientsList = _context.Ingredients
+        .Where(i => i.Amount <= amount)
+        .ToList();
         if (ingredientsList == null)
         {
             throw new ArgumentException("No ingredients of that amount");
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByCostDb(int cost)
+    public List<Ingredient> SearchByCost(int cost)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Cost <= cost)
@@ -469,7 +245,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByCarbsDb(int carbs)
+    public List<Ingredient> SearchByCarbs(int carbs)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Carbs <= carbs)
@@ -481,7 +257,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByFatDb(int fat)
+    public List<Ingredient> SearchByFat(int fat)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Fat <= fat)
@@ -493,7 +269,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByProteinDb(int protein)
+    public List<Ingredient> SearchByProtein(int protein)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Protein <= protein)
@@ -505,7 +281,7 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    public List<Ingredient> SearchByCategoryDb(string category)
+    public List<Ingredient> SearchByCategory(string category)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.Category == category)
@@ -518,7 +294,7 @@ public class IngredientController
         return ingredientsList;
     }
 
-    public List<Ingredient> SearchByUnitDb(UnitEntity unit)
+    public List<Ingredient> SearchByUnit(UnitEntity unit)
     {
         var ingredientsList = _context.Ingredients
         .Where(i => i.UnitEntity == unit)
@@ -530,30 +306,32 @@ public class IngredientController
         }
         return ingredientsList;
     }
-    
+
     public UnitEntity ReturnExistingEntitiyUnit(Unit unit)
     {
         var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit);
-        if(existingUnit ==null){
+        if (existingUnit == null)
+        {
             throw new ArgumentException("Unit does not exist");
         }
         return existingUnit;
     }
 
     //Specific keyword
-    public Ingredient SearchByExactNameDB(string name)
+    public Ingredient SearchByExactName(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
             .Where(w => w.Name.Equals(name))
             .FirstOrDefault();
-            
-        if(ingredientsWithExactName == null){
+
+        if (ingredientsWithExactName == null)
+        {
             throw new ArgumentException("Empty search by exactname DB");
         }
         return ingredientsWithExactName;
     }
     //Contains keyword
-    public List<Ingredient> SearchByNameDb(string name)
+    public List<Ingredient> SearchByName(string name)
     {
         var ingredientsList = _context.Ingredients
             .Where(i => i.Name.Contains(name))
@@ -565,7 +343,7 @@ public class IngredientController
         return ingredientsList;
     }
 
-    public void CreateIngredientDB(Ingredient ingredient)
+    public void CreateIngredient(Ingredient ingredient)
     {
         // Query if ingredient already exists 
         var existingIngredient = _context.Ingredients
@@ -580,7 +358,7 @@ public class IngredientController
         _context.SaveChanges();
     }
 
-    public void CreateUnitDB(UnitEntity unit)
+    public void CreateUnit(UnitEntity unit)
     {
 
         //query if it exist
@@ -597,7 +375,7 @@ public class IngredientController
 
 
     //DELETE
-    public void DeleteIngredientDb(Ingredient ingredient)
+    public void DeleteIngredient(Ingredient ingredient)
     {
         // Check if the ingredient already exists in the database
         var existingIngredient = _context.Ingredients
