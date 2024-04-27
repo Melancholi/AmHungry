@@ -240,6 +240,40 @@ public class MemberController : UserController
         }
     }
 
+    public void AddRecentRecipeSearch(Recipe recipe, Member memberToUpdate)
+    {
+        if (recipe == null || memberToUpdate == null)
+        {
+            throw new ArgumentNullException("Arguments cannot be null!");
+        }
+        foreach (RecentRecipeSearch recentRecipeSearch in memberToUpdate.RecentRecipeSearches)
+        {
+            if (recentRecipeSearch.Recipe.Equals(recipe))
+            {
+                throw new ArgumentException("Recipe already exists in recent search list");
+            }
+        }
+        if (memberToUpdate.RecentRecipeSearches != null)
+        {
+
+            if (memberToUpdate.RecentRecipeSearches.Count >= 5)
+            {
+                var oldestSearch = memberToUpdate.RecentRecipeSearches.First();
+                _context.RecentRecipeSearches.Remove(oldestSearch);
+            }
+            
+            RecentRecipeSearch recentRecipeSearch = new RecentRecipeSearch();
+            recentRecipeSearch.Recipe = recipe;
+            recentRecipeSearch.MemberId = memberToUpdate.MemberId;
+            recentRecipeSearch.RecipeId = recipe.RecipeId;
+            _context.RecentRecipeSearches.Add(recentRecipeSearch);
+            _context.SaveChanges();
+        }
+        else
+        {
+            throw new ArgumentNullException("The current member RecentRecipeSearches field cannot be null!");
+        }
+    }
 
 
     /// <summary>
@@ -351,14 +385,14 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
-        if(memberToUpdate.MatchPasswords(newPassword))
+        if (memberToUpdate.MatchPasswords(newPassword))
         {
             throw new ArgumentException("The new password cannot be the same as the old password!");
         }
-        if(String.IsNullOrEmpty(newPassword))
+        if (String.IsNullOrEmpty(newPassword))
         {
             throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
-        }   
+        }
 
         try
         {
