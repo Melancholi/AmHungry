@@ -9,11 +9,19 @@ public class RecipeController
     private RecipeContext _context;
 
     //constructor
+    public List<Recipe> Recipes { get; set; }
+    public Recipe? CurrentRecipe { get; set; }
 
     public RecipeController(RecipeContext recipeContext)
     {
         _context = recipeContext;
     }
+
+    public RecipeController(IDataLoader<Recipe> databaseManager)
+    {
+        Recipes = databaseManager.LoadFromDatabase();
+    }
+
 
     //methods
 
