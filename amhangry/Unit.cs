@@ -18,4 +18,9 @@ public class UnitEntity
     public UnitEntity(Unit unit){
         Unit = unit;
     }
+
+    public override string ToString()
+    {
+        return Unit.ToString();
+    }
 }

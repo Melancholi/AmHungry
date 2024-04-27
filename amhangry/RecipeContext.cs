@@ -18,9 +18,7 @@ public class RecipeContext : DbContext
     {
         //put your info
         //A2131305
-        string? user = Environment.GetEnvironmentVariable("ORA_USER");
-        string? password = Environment.GetEnvironmentVariable("ORA_PASSWORD");
-        optionsBuilder.UseOracle(string.Format(@"User Id={0};Password={1};Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;",user,password));
+        optionsBuilder.UseOracle(@"User Id=A2245136;Password=sytmm12345T;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
     }
 
     internal Recipe? FirstOrDefault(Func<object, bool> value)
