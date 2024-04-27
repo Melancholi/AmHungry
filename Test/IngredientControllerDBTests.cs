@@ -162,10 +162,26 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientProtein(10,ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Protein == 10).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
+    }
+    [TestMethod]
+    public void TestUpdateIngredientProteinDb_Failure_NoNegativeNumbers_NotAddedToDB(){
+
+        //Arrange
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        var dataSet = new List<Ingredient>{ingredientToUpdate}.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        //Act
+        mockService.UpdateIngredientProtein(-1,ingredientToUpdate);
+
+        //Assert
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(0));
+        var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Protein == -1).FirstOrDefault();
+        Assert.IsNull(dbIngredient);
     }
     [TestMethod]
     public void TestUpdateIngredientFatDb_Success(){
@@ -180,7 +196,6 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientFat(10,ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Fat == 10).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -198,7 +213,6 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientCarbs(10,ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Carbs == 10).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -216,7 +230,6 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientCost(10,ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Cost == 10).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -234,7 +247,6 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientAmount(10,ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Amount == 10).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -252,7 +264,7 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientCategory("Meat",ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
+
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Category.Equals("meat",StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -302,7 +314,6 @@ public class IngredientControllerDBTests
         mockService.UpdateIngredientUnit(mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Kilogram),ingredientToUpdate);
 
         //Assert
-        //this is twice because I had to also create the column in the database
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(1));
         var dbIngredient = mockContext.Object.Ingredients.Where(i => i.UnitEntity.Unit == new UnitEntity(Unit.Kilogram).Unit).FirstOrDefault();
         Assert.IsNotNull(dbIngredient);
@@ -525,6 +536,3 @@ public class IngredientControllerDBTests
 
     
 }
-
-//To do
-//Complete search methods(find way to confirm data change)

@@ -77,7 +77,8 @@ public class MemberController : UserController
         set { _currentMember = value; }
     }
 
-    public List<Member> GetAllMembersDB(){
+    public List<Member> GetAllMembersDB()
+    {
         List<Member> allMembersDb = new List<Member>();
         allMembersDb = _context.Members
         .Include(m => m.OwnedRecipes)
@@ -86,7 +87,7 @@ public class MemberController : UserController
         .ToList();
         return allMembersDb;
     }
-    
+
     /// <summary>
     /// Display the Favourite Recipe List.
     /// </summary>
@@ -127,9 +128,9 @@ public class MemberController : UserController
     public void ListRecentSearches(Member memberToView)
     {
         Console.Clear();
-        if ( memberToView != null)
+        if (memberToView != null)
         {
-            Console.WriteLine(String.Format("\n------ Search History of {0} ------\n",  memberToView.Username));
+            Console.WriteLine(String.Format("\n------ Search History of {0} ------\n", memberToView.Username));
             Console.WriteLine("-- Most Recent to Oldest --\n");
             Console.WriteLine(memberToView.ListRecentSearches());
         }
@@ -142,7 +143,8 @@ public class MemberController : UserController
     /// <summary>
     /// This method is used to check this member account Details.
     /// </summary>
-    public void ViewMyAccountDetails(Member memberToView){
+    public void ViewMyAccountDetails(Member memberToView)
+    {
         Console.WriteLine(memberToView);
         ConsoleWriter.ClearWithEnter();
     }
@@ -163,7 +165,7 @@ public class MemberController : UserController
         {
             throw new ArgumentException("Password cannot be null or empty");
         }
-            if (_context.Members.Any(m => m.Username == username))
+        if (_context.Members.Any(m => m.Username == username))
         {
             throw new ArgumentException("Username is already taken");
         }
@@ -182,7 +184,7 @@ public class MemberController : UserController
     public bool VerifyLogin(string username, string password)
     {
         var member = _context.Members
-            .AsEnumerable() 
+            .AsEnumerable()
             .FirstOrDefault(m => m.Username == username);
         //First or default returns the first element of the sequence 
         //or a default value (NULL in this case) if no element is found. 
@@ -191,11 +193,12 @@ public class MemberController : UserController
             return false;
         }
         else
-        {   
-            if(member.MatchPasswords(password))
+        {
+            if (member.MatchPasswords(password))
             {
                 return true;
-            } else
+            }
+            else
             {
                 return false;
             }
@@ -209,37 +212,35 @@ public class MemberController : UserController
     /// <exception cref="ArgumentException">Exception is thrown is the recipe is alrd in the list</exception>
     public void AddFavRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if (memberToUpdate != null)
+        if (recipe == null || memberToUpdate == null)
         {
-            if (memberToUpdate.FavoriteRecipes != null)
+            throw new ArgumentNullException("Arguments cannot be null!");
+        }
+
+        foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
+        {
+            if (favRecipe.Recipe.Equals(recipe))
             {
-                foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
-                {
-                    if (favRecipe.Recipe.Equals(recipe))
-                    {
-                        throw new ArgumentException("Recipe already exists in favorite list");
-                    }
-                }
+                throw new ArgumentException("Recipe already exists in favorite list");
             }
-            if (memberToUpdate.FavoriteRecipes != null)
-            {
-                FavoriteRecipe favRecipe = new FavoriteRecipe();
-                favRecipe.Recipe = recipe;
-                favRecipe.MemberId = memberToUpdate.MemberId;
-                favRecipe.RecipeId = recipe.RecipeId;
-                _context.FavoriteRecipes.Add(favRecipe);
-                _context.SaveChanges();
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
-            }
+        }
+
+        if (memberToUpdate.FavoriteRecipes != null)
+        {
+            FavoriteRecipe favRecipe = new FavoriteRecipe();
+            favRecipe.Recipe = recipe;
+            favRecipe.MemberId = memberToUpdate.MemberId;
+            favRecipe.RecipeId = recipe.RecipeId;
+            _context.FavoriteRecipes.Add(favRecipe);
+            _context.SaveChanges();
         }
         else
         {
-            throw new Exception("The current member field is null!");
+            throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
         }
     }
+
+
 
     /// <summary>
     /// This method 
@@ -312,24 +313,58 @@ public class MemberController : UserController
         }
     }
 
+    public void UpdateUserName(string newUsername, Member memberToUpdate)
+    {
+        if (memberToUpdate == null)
+        {
+            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
+        }
+        if (String.IsNullOrEmpty(newUsername))
+        {
+            throw new ArgumentNullException(nameof(newUsername), "The new username cannot be null or empty!");
+        }
+        if (_context.Members.Any(m => m.Username == newUsername))
+        {
+            throw new ArgumentException("Username is already taken");
+        }
+
+        try
+        {
+            memberToUpdate.Username = newUsername;
+            _context.SaveChanges();
+            _writer.WriteLine("Username changed successfully!");
+        }
+        catch (ArgumentException e)
+        {
+            _writer.WriteLine("Unable to update username");
+            Console.WriteLine(e.Message);
+        }
+    }
+
     /// <summary>
     /// Updates the member password.
     /// </summary>
     /// <param name="newPassword">new password to be changed</param>
     public void UpdatePassword(string newPassword, Member memberToUpdate)
     {
+        if (memberToUpdate == null)
+        {
+            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
+        }
+        if(memberToUpdate.MatchPasswords(newPassword))
+        {
+            throw new ArgumentException("The new password cannot be the same as the old password!");
+        }
+        if(String.IsNullOrEmpty(newPassword))
+        {
+            throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
+        }   
+
         try
         {
-            if (memberToUpdate != null)
-            {
-                memberToUpdate.Password = newPassword;
-                _context.SaveChanges();
-                _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
+            memberToUpdate.Password = newPassword;
+            _context.SaveChanges();
+            _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
         }
         catch (ArgumentException e)
         {
@@ -341,18 +376,15 @@ public class MemberController : UserController
 
     public void UpdateProfilePicture(string newProfilePicture, Member memberToUpdate)
     {
+        if (memberToUpdate == null || newProfilePicture == null)
+        {
+            throw new ArgumentNullException("The current member field cannot be null!");
+        }
         try
         {
-            if (memberToUpdate != null)
-            {
-                memberToUpdate.ProfilePicture = newProfilePicture;
-                _context.SaveChanges();
-                _writer.WriteLine("Updated the profile picture successfully!");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
+            memberToUpdate.ProfilePicture = newProfilePicture;
+            _context.SaveChanges();
+            _writer.WriteLine("Updated the profile picture successfully!");
         }
         catch (ArgumentException e)
         {
@@ -364,26 +396,23 @@ public class MemberController : UserController
     //Change user's personal description
     public void UpdateUserDescription(string newDescription, Member memberToUpdate)
     {
+        if (memberToUpdate == null || newDescription == null)
+        {
+            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
+        }
+
         try
         {
-            if (memberToUpdate != null)
-            {
-                memberToUpdate.UserDescription = newDescription;
-                _context.SaveChanges();
-                _writer.WriteLine("Description updated successfully! Your new description is: ");
-                _writer.WriteLine("' " + newDescription + " '");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
+            memberToUpdate.UserDescription = newDescription;
+            _context.SaveChanges();
+            _writer.WriteLine("Description updated successfully! Your new description is: ");
+            _writer.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update profile picture");
+            _writer.WriteLine("Unable to update user description");
             Console.WriteLine(e.Message);
         }
-
     }
 
     public Member GetMember(string username)
@@ -391,7 +420,7 @@ public class MemberController : UserController
         // Retrieve the member from the DbContext
         var member = _context.Members.Include(member => member.FavoriteRecipes)
         .Include(member => member.OwnedRecipes)
-        .Include(member => member.RecentRecipeSearches)   
+        .Include(member => member.RecentRecipeSearches)
         .FirstOrDefault(m => m.Username == username);
 
         if (member == null)
