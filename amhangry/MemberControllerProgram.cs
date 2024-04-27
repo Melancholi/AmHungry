@@ -1,7 +1,24 @@
-// // using System.Data.Common;
-// // using Microsoft.EntityFrameworkCore.Infrastructure;
-// // using UserNameSpace;
+// // // // using System.Data.Common;
+// // // // using Microsoft.EntityFrameworkCore.Infrastructure;
+// // // // using UserNameSpace;
 
+// // RecipeContext recipeContext = new RecipeContext();  
+// // ConsoleWriter consoleWriter = new ConsoleWriter();
+// // MemberController mc = new MemberController(recipeContext);
+// RecipeController rc = new RecipeController(recipeContext);
+// // //create 
+// // //mc.CreateMemberDB("Danny", "123456");
+// // //read 
+// // 
+// // //mc.UpdateUserDescriptionDb("New Description on the database!");
+// // Instruction instruction = new Instruction("Step 1: Cut the apples");
+// // Instruction instruction2 = new Instruction("Step 2: Mix the apples with sugar");
+// // List<Instruction> instructions = new List<Instruction>();
+// // instructions.Add(instruction);  
+// // instructions.Add(instruction2);
+// // Tag tag = new Tag("Fruity");
+// // List<Tag> tags = new List<Tag>();   
+// // tags.Add(tag);
 // RecipeContext recipeContext = new RecipeContext();  
 // ConsoleWriter consoleWriter = new ConsoleWriter();
 // MemberController mc = new MemberController(recipeContext);
@@ -46,6 +63,9 @@
 // // //mc.Members = recipeContext.Members.ToList();
 // // //Console.WriteLine(mc.VerifyLoginDB("Danny", "123456")); 
 // // //Console.WriteLine(mc.VerifyLoginDB("Danny", "NewPassword"));
+// //mc.Members = recipeContext.Members.ToList();
+// //Console.WriteLine(mc.VerifyLoginDB("Danny", "123456")); 
+// //Console.WriteLine(mc.VerifyLoginDB("Danny", "NewPassword"));
 
 
 
@@ -56,3 +76,10 @@
 // // Console.WriteLine(mc.CurrentMember.ListRecentSearches());  
 // // //Console.WriteLine(mc.CurrentMember.FavoriteRecipes[0].Recipe.Name);  
 // // //Console.WriteLine("Successful");
+// //mc.CurrentMember = mc.GetMember("Danny");
+// //mc.CurrentMember.FavoriteRecipes = new List<FavoriteRecipe>();
+// // mc.(rc.SearchByExactName("ApplePie"));  
+// //Console.WriteLine(rc.SearchByExactName("ApplePie")); 
+// Console.WriteLine(mc.CurrentMember.ListRecentSearches());  
+// //Console.WriteLine(mc.CurrentMember.FavoriteRecipes[0].Recipe.Name);  
+// //Console.WriteLine("Successful");

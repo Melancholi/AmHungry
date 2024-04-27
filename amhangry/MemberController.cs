@@ -20,9 +20,10 @@ public class MemberController : UserController
         _writer = writer;
     }
 
-    public MemberController(RecipeContext recipeContext)
+    public MemberController(RecipeContext recipeContext, IConsole writer)
     {
         _context = recipeContext;
+        _writer = writer;
     }
 
     public IConsole Writer
@@ -76,18 +77,143 @@ public class MemberController : UserController
         set { _currentMember = value; }
     }
 
+    public List<Member> GetAllMembersDB(){
+        List<Member> allMembersDb = new List<Member>();
+        allMembersDb = _context.Members
+        .Include(m => m.OwnedRecipes)
+        .Include(m => m.FavoriteRecipes)
+        .Include(m => m.RecentRecipeSearches)
+        .ToList();
+        return allMembersDb;
+    }
+    
+    /// <summary>
+    /// Display the Favourite Recipe List.
+    /// </summary>
+    public void ListFavoriteRecipes(Member memberToView)
+    {
+        // Console.Clear();
+        if (memberToView != null)
+        {
+            _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
+            Console.WriteLine(memberToView.ListFavorite());
+        }
+        else
+        {
+            throw new ArgumentNullException("The current member field cannot be null!");
+        }
+    }
+
+    /// <summary>
+    /// Display the Owned Recipe List.
+    /// </summary>
+    public void ListOwnedRecipes(Member memberToView)
+    {
+        Console.Clear();
+        if (memberToView != null)
+        {
+            Console.WriteLine(String.Format("\n------ Owned By {0} ------\n", memberToView.Username));
+            Console.WriteLine(memberToView.ListOwnedRecipe());
+        }
+        else
+        {
+            throw new ArgumentNullException("The current member field cannot be null!");
+        }
+    }
+
+    /// <summary>
+    /// List the Recent Recipe List.
+    /// </summary>
+    public void ListRecentSearches(Member memberToView)
+    {
+        Console.Clear();
+        if ( memberToView != null)
+        {
+            Console.WriteLine(String.Format("\n------ Search History of {0} ------\n",  memberToView.Username));
+            Console.WriteLine("-- Most Recent to Oldest --\n");
+            Console.WriteLine(memberToView.ListRecentSearches());
+        }
+        else
+        {
+            throw new ArgumentNullException("The current member field cannot be null!");
+        }
+    }
+
+    /// <summary>
+    /// This method is used to check this member account Details.
+    /// </summary>
+    public void ViewMyAccountDetails(Member memberToView){
+        Console.WriteLine(memberToView);
+        ConsoleWriter.ClearWithEnter();
+    }
+
+    /// <summary>
+    /// This method creates a member
+    /// </summary>
+    /// <param name="username">The username of the potential member</param>
+    /// <param name="password">The password of the potential member</param>
+    public void CreateMember(string username, string password)
+    {
+        if (string.IsNullOrEmpty(username))
+        {
+            throw new ArgumentException("Username cannot be null or empty");
+        }
+
+        if (string.IsNullOrEmpty(password))
+        {
+            throw new ArgumentException("Password cannot be null or empty");
+        }
+            if (_context.Members.Any(m => m.Username == username))
+        {
+            throw new ArgumentException("Username is already taken");
+        }
+        Member memberToAdd = new Member(username, password);
+        _context.Members.Add(memberToAdd);
+        _currentMember = memberToAdd;
+        _context.SaveChanges();
+    }
+
+    /// <summary>
+    /// This method verifies the login of the method
+    /// </summary>
+    /// <param name="username">The username of the member that wants to login</param>
+    /// <param name="password">The password of the member that wants to login</param>
+    /// <returns></returns>
+    public bool VerifyLogin(string username, string password)
+    {
+        var member = _context.Members
+            .AsEnumerable() 
+            .FirstOrDefault(m => m.Username == username);
+        //First or default returns the first element of the sequence 
+        //or a default value (NULL in this case) if no element is found. 
+        if (member == null)
+        {
+            return false;
+        }
+        else
+        {   
+            if(member.MatchPasswords(password))
+            {
+                return true;
+            } else
+            {
+                return false;
+            }
+        }
+    }
+
     /// <summary>
     /// Add a favorite recipe to this user's favorite's list.
     /// </summary>
     /// <param name="recipe">Recipe to be added to the list</param>
     /// <exception cref="ArgumentException">Exception is thrown is the recipe is alrd in the list</exception>
-    public void AddFavRecipe(Recipe recipe)
+    public void AddFavRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if (_currentMember != null)
+        if (memberToUpdate != null)
         {
-            if (_currentMember.FavoriteRecipes != null)
+            if (memberToUpdate.FavoriteRecipes != null)
             {
-                foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes)
+                foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
                 {
                     if (favRecipe.Recipe.Equals(recipe))
                     {
@@ -95,11 +221,14 @@ public class MemberController : UserController
                     }
                 }
             }
-            if (_currentMember.FavoriteRecipes != null)
+            if (memberToUpdate.FavoriteRecipes != null)
             {
                 FavoriteRecipe favRecipe = new FavoriteRecipe();
                 favRecipe.Recipe = recipe;
+                favRecipe.MemberId = memberToUpdate.MemberId;
+                favRecipe.RecipeId = recipe.RecipeId;
                 _context.FavoriteRecipes.Add(favRecipe);
+                _context.SaveChanges();
             }
             else
             {
@@ -113,55 +242,20 @@ public class MemberController : UserController
     }
 
     /// <summary>
-    /// This method creates a member
-    /// </summary>
-    /// <param name="username">The username of the potential member</param>
-    /// <param name="password">The password of the potential member</param>
-    public void CreateMember(string username, string password)
-    {
-        try
-        {
-            if (_members != null)
-            {
-                _members.Add(new Member(username, password));
-                _writer.WriteLine("Member account created successfully!");
-                _context.SaveChanges();
-            }
-            else
-            {
-                throw new ArgumentNullException("The members field cannot be null!");
-            }
-
-        }
-        catch (ArgumentException e)
-        {
-            _writer.WriteLine("Unable to create a member account");
-            _writer.WriteLine(e.Message);
-        }
-    }
-
-    /// <summary>
     /// This method 
     /// </summary>
     /// <param name="recipe"></param>
     /// <exception cref="ArgumentException"></exception>
-    public void DeleteAFavRecipe(Recipe recipe)
+    public void DeleteAFavRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if (_currentMember != null && _currentMember.FavoriteRecipes != null)
+        if (memberToUpdate != null && memberToUpdate.FavoriteRecipes != null)
         {
-            foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes)
+            FavoriteRecipe removeFavRecipe = new FavoriteRecipe
             {
-                if (favRecipe.Recipe.Equals(recipe))
-                {
-                    throw new ArgumentException("Recipe already exists in favorite list");
-                }
-            }
-        }
-        if (_currentMember != null && _currentMember.FavoriteRecipes != null)
-        {
-            FavoriteRecipe removeFavRecipe = new FavoriteRecipe();
-            removeFavRecipe.Recipe = recipe;
-            _currentMember.FavoriteRecipes.Remove(removeFavRecipe);
+                Recipe = recipe
+            };
+            memberToUpdate.FavoriteRecipes.Remove(removeFavRecipe);
+            _context.SaveChanges();
         }
         else
         {
@@ -172,12 +266,13 @@ public class MemberController : UserController
     /// <summary>
     /// Delete this Member Account.
     /// </summary>
-    public void DeleteMyAccount()
+    public void DeleteMyAccount(Member memberToUpdate)
     {
-        if (_members != null && _currentMember != null)
+        if (memberToUpdate != null)
         {
-            _members.Remove(_currentMember);
-            _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
+            _context.Members.Remove(memberToUpdate);
+            _context.SaveChanges();
+            _writer.WriteLine("Deleted your account successfully!");
         }
         else
         {
@@ -185,65 +280,12 @@ public class MemberController : UserController
         }
     }
 
-    /// <summary>
-    /// Display the Favourite Recipe List.
-    /// </summary>
-    public void ListFavoriteRecipes()
+    public void RemoveMemberDescription(Member memberToUpdate)
     {
-        Console.Clear();
-        if (_currentMember != null)
+        if (memberToUpdate != null)
         {
-            _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n", _currentMember.Username));
-            Console.WriteLine(_currentMember.ListFavorite());
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member field cannot be null!");
-        }
-
-    }
-
-    /// <summary>
-    /// Display the Owned Recipe List.
-    /// </summary>
-    public void ListOwnedRecipes()
-    {
-        Console.Clear();
-        if (_currentMember != null)
-        {
-            Console.WriteLine(String.Format("\n------ Owned By {0} ------\n", _currentMember.Username));
-            Console.WriteLine(_currentMember.ListOwnedRecipe());
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member field cannot be null!");
-        }
-    }
-
-    /// <summary>
-    /// List the Recent Recipe List.
-    /// </summary>
-    public void ListRecentSearches()
-    {
-        Console.Clear();
-        if (_currentMember != null)
-        {
-            Console.WriteLine(String.Format("\n------ Search History of {0} ------\n", _currentMember.Username));
-            Console.WriteLine("-- Most Recent to Oldest --\n");
-            Console.WriteLine(_currentMember.ListRecentSearches());
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member field cannot be null!");
-        }
-    }
-
-    //Remove user's personal description
-    public void RemoveMemberDescription()
-    {
-        if (_currentMember != null)
-        {
-            _currentMember.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+            memberToUpdate.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
+            _context.SaveChanges();
             _writer.WriteLine("Removed the description successfully!");
         }
         else
@@ -252,12 +294,16 @@ public class MemberController : UserController
         }
     }
 
-    //Remove user's profile picture
-    public void RemoveProfilePicture()
+    /// <summary>
+    /// Update the member Profile picture=.
+    /// </summary>
+    /// <param name="newProfilePicture">New profile picture string</param>
+    public void RemoveProfilePicture(Member memberToUpdate)
     {
-        if (_currentMember != null)
+        if (memberToUpdate != null)
         {
-            _currentMember.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+            memberToUpdate.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
+            _context.SaveChanges();
             _writer.WriteLine("Removed the profile picture successfully!");
         }
         else
@@ -270,13 +316,14 @@ public class MemberController : UserController
     /// Updates the member password.
     /// </summary>
     /// <param name="newPassword">new password to be changed</param>
-    public void UpdatePassword(string newPassword)
+    public void UpdatePassword(string newPassword, Member memberToUpdate)
     {
         try
         {
-            if (_currentMember != null)
+            if (memberToUpdate != null)
             {
-                _currentMember.Password = newPassword;
+                memberToUpdate.Password = newPassword;
+                _context.SaveChanges();
                 _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
             }
             else
@@ -291,17 +338,15 @@ public class MemberController : UserController
         }
     }
 
-    /// <summary>
-    /// Update the member Profile picture=.
-    /// </summary>
-    /// <param name="newProfilePicture">New profile picture string</param>
-    public void UpdateProfilePicture(string newProfilePicture)
+
+    public void UpdateProfilePicture(string newProfilePicture, Member memberToUpdate)
     {
         try
         {
-            if (_currentMember != null)
+            if (memberToUpdate != null)
             {
-                _currentMember.ProfilePicture = newProfilePicture;
+                memberToUpdate.ProfilePicture = newProfilePicture;
+                _context.SaveChanges();
                 _writer.WriteLine("Updated the profile picture successfully!");
             }
             else
@@ -317,246 +362,13 @@ public class MemberController : UserController
     }
 
     //Change user's personal description
-    public void UpdateUserDescription(string newDescription)
+    public void UpdateUserDescription(string newDescription, Member memberToUpdate)
     {
         try
         {
-            if (_currentMember != null)
+            if (memberToUpdate != null)
             {
-                _currentMember.UserDescription = newDescription;
-                _writer.WriteLine("Description updated successfully! Your new description is: ");
-                _writer.WriteLine("' " + newDescription + " '");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
-        }
-        catch (ArgumentException e)
-        {
-            _writer.WriteLine("Unable to update profile picture");
-            Console.WriteLine(e.Message);
-        }
-    }
-
-    /// <summary>
-    /// This method verifies the login of the method
-    /// </summary>
-    /// <param name="username">The username of the member that wants to login</param>
-    /// <param name="password">The password of the member that wants to login</param>
-    /// <returns></returns>
-    public bool VerifyLogin(string username, string password)
-    {
-        if (_members != null)
-        {
-            foreach (Member member in _members)
-            {
-                if (member.Username == username && member.MatchPasswords(password))
-                {
-                    _currentMember = member;
-                    return true;
-                }
-            }
-            return false;
-        }
-        else
-        {
-            throw new ArgumentNullException("The _members field cannot be null!");
-        }
-    }
-
-    /// <summary>
-    /// This method is used to check this member account Details.
-    /// </summary>
-    public void ViewMyAccountDetails()
-    {
-        Console.WriteLine(_currentMember);
-        ConsoleWriter.ClearWithEnter();
-    }
-
-
-    //Database
-
-
-    public void CreateMemberDB(string username, string password)
-    {
-
-    if (string.IsNullOrEmpty(username))
-    {
-        throw new ArgumentException("Username cannot be null or empty");
-    }
-
-    if (string.IsNullOrEmpty(password))
-    {
-        throw new ArgumentException("Password cannot be null or empty");
-    }
-        if (_context.Members.Any(m => m.Username == username))
-    {
-        throw new ArgumentException("Username is already taken");
-    }
-        Member memberToAdd = new Member(username, password);
-        _context.Members.Add(memberToAdd);
-        _currentMember = memberToAdd;
-        _context.SaveChanges();
-    }
-
-    public bool VerifyLoginDB(string username, string password)
-    {
-        var member = _context.Members
-            .AsEnumerable() 
-            .FirstOrDefault(m => m.Username == username);
-        //First or default returns the first element of the sequence 
-        //or a default value (NULL in this case) if no element is found. 
-        if (member == null)
-        {
-            return false;
-        }
-        else
-        {
-            return member.MatchPasswords(password);
-        }
-    }
-    public void AddFavRecipeDb(Recipe recipe)
-    {
-        if (_currentMember != null)
-        {
-            if (_currentMember.FavoriteRecipes != null)
-            {
-                foreach (FavoriteRecipe favRecipe in _currentMember.FavoriteRecipes)
-                {
-                    if (favRecipe.Recipe.Equals(recipe))
-                    {
-                        throw new ArgumentException("Recipe already exists in favorite list");
-                    }
-                }
-            }
-            if (_currentMember.FavoriteRecipes != null)
-            {
-                FavoriteRecipe favRecipe = new FavoriteRecipe();
-                favRecipe.Recipe = recipe;
-                favRecipe.MemberId = _currentMember.MemberId;
-                favRecipe.RecipeId = recipe.RecipeId;
-                _context.FavoriteRecipes.Add(favRecipe);
-                _context.SaveChanges();
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member FavoriteRecipes field cannot be null!");
-            }
-        }
-        else
-        {
-            throw new Exception("The current member field is null!");
-        }
-    }
-    public void DeleteAFavRecipeDb(Recipe recipe)
-    {
-        if (_currentMember != null && _currentMember.FavoriteRecipes != null)
-        {
-            FavoriteRecipe removeFavRecipe = new FavoriteRecipe();
-            removeFavRecipe.Recipe = recipe;
-            _currentMember.FavoriteRecipes.Remove(removeFavRecipe);
-            _context.SaveChanges();
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member favoriteRecipes field cannot be null!");
-        }
-    }
-    public void DeleteMyAccountDb()
-    {
-        if (_members != null && _currentMember != null)
-        {
-            _members.Remove(_currentMember);
-            _context.SaveChanges();
-            _writer.WriteLine("Deleted your account successfully!"); //makes it so it logs out? or do it in another class
-        }
-        else
-        {
-            throw new ArgumentNullException("The members field or the current member is null!");
-        }
-    }
-
-    public void RemoveMemberDescriptionDb()
-    {
-        if (_currentMember != null)
-        {
-            _currentMember.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
-            _context.SaveChanges();
-            _writer.WriteLine("Removed the description successfully!");
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member field cannot be null!");
-        }
-    }
-
-    public void RemoveProfilePictureDb()
-    {
-        if (_currentMember != null)
-        {
-            _currentMember.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
-            _context.SaveChanges();
-            _writer.WriteLine("Removed the profile picture successfully!");
-        }
-        else
-        {
-            throw new ArgumentNullException("The current member field cannot be null!");
-        }
-    }
-
-    public void UpdatePasswordDb(string newPassword)
-    {
-        try
-        {
-            if (_currentMember != null)
-            {
-                _currentMember.Password = newPassword;
-                _context.SaveChanges();
-                _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
-        }
-        catch (ArgumentException e)
-        {
-            _writer.WriteLine("Unable to update password");
-            Console.WriteLine(e.Message);
-        }
-    }
-
-
-    public void UpdateProfilePictureDb(string newProfilePicture)
-    {
-        try
-        {
-            if (_currentMember != null)
-            {
-                _currentMember.ProfilePicture = newProfilePicture;
-                _context.SaveChanges();
-                _writer.WriteLine("Updated the profile picture successfully!");
-            }
-            else
-            {
-                throw new ArgumentNullException("The current member field cannot be null!");
-            }
-        }
-        catch (ArgumentException e)
-        {
-            _writer.WriteLine("Unable to update profile picture");
-            Console.WriteLine(e.Message);
-        }
-    }
-
-    public void UpdateUserDescriptionDb(string newDescription)
-    {
-        try
-        {
-            if (_currentMember != null)
-            {
-                _currentMember.UserDescription = newDescription;
+                memberToUpdate.UserDescription = newDescription;
                 _context.SaveChanges();
                 _writer.WriteLine("Description updated successfully! Your new description is: ");
                 _writer.WriteLine("' " + newDescription + " '");
@@ -571,8 +383,6 @@ public class MemberController : UserController
             _writer.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
-
-
 
     }
 
