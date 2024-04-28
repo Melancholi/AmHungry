@@ -20,7 +20,12 @@ public class Ingredient
     public UnitEntity UnitEntity { get; set; } // Navigation property for UnitEntity
     public List<RecipeIngredient> RecipeIngredients { get; } = new List<RecipeIngredient>(); //Nav property for RecipeIngredient
 
-    public Ingredient() { }
+    public Ingredient()
+    {
+        _name = "";
+        _category = "";
+        UnitEntity = new UnitEntity();
+    }
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, UnitEntity unit)
     {

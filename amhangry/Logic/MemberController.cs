@@ -9,12 +9,17 @@ public class MemberController : UserController
     private Member? _currentMember;
     private RecipeContext _context;
 
+
+    // {
+    //     _members = members;
+    //     Console = writer;
+    // }
+    
     /// <summary>
     /// This method is the controller of the class
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
-
-
+    // public MemberController(List<Member> members, IConsole writer)
     public MemberController(RecipeContext recipeContext)
     {
         _context = recipeContext;
@@ -165,7 +170,6 @@ public class MemberController : UserController
         }
         Member memberToAdd = new Member(username, password);
         _context.Members.Add(memberToAdd);
-        _currentMember = memberToAdd;
         _context.SaveChanges();
     }
 
@@ -212,6 +216,10 @@ public class MemberController : UserController
             {
                 foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
                 {
+                    if(favRecipe.Recipe == null)
+                    {
+                        throw new ArgumentNullException("One of the favourite recipe of this member is null!");
+                    }
                     if (favRecipe.Recipe.Equals(recipe))
                     {
                         throw new ArgumentException("Recipe already exists in favorite list");
@@ -348,6 +356,10 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
+        if (String.IsNullOrEmpty(newUsername))
+        {
+            throw new ArgumentNullException(nameof(newUsername), "The new username cannot be null or empty!");
+        }
         if (_context.Members.Any(m => m.Username == newUsername))
         {
             throw new ArgumentException("Username is already taken");
@@ -380,6 +392,11 @@ public class MemberController : UserController
         {
             throw new ArgumentException("The new password cannot be the same as the old password!");
         }
+        if (String.IsNullOrEmpty(newPassword))
+        {
+            throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
+        }
+
         try
         {
             memberToUpdate.Password = newPassword;
@@ -396,9 +413,9 @@ public class MemberController : UserController
 
     public void UpdateProfilePicture(string newProfilePicture, Member memberToUpdate)
     {
-        if (memberToUpdate == null)
+        if (memberToUpdate == null || newProfilePicture == null)
         {
-            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
+            throw new ArgumentNullException("The current member field cannot be null!");
         }
         try
         {
@@ -416,10 +433,11 @@ public class MemberController : UserController
     //Change user's personal description
     public void UpdateUserDescription(string newDescription, Member memberToUpdate)
     {
-        if (memberToUpdate == null)
+        if (memberToUpdate == null || newDescription == null)
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
+
         try
         {
             memberToUpdate.UserDescription = newDescription;
@@ -454,17 +472,17 @@ public class MemberController : UserController
         .Include(member => member.OwnedRecipes)
         .Include(member => member.RecentRecipeSearches)
             .ThenInclude(rrs => rrs.Recipe)
-        //         .ThenInclude(r => r.Tags)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.RecipeIngredients)
-        //             .ThenInclude(ri => ri.Ingredient)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.Instructions)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.Rates)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .FirstOrDefault(m => m.Username == username);
 
         if (member == null)

@@ -13,20 +13,16 @@ public class ProgramDB
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
 
-        // UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
-
         // List<UnitEntity> unitEntities = new List<UnitEntity>{
         //     new UnitEntity(Unit.Gram),
-        //      new UnitEntity(Unit.Kilogram),
-        //      new UnitEntity(Unit.Milliliter),
-        //      new UnitEntity(Unit.Liter),
+        //     new UnitEntity(Unit.Kilogram),
+        //     new UnitEntity(Unit.Milliliter),
+        //     new UnitEntity(Unit.Liter),
         // };
 
         // foreach(UnitEntity singleUnit in unitEntities){
         //     ingredientService.CreateUnit(singleUnit);
         // }
-
-        //    Console.WriteLine(existing.UnitEntityId);
 
         // UnitEntity? unit = db.UnitEntities 
         //    .SingleOrDefault(u => u.UnitEntityId == 1);
@@ -51,7 +47,6 @@ public class ProgramDB
             List<string> userActions;
             userActions = new List<string> { "Create An Account", "Log in", "Exit" };
             ConsoleWriter.DisplayOptions(userActions);
-            Console.WriteLine("What would you like to do today?");
             action = ConsoleReader.getValidStringFromOptions(userActions);
             bool exit;
             Member currentMember = new Member();
@@ -102,7 +97,7 @@ public class ProgramDB
                 {
                     Console.Clear();
                     Console.WriteLine("What would you like to do today?");
-                    userActions = new List<string> { "Create Recipe", "Search Recipe", "View My Account", "My Recipe(s) Modification", "Account Modification", "Favorite Recipe List Actions", "Exit and Log Out" };
+                    userActions = new List<string> { "Create Recipe", "Search Recipe", "View My Account", "View My Recent Searches", "My Recipe(s) Modification", "Account Modification", "Favorite Recipe List Actions", "Exit and Log Out" };
                     bool bigAction = false;
                     ConsoleWriter.DisplayOptions(userActions);
                     action = ConsoleReader.getValidStringFromOptions(userActions);
@@ -329,11 +324,15 @@ public class ProgramDB
                                 }
                             } while (!bigAction);
 
-                        break;
+                            break;
                         case "View My Account":
                             Console.WriteLine(currentMember);
                             ConsoleWriter.ClearWithEnter();
-                        break;
+                            break;
+                        case "View My Recent Searches":
+                            Console.WriteLine(currentMember.ListRecentSearches());
+                            ConsoleWriter.ClearWithEnter();
+                            break;
                         case "My Recipe(s) Modification":
                             ///----------------------
                             ///UPDATE RECIPE SECTION
@@ -547,7 +546,7 @@ public class ProgramDB
                                                     memberService.AddFavRecipe(recipe, currentMember);
                                                     Console.WriteLine("You have added a favourite recipe successfully!");
                                                 }
-                                                catch (ArgumentException e)
+                                                catch (ArgumentException)
                                                 {
                                                     Console.Clear();
                                                     Console.WriteLine("This recipe is already in the favorite list!");
@@ -563,7 +562,10 @@ public class ProgramDB
                                             List<string> favoriteRecipesNames = new List<string>();
                                             foreach (FavoriteRecipe favRecipe in favoriteRecipes)
                                             {
-                                                favoriteRecipesNames.Add(favRecipe.Recipe.Name);
+                                                if (favRecipe.Recipe != null)
+                                                {
+                                                    favoriteRecipesNames.Add(favRecipe.Recipe.Name);
+                                                }
                                             }
                                             ConsoleWriter.DisplayOptions(favoriteRecipesNames);
                                             int recipePosition = ConsoleReader.getValidStringFromOptionsReturnPosition(favoriteRecipesNames);
@@ -580,7 +582,7 @@ public class ProgramDB
                                         ConsoleWriter.ClearWithEnter();
                                         break;
                                     case "Show your favorite list":
-                                        memberService.ListFavoriteRecipes(currentMember);   
+                                        memberService.ListFavoriteRecipes(currentMember);
                                         ConsoleWriter.ClearWithEnter();
                                         break;
                                     case "View Another Member's Favourite list":
@@ -588,7 +590,10 @@ public class ProgramDB
                                         List<string> memberUsernames = new List<string>();
                                         foreach (Member m in members)
                                         {
-                                            memberUsernames.Add(m.Username);
+                                            if (m.Username != null)
+                                            {
+                                                memberUsernames.Add(m.Username);
+                                            }
                                         }
                                         ConsoleWriter.DisplayOptions(memberUsernames);
                                         int pos = ConsoleReader.getValidStringFromOptionsReturnPosition(memberUsernames);
@@ -600,22 +605,24 @@ public class ProgramDB
                                         Console.Clear();
                                         List<Recipe> recipes = recipeService.getAllRecipesDB();
                                         List<string> recipeNames = new List<string>();
-                                        foreach(Recipe r in recipes){
+                                        foreach (Recipe r in recipes)
+                                        {
                                             recipeNames.Add(r.Name);
                                         }
                                         ConsoleWriter.DisplayOptions(recipeNames);
                                         pos = ConsoleReader.getValidStringFromOptionsReturnPosition(recipeNames);
                                         Recipe recipeToSearch = recipes[pos];
-                                        Console.WriteLine("--- Members who favorite'd - " + recipeToSearch.Name +  "- ---");
+                                        Console.WriteLine("--- Members who favorite'd - " + recipeToSearch.Name + "- ---");
                                         List<Member> membersWhoFav = recipeService.GetMembersWhoFavorited(recipeToSearch);
                                         int memberNum = 1;
-                                        foreach(Member m in membersWhoFav){
+                                        foreach (Member m in membersWhoFav)
+                                        {
                                             Console.WriteLine("------- Member #" + memberNum + "--------");
                                             memberNum++;
                                             Console.WriteLine(m);
-                                        } 
+                                        }
                                         ConsoleWriter.ClearWithEnter();
-                                    break;
+                                        break;
                                     case "Go Back":
                                         bigAction = true;
                                         break;
