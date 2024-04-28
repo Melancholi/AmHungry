@@ -102,7 +102,7 @@ public class ProgramDB
                 {
                     Console.Clear();
                     Console.WriteLine("What would you like to do today?");
-                    userActions = new List<string> { "Create Recipe", "Search Recipe", "My Recipe(s) Modification", "Account Modification", "Favorite Recipe List Actions", "Exit and Log Out" };
+                    userActions = new List<string> { "Create Recipe", "Search Recipe", "View My Account", "My Recipe(s) Modification", "Account Modification", "Favorite Recipe List Actions", "Exit and Log Out" };
                     bool bigAction = false;
                     ConsoleWriter.DisplayOptions(userActions);
                     action = ConsoleReader.getValidStringFromOptions(userActions);
@@ -329,7 +329,11 @@ public class ProgramDB
                                 }
                             } while (!bigAction);
 
-                            break;
+                        break;
+                        case "View My Account":
+                            Console.WriteLine(currentMember);
+                            ConsoleWriter.ClearWithEnter();
+                        break;
                         case "My Recipe(s) Modification":
                             ///----------------------
                             ///UPDATE RECIPE SECTION
@@ -550,6 +554,7 @@ public class ProgramDB
                                                 }
                                             }
                                         }
+                                        ConsoleWriter.ClearWithEnter();
                                         break;
                                     case "Delete a recipe from your favorite list":
                                         if (currentMember.FavoriteRecipes != null)
@@ -575,7 +580,7 @@ public class ProgramDB
                                         ConsoleWriter.ClearWithEnter();
                                         break;
                                     case "Show your favorite list":
-                                        memberService.ListFavoriteRecipes(currentMember);
+                                        memberService.ListFavoriteRecipes(currentMember);   
                                         ConsoleWriter.ClearWithEnter();
                                         break;
                                     case "View Another Member's Favourite list":
@@ -601,8 +606,12 @@ public class ProgramDB
                                         ConsoleWriter.DisplayOptions(recipeNames);
                                         pos = ConsoleReader.getValidStringFromOptionsReturnPosition(recipeNames);
                                         Recipe recipeToSearch = recipes[pos];
+                                        Console.WriteLine("--- Members who favorite'd - " + recipeToSearch.Name +  "- ---");
                                         List<Member> membersWhoFav = recipeService.GetMembersWhoFavorited(recipeToSearch);
+                                        int memberNum = 1;
                                         foreach(Member m in membersWhoFav){
+                                            Console.WriteLine("------- Member #" + memberNum + "--------");
+                                            memberNum++;
                                             Console.WriteLine(m);
                                         } 
                                         ConsoleWriter.ClearWithEnter();
