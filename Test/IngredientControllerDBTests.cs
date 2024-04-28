@@ -46,7 +46,6 @@ public class IngredientControllerDBTests
         var mockService = new IngredientController(mockContext.Object);
         
         //Act
-        UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient ingredient = new Ingredient("apple","fruit",1,2,3,4.50,2, new UnitEntity(Unit.Gram));
         mockService.CreateIngredient(ingredient);
 
@@ -54,6 +53,7 @@ public class IngredientControllerDBTests
         mockSet.Verify(m => m.Add(It.IsAny<Ingredient>()), Times.Once());
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void TestCreatingIngredient_FailsWhenIngredientExists()
@@ -66,12 +66,42 @@ public class IngredientControllerDBTests
         var mockService = new IngredientController(mockContext.Object);
 
         // Act
-        UnitEntity unit = new UnitEntity(Unit.Gram);
         Ingredient newIngredient = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
 
         mockService.CreateIngredient(newIngredient);
     }
 
+    [TestMethod]
+    public void TestGetAllIngredients_ReturnsEmptyList(){
+        var dataSet = new List<Ingredient>{}.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        
+        //Act
+        List<Ingredient> ingredients = mockService.GetAllIngredientsDB();
+
+        //Assert
+        Assert.IsNotNull(ingredients);
+    }
+
+    [TestMethod]
+    public void TestGetAllIngredients_ReturnsList (){
+        var dataSet = new List<Ingredient>{
+            new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram)),
+            new Ingredient("pear","fruit",2,3,4,4.50,3, new UnitEntity(Unit.Kilogram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        
+        //Act
+        List<Ingredient> ingredients = mockService.GetAllIngredientsDB();
+
+        //Assert
+        Assert.AreEqual("apple", ingredients[0].Name);
+        Assert.AreEqual("pear",ingredients[1].Name);
+    }
     [TestMethod]
     public void CreateUnitDB_UnitDoesNotExist_ShouldAddUnitToDatabase()
     {
@@ -201,6 +231,23 @@ public class IngredientControllerDBTests
         Assert.IsNotNull(dbIngredient);
     }
     [TestMethod]
+    public void TestUpdateIngredientFatDb_Fails(){
+
+        //Arrange
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        var dataSet = new List<Ingredient>{ingredientToUpdate}.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        //Act
+        mockService.UpdateIngredientFat(201,ingredientToUpdate);
+
+        //Assert
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(0));
+        var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Fat == 201).FirstOrDefault();
+        Assert.IsNull(dbIngredient);
+    }
+    [TestMethod]
     public void TestUpdateIngredientCarbsDb_Success(){
 
         //Arrange
@@ -288,6 +335,24 @@ public class IngredientControllerDBTests
         Assert.IsNotNull(dbIngredient);
     }
     [TestMethod]
+    public void TestUpdateIngredientNameDb_Fails(){
+
+        //Arrange
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, new UnitEntity(Unit.Gram));
+        var dataSet = new List<Ingredient>{ingredientToUpdate}.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        
+        //Act
+        mockService.UpdateCurrentIngredientName("pearwithalotofpearitisbluebrownblackandveryveryjuicypear",ingredientToUpdate);
+
+        //Assert
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(0));
+        var dbIngredient = mockContext.Object.Ingredients.Where(i => i.Name.Equals("pearwithalotofpearitisbluebrownblackandveryveryjuicypear")).FirstOrDefault();
+        Assert.IsNull(dbIngredient);
+    }
+    [TestMethod]
     public void TestUpdateIngredientUnitDb_Success(){
 
         //Arrange
@@ -319,6 +384,32 @@ public class IngredientControllerDBTests
         Assert.IsNotNull(dbIngredient);
     }
 
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestUpdateIngredientUnitDb_Fails(){
+
+        //Arrange
+        var dataSetUnit = new List<UnitEntity>{
+            new UnitEntity(Unit.Gram)
+        }.AsQueryable();
+        var mockSetUnit =  new Mock<DbSet<UnitEntity>>();
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.Provider).Returns(dataSetUnit.Provider);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.Expression).Returns(dataSetUnit.Expression);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.ElementType).Returns(dataSetUnit.ElementType);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.GetEnumerator()).Returns(dataSetUnit.GetEnumerator());
+
+        var mockContextUnit = new Mock<RecipeContext>();
+        mockContextUnit.Setup(m => m.UnitEntities).Returns(mockSetUnit.Object);
+        var mockServiceUnit = new IngredientController(mockContextUnit.Object);
+
+        Ingredient ingredientToUpdate = new Ingredient("apple", "fruit", 1, 2, 3, 4.50, 2, mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Gram));
+        var dataSet = new List<Ingredient>{ingredientToUpdate}.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        //Act
+        mockService.UpdateIngredientUnit(mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Kilogram),ingredientToUpdate);
+    }
     [TestMethod]
     public void TestSearchbyAmountDb_Returns2Items_UnderOrEqual100(){
         
@@ -495,6 +586,23 @@ public class IngredientControllerDBTests
         Assert.IsNotNull(unit);
     }
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TestReturnExistingEntityUnit_NoUnit_ThrowsException(){
+
+        var dataSet = new List<UnitEntity>().AsQueryable();
+        var mockSet =  new Mock<DbSet<UnitEntity>>();
+        mockSet.As<IQueryable<UnitEntity>>().Setup(m => m.Provider).Returns(dataSet.Provider);
+        mockSet.As<IQueryable<UnitEntity>>().Setup(m => m.Expression).Returns(dataSet.Expression);
+        mockSet.As<IQueryable<UnitEntity>>().Setup(m => m.ElementType).Returns(dataSet.ElementType);
+        mockSet.As<IQueryable<UnitEntity>>().Setup(m => m.GetEnumerator()).Returns(dataSet.GetEnumerator());
+
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(m => m.UnitEntities).Returns(mockSet.Object);
+        var mockService = new IngredientController(mockContext.Object);
+
+        var unit = mockService.ReturnExistingEntitiyUnit(Unit.Gram);
+    }
+    [TestMethod]
     public void TestSearchByUnitDb_ReturnsIngredientsByUnitGram()
     {
         // Arrange
@@ -534,5 +642,41 @@ public class IngredientControllerDBTests
         Assert.IsTrue(result.Any(i => i.Name.Equals("orange")));
     }
 
-    
+    [TestMethod]
+    public void TestSearchByUnitDb_ReturnsNothing()
+    {
+        // Arrange
+        //First, set up the method to get the same unit entity
+        var dataSetUnit = new List<UnitEntity>{
+            new UnitEntity(Unit.Gram),
+            new UnitEntity(Unit.Kilogram)
+        }.AsQueryable();
+        var mockSetUnit =  new Mock<DbSet<UnitEntity>>();
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.Provider).Returns(dataSetUnit.Provider);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.Expression).Returns(dataSetUnit.Expression);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.ElementType).Returns(dataSetUnit.ElementType);
+        mockSetUnit.As<IQueryable<UnitEntity>>().Setup(m => m.GetEnumerator()).Returns(dataSetUnit.GetEnumerator());
+
+        var mockContextUnit = new Mock<RecipeContext>();
+        mockContextUnit.Setup(m => m.UnitEntities).Returns(mockSetUnit.Object);
+        var mockServiceUnit = new IngredientController(mockContextUnit.Object);
+
+        //Then use that unit to link the ingredients
+        var dataSet = new List<Ingredient>
+        {
+            new Ingredient("apple", "fruit", 1, 2, 10, 4.50, 10, mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Gram)),
+            new Ingredient("pear", "fruit", 1, 2, 20, 4.50, 10, mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Gram)),
+            new Ingredient("orange", "fruit", 1, 2, 30, 4.50, 10, mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Gram)),
+        }.AsQueryable();
+        var mockSet = setUpMockSet(dataSet);
+        var mockContext = setUpMockContext(mockSet);
+        var mockService = new IngredientController(mockContext.Object);
+        
+        // Act
+        var unit = mockServiceUnit.ReturnExistingEntitiyUnit(Unit.Kilogram);
+        var result = mockService.SearchByUnit(unit);
+
+        // Assert
+        Assert.AreEqual(0, result.Count);
+    }
 }
