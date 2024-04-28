@@ -170,7 +170,6 @@ public class MemberController : UserController
         }
         Member memberToAdd = new Member(username, password);
         _context.Members.Add(memberToAdd);
-        _currentMember = memberToAdd;
         _context.SaveChanges();
     }
 

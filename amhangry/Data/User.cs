@@ -31,7 +31,7 @@ namespace UserNameSpace
         /// <remarks>
         ///    The username must be more than 3 characters and less than 20 characters.
         /// </remarks>
-        public string? Username
+        public string Username
         {
             get { 
                 if(_username != null)
@@ -155,7 +155,10 @@ namespace UserNameSpace
         /// <param name="password">Password of user</param>
         public User(string? username, string? password)
         {
-            Username = username;
+            if(username != null)
+            {            
+                Username = username;
+            }
             Password = password;
         }
     }

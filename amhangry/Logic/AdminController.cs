@@ -62,8 +62,16 @@ public class AdminController : UserController
     public void CreateAdmin(string username, string password)
     {
         var admin = new Admin(username, password);
-        _context.Admins.Add(admin);
-        _context.SaveChanges();
+        if(_context != null)
+        {
+            _context.Admins.Add(admin);
+            _context.SaveChanges();
+        }
+        else
+        {
+            throw new ArgumentNullException("The recipe context is null!");
+        }
+
     }
 
     /// <summary>
@@ -110,17 +118,34 @@ public class AdminController : UserController
     /// <param name="password">The password of an admin that wants to login</param>
     /// <returns></returns>
     public bool VerifyLogin(string username, string password)
-    {
-        foreach (Admin admin in _admins)
+    {   
+        if(_context != null)
         {
-            if (admin.Username == username && admin.MatchPasswords(password))
+            var admin = _context.Admins
+                .AsEnumerable()
+                .FirstOrDefault(m => m.Username == username);
+            if (admin == null)
             {
-                _currentAdmin = admin;
-                return true;
+                return false;
             }
+            else
+            {
+                if (admin.MatchPasswords(password))
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }            
+        else
+        {
+            throw new ArgumentNullException("The context field is null!");
         }
-        return false;
     }
+
 
     /// <summary>
     /// This method Bans a specified member.

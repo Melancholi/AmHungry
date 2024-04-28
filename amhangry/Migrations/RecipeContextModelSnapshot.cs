@@ -2,7 +2,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Oracle.EntityFrameworkCore.Metadata;
 
@@ -11,11 +10,9 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace amhangry.Migrations
 {
     [DbContext(typeof(RecipeContext))]
-    [Migration("20240428195000_InitialCreate")]
-    partial class InitialCreate
+    partial class RecipeContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -283,6 +280,7 @@ namespace amhangry.Migrations
                         .HasColumnType("RAW(2000)");
 
                     b.Property<string>("Username")
+                        .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.HasKey("AdminId");
@@ -312,6 +310,7 @@ namespace amhangry.Migrations
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.Property<string>("Username")
+                        .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
 
                     b.HasKey("MemberId");

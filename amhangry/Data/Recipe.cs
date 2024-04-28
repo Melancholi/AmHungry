@@ -3,7 +3,10 @@ using System.Drawing.Printing;
 using UserNameSpace;
 public class Recipe
 {
-    private Recipe() { }
+    private Recipe()
+    {
+        _ratings = new List<Rate>();
+    }
     public int RecipeId { get; set; }
     public int OwnerId { get; set; }
 
@@ -46,7 +49,7 @@ public class Recipe
         Servings = servings;
         RecipeIngredients = recipeIngredients;
 
-        Rates = new List<Rate>();
+        _ratings = new List<Rate>();
 
         if (owner.Username == null)
         {
@@ -410,7 +413,8 @@ public class Recipe
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
     public void RateRecipe(string username, double userRating)
     {
-        if(Owner.Username == null){
+        if (Owner.Username == null)
+        {
             throw new ArgumentNullException("The owner username cannot be null!");
         }
 
@@ -620,6 +624,10 @@ public class Recipe
         foreach (RecipeIngredient i in RecipeIngredients)
         {
             ingredients += i.Ingredient.Name + " ";
+        }
+        if(Instructions == null)
+        {
+            throw new ArgumentNullException("The instructions field is null!");
         }
         foreach (Instruction i in Instructions)
         {

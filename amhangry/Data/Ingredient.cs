@@ -24,6 +24,7 @@ public class Ingredient
     {
         _name = "";
         _category = "";
+        UnitEntity = new UnitEntity();
     }
 
     public Ingredient(string name, string category, int protein, int fat, int carbs, double cost, double amount, UnitEntity unit)

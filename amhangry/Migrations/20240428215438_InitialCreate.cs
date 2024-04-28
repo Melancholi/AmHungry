@@ -16,7 +16,7 @@ namespace amhangry.Migrations
                 {
                     AdminId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
-                    Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
+                    Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: false),
                     Salt = table.Column<byte[]>(type: "RAW(2000)", nullable: false),
                     Password = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true)
                 },
@@ -33,7 +33,7 @@ namespace amhangry.Migrations
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
                     ProfilePicture = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
                     UserDescription = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
-                    Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true),
+                    Username = table.Column<string>(type: "NVARCHAR2(2000)", nullable: false),
                     Salt = table.Column<byte[]>(type: "RAW(2000)", nullable: false),
                     Password = table.Column<string>(type: "NVARCHAR2(2000)", nullable: true)
                 },
