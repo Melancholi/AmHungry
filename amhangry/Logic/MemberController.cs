@@ -7,13 +7,12 @@ public class MemberController : UserController
 {
     private List<Member>? _members;
     private Member? _currentMember;
-    private IConsole _writer;
     private RecipeContext _context;
 
 
     // {
     //     _members = members;
-    //     _writer = writer;
+    //     Console = writer;
     // }
     
     /// <summary>
@@ -21,22 +20,9 @@ public class MemberController : UserController
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
     // public MemberController(List<Member> members, IConsole writer)
-    public MemberController(RecipeContext recipeContext, IConsole writer)
+    public MemberController(RecipeContext recipeContext)
     {
         _context = recipeContext;
-        _writer = writer;
-    }
-
-    public IConsole Writer
-    {
-        get
-        {
-            return _writer;
-        }
-        set
-        {
-            _writer = value;
-        }
     }
 
     /// <summary>
@@ -109,7 +95,7 @@ public class MemberController : UserController
         // Console.Clear();
         if (memberToView != null)
         {
-            _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
+            Console.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
             Console.WriteLine(memberToView.ListFavorite());
         }
         else
@@ -231,6 +217,10 @@ public class MemberController : UserController
             {
                 foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
                 {
+                    if(favRecipe.Recipe == null)
+                    {
+                        throw new ArgumentNullException("One of the favourite recipe of this member is null!");
+                    }
                     if (favRecipe.Recipe.Equals(recipe))
                     {
                         throw new ArgumentException("Recipe already exists in favorite list");
@@ -321,7 +311,7 @@ public class MemberController : UserController
         {
             _context.Members.Remove(memberToUpdate);
             _context.SaveChanges();
-            _writer.WriteLine("Deleted your account successfully!");
+            Console.WriteLine("Deleted your account successfully!");
         }
         else
         {
@@ -335,7 +325,7 @@ public class MemberController : UserController
         {
             memberToUpdate.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
             _context.SaveChanges();
-            _writer.WriteLine("Removed the description successfully!");
+            Console.WriteLine("Removed the description successfully!");
         }
         else
         {
@@ -353,7 +343,7 @@ public class MemberController : UserController
         {
             memberToUpdate.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
             _context.SaveChanges();
-            _writer.WriteLine("Removed the profile picture successfully!");
+            Console.WriteLine("Removed the profile picture successfully!");
         }
         else
         {
@@ -380,11 +370,11 @@ public class MemberController : UserController
         {
             memberToUpdate.Username = newUsername;
             _context.SaveChanges();
-            _writer.WriteLine("Username changed successfully!");
+            Console.WriteLine("Username changed successfully!");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update username");
+            Console.WriteLine("Unable to update username");
             Console.WriteLine(e.Message);
         }
     }
@@ -412,11 +402,11 @@ public class MemberController : UserController
         {
             memberToUpdate.Password = newPassword;
             _context.SaveChanges();
-            _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
+            Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update password");
+            Console.WriteLine("Unable to update password");
             Console.WriteLine(e.Message);
         }
     }
@@ -432,11 +422,11 @@ public class MemberController : UserController
         {
             memberToUpdate.ProfilePicture = newProfilePicture;
             _context.SaveChanges();
-            _writer.WriteLine("Updated the profile picture successfully!");
+            Console.WriteLine("Updated the profile picture successfully!");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update profile picture");
+            Console.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
@@ -453,12 +443,12 @@ public class MemberController : UserController
         {
             memberToUpdate.UserDescription = newDescription;
             _context.SaveChanges();
-            _writer.WriteLine("Description updated successfully! Your new description is: ");
-            _writer.WriteLine("' " + newDescription + " '");
+            Console.WriteLine("Description updated successfully! Your new description is: ");
+            Console.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update user description");
+            Console.WriteLine("Unable to update user description");
             Console.WriteLine(e.Message);
         }
     }
