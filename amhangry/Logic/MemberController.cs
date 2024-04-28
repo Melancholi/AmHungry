@@ -10,16 +10,17 @@ public class MemberController : UserController
     private IConsole _writer;
     private RecipeContext _context;
 
+
+    // {
+    //     _members = members;
+    //     _writer = writer;
+    // }
+    
     /// <summary>
     /// This method is the controller of the class
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
-    public MemberController(List<Member> members, IConsole writer)
-    {
-        _members = members;
-        _writer = writer;
-    }
-
+    // public MemberController(List<Member> members, IConsole writer)
     public MemberController(RecipeContext recipeContext, IConsole writer)
     {
         _context = recipeContext;

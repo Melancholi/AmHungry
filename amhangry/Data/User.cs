@@ -31,9 +31,18 @@ namespace UserNameSpace
         /// <remarks>
         ///    The username must be more than 3 characters and less than 20 characters.
         /// </remarks>
-        public string Username
+        public string? Username
         {
-            get { return _username; }
+            get { 
+                if(_username != null)
+                {
+                    return _username;
+                }
+                else
+                {
+                    throw new NullReferenceException("The username field is null!");
+                }
+            }
             set
             {
                 if (string.IsNullOrWhiteSpace(value))

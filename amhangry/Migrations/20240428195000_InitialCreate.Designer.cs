@@ -11,7 +11,7 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace amhangry.Migrations
 {
     [DbContext(typeof(RecipeContext))]
-    [Migration("20240427143526_InitialCreate")]
+    [Migration("20240428195000_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

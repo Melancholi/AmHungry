@@ -58,7 +58,7 @@ public class IngredientController
 
     public IngredientController()
     {
-        // _context = new RecipeContext();
+        _context = new RecipeContext();
     }
 
     public IngredientController(RecipeContext recipeContext)

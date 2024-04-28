@@ -13,20 +13,16 @@ public class ProgramDB
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
 
-        // UnitEntity existing  = ingredientService.GetUnitByName(Unit.Gram);
-
         // List<UnitEntity> unitEntities = new List<UnitEntity>{
         //     new UnitEntity(Unit.Gram),
-        //      new UnitEntity(Unit.Kilogram),
-        //      new UnitEntity(Unit.Milliliter),
-        //      new UnitEntity(Unit.Liter),
+        //     new UnitEntity(Unit.Kilogram),
+        //     new UnitEntity(Unit.Milliliter),
+        //     new UnitEntity(Unit.Liter),
         // };
 
         // foreach(UnitEntity singleUnit in unitEntities){
         //     ingredientService.CreateUnit(singleUnit);
         // }
-
-        //    Console.WriteLine(existing.UnitEntityId);
 
         // UnitEntity? unit = db.UnitEntities 
         //    .SingleOrDefault(u => u.UnitEntityId == 1);

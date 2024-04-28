@@ -14,5 +14,7 @@ public class Rate
         Value = value;
     }
 
-    private Rate(){}
+    private Rate(){
+        RatedBy = "";
+    }
 }
