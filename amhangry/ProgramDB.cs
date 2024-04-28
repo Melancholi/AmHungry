@@ -9,7 +9,7 @@ public class ProgramDB
 
         RecipeContext db = new RecipeContext();
         ConsoleWriter writer = new ConsoleWriter();
-        MemberController memberService = new MemberController(db, writer);
+        MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);
         RecipeController recipeService = new RecipeController(db);
 

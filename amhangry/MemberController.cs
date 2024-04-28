@@ -7,35 +7,17 @@ public class MemberController : UserController
 {
     private List<Member>? _members;
     private Member? _currentMember;
-    private IConsole _writer;
     private RecipeContext _context;
 
     /// <summary>
     /// This method is the controller of the class
     /// </summary>
     /// <param name="members">The members to be added to the database</param>
-    public MemberController(List<Member> members, IConsole writer)
-    {
-        _members = members;
-        _writer = writer;
-    }
 
-    public MemberController(RecipeContext recipeContext, IConsole writer)
+
+    public MemberController(RecipeContext recipeContext)
     {
         _context = recipeContext;
-        _writer = writer;
-    }
-
-    public IConsole Writer
-    {
-        get
-        {
-            return _writer;
-        }
-        set
-        {
-            _writer = value;
-        }
     }
 
     /// <summary>
@@ -108,7 +90,7 @@ public class MemberController : UserController
         // Console.Clear();
         if (memberToView != null)
         {
-            _writer.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
+            Console.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
             Console.WriteLine(memberToView.ListFavorite());
         }
         else
@@ -262,9 +244,9 @@ public class MemberController : UserController
     /// <param name="recipe">The recipe to add.</param>
     public void AddSearchRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if(memberToUpdate != null)
+        if (memberToUpdate != null)
         {
-            if(memberToUpdate.RecentRecipeSearches != null)
+            if (memberToUpdate.RecentRecipeSearches != null)
             {
                 memberToUpdate.RecentRecipeSearches.RemoveAll(i => i.Equals(recipe));
                 RecentRecipeSearch searchRecipe = new RecentRecipeSearch
@@ -320,7 +302,7 @@ public class MemberController : UserController
         {
             _context.Members.Remove(memberToUpdate);
             _context.SaveChanges();
-            _writer.WriteLine("Deleted your account successfully!");
+            Console.WriteLine("Deleted your account successfully!");
         }
         else
         {
@@ -334,7 +316,7 @@ public class MemberController : UserController
         {
             memberToUpdate.UserDescription = "This user's description is empty. Update it to add information!"; //Change if description is silly.
             _context.SaveChanges();
-            _writer.WriteLine("Removed the description successfully!");
+            Console.WriteLine("Removed the description successfully!");
         }
         else
         {
@@ -352,7 +334,7 @@ public class MemberController : UserController
         {
             memberToUpdate.ProfilePicture = "placeholder, this will be a default pfp."; //change this so it sets a default pfp.
             _context.SaveChanges();
-            _writer.WriteLine("Removed the profile picture successfully!");
+            Console.WriteLine("Removed the profile picture successfully!");
         }
         else
         {
@@ -366,10 +348,6 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
-        if (String.IsNullOrEmpty(newUsername))
-        {
-            throw new ArgumentNullException(nameof(newUsername), "The new username cannot be null or empty!");
-        }
         if (_context.Members.Any(m => m.Username == newUsername))
         {
             throw new ArgumentException("Username is already taken");
@@ -379,11 +357,11 @@ public class MemberController : UserController
         {
             memberToUpdate.Username = newUsername;
             _context.SaveChanges();
-            _writer.WriteLine("Username changed successfully!");
+            Console.WriteLine("Username changed successfully!");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update username");
+            Console.WriteLine("Unable to update username");
             Console.WriteLine(e.Message);
         }
     }
@@ -398,24 +376,19 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
-        if(memberToUpdate.MatchPasswords(newPassword))
+        if (memberToUpdate.MatchPasswords(newPassword))
         {
             throw new ArgumentException("The new password cannot be the same as the old password!");
         }
-        if(String.IsNullOrEmpty(newPassword))
-        {
-            throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
-        }   
-
         try
         {
             memberToUpdate.Password = newPassword;
             _context.SaveChanges();
-            _writer.WriteLine("Password changed successfully! Do NOT share with anyone.");
+            Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update password");
+            Console.WriteLine("Unable to update password");
             Console.WriteLine(e.Message);
         }
     }
@@ -423,19 +396,19 @@ public class MemberController : UserController
 
     public void UpdateProfilePicture(string newProfilePicture, Member memberToUpdate)
     {
-        if (memberToUpdate == null || newProfilePicture == null)
+        if (memberToUpdate == null)
         {
-            throw new ArgumentNullException("The current member field cannot be null!");
+            throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
         try
         {
             memberToUpdate.ProfilePicture = newProfilePicture;
             _context.SaveChanges();
-            _writer.WriteLine("Updated the profile picture successfully!");
+            Console.WriteLine("Updated the profile picture successfully!");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update profile picture");
+            Console.WriteLine("Unable to update profile picture");
             Console.WriteLine(e.Message);
         }
     }
@@ -443,21 +416,20 @@ public class MemberController : UserController
     //Change user's personal description
     public void UpdateUserDescription(string newDescription, Member memberToUpdate)
     {
-        if (memberToUpdate == null || newDescription == null)
+        if (memberToUpdate == null)
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
-
         try
         {
             memberToUpdate.UserDescription = newDescription;
             _context.SaveChanges();
-            _writer.WriteLine("Description updated successfully! Your new description is: ");
-            _writer.WriteLine("' " + newDescription + " '");
+            Console.WriteLine("Description updated successfully! Your new description is: ");
+            Console.WriteLine("' " + newDescription + " '");
         }
         catch (ArgumentException e)
         {
-            _writer.WriteLine("Unable to update user description");
+            Console.WriteLine("Unable to update user description");
             Console.WriteLine(e.Message);
         }
     }
