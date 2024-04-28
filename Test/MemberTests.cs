@@ -11,7 +11,7 @@ public class UserTests
         Member Mark = new("Mark", "test12");
 
         //Act
-        string username = Mark.Username;
+        string username = Mark.Username!;
 
         //Assert
         Assert.AreEqual("Mark", username);
@@ -61,16 +61,6 @@ public class UserTests
         //Assert
         Assert.AreEqual("New Description Of Mark", Mark.UserDescription);
     }
-
-    [TestMethod]
-    public void TestListFavorite()
-    {
-    
-        
-      
-
-    }
-
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException),
