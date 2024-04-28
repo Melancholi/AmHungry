@@ -1677,46 +1677,6 @@ public class RecipeControllerMoq
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 
-
-    [TestMethod]
-    public void DeleteRecipeDB_deleteNonExistingRecipe()
-    {
-        //Arrange
-        Member member = new Member("Tommy", "123456");
-        Member member2 = new Member("Danny", "123456");
-        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
-        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
-        UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
-        RecipeIngredient recipeIngredient = new RecipeIngredient();
-        recipeIngredient.Ingredient = ingredient;
-        recipeIngredient.Quantity = 1;
-        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
-        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
-        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
-        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
-
-        var mockContext = new Mock<RecipeContext>();
-        var mockSet = new Mock<DbSet<Recipe>>();
-        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
-
-        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
-        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
-        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
-        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
-
-        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
-        var service = new RecipeController(mockContext.Object);
-
-        //Act
-        service.DeleteRecipeDB(null);
-
-        //Assert
-        mockSet.Verify(r => r.Remove(It.IsAny<Recipe>()), Times.Never());
-        mockContext.Verify(m => m.SaveChanges(), Times.Never());
-    }
-
     [TestMethod]
     public void SortByCriteria_testSortByName()
     {
@@ -1850,4 +1810,240 @@ public class RecipeControllerMoq
         List<Recipe> sortedRecipes = service.SortByCriteria(recipes, "INVALID CRITERIA");
 
     }
+
+    //Null recipe tests
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeName_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeNameDB("no update", null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeDescriptionDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeDescriptionDB("no update", null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdatePreparationTimeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdatePreparationTimeDB(10, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeInstructionsDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+
+        //Act
+        service.UpdateRecipeInstructionsDB(instructions, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeTagsDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+        List<Tag> tags = new List<Tag> { new Tag("Fresh"), new Tag("Easy") };
+
+        //Act
+        service.UpdateRecipeTagsDB(tags, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeServingDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeServingDB(5, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeIngredientsDB_NullRecipe()
+    {
+        //Arrange
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeIngredientsDB(listIngredients, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void DeleteRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.DeleteRecipeDB(null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void RateRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.RateRecipeDB("Tommy", 3, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void DeleteRatingRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.DeleteRatingRecipeDB("Tommy", null);
+
+    }
+
 }
