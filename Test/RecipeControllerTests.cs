@@ -108,15 +108,22 @@ public class RecipeControllerMoq
         Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
 
         var service = new RecipeController(mockContext.Object);
+
         //Act
         service.RateRecipeDB("Danny", 5, recipe);
 
         //Assert
-        Assert.IsTrue(recipe.Rates.Any(r => r.RatedBy == "Danny"));
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsTrue(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
     }
 
@@ -138,15 +145,22 @@ public class RecipeControllerMoq
         Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
 
         var service = new RecipeController(mockContext.Object);
+
         //Act
         service.RateRecipeDB("Danny", 66, recipe);
 
         //Assert
-        Assert.IsFalse(recipe.Rates.Any(r => r.RatedBy == "Danny"));
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
@@ -169,15 +183,22 @@ public class RecipeControllerMoq
         Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
 
         var service = new RecipeController(mockContext.Object);
+
         //Act
         service.RateRecipeDB("Tommy", 4, recipe);
 
         //Assert
-        Assert.IsFalse(recipe.Rates.Any(r => r.RatedBy == "Tommy"));
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Tommy"));
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
@@ -199,17 +220,24 @@ public class RecipeControllerMoq
         Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
 
         var service = new RecipeController(mockContext.Object);
+
         service.RateRecipeDB("Danny", 66, recipe);
 
         //Act
         service.DeleteRatingRecipeDB("Danny", recipe);
 
         //Assert
-        Assert.IsFalse(recipe.Rates.Any(r => r.RatedBy == "Danny"));
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
     }
 
@@ -238,14 +266,14 @@ public class RecipeControllerMoq
         mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
 
         //Act
         service.UpdateRecipeNameDB("newName", recipe);
 
         //Assert
-        Assert.AreEqual("newName", recipe.Name);
+        var updatedRecipe = mockSet.Object.FirstOrDefault(r => r.Name == recipe.Name);
+        Assert.AreEqual("newName", updatedRecipe?.Name);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -276,14 +304,14 @@ public class RecipeControllerMoq
         mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
 
         //Act
         service.UpdateRecipeNameDB("ExistName", recipe);
 
         //Assert
-        Assert.AreEqual("cake", recipe.Name);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("cake", updatedRecipe?.Name);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -305,16 +333,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateRecipeDescriptionDB("new description", recipe);
 
         //Assert
-        Assert.AreEqual("new description", recipe.Description);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("new description", updatedRecipe?.Description);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -336,16 +371,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateRecipeDescriptionDB("", recipe);
 
         //Assert
-        Assert.AreEqual("cake recipe", recipe.Description);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("cake recipe", updatedRecipe?.Description);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -369,16 +411,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdatePreparationTimeDB(40, recipe);
 
         //Assert
-        Assert.AreEqual(40, recipe.PreparationTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(40, updatedRecipe?.PreparationTime);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -401,16 +450,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdatePreparationTimeDB(-55, recipe);
 
         //Assert
-        Assert.AreEqual(10, recipe.PreparationTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(10, updatedRecipe?.PreparationTime);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -432,16 +488,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateCookingTimeDB(40, recipe);
 
         //Assert
-        Assert.AreEqual(40, recipe.CookingTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(40, updatedRecipe?.CookingTime);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -463,16 +526,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateCookingTimeDB(-55, recipe);
 
         //Assert
-        Assert.AreEqual(10, recipe.CookingTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(10, updatedRecipe?.CookingTime);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -495,21 +565,27 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         List<Instruction> instructions2 = new List<Instruction> { new Instruction("Step 3"), new Instruction("Step 4") };
         service.UpdateRecipeInstructionsDB(instructions2, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(instructions2, recipe.Instructions);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(instructions2, updatedRecipe?.Instructions);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
-
 
 
     [TestMethod]
@@ -529,17 +605,24 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         List<Instruction> instructions2 = new List<Instruction> { null };
         service.UpdateRecipeInstructionsDB(instructions2, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(instructions, recipe.Instructions);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(instructions, updatedRecipe?.Instructions);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -562,23 +645,31 @@ public class RecipeControllerMoq
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
         var mockTags = new Mock<DbSet<Tag>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
-        var data = tags.AsQueryable();
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(data.Provider);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(data.Expression);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(data.ElementType);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(data.GetEnumerator());
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
+        var tagData = tags.AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(tagData.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(tagData.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(tagData.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(tagData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
         mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         List<Tag> newTags = new List<Tag> { new Tag("Fast") };
         service.UpdateRecipeTagsDB(newTags, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(newTags, recipe.Tags);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(newTags, updatedRecipe?.Tags);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
     }
 
@@ -601,23 +692,31 @@ public class RecipeControllerMoq
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
         var mockTags = new Mock<DbSet<Tag>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
-        var data = tags.AsQueryable();
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(data.Provider);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(data.Expression);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(data.ElementType);
-        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(data.GetEnumerator());
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
+        var tagData = tags.AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(tagData.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(tagData.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(tagData.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(tagData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
         mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         List<Tag> newTags = new List<Tag> { new Tag("") };
         service.UpdateRecipeTagsDB(newTags, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(tags, recipe.Tags);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(tags, updatedRecipe?.Tags);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -639,16 +738,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateRecipeServingDB(5, recipe);
 
         //Assert
-        Assert.AreEqual(5, recipe.Servings);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(5, updatedRecipe?.Servings);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -670,16 +776,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateRecipeServingDB(-5, recipe);
 
         //Assert
-        Assert.AreEqual(3, recipe.Servings);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(3, updatedRecipe?.Servings);
         mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
@@ -711,16 +824,23 @@ public class RecipeControllerMoq
 
         var mockContext = new Mock<RecipeContext>();
         var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
         mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
-
         var service = new RecipeController(mockContext.Object);
+
 
         //Act
         service.UpdateRecipeIngredientsDB(listIngredients2, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(listIngredients2, recipe.RecipeIngredients);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(listIngredients2, updatedRecipe?.RecipeIngredients);
         mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
     }
@@ -839,7 +959,7 @@ public class RecipeControllerMoq
         Recipe result = service.SearchByExactName("cakev2");
 
         //Assert
-        Assert.AreEqual("cakev2", result.Name);
+        Assert.AreEqual("cakev2", result?.Name);
     }
 
 
