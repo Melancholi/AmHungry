@@ -1,38 +1,57 @@
 using UserNameSpace;
 
-public class AdminController : UserController{
+public class AdminController : UserController
+{
     private List<Admin>? _admins;
     private Admin? _currentAdmin;
     private RecipeContext? _context;
 
-    public AdminController(List<Admin> admins){
+    public AdminController(List<Admin> admins)
+    {
         _admins = admins;
-    }  
+    }
 
-    public AdminController(RecipeContext recipeContext){
+    public AdminController(RecipeContext recipeContext)
+    {
         _context = recipeContext;
     }
 
     /// <summary>
     /// Property of the field _admins
     /// </summary>
-    public List<Admin> Admins{
-        get {return _admins;}
-        set {_admins = value;}
+    public List<Admin> Admins
+    {
+        get
+        {
+            if (_admins != null)
+            {
+                return _admins;
+            }
+            else
+            {
+                throw new NullReferenceException("The admins field is null!");
+            }
+        }
+        set { _admins = value; }
     }
 
     /// <summary>
     /// Property of the field _currentAdmin
     /// </summary>
-    public Admin CurrentAdmin{
-        get {
-            if(_currentAdmin != null){
+    public Admin CurrentAdmin
+    {
+        get
+        {
+            if (_currentAdmin != null)
+            {
                 return _currentAdmin;
-            }else{
+            }
+            else
+            {
                 throw new Exception("The current admin is null!");
             }
         }
-        set {_currentAdmin = value;}
+        set { _currentAdmin = value; }
     }
 
     /// <summary>
@@ -42,20 +61,6 @@ public class AdminController : UserController{
     /// <param name="password">The password of the admin in question</param>
     public void CreateAdmin(string username, string password)
     {
-        try
-        {
-            _admins.Add(new Admin(username, password));
-            Console.WriteLine("Admin account created successfully!");
-
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine("Unable to create an admin account");
-            Console.WriteLine(e.Message);
-        }
-    }
-
-    public void CreateAdminDB(string username, string password){
         var admin = new Admin(username, password);
         _context.Admins.Add(admin);
         _context.SaveChanges();
@@ -64,18 +69,10 @@ public class AdminController : UserController{
     /// <summary>
     /// This method deletes this user's account.
     /// </summary>
-    public void DeleteMyAccount()
+    public void DeleteMyAccountDB()
     {
-        if(_currentAdmin != null){
-            _admins.Remove(_currentAdmin);
-            Console.WriteLine("Deleted your account successfully!"); 
-        } else {
-            Console.WriteLine("The current admin is null!");
-        }
-    }
-
-    public void DeleteMyAccountDB(){
-        if(_context != null && _currentAdmin != null){
+        if (_context != null && _currentAdmin != null)
+        {
             _context.Admins.Remove(_currentAdmin);
             _context.SaveChanges();
         }
@@ -88,19 +85,22 @@ public class AdminController : UserController{
     public void UpdatePassword(string newPassword)
     {
         try
+        {
+            if (_currentAdmin != null)
             {
-                if(_currentAdmin != null){
-                    _currentAdmin.Password = newPassword;
+                _currentAdmin.Password = newPassword;
                 Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
-                } else {
-                    Console.WriteLine("The current admin is null!");
-                }
             }
-            catch (ArgumentException e)
+            else
             {
-                Console.WriteLine("Unable to update password");
-                Console.WriteLine(e.Message);
+                Console.WriteLine("The current admin is null!");
             }
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine("Unable to update password");
+            Console.WriteLine(e.Message);
+        }
     }
 
     /// <summary>
@@ -111,13 +111,14 @@ public class AdminController : UserController{
     /// <returns></returns>
     public bool VerifyLogin(string username, string password)
     {
-        foreach (Admin admin in _admins){
-                if (admin.Username == username && admin.MatchPasswords(password))
-                {
-                    _currentAdmin = admin;
-                    return true;
-                }
+        foreach (Admin admin in _admins)
+        {
+            if (admin.Username == username && admin.MatchPasswords(password))
+            {
+                _currentAdmin = admin;
+                return true;
             }
+        }
         return false;
     }
 
@@ -127,7 +128,8 @@ public class AdminController : UserController{
     /// <param name="members">The list of members in the DB</param>
     /// <param name="member">the member to be banned</param>
     /// <returns></returns>
-    public List<Member> BanMember(List<Member> members, Member member){
+    public List<Member> BanMember(List<Member> members, Member member)
+    {
         members.Remove(member);
         return members;
     }

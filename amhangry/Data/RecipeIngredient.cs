@@ -1,10 +1,9 @@
 public class RecipeIngredient
 {
-    public int RecipeIngredientId{get;set;}
-    public int RecipeId{get;set;}
-    public Recipe Recipe{get;set;}
-
-    public int IngredientId{get;set;}
+    public int RecipeIngredientId { get; set; }
+    public int RecipeId { get; set; }
+    public Recipe Recipe { get; set; }
+    public int IngredientId { get; set; }
 
     //properties
 
@@ -16,7 +15,7 @@ public class RecipeIngredient
     /// <summary>
     /// Gets or sets the ingredient object.
     /// </summary>
-    public Ingredient Ingredient { get; set; }=null!;
+    public Ingredient Ingredient { get; set; } = null!;
 
     /// <summary>
     /// Calculates and returns the total calories contributed by the ingredient based on its quantity.

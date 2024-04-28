@@ -50,15 +50,15 @@ public class IngredientController
         }
     }
 
-    public IngredientController(List<Ingredient> ingredients)
-    {
-        Ingredients = ingredients;
-        CurrentIngredient = ingredients[0];
-    }
+    // public IngredientController(List<Ingredient> ingredients)
+    // {
+    //     Ingredients = ingredients;
+    //     CurrentIngredient = ingredients[0];
+    // }
 
     public IngredientController()
     {
-
+        // _context = new RecipeContext();
     }
 
     public IngredientController(RecipeContext recipeContext)

@@ -262,9 +262,9 @@ public class MemberController : UserController
     /// <param name="recipe">The recipe to add.</param>
     public void AddSearchRecipe(Recipe recipe, Member memberToUpdate)
     {
-        if(memberToUpdate != null)
+        if (memberToUpdate != null)
         {
-            if(memberToUpdate.RecentRecipeSearches != null)
+            if (memberToUpdate.RecentRecipeSearches != null)
             {
                 memberToUpdate.RecentRecipeSearches.RemoveAll(i => i.Equals(recipe));
                 RecentRecipeSearch searchRecipe = new RecentRecipeSearch
@@ -398,14 +398,14 @@ public class MemberController : UserController
         {
             throw new ArgumentNullException(nameof(memberToUpdate), "The current member field cannot be null!");
         }
-        if(memberToUpdate.MatchPasswords(newPassword))
+        if (memberToUpdate.MatchPasswords(newPassword))
         {
             throw new ArgumentException("The new password cannot be the same as the old password!");
         }
-        if(String.IsNullOrEmpty(newPassword))
+        if (String.IsNullOrEmpty(newPassword))
         {
             throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
-        }   
+        }
 
         try
         {
@@ -482,17 +482,17 @@ public class MemberController : UserController
         .Include(member => member.OwnedRecipes)
         .Include(member => member.RecentRecipeSearches)
             .ThenInclude(rrs => rrs.Recipe)
-        //         .ThenInclude(r => r.Tags)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.RecipeIngredients)
-        //             .ThenInclude(ri => ri.Ingredient)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.Instructions)
-        // .Include(member => member.RecentRecipeSearches)
-        //     .ThenInclude(fr => fr.Recipe)
-        //         .ThenInclude(r => r.Rates)
+                .ThenInclude(r => r.Tags)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Instructions)
+        .Include(member => member.RecentRecipeSearches)
+            .ThenInclude(fr => fr.Recipe)
+                .ThenInclude(r => r.Rates)
         .FirstOrDefault(m => m.Username == username);
 
         if (member == null)

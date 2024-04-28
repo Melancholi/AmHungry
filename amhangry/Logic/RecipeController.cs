@@ -372,6 +372,7 @@ public class RecipeController
     /// <returns>A list of recipes created by the specified user.</returns>
     public List<Recipe> SearchByUser(string username)
     {
+
         List<Recipe> searchRecipes = new List<Recipe>();
         searchRecipes = _context.Recipes
         .Include(recipe => recipe.Owner)
@@ -397,8 +398,8 @@ public class RecipeController
         .Include(recipe => recipe.Tags)
         .Include(recipe => recipe.RecipeIngredients)
         .ThenInclude(ri => ri.Ingredient)
-        .Include(recipe => recipe.Rates).
-        Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
+        .Include(recipe => recipe.Rates)
+        .Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
         return searchRecipesList;
     }
 

@@ -47,7 +47,7 @@ public class Recipe
         RecipeIngredients = recipeIngredients;
 
         Rates = new List<Rate>();
-        
+
         if (owner.Username == null)
         {
             throw new ArgumentNullException("The owner username field cannot be null!");
@@ -99,7 +99,7 @@ public class Recipe
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the owner is null or the owner's username is null or empty.</exception>
 
-    public Member? Owner
+    public Member Owner
     {
         get
         {
@@ -291,9 +291,19 @@ public class Recipe
     /// Gets or sets the list of tags associated with the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the list of tags is null, empty, or contains tags that are null, shorter than 3 characters, or longer than 20 characters.</exception>
-    public List<Tag>? Tags
+    public List<Tag> Tags
     {
-        get { return _tags; }
+        get
+        {
+            if (_tags != null)
+            {
+                return _tags;
+            }
+            else
+            {
+                throw new ArgumentNullException("The tags field is null!");
+            }
+        }
         set
         {
 
@@ -322,7 +332,7 @@ public class Recipe
                     throw new ArgumentException("Tag's name is too long");
                 }
             }
-            
+
             _tags = value;
         }
     }
@@ -356,7 +366,15 @@ public class Recipe
     {
         get
         {
-            return _recipeIngredients;
+            if (_recipeIngredients != null)
+            {
+                return _recipeIngredients;
+            }
+            else
+            {
+                throw new ArgumentNullException("The recipe ingreidents are null!");
+            }
+
         }
         set
         {
@@ -392,6 +410,9 @@ public class Recipe
     /// <exception cref="ArgumentException">Thrown when the username is the same as the owner's username, or when the rating is below 1 or above 5.</exception>
     public void RateRecipe(string username, double userRating)
     {
+        if(Owner.Username == null){
+            throw new ArgumentNullException("The owner username cannot be null!");
+        }
 
         if (Owner.Username.Equals(username))
         {
@@ -623,5 +644,5 @@ public class Recipe
         throw new NotImplementedException();
         //Will have warning if this method isnt put here.
     }
-    
+
 }

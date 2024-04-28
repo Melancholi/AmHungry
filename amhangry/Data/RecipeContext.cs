@@ -13,7 +13,7 @@ public class RecipeContext : DbContext
     public virtual DbSet<Rate> Rates { get; set; }
     public virtual DbSet<FavoriteRecipe> FavoriteRecipes { get; set; }
     public virtual DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; }
-    public virtual DbSet<UnitEntity> UnitEntities{get;set;}
+    public virtual DbSet<UnitEntity> UnitEntities { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         //put your info
