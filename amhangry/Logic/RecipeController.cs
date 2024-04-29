@@ -6,7 +6,7 @@ using System.Linq;
 
 public class RecipeController
 {
-    private RecipeContext _context;
+    private RecipeContext _conteFxt;
 
     //constructor
 

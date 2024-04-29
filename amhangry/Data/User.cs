@@ -33,8 +33,9 @@ namespace UserNameSpace
         /// </remarks>
         public string Username
         {
-            get { 
-                if(_username != null)
+            get
+            {
+                if (_username != null)
                 {
                     return _username;
                 }
@@ -155,8 +156,8 @@ namespace UserNameSpace
         /// <param name="password">Password of user</param>
         public User(string? username, string? password)
         {
-            if(username != null)
-            {            
+            if (username != null)
+            {
                 Username = username;
             }
             Password = password;

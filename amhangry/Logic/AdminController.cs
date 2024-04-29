@@ -5,7 +5,6 @@ public class AdminController : UserController
     private List<Admin>? _admins;
     private Admin? _currentAdmin;
     private RecipeContext? _context;
-
     public AdminController(List<Admin> admins)
     {
         _admins = admins;
@@ -62,7 +61,7 @@ public class AdminController : UserController
     public void CreateAdmin(string username, string password)
     {
         var admin = new Admin(username, password);
-        if(_context != null)
+        if (_context != null)
         {
             _context.Admins.Add(admin);
             _context.SaveChanges();
@@ -118,8 +117,8 @@ public class AdminController : UserController
     /// <param name="password">The password of an admin that wants to login</param>
     /// <returns></returns>
     public bool VerifyLogin(string username, string password)
-    {   
-        if(_context != null)
+    {
+        if (_context != null)
         {
             var admin = _context.Admins
                 .AsEnumerable()
@@ -139,7 +138,7 @@ public class AdminController : UserController
                     return false;
                 }
             }
-        }            
+        }
         else
         {
             throw new ArgumentNullException("The context field is null!");
