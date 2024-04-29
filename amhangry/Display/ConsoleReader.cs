@@ -1,33 +1,48 @@
-public class ConsoleReader{
+public class ConsoleReader
+{
 
     /*
     * This method takes in the options the user can choose. it will loop until either the user enters
     * the option, or the number associated to it.
     */
-    public static string getValidStringFromOptions(List<string> options){
+    public static string getValidStringFromOptions(List<string> options)
+    {
         string? input = "";
         bool isValidString = false;
-        while(!isValidString){
+        while (!isValidString)
+        {
             input = Console.ReadLine();
-            if (int.TryParse(input, out int intInput)){ 
-                if(intInput < options.Count() && intInput >= 0){
+            if (int.TryParse(input, out int intInput))
+            {
+                if (intInput < options.Count() && intInput >= 0)
+                {
                     input = options[intInput];
                     isValidString = true;
-                } else{
+                }
+                else
+                {
                     Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
                 }
-            } else{
-                if(input != null && !options.Contains(input) || input == ""){
-                Console.WriteLine("You have given an option that wasn't shown. Try again!");
+            }
+            else
+            {
+                if (input != null && !options.Contains(input) || input == "")
+                {
+                    Console.WriteLine("You have given an option that wasn't shown. Try again!");
 
-                } else{
-                isValidString = true;
+                }
+                else
+                {
+                    isValidString = true;
                 }
             }
         }
-        if(input != null){
+        if (input != null)
+        {
             return input;
-        } else {
+        }
+        else
+        {
             throw new Exception("The user cannot input a null string!");
         }
     }
@@ -37,26 +52,37 @@ public class ConsoleReader{
     /// </summary>
     /// <param name="options"> This parameter is the list of options you want to get a position from.</param>
     /// <returns>Returns valid int</returns>
-    public static int getValidStringFromOptionsReturnPosition(List<string> options){
+    public static int getValidStringFromOptionsReturnPosition(List<string> options)
+    {
         string? input = "";
         int position = -1;
         bool isValidString = false;
-        while(!isValidString){
+        while (!isValidString)
+        {
             input = Console.ReadLine();
-            if (int.TryParse(input, out int intInput)){ 
-                if(intInput < options.Count() && intInput >= 0){
+            if (int.TryParse(input, out int intInput))
+            {
+                if (intInput < options.Count() && intInput >= 0)
+                {
                     position = intInput;
                     input = options[intInput];
                     isValidString = true;
-                } else{
+                }
+                else
+                {
                     Console.WriteLine("You have entered a number that wasn't displayed. Try again!");
                 }
-            } else{
-                if(input != null && !options.Contains(input) || input == ""){
-                Console.WriteLine("You have given an option that wasn't shown. Try again!");
+            }
+            else
+            {
+                if (input != null && !options.Contains(input) || input == "")
+                {
+                    Console.WriteLine("You have given an option that wasn't shown. Try again!");
 
-                } else{
-                isValidString = true;
+                }
+                else
+                {
+                    isValidString = true;
                 }
             }
         }
@@ -67,40 +93,55 @@ public class ConsoleReader{
     * This method will get a valid string from the user. This string does not have many restrictions,
     * other than the fact that it cannot be null, nor empty.
     */
-    public static string getValidString(){
+    public static string getValidString()
+    {
         string? input = "";
         bool isValidString = false;
-        while(!isValidString){
+        while (!isValidString)
+        {
             input = Console.ReadLine();
-            if(input != null || input != ""){
+            if (input != null || input != "")
+            {
                 isValidString = true;
             }
-            else{
+            else
+            {
                 Console.WriteLine("You have given a null or empty string. Try again!");
             }
         }
-        if (input != null){
+        if (input != null)
+        {
             return input;
-        } else {
+        }
+        else
+        {
             throw new Exception("The string being inputed by the user cannot be null!");
         }
     }
 
     //Get a valid int from the user.
-    public static int getValidInt(){
+    public static int getValidInt()
+    {
         string? input = "";
         int returnedInt = -1;
         bool iSValidInput = false;
-        while(!iSValidInput){
+        while (!iSValidInput)
+        {
             input = Console.ReadLine();
-             if (int.TryParse(input, out int intInput)){ 
-                if(intInput > 0){
+            if (int.TryParse(input, out int intInput))
+            {
+                if (intInput > 0)
+                {
                     returnedInt = intInput;
                     iSValidInput = true;
-                } else{
+                }
+                else
+                {
                     Console.WriteLine("You have entered a number that's not over 0. Try again!");
                 }
-            } else{
+            }
+            else
+            {
                 Console.WriteLine("You have entered string, when an Integer is needed!");
             }
         }

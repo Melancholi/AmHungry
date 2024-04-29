@@ -9,5 +9,7 @@ public class Tag
         Name = name;
     }
 
-    private Tag(){}
+    private Tag(){
+        Name = "";
+    }
 }
