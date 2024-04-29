@@ -14,7 +14,7 @@ public class MemberController : UserController
     //     _members = members;
     //     Console = writer;
     // }
-    
+
     /// <summary>
     /// This method is the controller of the class
     /// </summary>
@@ -216,7 +216,7 @@ public class MemberController : UserController
             {
                 foreach (FavoriteRecipe favRecipe in memberToUpdate.FavoriteRecipes)
                 {
-                    if(favRecipe.Recipe == null)
+                    if (favRecipe.Recipe == null)
                     {
                         throw new ArgumentNullException("One of the favourite recipe of this member is null!");
                     }

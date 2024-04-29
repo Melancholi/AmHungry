@@ -46,13 +46,13 @@ namespace amhangry.Migrations
                 name: "Tags",
                 columns: table => new
                 {
-                    TagId = table.Column<int>(type: "NUMBER(10)", nullable: false)
+                    Id = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
                     Name = table.Column<string>(type: "NVARCHAR2(2000)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Tags", x => x.TagId);
+                    table.PrimaryKey("PK_Tags", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -216,11 +216,11 @@ namespace amhangry.Migrations
                 columns: table => new
                 {
                     RecipeId = table.Column<int>(type: "NUMBER(10)", nullable: false),
-                    TagsTagId = table.Column<int>(type: "NUMBER(10)", nullable: false)
+                    TagsId = table.Column<int>(type: "NUMBER(10)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RecipeTag", x => new { x.RecipeId, x.TagsTagId });
+                    table.PrimaryKey("PK_RecipeTag", x => new { x.RecipeId, x.TagsId });
                     table.ForeignKey(
                         name: "FK_RecipeTag_Recipes_RecipeId",
                         column: x => x.RecipeId,
@@ -228,10 +228,10 @@ namespace amhangry.Migrations
                         principalColumn: "RecipeId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_RecipeTag_Tags_TagsTagId",
-                        column: x => x.TagsTagId,
+                        name: "FK_RecipeTag_Tags_TagsId",
+                        column: x => x.TagsId,
                         principalTable: "Tags",
-                        principalColumn: "TagId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -313,9 +313,9 @@ namespace amhangry.Migrations
                 column: "OwnerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RecipeTag_TagsTagId",
+                name: "IX_RecipeTag_TagsId",
                 table: "RecipeTag",
-                column: "TagsTagId");
+                column: "TagsId");
         }
 
         /// <inheritdoc />

@@ -11,7 +11,7 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace amhangry.Migrations
 {
     [DbContext(typeof(RecipeContext))]
-    [Migration("20240428215438_InitialCreate")]
+    [Migration("20240429003405_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -224,29 +224,29 @@ namespace amhangry.Migrations
                     b.Property<int>("RecipeId")
                         .HasColumnType("NUMBER(10)");
 
-                    b.Property<int>("TagsTagId")
+                    b.Property<int>("TagsId")
                         .HasColumnType("NUMBER(10)");
 
-                    b.HasKey("RecipeId", "TagsTagId");
+                    b.HasKey("RecipeId", "TagsId");
 
-                    b.HasIndex("TagsTagId");
+                    b.HasIndex("TagsId");
 
                     b.ToTable("RecipeTag");
                 });
 
             modelBuilder.Entity("Tag", b =>
                 {
-                    b.Property<int>("TagId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("NUMBER(10)");
 
-                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TagId"));
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("NVARCHAR2(2000)");
 
-                    b.HasKey("TagId");
+                    b.HasKey("Id");
 
                     b.ToTable("Tags");
                 });
@@ -432,7 +432,7 @@ namespace amhangry.Migrations
 
                     b.HasOne("Tag", null)
                         .WithMany()
-                        .HasForeignKey("TagsTagId")
+                        .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

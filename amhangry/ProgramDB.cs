@@ -27,7 +27,7 @@ public class ProgramDB
         // UnitEntity? unit = db.UnitEntities 
         //    .SingleOrDefault(u => u.UnitEntityId == 1);
 
-        // List<Ingredient> ingredients = new List<Ingredient>{
+        // List<Ingredient> dbingredients = new List<Ingredient>{
         //     new Ingredient("Flour", "Grains", 5, 2, 0, 20, 200, unit),
         //     new Ingredient("Eggs", "Dairy", 6, 5, 1, 3, 100, unit),
         //     new Ingredient("Tomatoes", "Vegetables", 1, 0, 2, 3, 150, unit),
@@ -36,7 +36,7 @@ public class ProgramDB
         //     new Ingredient("Spinach", "Vegetables", 2, 0, 1, 2, 100, unit),
         //     new Ingredient("Milk", "Dairy", 3, 2, 4, 5, 200, unit),
         // };
-        // foreach(Ingredient ingredient in ingredients){
+        // foreach(Ingredient ingredient in dbingredients){
         //     ingredientService.CreateIngredient(ingredient);
         // }
 
