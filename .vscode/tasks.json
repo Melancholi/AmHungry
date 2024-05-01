@@ -7,7 +7,7 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/amhangry/amhangry.sln",
+                "${workspaceFolder}/420projectamhangry.sln",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -19,7 +19,7 @@
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/amhangry/amhangry.sln",
+                "${workspaceFolder}/420projectamhangry.sln",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -33,7 +33,7 @@
                 "watch",
                 "run",
                 "--project",
-                "${workspaceFolder}/amhangry/amhangry.sln"
+                "${workspaceFolder}/420projectamhangry.sln"
             ],
             "problemMatcher": "$msCompile"
         }
