@@ -11,9 +11,12 @@ public class MockWriter : IConsole
   public void WriteLine(string? message)
   {
     Console.WriteLine(message);
-    if(message != null){
+    if (message != null)
+    {
       Outputs.Add(message);
-    } else{
+    }
+    else
+    {
       throw new ArgumentNullException("The message passed in was null!");
     }
   }

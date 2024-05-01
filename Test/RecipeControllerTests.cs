@@ -1,1156 +1,2049 @@
 namespace Test;
-
-using System.Collections.ObjectModel;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 using UserNameSpace;
-[TestClass]
-public class RecipeControllerTests
-{
 
+[TestClass]
+public class RecipeControllerMoq
+{
     [TestMethod]
-    public void CreateRecipe_validInputs()
+    public void CreateValidRecipe_SavesRecipeUsingContext()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        Member Danny = new Member("danny", "no password");
-        List<string> instructions = new List<string> { "put in the oven" };
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
 
-        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
-        recipeIngredient1.Ingredient = apple;
-        recipeIngredient1.Quantity = 1;
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var mockTags = new Mock<DbSet<Tag>>();
+        var tagdata = tags.AsQueryable();
+        var recipeData = new List<Recipe>().AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(tagdata.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(tagdata.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(tagdata.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(tagdata.GetEnumerator());
 
-        ingredients.Add(recipeIngredient1);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
-
+        service.CreateRecipeDB("Recipe1", member, "description", 10, 10, instructions, tags, 1, listIngredients);
 
         //Assert
-        Recipe recipe = recipeController.Recipes[recipeController.Recipes.Count - 1];
-        string name = recipe.Name;
-        Assert.AreEqual("applepie", name);
+        mockSet.Verify(r => r.Add(It.IsAny<Recipe>()), Times.Once());
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void CreateRecipe_InvalidInputs()
+    public void CreateRecipe_InvalidNameNoSave()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        Member Danny = new Member("danny", "no password");
-        List<string> instructions = new List<string> { "" };
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        RecipeIngredient recipeIngredient1 = new RecipeIngredient();
-        recipeIngredient1.Ingredient = apple;
-        recipeIngredient1.Quantity = 1;
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var mockTags = new Mock<DbSet<Tag>>();
+        var data = tags.AsQueryable();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(data.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(data.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(data.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(data.GetEnumerator());
 
-        ingredients.Add(recipeIngredient1);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
+
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        recipeController.CreateRecipe("applepie", Danny, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
+        service.CreateRecipeDB("cake", member, "description", 10, 10, instructions, tags, 1, listIngredients);
+
+
     }
 
     [TestMethod]
-    public void SearchByName_exist()
+    public void RateRecipe_Add_ValidRatingToRecipe()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByName("Salad");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Salad");
-        expected.Add("Tomato Salad");
+        service.RateRecipeDB("Danny", 5, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
-
-
-    [TestMethod]
-    public void SearchByName_NotExist()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByName("alien");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsTrue(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
     }
 
     [TestMethod]
-    public void SearchByExactName_exist()
+    public void RateRecipe_Add_InvalidRatingToRecipe()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        Recipe recipe = recipeController.SearchByExactName("Rice Bowl");
+        service.RateRecipeDB("Danny", 66, recipe);
 
         //Assert
-        Assert.AreEqual("Rice Bowl", recipe.Name);
-    }
-
-    [TestMethod]
-    public void SearchByExactName_NotExist()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        string expected = null;
-        //Act
-        Recipe recipe = recipeController.SearchByExactName("eeeee");
-        if (recipe == null)
-        {
-            expected = "";
-        }
-        //Assert
-        Assert.AreEqual("", expected);
-    }
-
-    [TestMethod]
-    public void SearchByDescription_Exist()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByDescription("salad");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Salad");
-        expected.Add("Tomato Salad");
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
-
-    [TestMethod]
-    public void SearchByDescription_NotExist()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByDescription("toxic");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
-
-    [TestMethod]
-    public void SearchByRating_above0()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByRating(0);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-
-        expected.Add("Pancakes");
-        expected.Add("Salad");
-        expected.Add("Tomato Salad");
-        expected.Add("Grilled Chicken");
-        expected.Add("Rice Bowl");
-        expected.Add("Spinach Saute and Rice");
-        expected.Add("Warm Milk");
-        expected.Add("Cold Milk");
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
 
     [TestMethod]
-    public void SearchByTime_LessOrEqual15mins()
+    public void RateRecipe_OwnerRateOwnRecipe()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByTime(15);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-
-        expected.Add("Salad");
-        expected.Add("Tomato Salad");
-        expected.Add("Spinach Saute and Rice");
-        expected.Add("Warm Milk");
-        expected.Add("Cold Milk");
+        service.RateRecipeDB("Tommy", 4, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Tommy"));
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
     [TestMethod]
-    public void SearchByTime_LessOrEquals0()
+    public void DeleteRatingRecipeDB_Delete_Rating()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        service.RateRecipeDB("Danny", 66, recipe);
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByTime(0);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
+        service.DeleteRatingRecipeDB("Danny", recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
     }
 
     [TestMethod]
-    public void SearchByOwner_OwnerExist()
+    public void UpdateRecipeName_SaveNewName()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByUser("Bobby");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Tomato Salad");
-        expected.Add("Spinach Saute and Rice");
+        service.UpdateRecipeNameDB("newName", recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault(r => r.Name == recipe.Name);
+        Assert.AreEqual("newName", updatedRecipe?.Name);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+
     }
 
     [TestMethod]
-    public void SearchByOwner_OwnerNotExist()
+    public void UpdateRecipeName_NoSaveNewName()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("ExistName", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByUser("Jamie Oliver");
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
+        service.UpdateRecipeNameDB("ExistName", recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("cake", updatedRecipe?.Name);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
     [TestMethod]
-    public void SearchByServings_min3()
+    public void UpdateRecipeDescription_SaveNewDescription()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByServings(3);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Pancakes");
-        expected.Add("Grilled Chicken");
+        service.UpdateRecipeDescriptionDB("new description", recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("new description", updatedRecipe?.Description);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
-
-    [TestMethod]
-    public void SearchByTags_2Tags()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-        List<string> tags = new List<string> { "Dinner", "Healthy" };
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByTag(tags);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Salad");
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
     }
 
     [TestMethod]
-    public void SearchByTags_1Tag()
+    public void UpdateRecipeDescription_NoSaveNewDescription()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-        List<string> tags = new List<string> { "Dinner" };
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByTag(tags);
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Salad");
-        expected.Add("Grilled Chicken");
-        expected.Add("Spinach Saute and Rice");
+        service.UpdateRecipeDescriptionDB("", recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual("cake recipe", updatedRecipe?.Description);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
-    [TestMethod]
-    public void SearchByExactIngredients_3ExactIngredients()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
 
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByExactIngredients(new List<string>() { "Chicken Breast", "Spinach", "Rice" });
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Spinach Saute and Rice");
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
 
     [TestMethod]
-    public void SearchByIngredients_ContainsSpecifiedIngredient()
+    public void UpdateRecipePreparationTime_SaveNewPreparationTime()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        List<Recipe> recipesList = recipeController.SearchByIngredients(new List<string>() { "Rice" });
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-        expected.Add("Rice Bowl");
-        expected.Add("Spinach Saute and Rice");
+        service.UpdatePreparationTimeDB(40, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(40, updatedRecipe?.PreparationTime);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
-    [TestMethod]
-    public void SearchByIngredients_DontContainsIngredientSpecified()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<string> recipeNames = new List<string>();
-        List<string> expected = new List<string>();
-
-        //Act
-        List<Recipe> recipesList = recipeController.SearchByIngredients(new List<string>() { "human" });
-        foreach (Recipe recipe in recipesList)
-        {
-            recipeNames.Add(recipe.Name);
-        }
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeNames);
-    }
-
-    //Update section
-
-    [TestMethod]
-    public void UpdateRecipeName_validNewName()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdateRecipeName("RecipeNewName");
-
-        //Assert
-        Assert.AreEqual("RecipeNewName", recipeController.CurrentRecipe.Name);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeName_NoChangeDueInvalidNewName()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s name is Pancakes
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        //no change to the name due invalid new name (less than 4 characters)
-        recipeController.UpdateRecipeName("abc");
-
-        //Assert
-        Assert.AreEqual("Pancakes", recipeController.CurrentRecipe.Name);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeName_EmptyNewName()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s name is Pancakes
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        //no change to the name due invalid new name 
-        recipeController.UpdateRecipeName("");
-
-        //Assert
-        Assert.AreEqual("Pancakes", recipeController.CurrentRecipe.Name);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeDescription_ValidNewDescription()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s name is Pancakes
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdateRecipeDescription("Best fast pancake recipe");
-
-        //Assert
-        Assert.AreEqual("Best fast pancake recipe", recipeController.CurrentRecipe.Description);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeDescription_NoChangeDueInvalidDescription()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s description is Delicious pancakes recipe
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdateRecipeDescription("abc"); //no change due invalid description
-
-        //Assert
-        Assert.AreEqual("Delicious pancakes recipe", recipeController.CurrentRecipe.Description);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeDescription_EmptyNewDescription()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s description is Delicious pancakes recipe
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdateRecipeDescription(""); //no change due invalid description
-
-        //Assert
-        Assert.AreEqual("Delicious pancakes recipe", recipeController.CurrentRecipe.Description);
-    }
-
-    [TestMethod]
-    public void UpdatePreparationTime_ValidNewPreparationTime()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s preparation time is 10.0
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdatePreparationTime(15);
-
-        //Assert
-        Assert.AreEqual(15.0, recipeController.CurrentRecipe.PreparationTime);
-    }
-
-    [TestMethod]
-    public void UpdatePreparationTime_NoChangeDueInvalidNewPreparationTime()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s preparation time is 10.0
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdatePreparationTime(-44);
-
-        //Assert
-        Assert.AreEqual(10.0, recipeController.CurrentRecipe.PreparationTime);
     }
 
 
     [TestMethod]
-    public void UpdateCookingTime_validNewCookingTime()
+    public void UpdateRecipePreparationTime_NoSaveNewPreparationTime()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s preparation time is 20.0
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateCookingTime(30);
+        service.UpdatePreparationTimeDB(-55, recipe);
 
         //Assert
-        Assert.AreEqual(30.0, recipeController.CurrentRecipe.CookingTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(10, updatedRecipe?.PreparationTime);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
     [TestMethod]
-    public void UpdateCookingTime_NoChangeDueInvalidNewCookingTime()
+    public void UpdateRecipeCookingTime_SaveNewCookingTime()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s cooking time is 20.0
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateCookingTime(-5);
+        service.UpdateCookingTimeDB(40, recipe);
 
         //Assert
-        Assert.AreEqual(20.0, recipeController.CurrentRecipe.CookingTime);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(40, updatedRecipe?.CookingTime);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+
+    }
+
+    [TestMethod]
+    public void UpdateRecipeCookingTime_NoSaveNewCookingTime()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+
+        //Act
+        service.UpdateCookingTimeDB(-55, recipe);
+
+        //Assert
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(10, updatedRecipe?.CookingTime);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
 
     [TestMethod]
-    public void UpdateRecipeServing_ValidNewServings()
+    public void UpdateRecipeInstructions_SaveNewInstructions()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s servings is 4
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateRecipeServing(5);
+        List<Instruction> instructions2 = new List<Instruction> { new Instruction("Step 3"), new Instruction("Step 4") };
+        service.UpdateRecipeInstructionsDB(instructions2, recipe);
 
         //Assert
-        Assert.AreEqual(5, recipeController.CurrentRecipe.Servings);
-    }
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(instructions2, updatedRecipe?.Instructions);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
 
-    [TestMethod]
-    public void UpdateRecipeServing_NoChangeDueInvalidNewServings()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s servings is 4
-        recipeController.SetCurrentRecipe(recipes[0]);
-
-        //Act
-        recipeController.UpdateRecipeServing(0);
-
-        //Assert
-        Assert.AreEqual(4, recipeController.CurrentRecipe.Servings);
-    }
-
-
-    [TestMethod]
-    public void UpdateRecipeInstructions_ValidNewInstructions()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s instructions is Step 1 floor, Step 2 grains, Step 3
-        recipeController.SetCurrentRecipe(recipes[0]);
-        List<string> newInstructions = new List<string> { "Step 1 add flour", "Step 2 add grains", "Step 3 mix together" };
-
-        //Act
-        recipeController.UpdateRecipeInstructions(newInstructions);
-
-        //Assert
-        CollectionAssert.AreEqual(newInstructions, recipeController.CurrentRecipe.Instructions);
-    }
-
-    [TestMethod]
-    public void UpdateRecipeInstructions_NoChangeDueValidNewInstructions()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s instructions is Step 1 floor, Step 2 grains, Step 3
-        recipeController.SetCurrentRecipe(recipes[0]);
-        List<string> newInstructions = new List<string> { "a", "", "" };
-
-        //Act
-        recipeController.UpdateRecipeInstructions(newInstructions);
-        List<string> expected = new List<string> { "Step 1 flour", "Step 2 grains", "Step 3" };
-
-        //Assert
-        CollectionAssert.AreEqual(expected, recipeController.CurrentRecipe.Instructions);
     }
 
 
     [TestMethod]
-    public void UpdateRecipeIngredients_ValidNewIngredients()
+    public void UpdateRecipeInstructions_NoSaveNewInstructions()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s ingredients are Flour and Eggs
-        recipeController.SetCurrentRecipe(recipes[0]);
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
-        Ingredient orange = new Ingredient("orange", "Fruit", 221, 133, 1000, 1000, 50, Unit.Gram);
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        RecipeIngredient ingredient1 = new RecipeIngredient();
-        ingredient1.Ingredient = banana;
-        ingredient1.Quantity = 1;
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
 
-        RecipeIngredient ingredient2 = new RecipeIngredient();
-        ingredient2.Ingredient = orange;
-        ingredient2.Quantity = 2;
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
 
-        ingredients.Add(ingredient1);
-        ingredients.Add(ingredient2);
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
 
 
         //Act
-        recipeController.UpdateRecipeIngredients(ingredients);
+        List<Instruction> instructions2 = new List<Instruction> { null };
+        service.UpdateRecipeInstructionsDB(instructions2, recipe);
+
         //Assert
-        CollectionAssert.AreEqual(ingredients, recipeController.CurrentRecipe.RecipeIngredients);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(instructions, updatedRecipe?.Instructions);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
     [TestMethod]
-    public void UpdateRecipeIngredients_NoChangeDueInvalidNewIngredients()
+    public void UpdateRecipeTags_SaveNewTags()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s ingredients are Flour and Eggs
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        List<RecipeIngredient> originalIngredients = recipeController.CurrentRecipe.RecipeIngredients;
-        List<RecipeIngredient> newIngredients = new List<RecipeIngredient>();
-        newIngredients.Add(null);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var mockTags = new Mock<DbSet<Tag>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        var tagData = tags.AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(tagData.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(tagData.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(tagData.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(tagData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateRecipeIngredients(newIngredients);
+        List<Tag> newTags = new List<Tag> { new Tag("Fast") };
+        service.UpdateRecipeTagsDB(newTags, recipe);
+
         //Assert
-        CollectionAssert.AreEqual(originalIngredients, recipeController.CurrentRecipe.RecipeIngredients);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(newTags, updatedRecipe?.Tags);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+    }
+
+
+    [TestMethod]
+    public void UpdateRecipeTags_NoSaveNewTags()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var mockTags = new Mock<DbSet<Tag>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        var tagData = tags.AsQueryable();
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Provider).Returns(tagData.Provider);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.Expression).Returns(tagData.Expression);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.ElementType).Returns(tagData.ElementType);
+        mockTags.As<IQueryable<Tag>>().Setup(r => r.GetEnumerator()).Returns(tagData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        mockContext.Setup(r => r.Tags).Returns(mockTags.Object);
+        var service = new RecipeController(mockContext.Object);
+
+
+        //Act
+        List<Tag> newTags = new List<Tag> { new Tag("") };
+        service.UpdateRecipeTagsDB(newTags, recipe);
+
+        //Assert
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(tags, updatedRecipe?.Tags);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
     [TestMethod]
-    public void UpdateRecipeTags_ValidNewTags()
+    public void UpdateRecipeServing_SaveNewServing()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s tags are Breakfast and Easy
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        List<string> newTags = new List<string> { "Pancake", "Fast" };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateRecipeTags(newTags);
+        service.UpdateRecipeServingDB(5, recipe);
+
         //Assert
-        CollectionAssert.AreEqual(newTags, recipeController.CurrentRecipe.Tags);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(5, updatedRecipe?.Servings);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+
     }
 
     [TestMethod]
-    public void UpdateRecipeTags_NoChangeDueInvalidNewTags()
+    public void UpdateRecipeServing_NoSaveNewServing()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-        //recipes[0]'s tags are Breakfast and Easy
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        List<string> newTags = new List<string> { "", "a" };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.UpdateRecipeTags(newTags);
-        List<string> expected = new List<string> { "Breakfast", "Easy" };
+        service.UpdateRecipeServingDB(-5, recipe);
 
         //Assert
-        CollectionAssert.AreEqual(expected, recipeController.CurrentRecipe.Tags);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        Assert.AreEqual(3, updatedRecipe?.Servings);
+        mockContext.Verify(r => r.SaveChanges(), Times.Never());
+
     }
 
     [TestMethod]
-    public void RateRecipe_Add1Rating()
+    public void UpdateRecipeIngredients_SaveNewIngredients()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        Ingredient ingredient2 = new Ingredient("egg", "food", 2, 2, 2, 4, 1, unit);
+        Ingredient ingredient3 = new Ingredient("fish", "food", 5, 5, 5, 5, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.Ingredient = ingredient2;
+        recipeIngredient2.Quantity = 2;
+        RecipeIngredient recipeIngredient3 = new RecipeIngredient();
+        recipeIngredient3.Ingredient = ingredient3;
+        recipeIngredient3.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        List<RecipeIngredient> listIngredients2 = new List<RecipeIngredient> { recipeIngredient2, recipeIngredient3 };
 
-        recipeController.SetCurrentRecipe(recipes[0]);
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
 
         //Act
-        recipeController.RateRecipe("Tommy", 5);
+        service.UpdateRecipeIngredientsDB(listIngredients2, recipe);
 
         //Assert
-        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+        var updatedRecipe = mockSet.Object.FirstOrDefault();
+        CollectionAssert.AreEqual(listIngredients2, updatedRecipe?.RecipeIngredients);
+        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+
     }
 
     [TestMethod]
-    public void RateRecipe_Add2Rating()
+    public void SearchByName_returns2Recipes()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
 
-        recipeController.SetCurrentRecipe(recipes[0]);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        recipeController.RateRecipe("Tommy", 5);
-        recipeController.RateRecipe("Thiha", 4);
+        List<Recipe> recipes = service.SearchByName("cake");
 
         //Assert
-        Assert.AreEqual(4.5, recipeController.CurrentRecipe.Ratings);
+        Assert.AreEqual(2, recipes.Count);
+        Assert.AreEqual("cake", recipes[0].Name);
+        Assert.AreEqual("cakev2", recipes[1].Name);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByName_returns0Recipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> recipes = service.SearchByName("unknownRecipe");
+
+        //Assert
+        Assert.AreEqual(0, recipes.Count);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByExactName_return1Recipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        Recipe result = service.SearchByExactName("cakev2");
+
+        //Assert
+        Assert.AreEqual("cakev2", result?.Name);
+    }
+
+
+    [TestMethod]
+    public void SearchByExactName_return0RecipeNull()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        Recipe result = service.SearchByExactName("unknown");
+
+        //Assert
+        Assert.AreEqual(null, result);
+    }
+
+
+    [TestMethod]
+    public void SearchByUser_return2Recipes()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByUser("Tommy");
+
+        //Assert
+        Assert.AreEqual(2, results.Count);
+        Assert.AreEqual("cake", results[0].Name);
+        Assert.AreEqual("smoothie", results[1].Name);
+    }
+
+
+    [TestMethod]
+    public void SearchByUser_return0Recipe_NoUser()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByUser("unknown");
+
+        //Assert
+        Assert.AreEqual(0, results.Count);
+    }
+
+
+    [TestMethod]
+    public void SearchByDescription_return2Recipes()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByDescription("cake");
+
+        //Assert
+        Assert.AreEqual(2, results.Count);
+        Assert.AreEqual("cake", results[0].Name);
+        Assert.AreEqual("cakev2", results[1].Name);
+    }
+
+
+    [TestMethod]
+    public void SearchByDescription_return0Recipe_NoMatchDescription()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 10, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByDescription("Fried rice");
+
+        //Assert
+        Assert.AreEqual(0, results.Count);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByTime_return1Recipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByTime(20);
+
+        //Assert
+        Assert.AreEqual(1, results.Count);
+        Assert.AreEqual("cake", results[0].Name);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByTime_return0Recipe_noRecipeUnder5mins()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByTime(5);
+
+        //Assert
+        Assert.AreEqual(0, results.Count);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByTag_return1Recipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        List<Tag> tags2 = new List<Tag> { new Tag("fast") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags2, 3, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Tag> tagToSearch = new List<Tag> { new Tag("fast") };
+        List<Recipe> results = service.SearchByTag(tagToSearch);
+
+        //Assert
+        Assert.AreEqual(1, results.Count);
+        Assert.AreEqual("smoothie", results[0].Name);
+    }
+
+
+
+    [TestMethod]
+    public void SearchByServings_return2Recipes_2servingsOrMore()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByServings(3);
+
+        //Assert
+        Assert.AreEqual(2, results.Count);
+        Assert.AreEqual("cake", results[0].Name);
+        Assert.AreEqual("cakev2", results[1].Name);
+
+    }
+
+
+    [TestMethod]
+    public void SearchByServings_return0Recipes_6servingsOrMore()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<Recipe> results = service.SearchByServings(6);
+
+        //Assert
+        Assert.AreEqual(0, results.Count);
+
+    }
+
+
+    [TestMethod]
+    public void SearchByIngredients_return3Recipes()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        Ingredient ingredient2 = new Ingredient("butter", "food", 2, 2, 2, 2, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.Ingredient = ingredient2;
+        recipeIngredient2.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        List<RecipeIngredient> listIngredients2 = new List<RecipeIngredient> { recipeIngredient, recipeIngredient2 };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients2);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<string> ingredientsToSearch = new List<string> { "tomato" };
+        List<Recipe> results = service.SearchByIngredients(ingredientsToSearch);
+
+        //Assert
+        Assert.AreEqual(3, results.Count);
+
     }
 
     [TestMethod]
-    public void RateRecipe_AddNegativeRating()
+    public void SearchByIngredients_return0Recipes_notFound()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        Ingredient ingredient2 = new Ingredient("butter", "food", 2, 2, 2, 2, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.Ingredient = ingredient2;
+        recipeIngredient2.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        List<RecipeIngredient> listIngredients2 = new List<RecipeIngredient> { recipeIngredient, recipeIngredient2 };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients2);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
 
-        recipeController.SetCurrentRecipe(recipes[0]);
-        recipeController.RateRecipe("Tommy", 5);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
         //Act
-
-        recipeController.RateRecipe("Thiha", -5555);
+        List<string> ingredientsToSearch = new List<string> { "egg" };
+        List<Recipe> results = service.SearchByIngredients(ingredientsToSearch);
 
         //Assert
-        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+        Assert.AreEqual(0, results.Count);
+
+    }
+
+
+    [TestMethod]
+    public void SearchByExactIngredients_return1Recipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        Ingredient ingredient2 = new Ingredient("butter", "food", 2, 2, 2, 2, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.Ingredient = ingredient2;
+        recipeIngredient2.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        List<RecipeIngredient> listIngredients2 = new List<RecipeIngredient> { recipeIngredient, recipeIngredient2 };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients2);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        List<string> ingredientsToSearch = new List<string> { "butter", "tomato" };
+        List<Recipe> results = service.SearchByExactIngredients(ingredientsToSearch);
+
+        //Assert
+        Assert.AreEqual(1, results.Count);
+
     }
 
     [TestMethod]
-    public void RateRecipe_UpdateUserRating()
+    public void SearchByExactIngredients_return0Recipe()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        Ingredient ingredient2 = new Ingredient("butter", "food", 2, 2, 2, 2, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        RecipeIngredient recipeIngredient2 = new RecipeIngredient();
+        recipeIngredient2.Ingredient = ingredient2;
+        recipeIngredient2.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        List<RecipeIngredient> listIngredients2 = new List<RecipeIngredient> { recipeIngredient, recipeIngredient2 };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients2);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients2);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients2);
 
-        recipeController.SetCurrentRecipe(recipes[0]);
-        recipeController.RateRecipe("Tommy", 5);
-        recipeController.RateRecipe("Thiha", 4);
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
         //Act
-
-        recipeController.RateRecipe("Tommy", 4);
+        List<string> ingredientsToSearch = new List<string> { "tomato" };
+        //recipes that contain only the exact ingredient only
+        List<Recipe> results = service.SearchByExactIngredients(ingredientsToSearch);
 
         //Assert
-        Assert.AreEqual(4, recipeController.CurrentRecipe.Ratings);
+        Assert.AreEqual(0, results.Count);
+
+    }
+
+
+    [TestMethod]
+    public void SearchByRating_return1Recipes_4starsOrAbove()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        service.RateRecipeDB("Thiha", 4, recipe);
+        service.RateRecipeDB("Kenny", 2, recipe2);
+        service.RateRecipeDB("Youri", 3, recipe3);
+
+        //Act
+        List<Recipe> results = service.SearchByRating(4);
+
+        //Assert
+        Assert.AreEqual(1, results.Count);
+        Assert.AreEqual("cake", results[0].Name);
+    }
+
+
+    [TestMethod]
+    public void SearchByRating_return0Recipes_5starsOrAbove()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        service.RateRecipeDB("Thiha", 4, recipe);
+        service.RateRecipeDB("Kenny", 2, recipe2);
+        service.RateRecipeDB("Youri", 3, recipe3);
+
+        //Act
+        List<Recipe> results = service.SearchByRating(5);
+
+        //Assert
+        Assert.AreEqual(0, results.Count);
+    }
+
+
+    [TestMethod]
+    public void DeleteRecipeDB_deleteExistingRecipe()
+    {
+        //Arrange
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { recipe, recipe2, recipe3 }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.DeleteRecipeDB(recipe3);
+
+        //Assert
+        mockSet.Verify(r => r.Remove(It.IsAny<Recipe>()), Times.Once());
+        mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 
     [TestMethod]
-    public void RateRecipe_OwnerRatingOwnRecipe()
+    public void SortByCriteria_testSortByName()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
 
-        recipeController.SetCurrentRecipe(recipes[0]); //John is owner of recipes[0]
-        recipeController.RateRecipe("Tommy", 5);
+        List<Recipe> recipes = new List<Recipe> { recipe, recipe3, recipe2 };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
         //Act
-
-        recipeController.RateRecipe("John", 4);
+        List<Recipe> sortedRecipes = service.SortByCriteria(recipes, "name");
 
         //Assert
-        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
+        Assert.AreEqual("cake", sortedRecipes[0].Name);
+        Assert.AreEqual("cakev2", sortedRecipes[1].Name);
+        Assert.AreEqual("smoothie", sortedRecipes[2].Name);
+
     }
 
     [TestMethod]
-    public void DeleteRatingRecipe_deleteUserRating()
+    public void SortByCriteria_testSortByOwner()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
 
-        recipeController.SetCurrentRecipe(recipes[0]);
-        recipeController.RateRecipe("Tommy", 5);
+        List<Recipe> recipes = new List<Recipe> { recipe, recipe2, recipe3 };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
         //Act
-
-        recipeController.DeleteRatingRecipe("Tommy");
+        List<Recipe> sortedRecipes = service.SortByCriteria(recipes, "owner");
 
         //Assert
-        Assert.AreEqual(1, recipeController.CurrentRecipe.Ratings);
+        Assert.AreEqual("cakev2", sortedRecipes[0].Name);
+        Assert.AreEqual("cake", sortedRecipes[1].Name);
+        Assert.AreEqual("smoothie", sortedRecipes[2].Name);
+
     }
+
 
     [TestMethod]
-    public void DeleteRatingRecipe_userNotRated()
+    public void SortByCriteria_testSortByServings()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
 
-        recipeController.SetCurrentRecipe(recipes[0]);
-        recipeController.RateRecipe("Tommy", 5);
-        //Act
-
-        recipeController.DeleteRatingRecipe("userNotRated");
-
-        //Assert
-        Assert.AreEqual(5, recipeController.CurrentRecipe.Ratings);
-    }
-
-    [TestMethod]
-
-    public void SortByCriteria_ByName()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        Recipe salad = recipes[1];
-        Recipe pancakes = recipes[0];
-        Recipe grilledChicken = recipes[3];
-
-        //Salad, Pancakes, Grilled Chicken
-        List<Recipe> unsortedRecipes = new List<Recipe> { salad, pancakes, grilledChicken };
+        List<Recipe> recipes = new List<Recipe> { recipe, recipe2, recipe3 };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "name");
+        List<Recipe> sortedRecipes = service.SortByCriteria(recipes, "serving");
 
         //Assert
-        List<Recipe> expected = new List<Recipe> { grilledChicken, pancakes, salad };
+        Assert.AreEqual("smoothie", sortedRecipes[0].Name);
+        Assert.AreEqual("cake", sortedRecipes[1].Name);
+        Assert.AreEqual("cakev2", sortedRecipes[2].Name);
 
-        CollectionAssert.AreEqual(expected, sorted);
     }
 
-    [TestMethod]
-    public void SortByCriteria_ByOwner()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //owner's name of the recipe as variable 
-        Recipe john = recipes[0];
-        Recipe alice = recipes[1];
-        Recipe bobby = recipes[2];
-
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { john, alice, bobby };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "owner");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { alice, bobby, john };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByTime()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //total time of the recipe as variable 
-        Recipe min30 = recipes[0];
-        Recipe min5 = recipes[1];
-        Recipe min3 = recipes[2];
-
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { min30, min5, min3 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "time");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { min3, min5, min30 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByRating()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //rating of the recipe as variable 
-        Recipe rating4 = recipes[0];
-        Recipe rating2 = recipes[1];
-        Recipe rating3 = recipes[2];
-
-        rating4.RateRecipe("Tommy", 4);
-        rating2.RateRecipe("Tommy", 2);
-        rating3.RateRecipe("Tommy", 3);
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { rating4, rating2, rating3 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "rating");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { rating4, rating3, rating2 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByServings()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //number of serving of the recipe as variable 
-        Recipe serving4 = recipes[0];
-        Recipe serving2 = recipes[1];
-        Recipe serving3 = recipes[3];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { serving4, serving2, serving3 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "serving");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { serving2, serving3, serving4 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByCalories()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //number of calories of the recipe as variable 
-        Recipe calories38 = recipes[0];
-        Recipe calories73 = recipes[1];
-        Recipe calories127 = recipes[3];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { calories38, calories73, calories127 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "calories");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { calories127, calories73, calories38 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByProteins()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //number of proteins of the recipe as variable 
-        Recipe proteins5 = recipes[0];
-        Recipe proteins6 = recipes[1];
-        Recipe proteins25 = recipes[3];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { proteins6, proteins5, proteins25 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "proteins");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { proteins25, proteins6, proteins5 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByFats()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //number of fats of the recipe as variable 
-        Recipe fats2 = recipes[0];
-        Recipe fats5 = recipes[1];
-        Recipe fats3 = recipes[3];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { fats5, fats2, fats3 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "fats");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { fats5, fats3, fats2 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-    [TestMethod]
-    public void SortByCriteria_ByCarbs()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //number of carbs of the recipe as variable 
-        Recipe carbs0 = recipes[0];
-        Recipe carbs1 = recipes[1];
-        Recipe carbs2 = recipes[2];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { carbs0, carbs1, carbs2 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "carbs");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { carbs2, carbs1, carbs0 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
-
-    [TestMethod]
-    public void SortByCriteria_ByCost()
-    {
-        //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
-
-        //Cost of the recipe as variable 
-        Recipe cost20 = recipes[0];
-        Recipe cost3 = recipes[1];
-        Recipe cost10 = recipes[3];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { cost20, cost3, cost10 };
-
-        //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "cost");
-
-        //Assert
-        List<Recipe> expected = new List<Recipe> { cost3, cost10, cost20 };
-
-        CollectionAssert.AreEqual(expected, sorted);
-    }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void SortByCriteria_InvalidCriteria()
     {
         //Arrange
-        MockRecipeDatabase database = new MockRecipeDatabase();
-        RecipeController recipeController = new RecipeController(database);
-        List<Recipe> recipes = recipeController.Recipes;
+        Member member = new Member("Tommy", "123456");
+        Member member2 = new Member("Danny", "123456");
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+        List<Tag> tags = new List<Tag> { new Tag("Healthy"), new Tag("Easy") };
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+        Recipe recipe = new Recipe("cake", member, "cake recipe", 10, 10, instructions, tags, 3, listIngredients);
+        Recipe recipe2 = new Recipe("cakev2", member2, "cake version 2 recipe", 20, 10, instructions, tags, 5, listIngredients);
+        Recipe recipe3 = new Recipe("smoothie", member, "smoothie recipe", 25, 10, instructions, tags, 1, listIngredients);
 
-
-        Recipe recipe1 = recipes[0];
-        Recipe recipe2 = recipes[1];
-        Recipe recipe3 = recipes[2];
-
-        List<Recipe> unsortedRecipes = new List<Recipe> { recipe1, recipe2, recipe3 };
+        List<Recipe> recipes = new List<Recipe> { recipe, recipe2, recipe3 };
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
 
         //Act
-        List<Recipe> sorted = recipeController.SortByCriteria(unsortedRecipes, "INVALIDSORT");
+        List<Recipe> sortedRecipes = service.SortByCriteria(recipes, "INVALID CRITERIA");
+
+    }
+
+    //Null recipe tests
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeName_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeNameDB("no update", null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeDescriptionDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeDescriptionDB("no update", null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdatePreparationTimeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdatePreparationTimeDB(10, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeInstructionsDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+        List<Instruction> instructions = new List<Instruction> { new Instruction("Step 1"), new Instruction("Step 2") };
+
+        //Act
+        service.UpdateRecipeInstructionsDB(instructions, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeTagsDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+        List<Tag> tags = new List<Tag> { new Tag("Fresh"), new Tag("Easy") };
+
+        //Act
+        service.UpdateRecipeTagsDB(tags, null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeServingDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeServingDB(5, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateRecipeIngredientsDB_NullRecipe()
+    {
+        //Arrange
+        UnitEntity unit = new UnitEntity(Unit.Gram);
+        Ingredient ingredient = new Ingredient("tomato", "food", 33, 33, 33, 10, 1, unit);
+        RecipeIngredient recipeIngredient = new RecipeIngredient();
+        recipeIngredient.Ingredient = ingredient;
+        recipeIngredient.Quantity = 1;
+        List<RecipeIngredient> listIngredients = new List<RecipeIngredient> { recipeIngredient };
+
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.UpdateRecipeIngredientsDB(listIngredients, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void DeleteRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.DeleteRecipeDB(null);
+
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void RateRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.RateRecipeDB("Tommy", 3, null);
+
+    }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void DeleteRatingRecipeDB_NullRecipe()
+    {
+        //Arrange
+        var mockContext = new Mock<RecipeContext>();
+        var mockSet = new Mock<DbSet<Recipe>>();
+        var recipeData = new List<Recipe> { }.AsQueryable();
+
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Provider).Returns(recipeData.Provider);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.Expression).Returns(recipeData.Expression);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.ElementType).Returns(recipeData.ElementType);
+        mockSet.As<IQueryable<Recipe>>().Setup(r => r.GetEnumerator()).Returns(recipeData.GetEnumerator());
+
+        mockContext.Setup(r => r.Recipes).Returns(mockSet.Object);
+        var service = new RecipeController(mockContext.Object);
+
+        //Act
+        service.DeleteRatingRecipeDB("Tommy", null);
+
     }
 
 }

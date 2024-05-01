@@ -11,7 +11,7 @@ public class UserTests
         Member Mark = new("Mark", "test12");
 
         //Act
-        string username = Mark.Username;
+        string username = Mark.Username!;
 
         //Assert
         Assert.AreEqual("Mark", username);
@@ -63,85 +63,6 @@ public class UserTests
     }
 
     [TestMethod]
-    public void TestListFavorite()
-    {
-        //Test list favorites
-        //TODO
-        
-      
-
-    }
-
-    [TestMethod]
-    public void TestAddFavRecipe()
-    {
-        //Test adding favourite recipe
-        Member Mark = new("Mark", "test12");
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
-        RecipeIngredient appleIngredient = new RecipeIngredient();
-        appleIngredient.Quantity = 10;
-        appleIngredient.Ingredient = apple;
-        ingredients.Add(appleIngredient);
-        List<string> instructions = new List<string> { "put in the oven" };
-        Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
-        //Recipe applepie2 = new Recipe("appledpie", Mark, "A 3apple pie", 14, 13, instructions, tags, 21, ingredients);
-
-        Mark.FavoriteRecipes = new List<Recipe> { applepie };
-
-        Assert.AreEqual(applepie, Mark.FavoriteRecipes[0]);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void TestDeleteOwnedRecipe_ThrowsOutOfRangeException()
-    {
-        //Test deleting a recipe
-        Member Mark = new("Mark", "test12");
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
-        RecipeIngredient appleIngredient = new RecipeIngredient();
-        appleIngredient.Quantity = 10;
-        appleIngredient.Ingredient = apple;
-        ingredients.Add(appleIngredient);
-        List<string> instructions = new List<string> { "put in the oven" };
-        Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
-
-        Mark.OwnedRecipes = new List<Recipe> { applepie };
-
-        Mark.DeleteOwnedRecipe(0);
-
-        Assert.AreEqual(null, Mark.OwnedRecipes[0]);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void TestRemoveFavorite_ThrowsOutOfRangeException()
-    {
-        //Test removing favorite recipe
-        //Arrange
-        Member Mark = new("Mark", "test12");
-        List<string> tags = new List<string> { "desert", "hot" };
-        List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
-        RecipeIngredient appleIngredient = new RecipeIngredient();
-        appleIngredient.Quantity = 10;
-        appleIngredient.Ingredient = apple;
-        ingredients.Add(appleIngredient);
-        List<string> instructions = new List<string> { "put in the oven" };
-        Recipe applepie = new Recipe("applepie", Mark, "A apple pie", 10, 10, instructions, tags, 1, ingredients);
-
-        //Act
-        Mark.FavoriteRecipes = new List<Recipe> { applepie };
-        Mark.RemoveFavorite(0);
-
-        //Assert
-        Assert.AreEqual(null, Mark.FavoriteRecipes[0]);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(ArgumentException),
     "Validation for username min 3ch    //acters failed")]
     public void TestUserConstructor_Username_ThrowExecptionWhenLessThan3()
@@ -172,4 +93,10 @@ public class UserTests
         User Mark = new Member("Mark", "test12");
         Assert.IsTrue(Mark.MatchPasswords("test12"));
     }
+
+    [TestMethod]
+    public void TestMatchListOwnedRecipes(){
+
+    }
+  
 }

@@ -1,5 +1,5 @@
+using Microsoft.EntityFrameworkCore;
 namespace Test;
-
 [TestClass]
 public class IngredientsTests
 {
@@ -7,14 +7,14 @@ public class IngredientsTests
     public void TestIngredientConstructor()
     {
         //Test the ingredient constructor
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
 
     }
     [TestMethod]
     public void TestNameGetter()
     {
         //Test the name getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual("banana", banana.Name);
     }
 
@@ -22,7 +22,7 @@ public class IngredientsTests
     public void TestNameSetter()
     {
         //Test the name setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Name = "newBanana";
         Assert.AreEqual("newBanana", banana.Name);
     }
@@ -31,7 +31,7 @@ public class IngredientsTests
     public void TestCategoryGetter()
     {
         //Test the category getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual("Fruit", banana.Category);
 
     }
@@ -40,7 +40,7 @@ public class IngredientsTests
     public void TestCategorySetter()
     {
         //Test the category setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Category = "NewFruit";
         Assert.AreEqual("NewFruit", banana.Category);
 
@@ -50,7 +50,7 @@ public class IngredientsTests
     public void TestProteinGetter()
     {
         //Test the protein getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual(221, banana.Protein);
     }
 
@@ -58,7 +58,7 @@ public class IngredientsTests
     public void TestProteinSetter()
     {
         //Test the protein setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Protein = 2;
         Assert.AreEqual(2, banana.Protein);
     }
@@ -67,7 +67,7 @@ public class IngredientsTests
     public void TestFatGetter()
     {
         //Test the Fat getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual(133, banana.Fat);
     }
 
@@ -75,7 +75,7 @@ public class IngredientsTests
     public void TestFatSetter()
     {
         //Test the fat setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Fat = 20;
         Assert.AreEqual(20, banana.Fat);
     }
@@ -84,7 +84,7 @@ public class IngredientsTests
     public void TestCarbsGetter()
     {
         //Test the Carbs getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual(1000, banana.Carbs);
     }
 
@@ -92,7 +92,7 @@ public class IngredientsTests
     public void TestCarbsSetter()
     {
         //Test the Carbs setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 200, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 200, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Carbs = 199;
         Assert.AreEqual(199, banana.Carbs);
     }
@@ -101,7 +101,7 @@ public class IngredientsTests
     public void TestAmountGetter()
     {
         //Test the Amount getter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         Assert.AreEqual(50, banana.Amount);
 
     }
@@ -110,7 +110,7 @@ public class IngredientsTests
     public void TestAmountSetter()
     {
         //Test the Amount setter
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 50.0, new UnitEntity(Unit.Gram));
         banana.Amount = 20;
         Assert.AreEqual(20, banana.Amount);
     }
@@ -120,7 +120,7 @@ public class IngredientsTests
     public void TestAmountFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 0, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, 1000, 0, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -128,7 +128,7 @@ public class IngredientsTests
     public void TestCarbsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, 1000, -5, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -136,7 +136,7 @@ public class IngredientsTests
     public void TestSugarFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, -5, 1000, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 133, -5, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -144,7 +144,7 @@ public class IngredientsTests
     public void TestFatsFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, -5, 1000, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -152,7 +152,7 @@ public class IngredientsTests
     public void TestProtiensFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", -5, 100, 1000, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -160,7 +160,7 @@ public class IngredientsTests
     public void TestCategoryFieldExceptionNull()
     {
         //act
-        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "", 221, 100, 1000, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -168,7 +168,7 @@ public class IngredientsTests
     public void TestCostFieldExceptionNegative()
     {
         // Act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, -1000, 1000, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, -1000, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
@@ -178,7 +178,7 @@ public class IngredientsTests
         double expectedCost = 100.00;
 
         // Act
-        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, 100, expectedCost, 20, Unit.Gram);
+        Ingredient banana = new Ingredient("banana", "Fruit", 221, 100, 100, expectedCost, 20, new UnitEntity(Unit.Gram));
 
         // Assert
         Assert.AreEqual(expectedCost, banana.Cost);
@@ -188,15 +188,15 @@ public class IngredientsTests
     [ExpectedException(typeof(ArgumentNullException))]
     public void TestNameFieldExceptionNull()
     {
-        //act
-        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, 20, Unit.Gram);
+        //actni
+        Ingredient banana = new Ingredient("", "Fruit", 221, 100, 1000, 1000, 20, new UnitEntity(Unit.Gram));
     }
 
     [TestMethod]
     public void UnitConversion_gramToKg()
     {
         //Arrange
-        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 500, Unit.Gram);
+        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 500, new UnitEntity(Unit.Gram));
 
         //Act
         double kg = chicken.UnitConversion();
@@ -210,7 +210,7 @@ public class IngredientsTests
     public void UnitConversion_KgToGram()
     {
         //Arrange
-        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 0.5, Unit.Kilogram);
+        Ingredient chicken = new Ingredient("Chicken Breast", "Meat", 25, 3, 0, 1, 0.5, new UnitEntity(Unit.Kilogram));
 
         //Act
         double grams = chicken.UnitConversion();
@@ -224,7 +224,7 @@ public class IngredientsTests
     public void UnitConversion_mlToLiter()
     {
         //Arrange
-        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 350, Unit.Milliliter);
+        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 350, new UnitEntity(Unit.Milliliter));
 
         //Act
         double liter = milk.UnitConversion();
@@ -238,7 +238,7 @@ public class IngredientsTests
     public void UnitConversion_LiterToMl()
     {
         //Arrange
-        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 1.5, Unit.Liter);
+        Ingredient milk = new Ingredient("Milk", "Diary", 5, 2, 2, 6, 1.5, new UnitEntity(Unit.Liter));
 
         //Act
         double ml = milk.UnitConversion();

@@ -31,9 +31,19 @@ namespace UserNameSpace
         /// <remarks>
         ///    The username must be more than 3 characters and less than 20 characters.
         /// </remarks>
-        public string? Username
+        public string Username
         {
-            get { return _username; }
+            get
+            {
+                if (_username != null)
+                {
+                    return _username;
+                }
+                else
+                {
+                    throw new NullReferenceException("The username field is null!");
+                }
+            }
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
@@ -146,7 +156,10 @@ namespace UserNameSpace
         /// <param name="password">Password of user</param>
         public User(string? username, string? password)
         {
-            Username = username;
+            if (username != null)
+            {
+                Username = username;
+            }
             Password = password;
         }
     }
@@ -275,7 +288,17 @@ namespace UserNameSpace
         /// </summary>
         public List<FavoriteRecipe> FavoriteRecipes
         {
-            get { return _favoriteRecipes; }
+            get
+            {
+                if (_favoriteRecipes != null)
+                {
+                    return _favoriteRecipes;
+                }
+                else
+                {
+                    throw new NullReferenceException("The favourite Recipe field is null!");
+                }
+            }
             set
             {
                 if (value is List<FavoriteRecipe>)
@@ -292,9 +315,19 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes recently searched by the member.
         /// </summary>
-        public List<RecentRecipeSearch>? RecentRecipeSearches
+        public List<RecentRecipeSearch> RecentRecipeSearches
         {
-            get { return _recentRecipeSearches; }
+            get
+            {
+                if (_recentRecipeSearches != null)
+                {
+                    return _recentRecipeSearches;
+                }
+                else
+                {
+                    throw new NullReferenceException("The recent Recipe searches field is null!");
+                }
+            }
             set
             {
                 if (value is List<RecentRecipeSearch>)
@@ -313,9 +346,10 @@ namespace UserNameSpace
         /// <returns>A formatted string of the member's favorite recipes.</returns>
         public string? ListFavorite()
         {
-            if (_favoriteRecipes == null)
+            if (_favoriteRecipes == null || _favoriteRecipes.Count == 0)
             {
-                throw new ArgumentException("Empty favorite list");
+                Console.WriteLine(Username + " does not have anything in their favorites.");
+                return "";
             }
             string list = "";
             int index = 1;
@@ -355,49 +389,20 @@ namespace UserNameSpace
         /// <returns>A formatted string of the member's recent recipe searches.</returns>
         public string? ListRecentSearches()
         {
-            if (_favoriteRecipes == null)
+            if (_recentRecipeSearches == null || _recentRecipeSearches.Count == 0)
             {
-                throw new ArgumentNullException("Empty Recent Searches list");
+                return "Empty Recent Searches List!";
             }
-            if (_recentRecipeSearches != null)
+            string list = "";
+            int index = 1;
+            foreach (RecentRecipeSearch recipe in _recentRecipeSearches)
             {
-                string list = "";
-                int index = 1;
-                foreach (RecentRecipeSearch recipe in _recentRecipeSearches)
-                {
-                    list += "------------------\n";
-                    list += String.Format("Recipe {0}\n", index);
-                    list += recipe.Recipe + "\n";
-                    index++;
-                }
-                return list;
+                list += "------------------\n";
+                list += String.Format("Recipe {0}\n", index);
+                list += recipe.Recipe + "\n";
+                index++;
             }
-            else
-            {
-                throw new ArgumentNullException("The _recentRecipeSearhes field cannot be null!");
-            }
-        }
-        /// <summary>
-        /// Adds a recipe to the member's recent searches list.
-        /// </summary>
-        /// <param name="recipe">The recipe to add.</param>
-        public void addSearchRecipe(Recipe recipe)
-        {
-            if (_recentRecipeSearches != null)
-            {
-                _recentRecipeSearches.RemoveAll(i => i.Equals(recipe));
-                RecentRecipeSearch searchRecipe = new RecentRecipeSearch();
-                searchRecipe.Recipe = recipe;
-                _recentRecipeSearches.Insert(0, searchRecipe);
-                while (_recentRecipeSearches.Count > 20)
-                {
-                    _recentRecipeSearches.RemoveAt(_recentRecipeSearches.Count - 1);
-                }
-            }
-            else
-            {
-                throw new ArgumentNullException("The _recentRecipeSearches cannot be null!");
-            }
+            return list;
         }
 
         /// <summary>
@@ -481,15 +486,23 @@ namespace UserNameSpace
             string builder = "Username: " + Username + "\n"
             + "Profile Picture: " + ProfilePicture + "\n"
             + "Description: " + UserDescription + "\n"
-            + "Owned Recipes: \n";
+            + "Owned Recipes: ";
             if (OwnedRecipes == null)
             {
                 Console.WriteLine("No owned recipes found");
+                return builder;
             }
-            List<Recipe> ownedRecipes = OwnedRecipes;
-            foreach (Recipe recipe in ownedRecipes)
+            if (OwnedRecipes.Count == 0)
             {
-                builder += recipe.Name + "\n";
+                builder += "None!";
+            }
+            else
+            {
+                List<Recipe> ownedRecipes = OwnedRecipes;
+                foreach (Recipe recipe in ownedRecipes)
+                {
+                    builder += recipe.Name + ", ";
+                }
             }
             return builder;
         }

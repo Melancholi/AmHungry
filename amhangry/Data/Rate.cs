@@ -1,5 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
-
 public class Rate
 {
     public int RateId { get; set; }
@@ -16,5 +14,7 @@ public class Rate
         Value = value;
     }
 
-    private Rate(){}
+    private Rate(){
+        RatedBy = "";
+    }
 }
