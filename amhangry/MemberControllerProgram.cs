@@ -31,9 +31,7 @@ recipeIngredient.Ingredient = apple;
 
 List<RecipeIngredient> recipeIngredients = new List<RecipeIngredient>();
 recipeIngredients.Add(recipeIngredient);
-mc.CurrentMember.OwnedRecipes = new List<Recipe>();
-
-rc.CreateRecipeDB("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients);
+//rc.CreateRecipeDB("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instructions, tags,5,recipeIngredients);
 
 
 // //mc.Members = recipeContext.Members.ToList();
@@ -42,10 +40,12 @@ rc.CreateRecipeDB("ApplePie", mc.CurrentMember, "A hot apple pie", 20, 20,instru
 
 
 
-// //mc.CurrentMember = mc.GetMember("Danny");
-// //mc.CurrentMember.FavoriteRecipes = new List<FavoriteRecipe>();
+mc.CurrentMember = mc.GetMember("Danny");
+
+//mc.AddFavRecipeDb(rc.SearchByExactName("ApplePie"));
+//mc.CurrentMember.FavoriteRecipes = new List<FavoriteRecipe>();
 // // mc.(rc.SearchByExactName("ApplePie"));  
 // //Console.WriteLine(rc.SearchByExactName("ApplePie")); 
 // Console.WriteLine(mc.CurrentMember.ListRecentSearches());  
-// //Console.WriteLine(mc.CurrentMember.FavoriteRecipes[0].Recipe.Name);  
+Console.WriteLine(mc.CurrentMember.ListFavorite());  
 // //Console.WriteLine("Successful");
