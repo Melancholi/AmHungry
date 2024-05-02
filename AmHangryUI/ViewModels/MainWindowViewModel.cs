@@ -1,6 +1,6 @@
-﻿using AmHangryUI.DataModel;
+﻿using System.Reactive.Linq;
 using ReactiveUI;
-
+using System;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -20,13 +20,35 @@ public class MainWindowViewModel : ViewModelBase
         _contentViewModel = Login;
     }
 
-    public void LogIn()
-    {
-        ContentViewModel = new UserHomeViewModel();
-    }
-
     public void Register()
     {
-        // View Model For Register
+        LoginViewModel loginViewModel = new();
+        UserHomeViewModel userHomeViewModel = new();
+
+        loginViewModel.RegisterCommand
+            .Take(1)
+            .Subscribe(_ => {
+                string username = loginViewModel.Username;
+                string password = loginViewModel.Password;
+
+                Console.WriteLine("Username: " + username);
+                Console.WriteLine("Password: " + password);
+                
+                ContentViewModel = userHomeViewModel;
+            });
+    }
+
+    public void LogIn()
+    {
+        LoginViewModel loginViewModel = new();
+        UserHomeViewModel userHomeViewModel = new();
+        
+        string username = loginViewModel.Username;
+        string password = loginViewModel.Password;
+        
+        Console.WriteLine("Username: " + username);
+        Console.WriteLine("Password: " + password);
+
+        ContentViewModel = userHomeViewModel;
     }
 }

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
 
+
 public class RecipeContext : DbContext
 {
     public virtual DbSet<Recipe> Recipes { get; set; }
@@ -26,3 +27,4 @@ public class RecipeContext : DbContext
         throw new NotImplementedException();
     }
 }
+

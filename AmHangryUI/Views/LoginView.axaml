@@ -25,11 +25,11 @@
         </Button>
         <StackPanel DockPanel.Dock="Bottom">
             <TextBox x:Name="usernameTextBox"
-            Text="{Binding Username}" 
+            Text="{Binding Username, Mode=TwoWay}" 
             Watermark="Enter your username!"
             Width="200"/>
             <TextBox x:Name="passwordTextBox"
-            Text="{Binding Password}" 
+            Text="{Binding Password, Mode=TwoWay}" 
             Watermark="Enter your password!"
             Width="200"/>
         </StackPanel>

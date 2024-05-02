@@ -1,3 +1,4 @@
+using AmHangryUI.ViewModels;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;

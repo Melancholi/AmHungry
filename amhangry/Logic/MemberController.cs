@@ -2,7 +2,6 @@ using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
 
-
 public class MemberController : UserController
 {
     private List<Member>? _members;
@@ -493,4 +492,5 @@ public class MemberController : UserController
         return member;
     }
 }
+
 
