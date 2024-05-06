@@ -24,13 +24,17 @@ namespace AmHangryUI.ViewModels
             {
                 _memberController.CreateMember(Username, Password);
                 Member = _memberController.GetMember(Username);
+                return Member;
             });
 
             Login = ReactiveCommand.Create(() =>
             {
-                bool validate= _memberController.VerifyLogin(Username,Password);
-                if(validate)
+                bool validate = _memberController.VerifyLogin(Username, Password);
+                if (validate)
+                {
                     Member = _memberController.GetMember(Username);
+                    return Member;
+                }
             });
         }
     }

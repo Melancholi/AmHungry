@@ -21,7 +21,7 @@ public class MainWindowViewModel : ViewModelBase
         memberController = new MemberController(rc);
 
         LoginViewModel loginViewModel = new LoginViewModel(memberController);
-        loginViewModel.Login.Subscribe(x => { MainPage()})
+        loginViewModel.Login.Subscribe( => { MainPage();});
         ContentViewModel = loginViewModel;
     }
 
