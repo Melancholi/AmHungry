@@ -2,7 +2,12 @@
 
 public class MainWindowViewModel : ViewModelBase
 {
-#pragma warning disable CA1822 // Mark members as static
-    public string Greeting => "Welcome to Avalonia!";
-#pragma warning restore CA1822 // Mark members as static
+    private ViewModelBase _contentViewModel;
+    public MainWindowViewModel()
+    {
+        RecipeContext rc = new RecipeContext();
+        var memberController = new MemberController(rc);
+
+        _contentViewModel = new LoginViewModel(memberController);
+    }
 }

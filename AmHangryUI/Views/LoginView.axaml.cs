@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace Login.Views;
+namespace AmHangryUI.Views;
 
 public partial class LoginView : UserControl
 {
