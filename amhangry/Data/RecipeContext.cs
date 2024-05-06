@@ -19,7 +19,7 @@ public class RecipeContext : DbContext
     {
         //put your info
         //A2131305
-        optionsBuilder.UseOracle(@"User Id=;Password=;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
+        optionsBuilder.UseOracle(@"User Id=A2245136;Password=sytmm12345T;Data Source=198.168.52.211:1521/pdbora19c.dawsoncollege.qc.ca;");
     }
 
     internal Recipe? FirstOrDefault(Func<object, bool> value)

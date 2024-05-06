@@ -31,6 +31,8 @@ public class MainWindowViewModel : ViewModelBase
                 string username = loginViewModel.Username;
                 string password = loginViewModel.Password;
 
+                
+
                 Console.WriteLine("Username: " + username);
                 Console.WriteLine("Password: " + password);
                 
