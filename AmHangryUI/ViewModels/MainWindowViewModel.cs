@@ -1,10 +1,12 @@
-﻿using ReactiveUI;
+﻿using Avalonia;
+using ReactiveUI;
 
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
-    private ViewModelBase _contentViewModel;
+    public ViewModelBase _contentViewModel;
+    public MemberController memberController;
 
     public ViewModelBase ContentViewModel
     {
@@ -16,8 +18,14 @@ public class MainWindowViewModel : ViewModelBase
     public MainWindowViewModel()
     {
         RecipeContext rc = new RecipeContext();
-        var memberController = new MemberController(rc);
+        memberController = new MemberController(rc);
 
-        ContentViewModel = new LoginViewModel(memberController);
+        LoginViewModel loginViewModel = new LoginViewModel(memberController);
+        loginViewModel.Login.Subscribe(x => { MainPage()})
+        ContentViewModel = loginViewModel;
+    }
+
+    public void MainPage(){
+        _contentViewModel = new MainPageViewModel();
     }
 }
