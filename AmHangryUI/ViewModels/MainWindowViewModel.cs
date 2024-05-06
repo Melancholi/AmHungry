@@ -8,6 +8,8 @@ public class MainWindowViewModel : ViewModelBase
     private ViewModelBase _contentViewModel;
     public LoginViewModel Login { get; }
 
+    public MemberController _mc;
+
     public ViewModelBase ContentViewModel
     {
         get => _contentViewModel;
@@ -16,16 +18,19 @@ public class MainWindowViewModel : ViewModelBase
 
     public MainWindowViewModel()
     {
-        Login = new LoginViewModel();
+        RecipeContext rc = new RecipeContext();
+        _mc = new MemberController(rc);
+
+        Login = new LoginViewModel(_mc);
         _contentViewModel = Login;
     }
 
     public void Register()
     {
-        LoginViewModel loginViewModel = new();
+        LoginViewModel loginViewModel = new(_mc);
         UserHomeViewModel userHomeViewModel = new();
 
-        loginViewModel.RegisterCommand
+        loginViewModel.Register
             .Take(1)
             .Subscribe(_ => {
                 string username = loginViewModel.Username;
@@ -42,7 +47,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void LogIn()
     {
-        LoginViewModel loginViewModel = new();
+        LoginViewModel loginViewModel = new(_mc);
         UserHomeViewModel userHomeViewModel = new();
         
         string username = loginViewModel.Username;

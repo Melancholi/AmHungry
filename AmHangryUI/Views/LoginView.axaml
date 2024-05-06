@@ -12,24 +12,24 @@
           <Button DockPanel.Dock="Bottom"
                 HorizontalAlignment="Center"
                 HorizontalContentAlignment="Center"
-                x:CompileBindings="False"
-                Command="{Binding $parent[Window].DataContext.Register}">
+                Command="{Binding Register}">
             Register
         </Button>
         <Button DockPanel.Dock="Bottom"
                 HorizontalAlignment="Center"
                 HorizontalContentAlignment="Center"
-                x:CompileBindings="False"
-                Command="{Binding $parent[Window].DataContext.LogIn}">
+                Command="{Binding LogIn}">
             Login
         </Button>
         <StackPanel DockPanel.Dock="Bottom">
-            <TextBox x:Name="usernameTextBox"
-            Text="{Binding Username, Mode=TwoWay}" 
+            <TextBox AcceptsReturn="False" 
+            x:Name="usernameTextBox"
+            Text="{Binding Username}" 
             Watermark="Enter your username!"
             Width="200"/>
-            <TextBox x:Name="passwordTextBox"
-            Text="{Binding Password, Mode=TwoWay}" 
+            <TextBox AcceptsReturn="False" 
+            x:Name="passwordTextBox"
+            Text="{Binding Password}" 
             Watermark="Enter your password!"
             Width="200"/>
         </StackPanel>
