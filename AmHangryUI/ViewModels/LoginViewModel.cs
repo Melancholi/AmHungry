@@ -1,4 +1,5 @@
 using ReactiveUI;
+using System;
 using System.Reactive;
 using UserNameSpace;
 
@@ -9,6 +10,12 @@ namespace AmHangryUI.ViewModels
         public MemberController _mc;
         public string _username = string.Empty;
         public string _password = string.Empty;
+        public string _errorMessage = string.Empty;
+
+        public string ErrorMessage{
+            get => _errorMessage;
+            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+        }
 
         public string Username
         {
@@ -33,20 +40,32 @@ namespace AmHangryUI.ViewModels
                 x => x.Password,
                 (username, password) => !string.IsNullOrWhiteSpace(username) && !string.IsNullOrWhiteSpace(password));
 
-            LogIn = ReactiveCommand.Create(() => { }, loginEnabled);
-            Register = ReactiveCommand.Create(() => { }, loginEnabled);
+            LogIn = ReactiveCommand.Create(() => {
+             }, loginEnabled);
+            Register = ReactiveCommand.Create(() => { 
+            }, loginEnabled);
         }
 
         public User? User { get; private set;}
 
-        // public User RegisterUser(){
-        //     this.User = new Member(Username, Password);
-        //     return this.User;
-        // }
+        public User RegisterUser(){
+             _mc.CreateMember(Username, Password);
+            Member member = _mc.GetMember(Username);
+            return member;
+        }
 
-        // public User LoginUser(){
-        //     this.User = new User(Username, Password);
-        //     return this.User;
-        // }
+        public User LoginUser(){
+            if(_mc.VerifyLogin(Username, Password)){
+                Member member = _mc.GetMember(Username);
+                return member;
+            }
+            else {
+                throw new ArgumentException();
+            }
+        }
+
+        public void ShowError(){
+            ErrorMessage = "Invalid Username or password!";
+        }
     }
 }

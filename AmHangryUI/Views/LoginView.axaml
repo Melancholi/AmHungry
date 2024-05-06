@@ -23,14 +23,15 @@
         </Button>
         <StackPanel DockPanel.Dock="Bottom">
             <TextBox AcceptsReturn="False" 
-            x:Name="usernameTextBox"
             Text="{Binding Username}" 
             Watermark="Enter your username!"
             Width="200"/>
             <TextBox AcceptsReturn="False" 
-            x:Name="passwordTextBox"
             Text="{Binding Password}" 
             Watermark="Enter your password!"
+            Width="200"/>
+            <TextBlock 
+            Text="{Binding ErrorMessage}"
             Width="200"/>
         </StackPanel>
     </DockPanel>
