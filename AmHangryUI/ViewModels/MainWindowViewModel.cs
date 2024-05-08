@@ -7,41 +7,57 @@ namespace AmHangryUI.ViewModels;
 public class MainWindowViewModel : ViewModelBase
 {
     private ViewModelBase _contentViewModel;
-    public LoginViewModel Login { get; }
     public MemberController _mc;
-
+    public bool _visibleNavigation;
     public User? loggedUser;
+
     public ViewModelBase ContentViewModel
     {
         get => _contentViewModel;
         private set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
     }
 
-    public MainWindowViewModel()
+    public bool VisibleNavigation
     {
-        RecipeContext rc = new RecipeContext();
+        get => _visibleNavigation;
+        private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
+    }
+
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout {get; }
+
+
+    public MainWindowViewModel()
+    {    
+        Logout = ReactiveCommand.Create(() => {ShowLogin();});
+        ShowLogin();
+    }
+
+    private void ShowLogin(){
+        VisibleNavigation = false;
+        RecipeContext rc = new();
         _mc = new MemberController(rc);
-        Login = new LoginViewModel(_mc);
-        ContentViewModel = Login;
-        Login.Register.Subscribe(_ => {
+        LoginViewModel vm = new(_mc);
+        
+        vm.Register.Subscribe(_ => {
            try{
-            HomePage(Login.RegisterUser());
+            HomePage(vm.RegisterUser());
            } catch(ArgumentException){
-            Login.ShowError();
+            vm.ShowError();
            }
-            
         });
-        Login.LogIn.Subscribe(_ => {
+        vm.LogIn.Subscribe(_ => {
             try{
-                HomePage(Login.LoginUser());
+                HomePage(vm.LoginUser());
             } catch(ArgumentException){
-                Login.ShowError();
-                ContentViewModel = Login;
+                vm.ShowError();
+                ContentViewModel = vm;
             }
         });
+        ContentViewModel = vm;
     }
     
     public void HomePage(User currentUser){
+        VisibleNavigation = true;
         ContentViewModel = new UserHomeViewModel(currentUser);
         loggedUser = currentUser;
     }
