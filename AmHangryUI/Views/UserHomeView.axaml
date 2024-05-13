@@ -6,8 +6,32 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="AmHangryUI.Views.UserHomeView"
              x:DataType="vm:UserHomeViewModel">
-  <StackPanel>
-    <TextBlock Text="{Binding LoggedUser.Username}"
+
+  <Grid RowDefinitions="80, *" ColumnDefinitions="180, *" ShowGridLines="true">
+    <Panel Grid.Row="0" Grid.Column="0">
+      <TextBlock Text="AmHangry" TextAlignment="Center"
       FontSize="28"/>
-  </StackPanel>
+    </Panel>
+
+    <Panel Background="Yellow" Grid.Column="1" Grid.Row="0">
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="25, 20">
+        <TextBlock Text="AmHangry" TextAlignment="Center" FontSize="28"/>
+      </StackPanel>
+    </Panel>
+
+
+    <Panel Background="Blue" Grid.Column="0" Grid.Row="1">
+      <StackPanel Name="SideBar">
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Profile</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Favorite list</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Recent list</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Create Recipe</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
+        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
+      </StackPanel>
+    </Panel>    
+
+
+  </Grid>
 </UserControl>

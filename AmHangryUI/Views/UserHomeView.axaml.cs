@@ -1,3 +1,4 @@
+using AmHangryUI.ViewModels;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -9,5 +10,6 @@ public partial class UserHomeView : UserControl
     public UserHomeView()
     {
         InitializeComponent();
+        DataContext = new MainWindowViewModel();
     }
 }

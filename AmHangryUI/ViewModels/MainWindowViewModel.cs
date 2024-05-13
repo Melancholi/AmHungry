@@ -8,6 +8,8 @@ public class MainWindowViewModel : ViewModelBase
 {
     private ViewModelBase _contentViewModel;
     public MemberController _mc;
+    public RecipeController _rc;
+    public IngredientController _ic;
     public bool _visibleNavigation;
     public User? loggedUser;
 
@@ -23,42 +25,67 @@ public class MainWindowViewModel : ViewModelBase
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
 
-    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout {get; }
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
 
 
     public MainWindowViewModel()
-    {    
-        Logout = ReactiveCommand.Create(() => {ShowLogin();});
-        ShowLogin();
+    {
+        Logout = ReactiveCommand.Create(() => { ShowLogin(); });
+        RecipeContext rc = new();
+        _rc = new RecipeController(rc);
+        _ic = new IngredientController(rc);
+
+        _contentViewModel = new CreateRecipeViewModel(_rc,_ic);
+        //ShowLogin();
     }
 
-    private void ShowLogin(){
+    private void ShowLogin()
+    {
         VisibleNavigation = false;
         RecipeContext rc = new();
         _mc = new MemberController(rc);
         LoginViewModel vm = new(_mc);
-        
-        vm.Register.Subscribe(_ => {
-           try{
-            HomePage(vm.RegisterUser());
-           } catch(ArgumentException){
-            vm.ShowError();
-           }
+
+        vm.Register.Subscribe(_ =>
+        {
+            try
+            {
+                HomePage(vm.RegisterUser());
+            }
+            catch (ArgumentException)
+            {
+                vm.ShowError();
+            }
         });
-        vm.LogIn.Subscribe(_ => {
-            try{
+        vm.LogIn.Subscribe(_ =>
+        {
+            try
+            {
                 HomePage(vm.LoginUser());
-            } catch(ArgumentException){
+            }
+            catch (ArgumentException)
+            {
                 vm.ShowError();
                 ContentViewModel = vm;
             }
         });
         ContentViewModel = vm;
     }
-    
-    public void HomePage(User currentUser){
+
+    public void HomePage(User currentUser)
+    {
         VisibleNavigation = true;
         ContentViewModel = new UserHomeViewModel(currentUser);
         loggedUser = currentUser;
     }
+
+
+    //Navigate to create recipe view from userHomeView
+
+    // public void CreateRecipe()
+    // {   RecipeContext rc = new();
+    //     _rc = new RecipeController(rc);
+    //     var vm = new CreateRecipeViewModel(_rc);
+    //     _contentViewModel = vm;
+    // }
 }
