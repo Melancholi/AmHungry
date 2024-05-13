@@ -9,5 +9,7 @@
   <StackPanel>
     <TextBlock Text="{Binding LoggedUser.Username}"
       FontSize="28"/>
+    
   </StackPanel>
+
 </UserControl>

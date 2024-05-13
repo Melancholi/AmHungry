@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:CreateRecipeViewModel"
+             x:Class="AmHangryUI.Views.CreateRecipeView">
+  <StackPanel>
+    <TextBlock> Recipe Name</TextBlock>
+    <TextBox Watermark="Enter the recipe name"/>
+    <TextBlock> </TextBlock>
+    <TextBox Watermark="Enter the recipe name"/>
+    <TextBlock> Recipe Description</TextBlock>
+    <TextBox Watermark="Enter a short recipe description"/>
+    <TextBlock Text="{Binding #PrepTime.Value}"> Preparation Time</TextBlock>
+    <Slider x:Name="PrepTime"/> 
+    <TextBlock Text="{Binding #CookTime.Value}"> Cooking Time</TextBlock>
+    <Slider x:Name="CookTime"/> 
+    <TextBlock> Servings</TextBlock>
+    <TextBox x:Name="Servings"/> 
+
+    <ItemsRepeater ItemsSource="{Binding Instructions}" >
+      <ItemsRepeater.ItemTemplate>
+        <DataTemplate>
+          <TextBlock Text="{Binding Step}"/>
+        </DataTemplate>
+      </ItemsRepeater.ItemTemplate>
+    </ItemsRepeater>  
+    <Button Command="{Binding AddInstructionCommand}" Content="Add Instruction"/>
+    <Button Command="{Binding RemoveInstructionCommand}" Content="Remove Instruction"/>
+      
+    <ItemsRepeater ItemsSource="{Binding Tags}" >
+      <ItemsRepeater.ItemTemplate>
+        <DataTemplate>
+          <TextBlock Text="{Binding}"/>
+        </DataTemplate>
+      </ItemsRepeater.ItemTemplate>
+    </ItemsRepeater>  
+    <Button Command="{Binding AddTagCommand}" Content="Add Tag"/>
+    <Button Command="{Binding RemoveTagCommand}" Content="Remove Tag"/>
+
+    <ItemsRepeater ItemsSource="{Binding Ingredients}" >
+      <ItemsRepeater.ItemTemplate>
+        <DataTemplate>
+          <CheckBox Content="{Binding}">{Binding}</CheckBox>
+        </DataTemplate>
+      </ItemsRepeater.ItemTemplate>
+    </ItemsRepeater>  
+
+    <Button Command="{Binding CreateRecipeCommand}" Content="Create Recipe"/>
+  </StackPanel>
+</UserControl>
