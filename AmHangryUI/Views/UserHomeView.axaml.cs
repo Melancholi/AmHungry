@@ -10,6 +10,6 @@ public partial class UserHomeView : UserControl
     public UserHomeView()
     {
         InitializeComponent();
-        DataContext = new MainWindowViewModel();
+     
     }
 }

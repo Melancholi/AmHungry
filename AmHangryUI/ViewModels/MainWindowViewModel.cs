@@ -35,8 +35,8 @@ public class MainWindowViewModel : ViewModelBase
         _rc = new RecipeController(rc);
         _ic = new IngredientController(rc);
 
-        _contentViewModel = new CreateRecipeViewModel(_rc,_ic);
-        //ShowLogin();
+        //CreateRecipe();
+        ShowLogin();
     }
 
     private void ShowLogin()
@@ -81,11 +81,10 @@ public class MainWindowViewModel : ViewModelBase
 
 
     //Navigate to create recipe view from userHomeView
-
-    // public void CreateRecipe()
-    // {   RecipeContext rc = new();
-    //     _rc = new RecipeController(rc);
-    //     var vm = new CreateRecipeViewModel(_rc);
-    //     _contentViewModel = vm;
-    // }
+    public void CreateRecipe()
+    {   RecipeContext rc = new();
+        _rc = new RecipeController(rc);
+         var vm = new CreateRecipeViewModel(_rc,_ic);
+        ContentViewModel = vm;
+    }
 }
