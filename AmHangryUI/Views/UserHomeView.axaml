@@ -7,7 +7,7 @@
              x:Class="AmHangryUI.Views.UserHomeView"
              x:DataType="vm:UserHomeViewModel">
 
-  <Grid RowDefinitions="80, *" ColumnDefinitions="180, *" ShowGridLines="true">
+  <Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
     <Panel Grid.Row="0" Grid.Column="0">
       <TextBlock Text="AmHangry" TextAlignment="Center"
       FontSize="28"/>

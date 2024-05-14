@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AmHangryUI", "AmHangryUI.csproj", "{A1CF5647-D04E-4056-ADE0-5BC370E5D767}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1CF5647-D04E-4056-ADE0-5BC370E5D767}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1CF5647-D04E-4056-ADE0-5BC370E5D767}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1CF5647-D04E-4056-ADE0-5BC370E5D767}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1CF5647-D04E-4056-ADE0-5BC370E5D767}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D306748F-5B4F-42E0-A21C-55E95F23F556}
+	EndGlobalSection
+EndGlobal

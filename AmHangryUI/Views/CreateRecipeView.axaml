@@ -1,66 +1,112 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:AmHangryUI.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1500" d:DesignHeight="1000"
              x:Class="AmHangryUI.Views.CreateRecipeView"
              x:DataType="vm:CreateRecipeViewModel">
-
-  <Grid RowDefinitions="80, *" ColumnDefinitions="180, *" ShowGridLines="true">
-    <Panel Grid.Row="0" Grid.Column="0">
-      <TextBlock Text="AmHangry" TextAlignment="Center"
+	<Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
+		<Panel Grid.Row="0" Grid.Column="0">
+			<TextBlock Text="AmHangry" TextAlignment="Center"
       FontSize="28"/>
-    </Panel>
+		</Panel>
+		<Panel Background="Black" Grid.Column="1" Grid.Row="0">
+			<StackPanel Orientation="Horizontal" Spacing="10" Margin="25, 20">
+				<TextBlock Text="CREATE RECIPE" TextAlignment="Center" FontSize="28"/>
+			</StackPanel>
+		</Panel>
+		<Panel Background="Blue" Grid.Column="0" Grid.Row="1">
+			<StackPanel Name="SideBar">
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">My Profile</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Favorite list</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Recent list</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Create Recipe</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
+				<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
+			</StackPanel>
+		</Panel>
+		<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+        </Grid.ColumnDefinitions>
 
-    <Panel Background="Black" Grid.Column="1" Grid.Row="0">
-      <StackPanel Orientation="Horizontal" Spacing="10" Margin="25, 20">
-        <TextBlock Text="CREATE RECIPE" TextAlignment="Center" FontSize="28"/>
-      </StackPanel>
-    </Panel>
+        <TextBlock Text="Recipe Name:" Grid.Column="0" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
+        <TextBox Text="{Binding RecipeName}" Grid.Column="1" Margin="5" />
+        <TextBlock Text="Recipe Description:" Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
+        <TextBox Text="{Binding RecipeDescription}" Grid.Column="3" Margin="5"/>
+    </Grid>
 
-
-    <Panel Background="Blue" Grid.Column="0" Grid.Row="1">
-      <StackPanel Name="SideBar">
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Profile</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Favorite list</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Recent list</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Create Recipe</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
-        <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
-      </StackPanel>
-    </Panel>
-
-    <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-            <TextBlock Text="Recipe Name:" FontWeight="Bold"/>
-            <TextBox Name="RecipeNameTextBox" Margin="0,5"/>
-
-            <TextBlock Text="Recipe Description:" FontWeight="Bold" Margin="0,10"/>
-            <TextBox Name="RecipeDescriptionTextBox" />
-
-            <TextBlock Text="Preparation Time (minutes):" FontWeight="Bold" Margin="0,10"/>
-            <TextBox Name="PreparationTimeTextBox" Margin="0,5"/>
-
-            <TextBlock Text="Cooking Time (minutes):" FontWeight="Bold" Margin="0,10"/>
-            <TextBox Name="CookingTimeTextBox" Margin="0,5"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+            <ColumnDefinition Width="25*"/>
+        </Grid.ColumnDefinitions>
+        
+        <TextBlock Text="Preparation Time (minutes):" Grid.Column="0" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
+        <TextBox Text="{Binding PreparationTime}" Grid.Column="1" Margin="5"/>
+         <TextBlock Text="Cooking Time (minutes):" Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
+        <TextBox Text="{Binding CookingTime}" Grid.Column="3" Margin="5"/>
+    </Grid>
     
-            <TextBlock Text="Enter instruction:" FontWeight="Bold" Margin="0,10"/>
-            <TextBox Name="Instructions" Margin="0,5"/>
+    
+    <TextBlock Text="Instruction:" FontWeight="Bold" Margin="0,10"/>
+    <TextBox Text="{Binding Instructions}" Margin="5"/>
+    <Button Content="Add Instruction" Command="{Binding AddInstructionCommand}"/>
 
-            <TextBlock Text="Enter tags:" FontWeight="Bold" Margin="0,10"/>
-            <TextBox Name="ttags" Margin="0,5"/>
+    <ItemsControl ItemsSource="{Binding InstructionsItems}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <TextBox Text="{Binding Step}" Margin="5"/>
+          </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
 
-            <ComboBox x:Name="ingredientComboBox" ItemsSource="{Binding Ingredients}">
+     <StackPanel Orientation="Horizontal">
+    <TextBlock Text="Tags:" FontWeight="Bold" Margin="0,10"/>
+    <TextBox Text="{Binding Tag}" Margin="5"/>
+    <Button Content="Add Tags" Command="{Binding AddTagCommand}"/>
+    </StackPanel>
+    <ItemsControl ItemsSource="{Binding TagsItems}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <TextBox Text="{Binding Name}" Margin="5"/>
+          </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <ComboBox x:Name="ingredientComboBox" ItemsSource="{Binding Ingredients}" SelectedItem="{Binding SelectedIngredient}"> 
             <ComboBox.ItemTemplate>
                 <DataTemplate>
                     <TextBlock Text="{Binding Name}" />
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-            <Button Content="Create" Command="{Binding CreateRecipeCommand}" Margin="0,20"/>
-    </StackPanel>    
+    <Button Content="Add ingredient" Command="{Binding AddRecipeIngredient}"/>
+
+     <ItemsControl ItemsSource="{Binding RecipeIngredientsItems}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <TextBox Text="{Binding Ingredient.Name}" Margin="5"/>
+          </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <TextBlock Text="Servings:" FontWeight="Bold" Margin="0,10" />
+    <TextBox Text="{Binding Servings}"  Margin="5" />
+    <Button Content="Create" Command="{Binding CreateRecipeCommand}" Margin="0,20"/>
 
 
-  </Grid>
+    
+</StackPanel>
+
+	</Grid>
 </UserControl>
