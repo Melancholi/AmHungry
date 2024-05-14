@@ -7,6 +7,8 @@ namespace AmHangryUI.ViewModels;
 public class MainWindowViewModel : ViewModelBase
 {
     private ViewModelBase _contentViewModel;
+
+    public RecipeContext recipeContext;
     public MemberController _mc;
     public RecipeController _rc;
     public IngredientController _ic;
@@ -43,7 +45,8 @@ public class MainWindowViewModel : ViewModelBase
     {
         VisibleNavigation = false;
         RecipeContext rc = new();
-        _mc = new MemberController(rc);
+        recipeContext = rc;
+        _mc = new MemberController(recipeContext);
         LoginViewModel vm = new(_mc);
 
         vm.Register.Subscribe(_ =>
@@ -87,8 +90,7 @@ public class MainWindowViewModel : ViewModelBase
     //Navigate to create recipe view from userHomeView
     public void CreateRecipe()
     {
-        RecipeContext rc = new();
-        _rc = new RecipeController(rc);
+        _rc = new RecipeController(recipeContext);
         var vm = new CreateRecipeViewModel(_rc, _ic, loggedUser);
         ContentViewModel = vm;
     }
