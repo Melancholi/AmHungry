@@ -2,7 +2,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="AmHangryUI.Views.UserHomeView">
-  Welcome to Avalonia!
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
+             x:Class="AmHangryUI.Views.UserHomeView"
+             x:DataType="vm:UserHomeViewModel">
+
+
+ <Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
+
+    <TextBlock Text="AmHangry" FontSize="28" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    
+    <TextBlock Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="HomePage" FontSize="28"/>
+
+      <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1">
+        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">Homepage</Button>
+        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center">My Profile</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Favorite list</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Recent list</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">Create Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Search Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Update Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Account modification</Button>
+      </StackPanel>
+  </Grid>
 </UserControl>
