@@ -157,7 +157,7 @@ namespace AmHangryUI.ViewModels
             instructions.Add(new Instruction("step avalonia"));
             
             recipeController.CreateRecipeDB("avaloniae", (Member)loggedUser, "avalonia", 10, 10, instructions, tags, 5, ingredients);*/
-            // recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
+            recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
         }
 
     }

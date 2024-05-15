@@ -7,7 +7,6 @@ namespace AmHangryUI.ViewModels;
 public class MainWindowViewModel : ViewModelBase
 {
     private ViewModelBase _contentViewModel;
-
     public RecipeContext recipeContext;
     public MemberController memberController;
     public RecipeController recipeController;
