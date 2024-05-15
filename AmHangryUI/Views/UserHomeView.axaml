@@ -19,7 +19,6 @@
       </StackPanel>
     </Panel>
 
-
     <Panel Background="Blue" Grid.Column="0" Grid.Row="1">
       <StackPanel Name="SideBar">
         <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Profile</Button>
