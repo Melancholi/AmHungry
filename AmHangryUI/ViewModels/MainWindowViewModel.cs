@@ -80,7 +80,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void UserHomeView()
     {
-        ContentViewModel=new UserHomeViewModel(loggedUser);
+        ContentViewModel = new UserHomeViewModel(loggedUser);
     }
 
     //Navigate to create recipe view from userHomeView
@@ -88,5 +88,11 @@ public class MainWindowViewModel : ViewModelBase
     {
         var vm = new CreateRecipeViewModel(recipeController, ingredientController, loggedUser);
         ContentViewModel = vm;
+    }
+
+    
+    public void SearchRecipe()
+    {
+        
     }
 }
