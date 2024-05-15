@@ -141,8 +141,23 @@ namespace AmHangryUI.ViewModels
         }
         private void CreateRecipe()
         {
-            Member a = new Member("tommy","aaaaaa");
-            recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
+            
+            //Hard coded test
+            /*Ingredient a = ingredientController.GetAllIngredientsDB()[0];
+
+            List<RecipeIngredient> ingredients = new List<RecipeIngredient>();
+
+            RecipeIngredient ri=new RecipeIngredient();
+            ri.Ingredient=a;
+            ri.Quantity=5;
+            ingredients.Add(ri);
+            List<Tag> tags= new List<Tag>();
+            tags.Add(new Tag("avalonia"));
+            List<Instruction> instructions= new List<Instruction>();
+            instructions.Add(new Instruction("step avalonia"));
+            
+            recipeController.CreateRecipeDB("avaloniae", (Member)loggedUser, "avalonia", 10, 10, instructions, tags, 5, ingredients);*/
+            // recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
         }
 
     }

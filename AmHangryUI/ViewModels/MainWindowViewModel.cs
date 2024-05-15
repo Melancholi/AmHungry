@@ -9,9 +9,9 @@ public class MainWindowViewModel : ViewModelBase
     private ViewModelBase _contentViewModel;
 
     public RecipeContext recipeContext;
-    public MemberController _mc;
-    public RecipeController _rc;
-    public IngredientController _ic;
+    public MemberController memberController;
+    public RecipeController recipeController;
+    public IngredientController ingredientController;
     public bool _visibleNavigation;
     public User? loggedUser;
 
@@ -33,10 +33,10 @@ public class MainWindowViewModel : ViewModelBase
     public MainWindowViewModel()
     {
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
-        RecipeContext rc = new();
-        _rc = new RecipeController(rc);
-        _ic = new IngredientController(rc);
-
+        recipeContext = new RecipeContext();
+        recipeController = new RecipeController(recipeContext);
+        ingredientController = new IngredientController(recipeContext);
+        memberController = new MemberController(recipeContext);
         //CreateRecipe();
         ShowLogin();
     }
@@ -44,10 +44,7 @@ public class MainWindowViewModel : ViewModelBase
     private void ShowLogin()
     {
         VisibleNavigation = false;
-        RecipeContext rc = new();
-        recipeContext = rc;
-        _mc = new MemberController(recipeContext);
-        LoginViewModel vm = new(_mc);
+        LoginViewModel vm = new(memberController);
 
         vm.Register.Subscribe(_ =>
         {
@@ -90,8 +87,7 @@ public class MainWindowViewModel : ViewModelBase
     //Navigate to create recipe view from userHomeView
     public void CreateRecipe()
     {
-        _rc = new RecipeController(recipeContext);
-        var vm = new CreateRecipeViewModel(_rc, _ic, loggedUser);
+        var vm = new CreateRecipeViewModel(recipeController, ingredientController, loggedUser);
         ContentViewModel = vm;
     }
 }
