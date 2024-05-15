@@ -77,6 +77,11 @@ namespace AmHangryUI.ViewModels
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddTagCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddRecipeIngredientCommand { get; }
 
+        // Remove
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveInstructionCommand { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveTagCommand { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveRecipeIngredientCommand { get; }
+
         public ObservableCollection<Instruction> _instructionsItems;
         public ObservableCollection<Instruction> InstructionsItems
         {
@@ -105,9 +110,15 @@ namespace AmHangryUI.ViewModels
             recipeController = rc;
             ingredientController = ic;
             loggedUser = lu;
+
             AddInstructionCommand = ReactiveCommand.Create(AddInstruction);
             AddTagCommand = ReactiveCommand.Create(AddTag);
             AddRecipeIngredientCommand = ReactiveCommand.Create(AddRecipeIngredient);
+
+            RemoveInstructionCommand = ReactiveCommand.Create(RemoveInstruction);
+            RemoveTagCommand = ReactiveCommand.Create(RemoveTag);
+            RemoveRecipeIngredientCommand = ReactiveCommand.Create(RemoveRecipeIngredient);
+
             CreateRecipeCommand = ReactiveCommand.Create(CreateRecipe);
             InstructionsItems = new ObservableCollection<Instruction>();
             TagsItems = new ObservableCollection<Tag>();
@@ -126,11 +137,29 @@ namespace AmHangryUI.ViewModels
             InstructionsItems.Add(new Instruction(Instructions));
             Instructions = "";
         }
+
+        private void RemoveInstruction()
+        {
+            if (InstructionsItems.Count > 0)
+            {
+                InstructionsItems.RemoveAt(InstructionsItems.Count - 1);
+            }
+        }
+
         private void AddTag()
         {
             TagsItems.Add(new Tag(Tag));
             Tag = "";
         }
+
+        private void RemoveTag()
+        {
+            if (TagsItems.Count > 0)
+            {
+                TagsItems.RemoveAt(TagsItems.Count - 1);
+            }
+        }
+
 
         public void AddRecipeIngredient()
         {
@@ -139,9 +168,18 @@ namespace AmHangryUI.ViewModels
             SelectedIngredient = null;
             RecipeIngredientsItems.Add(ri);
         }
+
+        public void RemoveRecipeIngredient()
+        {
+            if (RecipeIngredientsItems.Count > 0)
+            {
+                RecipeIngredientsItems.RemoveAt(RecipeIngredientsItems.Count  - 1);
+            }   
+        }
+
         private void CreateRecipe()
         {
-            
+
             //Hard coded test
             /*Ingredient a = ingredientController.GetAllIngredientsDB()[0];
 
