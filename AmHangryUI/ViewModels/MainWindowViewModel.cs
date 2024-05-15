@@ -1,8 +1,82 @@
-﻿namespace AmHangryUI.ViewModels;
+﻿using System.Reactive.Linq;
+using ReactiveUI;
+using UserNameSpace;
+using System;
+namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
-#pragma warning disable CA1822 // Mark members as static
-    public string Greeting => "Welcome to Avalonia!";
-#pragma warning restore CA1822 // Mark members as static
+    private ViewModelBase _contentViewModel;
+    public RecipeContext RecipeContext { get; set; }
+    public MemberController MemberController { get; set; }
+    public RecipeController RecipeController { get; set; }
+    public IngredientController IngredientController { get; set; }
+    public User? loggedUser;
+    public bool _visibleNavigation;
+    public ViewModelBase ContentViewModel
+    {
+        get => _contentViewModel;
+        private set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
+    }
+
+    public bool VisibleNavigation
+    {
+        get => _visibleNavigation;
+        private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
+    }
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
+    public MainWindowViewModel()
+    {
+        RecipeContext = new RecipeContext();
+        MemberController = new MemberController(RecipeContext);
+        RecipeController = new RecipeController(RecipeContext);
+        IngredientController = new IngredientController(RecipeContext);
+
+        Logout = ReactiveCommand.Create(() => { ShowLogin(); });
+
+        ShowLogin();
+
+    }
+    private void ShowLogin()
+    {
+        VisibleNavigation = false;
+        LoginViewModel vm = new(MemberController);
+
+        vm.Register.Subscribe(_ =>
+        {
+            try
+            {
+                HomePage(vm.RegisterUser());
+            }
+            catch (ArgumentException e)
+            {
+                vm.ShowError(e.Message);
+            }
+        });
+        vm.Login.Subscribe(_ =>
+        {
+            try
+            {
+                HomePage(vm.LoginUser());
+            }
+            catch (ArgumentException e)
+            {
+                vm.ShowError(e.Message);
+                ContentViewModel = vm;
+            }
+        });
+        ContentViewModel = vm;
+    }
+
+    public void HomePage(User currentUser)
+    {
+        VisibleNavigation = true;
+        loggedUser = currentUser;
+        UserHomeView();
+    }
+
+    public void UserHomeView()
+    {
+        ContentViewModel = new UserHomeViewModel(loggedUser);
+    }
 }
