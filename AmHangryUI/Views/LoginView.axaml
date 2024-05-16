@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
+             x:Class="AmHangryUI.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="500">
+
+		<Grid ColumnDefinitions="1*,4*">
+			<TextBlock Text="Username:" Grid.Column="0" Margin="0,0,10,0"/>
+			<TextBox AcceptsReturn="False" Text="{Binding Username}" Watermark="Username" HorizontalAlignment="Stretch" Grid.Column="1"/>
+		</Grid>
+
+		<Grid ColumnDefinitions="1*,4*">
+			<TextBlock Text="Password:" Grid.Column="0" Margin="0,0,10,0"/>
+			<TextBox AcceptsReturn="False" Text="{Binding Password}" Watermark="Password" HorizontalAlignment="Stretch" Grid.Column="1"/>
+		</Grid>
+
+		<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+			<Button Command="{Binding Register}">Register</Button>
+			<Button Command="{Binding Login}">Login</Button>
+		</StackPanel>
+
+	</StackPanel>
+</UserControl>
