@@ -25,7 +25,7 @@
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Favorite list</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Recent list</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Create Recipe</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
+		 <Button Foreground="White" Background="Transparent" Width="180" Padding="20,7" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}" >Create Recipe</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
 	</StackPanel>
@@ -127,6 +127,9 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+    <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}">Add to my favorite list</Button>
+    <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Rate the recipe</Button>
   </StackPanel>
 
   </Grid>
