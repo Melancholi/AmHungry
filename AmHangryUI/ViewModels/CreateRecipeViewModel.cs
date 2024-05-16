@@ -19,6 +19,7 @@ namespace AmHangryUI.ViewModels
         private string _instructions;
         private string _tag;
         private int _servings;
+        private int _quantity;
 
         public string RecipeName
         {
@@ -60,6 +61,11 @@ namespace AmHangryUI.ViewModels
         {
             get => _servings;
             set => this.RaiseAndSetIfChanged(ref _servings, value);
+        }
+        public int Quantity
+        {
+            get => _quantity;
+            set => this.RaiseAndSetIfChanged(ref _quantity, value);
         }
 
         public Ingredient _selectedIngredient;
@@ -165,6 +171,8 @@ namespace AmHangryUI.ViewModels
             RecipeIngredient ri = new RecipeIngredient();
             ri.Ingredient = SelectedIngredient;
             SelectedIngredient = null;
+            ri.Quantity = Quantity;
+            Quantity=0;
             RecipeIngredientsItems.Add(ri);
         }
 

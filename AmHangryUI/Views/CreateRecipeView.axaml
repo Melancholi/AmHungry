@@ -1,34 +1,28 @@
-<UserControl
-	xmlns="https://github.com/avaloniaui"
-	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-	xmlns:vm="using:AmHangryUI.ViewModels"
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.CreateRecipeView"
              x:DataType="vm:CreateRecipeViewModel">
-	<Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
-	<Panel Grid.Row="0" Grid.Column="0">
-		<TextBlock Text="AmHangry" TextAlignment="Center"
-      FontSize="28"/>
-	</Panel>
 
-	<Panel Background="Black" Grid.Column="1" Grid.Row="0">
-		<StackPanel Orientation="Horizontal" Spacing="10" Margin="25, 20">
-			<TextBlock Text="CREATE RECIPE" TextAlignment="Center" FontSize="28"/>
-		</StackPanel>
-	</Panel>
+	 <Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
 
-	<StackPanel Name="SideBar" Background="Blue" Grid.Column="0" Grid.Row="1">
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">My Profile</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Favorite list</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">My Recent list</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Create Recipe</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
-		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecipeDetails}" >test recipe</Button>
-	</StackPanel>
+    <TextBlock Text="AmHangry" FontSize="28" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    
+    <TextBlock Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="HomePage" FontSize="28"/>
+
+      <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1">
+        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">Homepage</Button>
+        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center">My Profile</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Favorite list</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Recent list</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">Create Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Search Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Update Recipe</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Account modification</Button>
+      </StackPanel>
 
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 		
@@ -94,7 +88,7 @@
 			</ItemsControl.ItemTemplate>
 		</ItemsControl>
 
-		<Grid ColumnDefinitions="1*,4*" Margin="10">
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="5">
 			<TextBlock Grid.Column="0"  Text="Ingredient:" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
 			<ComboBox Grid.Column="1" x:Name="ingredientComboBox" ItemsSource="{Binding Ingredients}" SelectedItem="{Binding SelectedIngredient}">
 				<ComboBox.ItemTemplate>
@@ -103,17 +97,22 @@
 					</DataTemplate>
 				</ComboBox.ItemTemplate>
 			</ComboBox>
-		</Grid>
+      <TextBlock Grid.Column="2"  Text="Quantity:" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
+      <TextBox Grid.Column="3" Text="{Binding Quantity}" />
+		</StackPanel>
 
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 			<Button Content="Add ingredient" Command="{Binding AddRecipeIngredient}" HorizontalAlignment="Center"/>
 			<Button Content="Remove ingredient" Command="{Binding RemoveRecipeIngredientCommand}" HorizontalAlignment="Center"/>
 		</StackPanel>
 
-		<ItemsControl ItemsSource="{Binding RecipeIngredientsItems}">
+		<ItemsControl ItemsSource="{Binding RecipeIngredientsItems}" HorizontalAlignment="Center">
 			<ItemsControl.ItemTemplate>
 				<DataTemplate>
-					<TextBox Text="{Binding Ingredient.Name}" Margin="5" HorizontalAlignment="Center"/>
+          <StackPanel Orientation = "Horizontal">
+					<TextBox Text="{Binding Ingredient.Name}" Margin="5" />
+          <TextBox Text="{Binding Quantity}" Margin="5" />
+          </StackPanel>
 				</DataTemplate>
 			</ItemsControl.ItemTemplate>
 		</ItemsControl>
