@@ -1,7 +1,8 @@
 ﻿using System.Reactive.Linq;
 using ReactiveUI;
-using UserNameSpace;
 using System;
+using UserNameSpace;
+using System.Collections.Generic;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -85,6 +86,14 @@ public class MainWindowViewModel : ViewModelBase
     public void CreateRecipe()
     {
         var vm = new CreateRecipeViewModel(RecipeController, IngredientController, loggedUser);
+        ContentViewModel = vm;
+    }
+
+    public void RecipeDetails()
+    {
+        List<Recipe> test=RecipeController.getAllRecipesDB(); //test
+        Recipe recipe = test[test.Count - 1]; //test
+        var vm = new RecipeDisplayViewModel(recipe);
         ContentViewModel = vm;
     }
 

@@ -23,6 +23,7 @@
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Search Recipe</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Update Recipe</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Account modification</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecipeDetails}" >Recipe Details</Button>
       </StackPanel>
   </Grid>
 </UserControl>
