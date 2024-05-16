@@ -122,6 +122,9 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+  <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}">Add to my favorite list</Button>
+    <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Rate the recipe</Button>
   </StackPanel>
 
   </Grid>

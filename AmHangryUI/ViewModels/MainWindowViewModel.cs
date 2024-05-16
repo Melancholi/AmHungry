@@ -93,7 +93,7 @@ public class MainWindowViewModel : ViewModelBase
     {
         List<Recipe> test=RecipeController.getAllRecipesDB(); //test
         Recipe recipe = test[test.Count - 1]; //test
-        var vm = new RecipeDisplayViewModel(recipe);
+        var vm = new RecipeDisplayViewModel(recipe,MemberController, (Member) loggedUser);
         ContentViewModel = vm;
     }
 
