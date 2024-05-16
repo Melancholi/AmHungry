@@ -8,7 +8,8 @@ namespace AmHangryUI.ViewModels
 {
     public class RecipeDisplayViewModel : ViewModelBase
     {
-        Recipe Recipe { get; set; }
+
+        public Recipe Recipe { get; set; }
 
         public RecipeDisplayViewModel(Recipe recipe)
         {

@@ -27,6 +27,7 @@
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Search Recipe</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Update Recipe</Button>
 		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7">Account modification</Button>
+		<Button Foreground="White" Background="Transparent" Width="180" Padding="20,7" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecipeDetails}" >test recipe</Button>
 	</StackPanel>
 
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
