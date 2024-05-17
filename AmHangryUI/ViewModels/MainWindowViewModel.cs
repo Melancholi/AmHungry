@@ -89,7 +89,8 @@ public class MainWindowViewModel : ViewModelBase
     }
     public void MyProfile()
     {
-        
+        var vm = new ProfileViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
     }
 
 }

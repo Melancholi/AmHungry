@@ -12,6 +12,7 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
+        
         public User LoggedUser
         {
             get
