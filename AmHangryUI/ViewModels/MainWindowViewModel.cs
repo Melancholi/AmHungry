@@ -91,9 +91,15 @@ public class MainWindowViewModel : ViewModelBase
 
     public void RecipeDetails()
     {
-        List<Recipe> test=RecipeController.getAllRecipesDB(); //test
+        List<Recipe> test = RecipeController.getAllRecipesDB(); //test
         Recipe recipe = test[test.Count - 1]; //test
-        var vm = new RecipeDisplayViewModel(recipe,MemberController, (Member) loggedUser);
+        var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        ContentViewModel = vm;
+    }
+
+    public void SearchView()
+    {
+        var vm = new SearchViewModel(RecipeController);
         ContentViewModel = vm;
     }
 
