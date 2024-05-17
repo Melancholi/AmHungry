@@ -110,10 +110,10 @@
 		<ItemsControl ItemsSource="{Binding RecipeIngredientsItems}" HorizontalAlignment="Center">
 			<ItemsControl.ItemTemplate>
 				<DataTemplate>
-          <StackPanel Orientation = "Horizontal">
-					<TextBox Text="{Binding Ingredient.Name}" Margin="5" />
-          <TextBox Text="{Binding Quantity}" Margin="5" />
-          </StackPanel>
+          			<StackPanel Orientation = "Horizontal">
+						<TextBox Text="{Binding Ingredient.Name}" Margin="5" />
+         				 <TextBox Text="{Binding Quantity}" Margin="5" />
+         			 </StackPanel>
 				</DataTemplate>
 			</ItemsControl.ItemTemplate>
 		</ItemsControl>

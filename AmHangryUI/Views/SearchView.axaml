@@ -26,8 +26,35 @@
       </StackPanel>
 
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-		
-    
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+      <TextBox AcceptsReturn="False" Width="400" Text="test" Watermark="Enter recipe"/>
+      <Button>Search</Button>
+
+     <ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding}" />
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox> 
+    </StackPanel>
+
+<ItemsControl ItemsSource="{Binding RecipeList}" HorizontalAlignment="Center">
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <StackPanel>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe name: {Binding Name}"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe description:{Binding Description}"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Prep time:{Binding PreparationTime}"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Cooking time:{Binding CookingTime}"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Servings:{Binding Servings}"/>
+                <Button>Click</Button>
+            </StackPanel>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</ItemsControl>
+
+
 
   </StackPanel>
   </Grid>
