@@ -11,8 +11,16 @@ namespace AmHangryUI.ViewModels
     {
         private MemberController _memberController;
         private User _loggedUser;
+        private string _memberData;
 
-        
+        public string MemberData
+        {
+            get => _memberData;
+            set => this.RaiseAndSetIfChanged(ref _memberData, value);
+        }
+
+
+
         public User LoggedUser
         {
             get
@@ -39,9 +47,8 @@ namespace AmHangryUI.ViewModels
         {
             LoggedUser = currentUser;
             MemberController = memberControler;
+            MemberData = currentUser.ToString();
         }
-
-
 
 
     }
