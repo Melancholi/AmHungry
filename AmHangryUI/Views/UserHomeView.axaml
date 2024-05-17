@@ -16,7 +16,7 @@
 
       <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1">
         <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">Homepage</Button>
-        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center">My Profile</Button>
+        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.MyProfile}">My Profile</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Favorite list</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Recent list</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">Create Recipe</Button>

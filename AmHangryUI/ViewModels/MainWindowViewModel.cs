@@ -87,5 +87,9 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new CreateRecipeViewModel(RecipeController, IngredientController, loggedUser);
         ContentViewModel = vm;
     }
+    public void MyProfile()
+    {
+        
+    }
 
 }
