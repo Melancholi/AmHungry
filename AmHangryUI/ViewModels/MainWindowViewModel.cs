@@ -26,6 +26,7 @@ public class MainWindowViewModel : ViewModelBase
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -34,7 +35,7 @@ public class MainWindowViewModel : ViewModelBase
         IngredientController = new IngredientController(RecipeContext);
 
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
-
+        Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
         ShowLogin();
 
     }
@@ -89,10 +90,10 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    public void RecipeDetails()
+    public void RecipeDetails(Recipe recipe)
     {
-        List<Recipe> test = RecipeController.getAllRecipesDB(); //test
-        Recipe recipe = test[test.Count - 1]; //test
+        //List<Recipe> test = RecipeController.getAllRecipesDB(); //test
+        //Recipe recipe = test[test.Count - 1]; //test
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }

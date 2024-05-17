@@ -27,8 +27,8 @@
 
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
-      <TextBox AcceptsReturn="False" Width="400" Text="test" Watermark="Enter recipe"/>
-      <Button>Search</Button>
+      <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
+      <Button Command="{Binding SearchCommand}">Search</Button>
 
      <ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
 				<ComboBox.ItemTemplate>
@@ -43,12 +43,32 @@
     <ItemsControl.ItemTemplate>
         <DataTemplate>
             <StackPanel>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe name: {Binding Name}"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe description:{Binding Description}"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Prep time:{Binding PreparationTime}"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Cooking time:{Binding CookingTime}"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="Recipe Servings:{Binding Servings}"/>
-                <Button>Click</Button>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe name"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Description"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Description}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Preparation time"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding PreparationTime}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Cooking time"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding CookingTime}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Servings"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding}"/>
+                </StackPanel>
+
+                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.Test}" CommandParameter="{Binding}">Click</Button>
             </StackPanel>
         </DataTemplate>
     </ItemsControl.ItemTemplate>
