@@ -313,7 +313,7 @@ public class IngredientController
 
         if (ingredientsWithExactName == null)
         {
-            throw new ArgumentException("Empty search by exactname DB");
+            throw new ArgumentException(name+" doesn't exist in DB");
         }
         return ingredientsWithExactName;
     }
