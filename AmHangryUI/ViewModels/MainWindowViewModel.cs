@@ -3,19 +3,20 @@ using ReactiveUI;
 using System;
 using UserNameSpace;
 using System.Collections.Generic;
+using AmHangryUI.Views;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
-    private ViewModelBase _contentViewModel;
+    private ViewModelBase _contentViewModel = null!;
     public RecipeContext RecipeContext { get; set; }
     public MemberController MemberController { get; set; }
     public RecipeController RecipeController { get; set; }
     public IngredientController IngredientController { get; set; }
-    public User? loggedUser;
+    public User loggedUser = null!;
     public bool _visibleNavigation;
 
-    public string _title;
+    public string _title = null!;
     public string Title
     {
         get => _title;
@@ -37,6 +38,9 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
 
     public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
+
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng {get; }
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -46,9 +50,8 @@ public class MainWindowViewModel : ViewModelBase
 
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
         Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
-        if(loggedUser.Username == "member1"){
-            IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
-        }
+        IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
+        DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         ShowLogin();
     }
     private void ShowLogin()
@@ -130,7 +133,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void LogOut()
     {
-        loggedUser = null;
+        loggedUser = new Member();
         ShowLogin();
     }
 
@@ -146,5 +149,25 @@ public class MainWindowViewModel : ViewModelBase
         Title = "Ingredients View";
         var vm = new IngredientsViewModel(IngredientController);
         ContentViewModel = vm;
+    }
+
+    public void DeleteIngredientView(Ingredient ingredient)
+    {
+        Title = "Delete Ingredient View";
+        var vm = new DeleteIngredientViewModel(ingredient, IngredientController);
+        ContentViewModel = vm;
+        vm.Confirm.Subscribe(_ => 
+        {
+            vm.DeleteIngredient(ingredient);
+            var ingVm = new IngredientsViewModel(IngredientController);
+            ingVm.SuccessMessage();
+            ContentViewModel = ingVm;
+        });
+        vm.Cancel.Subscribe(_ => 
+        {
+            var ingVm = new IngredientsViewModel(IngredientController);
+            ingVm.CancelMessage();
+            ContentViewModel = ingVm;
+        });
     }
 }

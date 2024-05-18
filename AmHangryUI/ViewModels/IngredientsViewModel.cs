@@ -7,6 +7,14 @@ namespace AmHangryUI.ViewModels;
 public class IngredientsViewModel : ViewModelBase
 {
     public IngredientController IngredientService;
+    public string _flashMessage = null!;
+
+    public string FlashMessage
+    {
+        get => _flashMessage;
+        set => _flashMessage = value;
+    }
+
 
     public IngredientsViewModel(IngredientController ingredientController)
     {
@@ -21,5 +29,13 @@ public class IngredientsViewModel : ViewModelBase
 
     public ObservableCollection<Ingredient> IngredientList => new ObservableCollection<Ingredient>(PopulateIngredients());
 
-    
+        public void SuccessMessage()
+    {
+        FlashMessage = "You have deleted this ingredient successfully!";
+    }
+
+    public void CancelMessage()
+    {
+        FlashMessage = "You have cancelled deleting this ingredient!";
+    }
 }
