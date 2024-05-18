@@ -7,13 +7,21 @@
              x:Class="AmHangryUI.Views.IngredientsView"
              x:DataType="vm:IngredientsViewModel">
   <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    <TextBlock Grid.Column="0"  Text="Ingredient:" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
-			<ComboBox Grid.Column="1" x:Name="ingredientComboBox" ItemsSource="{Binding Ingredients}" SelectedItem="{Binding SelectedIngredient}">
-				<ComboBox.ItemTemplate>
-					<DataTemplate>
-						<TextBlock Text="{Binding Name}" />
-					</DataTemplate>
-				</ComboBox.ItemTemplate>
-			</ComboBox>
+      <ItemsControl ItemsSource="{Binding IngredientList}" HorizontalAlignment="Center">
+          <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                  <Grid>
+                      <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="33*"/>
+                          <ColumnDefinition Width="33*"/>
+                          <ColumnDefinition Width="33*"/>
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="0" Text="Ingredient Name : " VerticalAlignment="Center"/>
+                      <TextBlock Grid.Column="1" Padding="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+                      <Button Grid.Column="2" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.IngDetails}" CommandParameter="{Binding}">Ingredient Details!</Button>
+                  </Grid>
+              </DataTemplate>
+          </ItemsControl.ItemTemplate>
+      </ItemsControl>
   </StackPanel>
 </UserControl>

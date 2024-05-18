@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using ReactiveUI;
 
 namespace AmHangryUI.ViewModels;
@@ -18,16 +19,7 @@ public class IngredientsViewModel : ViewModelBase
         return ingredientsList;
     }
 
-    public List<Ingredient> Ingredients => PopulateIngredients();
+    public ObservableCollection<Ingredient> IngredientList => new ObservableCollection<Ingredient>(PopulateIngredients());
 
-    public Ingredient _selectedIngredient;
-    public Ingredient SelectedIngredient
-    {
-        get { return _selectedIngredient; }
-        set
-        {
-            this.RaiseAndSetIfChanged(ref _selectedIngredient, value);
-        }
-    }
     
 }

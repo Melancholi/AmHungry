@@ -35,6 +35,8 @@ public class MainWindowViewModel : ViewModelBase
     }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
+
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -44,6 +46,7 @@ public class MainWindowViewModel : ViewModelBase
 
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
         Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         ShowLogin();
 
     }
@@ -107,6 +110,13 @@ public class MainWindowViewModel : ViewModelBase
 
         Title="Recipe Details";
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        ContentViewModel = vm;
+    }
+
+    public void IngredientDetails(Ingredient ingredient)
+    {
+        Title = "Ingredient Details";
+        var vm = new IngredientDisplayViewModel(ingredient);
         ContentViewModel = vm;
     }
 
