@@ -19,10 +19,9 @@ namespace AmHangryUI.ViewModels
         private string _profilePicture;
         private string _userDescription;
 
-        public string NewValue { get; set; }
+        public string NewValue;
 
         private string _myRecipes;
-   
         private ViewModelBase _contentViewModel;
 
         public ProfileViewModel(MemberController memberControler, User currentUser)
@@ -33,67 +32,68 @@ namespace AmHangryUI.ViewModels
             ProfilePicture = ((Member)LoggedUser).ProfilePicture;
             UserDescription = ((Member)LoggedUser).UserDescription;
             MemberData = LoggedUser.ToString();
-            MyRecipes = ((Member)LoggedUser).ListOwnedRecipe();   
+            MyRecipes = ((Member)LoggedUser).ListOwnedRecipe();
         }
-    
-    public ViewModelBase ContentViewModel
-    {
-        get => _contentViewModel;
-        set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
-    }
-    
-    public string MyRecipes
-    {
-        get => _myRecipes;
-        set => this.RaiseAndSetIfChanged(ref _myRecipes, value);
-    }
-    public string UserDescription
-    {
-        get => _userDescription;
-        set => this.RaiseAndSetIfChanged(ref _userDescription, value);
-    }
 
-    public string ProfilePicture
-    {
-        get => _profilePicture;
-        set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
-    }
-    public string UserName
-    {
-        get => _userName;
-        set => this.RaiseAndSetIfChanged(ref _userName, value);
-    }
-    public string MemberData
-    {
-        get => _memberData;
-        set => this.RaiseAndSetIfChanged(ref _memberData, value);
-    }
-
-
-
-    public User LoggedUser
-    {
-        get
+        public string MyRecipes
         {
-            return _loggedUser;
+            get => _myRecipes;
+            set => this.RaiseAndSetIfChanged(ref _myRecipes, value);
         }
-        set
+
+        public ViewModelBase ContentViewModel
         {
-            _loggedUser = value;
+            get => _contentViewModel;
+            set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
         }
-    }
-    public MemberController MemberController
-    {
-        get
+
+        public string UserDescription
         {
-            return _memberController;
+            get => _userDescription;
+            set => this.RaiseAndSetIfChanged(ref _userDescription, value);
         }
-        set
+
+        public string ProfilePicture
         {
-            _memberController = value;
+            get => _profilePicture;
+            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
         }
-    }
+        public string UserName
+        {
+            get => _userName;
+            set => this.RaiseAndSetIfChanged(ref _userName, value);
+        }
+        public string MemberData
+        {
+            get => _memberData;
+            set => this.RaiseAndSetIfChanged(ref _memberData, value);
+        }
 
 
-}
+
+        public User LoggedUser
+        {
+            get
+            {
+                return _loggedUser;
+            }
+            set
+            {
+                _loggedUser = value;
+            }
+        }
+        public MemberController MemberController
+        {
+            get
+            {
+                return _memberController;
+            }
+            set
+            {
+                _memberController = value;
+            }
+        }
+
+
+    }
 }

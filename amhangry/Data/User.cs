@@ -372,16 +372,25 @@ namespace UserNameSpace
             {
                 throw new ArgumentException("Empty Owned Recipe List");
             }
-            string list = "";
-            int index = 1;
-            foreach (Recipe recipe in _ownedRecipes)
+            string builder = "";
+            if (OwnedRecipes == null)
             {
-                list += "------------------\n\n";
-                list += String.Format("Recipe", index);
-                list += recipe + "\n";
-                index++;
+                Console.WriteLine("No owned recipes found");
+                return builder;
             }
-            return list;
+            if (OwnedRecipes.Count == 0)
+            {
+                builder += "None!";
+            }
+            else
+            {
+                List<Recipe> ownedRecipes = OwnedRecipes;
+                foreach (Recipe recipe in ownedRecipes)
+                {
+                    builder += recipe.Name + ", ";
+                }
+            }
+            return builder;
         }
         /// <summary>
         /// Lists the member's recent recipe searches in a formatted string.
@@ -507,6 +516,7 @@ namespace UserNameSpace
             return builder;
         }
     }
+
 
     public class Admin : User
     {
