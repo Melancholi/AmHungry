@@ -98,6 +98,7 @@ namespace AmHangryUI.ViewModels
                 case "By Servings":
                     if (int.TryParse(Input, out int serving))
                     {
+                        ShowError("");
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByServings(serving));
                     }
 
