@@ -17,11 +17,12 @@
         <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">Homepage</Button>
         <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center">My Profile</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Favorite list</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Recent list</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecentRecipeView}">My Recent list</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">Create Recipe</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}">Search Recipe</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Update Recipe</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Account modification</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.LogOut}">Log Out</Button>
       </StackPanel>
         <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding ContentViewModel}"/>
       </Grid>

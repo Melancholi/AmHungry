@@ -51,6 +51,7 @@ public class MainWindowViewModel : ViewModelBase
     {
         VisibleNavigation = false;
         LoginViewModel vm = new(MemberController);
+        ContentViewModel = vm;
 
         vm.Register.Subscribe(_ =>
         {
@@ -75,7 +76,6 @@ public class MainWindowViewModel : ViewModelBase
                 ContentViewModel = vm;
             }
         });
-        ContentViewModel = vm;
     }
 
     public void HomePage(User currentUser)
@@ -114,6 +114,19 @@ public class MainWindowViewModel : ViewModelBase
     {
         Title="Search View";
         var vm = new SearchViewModel(RecipeController);
+        ContentViewModel = vm;
+    }
+
+    public void LogOut()
+    {
+        loggedUser = null;
+        ShowLogin();
+    }
+
+    public void RecentRecipeView()
+    {
+        Title = "Recent Recipe View";
+        var vm = new RecentRecipeViewModel((Member)loggedUser);
         ContentViewModel = vm;
     }
 
