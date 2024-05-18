@@ -14,7 +14,14 @@ public class MainWindowViewModel : ViewModelBase
     public IngredientController IngredientController { get; set; }
     public User? loggedUser;
     public bool _visibleNavigation;
-
+    
+    private string _username;
+    
+    public string Username
+    {
+        get => _username;
+        set => this.RaiseAndSetIfChanged(ref _username, value);
+    }
     public string _title;
     public string Title
     {
@@ -41,12 +48,28 @@ public class MainWindowViewModel : ViewModelBase
         MemberController = new MemberController(RecipeContext);
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
-
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
         Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
-        ShowLogin();
 
+        ShowLogin();
+         
     }
+
+    public void EditUsername()
+    {
+        EditUsernameViewModel editUsernameViewModel = new EditUsernameViewModel(MemberController, loggedUser);
+
+        editUsernameViewModel.ExcecuteUpdateUsername.Subscribe(_ =>
+        {
+                 ProfileView();
+        });
+
+        ProfileView();
+    }
+
+
+    
+
     private void ShowLogin()
     {
         VisibleNavigation = false;
@@ -134,5 +157,7 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new EditDescriptionViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
+
+
 
 }

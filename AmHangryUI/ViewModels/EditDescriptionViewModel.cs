@@ -7,11 +7,19 @@ namespace AmHangryUI.ViewModels
     {
         private MemberController _memberController;
         private User _loggedUser;
+
+        private string _description;
+        public string Description
+        {
+            get => _description;
+            set => this.RaiseAndSetIfChanged(ref _description, value);
+        }
         public EditDescriptionViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
             _loggedUser = loggedUser;
         }
+
 
         public User LoggedUser
         {
@@ -37,9 +45,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
-        public void UpdateUserDescription(string newUsername)
+        public void UpdateUserDescription(string newDescription)
         {
-            _memberController.UpdateUserDescription( newUsername, (Member)LoggedUser);
+            _memberController.UpdateUserDescription( newDescription, (Member)LoggedUser);
         }
     }
 }

@@ -6,15 +6,11 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="AmHangryUI.Views.EditUsernameView"
              x:DataType="vm:EditUsernameViewModel">
-  
-  <!-- Start your view with this panel for the main content-->
-  <!-- <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    
 
-  </StackPanel> -->
-  <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
-            <TextBox Width="200" Height="30" Watermark="Edit your username here" Text="{Binding Username}" />
-            <Submit Text="Edit Username" FontSize="28" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Cancel Edit</Button>
-    </StackPanel>
+    <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
+       
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Cancel Edit</Button>
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding ExcecuteUpdateUsername}">Submit</Button>
+        <TextBox FontSize="25" Watermark="Edit your username here" Text="{Binding Username}" AcceptsReturn="True" />
+    </DockPanel>
 </UserControl>

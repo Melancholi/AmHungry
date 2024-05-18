@@ -7,10 +7,34 @@ namespace AmHangryUI.ViewModels
     {
         private MemberController _memberController;
         private User _loggedUser;
+
+        private string _username;
+        public string Username
+        {
+            get => _username;
+            set => this.RaiseAndSetIfChanged(ref _username, value);
+        }
+
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ExcecuteUpdateUsername { get; }
+        private string description;
+        public string Description
+        {
+            get => description;
+            set => this.RaiseAndSetIfChanged(ref description, value);
+        }
         public EditUsernameViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
             _loggedUser = loggedUser;
+
+             
+            var isValidObservable = this.WhenAnyValue(x => x.Username, x => !string.IsNullOrEmpty(x));
+            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { updateandshowprofile(); }, isValidObservable );
+        }
+
+        public void updateandshowprofile()
+        {
+        MemberController.UpdateUserName(Username, (Member)LoggedUser);
         }
 
         public User LoggedUser
