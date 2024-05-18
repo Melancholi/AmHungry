@@ -15,7 +15,7 @@
      <ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
 				<ComboBox.ItemTemplate>
 					<DataTemplate>
-						<TextBlock Text="{Binding}" />
+						<TextBlock Text="{Binding}"/>
 					</DataTemplate>
 				</ComboBox.ItemTemplate>
 			</ComboBox> 
@@ -33,11 +33,11 @@
             <Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
                 <StackPanel Margin="10">
                     <TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding Description, StringFormat='Recipe Description: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding PreparationTime, StringFormat='Recipe Preparation time: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding CookingTime, StringFormat='Recipe Cooking time: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding Servings, StringFormat='Recipe Servings: {0}'}" Padding="2" />
-                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.Test}" CommandParameter="{Binding}">Recipe detail</Button>
+                    <TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2" />
+                    <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0}'} minutes" Padding="2" />
+                    <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
+                    <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
+                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
                 </StackPanel>
             </Border>
         </DataTemplate>

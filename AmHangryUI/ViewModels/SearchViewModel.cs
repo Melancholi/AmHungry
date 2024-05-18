@@ -49,36 +49,56 @@ namespace AmHangryUI.ViewModels
         {
             recipeController = rc;
             ingredientController = ic;
-            List<string> options = new List<string> { "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredient", "By Ingredient", "By Ratings" };
+            List<string> options = new List<string> { "ALL", "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredient", "By Ingredient", "By Ratings" };
             SearchOptions = new ObservableCollection<string>(options);
 
             SearchCommand = ReactiveCommand.Create(SearchRecipe);
             RecipeList = new ObservableCollection<Recipe>();
+
+            SelectedOption = "ALL";
+            SearchRecipe();
         }
 
         public void SearchRecipe()
         {
             switch (SelectedOption)
             {
+                case "ALL":
+                    ShowError("");
+                    RecipeList = new ObservableCollection<Recipe>(recipeController.getAllRecipesDB());
+                    break;
                 case "By Name":
+                    ShowError("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
                     break;
 
                 case "By Exact Name":
+                    ShowError("");
                     Recipe resultRecipe = recipeController.SearchByExactName(Input);
+
                     if (resultRecipe != null)
-                        RecipeList.Add(resultRecipe);
+                    {
+                        List<Recipe> recipe = new List<Recipe> { resultRecipe };
+                        RecipeList = new ObservableCollection<Recipe>(recipe);
+                    }
+                    else
+                    {
+                        RecipeList = new ObservableCollection<Recipe>();
+                    }
                     break;
 
                 case "By User":
+                    ShowError("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByUser(Input));
                     break;
 
                 case "By Description":
+                    ShowError("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByDescription(Input));
                     break;
 
                 case "By Time":
+                    ShowError("");
                     if (int.TryParse(Input, out int time))
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTime(time));
@@ -86,6 +106,7 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Tag":
+                    ShowError("");
                     string[] strTags = Input.Split(' ');
                     List<Tag> tags = new List<Tag>();
                     foreach (string tag in strTags)
@@ -96,15 +117,20 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Servings":
+                    ShowError("");
                     if (int.TryParse(Input, out int serving))
                     {
-                        ShowError("");
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByServings(serving));
+                    }
+                    else
+                    {
+                        ShowError("Enter a valid number for Servings");
                     }
 
                     break;
 
                 case "By Ingredient":
+                    ShowError("");
                     string[] strIngredients = Input.Split(' ');
                     bool validIngredients = true;
                     List<string> ingredients = new List<string>();
@@ -129,6 +155,7 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Exact Ingredient":
+                    ShowError("");
                     string[] ingredientsArray = Input.Split(' ');
                     bool validIngredientsList = true;
                     List<string> ingredientsList = new List<string>();
@@ -154,6 +181,7 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Ratings":
+                    ShowError("");
                     if (int.TryParse(Input, out int rate))
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByRating(rate));
