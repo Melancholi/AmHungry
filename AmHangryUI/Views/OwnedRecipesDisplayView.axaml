@@ -15,10 +15,14 @@
             CornerRadius="5"
             BorderBrush="#ADD8E6" BorderThickness="1.5"
             Padding="5">
-            <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Vertical">
               <TextBlock Text="{Binding Name}"/>
-              <TextBlock Margin="5 0 " FontWeight="Bold"
-                        Text="{Binding Servings}"/>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="5 0 " FontWeight="Bold"
+                          Text="Description: "/>
+                <TextBlock Margin="5 0 " FontWeight="Light"
+                          Text="{Binding Description}"/>
+              </StackPanel>
             </StackPanel>
           </Border>
         </DataTemplate>
