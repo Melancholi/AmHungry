@@ -387,7 +387,7 @@ namespace UserNameSpace
                 List<Recipe> ownedRecipes = OwnedRecipes;
                 foreach (Recipe recipe in ownedRecipes)
                 {
-                    builder += recipe.Name + ", ";
+                    builder += "⚫ " + recipe.Name + "\n";
                 }
             }
             return builder;

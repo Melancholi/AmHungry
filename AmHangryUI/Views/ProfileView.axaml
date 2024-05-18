@@ -7,7 +7,8 @@
              x:Class="AmHangryUI.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
   
-      
+    <DockPanel>
+            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding DeleteMyAccount}">Delete Account</Button>
       <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
         <Border Background="Black" Padding="10">
            <Grid>
@@ -47,4 +48,5 @@
         <TextBlock Text="My Recipes" FontSize="35"  HorizontalAlignment="Left"/>
         <TextBlock Text="{Binding MyRecipes}" FontSize="28"  HorizontalAlignment="Left"/>
       </StackPanel>
+    </DockPanel>
 </UserControl>

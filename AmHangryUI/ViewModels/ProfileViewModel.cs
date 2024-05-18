@@ -94,6 +94,12 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        public void DeleteMyAccount()
+        {
+            MemberController.DeleteMyAccount((Member)LoggedUser);
+             
+        }
+
 
     }
 }
