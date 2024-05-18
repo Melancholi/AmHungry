@@ -6,7 +6,8 @@
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.SearchView"
              x:DataType="vm:SearchViewModel">
-
+             
+<ScrollViewer VerticalScrollBarVisibility="Auto">
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
       <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
@@ -46,4 +47,6 @@
 
   <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
+
+</ScrollViewer>
 </UserControl>

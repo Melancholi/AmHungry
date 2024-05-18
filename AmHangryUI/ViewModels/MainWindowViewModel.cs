@@ -41,9 +41,9 @@ public class MainWindowViewModel : ViewModelBase
         MemberController = new MemberController(RecipeContext);
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
-
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
         ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        
         ShowLogin();
 
     }
