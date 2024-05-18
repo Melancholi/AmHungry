@@ -19,7 +19,7 @@ public class MainWindowViewModel : ViewModelBase
     public string Title
     {
         get => _title;
-        private set => this.RaiseAndSetIfChanged(ref _title, value);
+        set => this.RaiseAndSetIfChanged(ref _title, value);
     }
 
     public ViewModelBase ContentViewModel
@@ -120,6 +120,18 @@ public class MainWindowViewModel : ViewModelBase
     {
         Title = "My Profile";
         var vm = new ProfileViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+    public void EditUsernameView()
+    {
+        Title = "Edit Username";
+        var vm = new EditUsernameViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+    public void EditDescriptionView()
+    {
+        Title = "Edit Description";
+        var vm = new EditDescriptionViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
 

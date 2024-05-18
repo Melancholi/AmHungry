@@ -28,7 +28,7 @@
                               <ColumnDefinition Width="Auto"/>
                           </Grid.ColumnDefinitions>
                           <TextBlock Grid.Column="0" Foreground="White" Text="{Binding UserName, StringFormat='Username: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
-                          <Button Grid.Column="1" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Edit" FontSize="20" />
+                           <Button Grid.Column="1" Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsernameView}">Edit</Button>
                         </Grid>
 
 
@@ -38,7 +38,8 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Foreground="White" Text="{Binding UserDescription, StringFormat='Description: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
-                            <Button Grid.Column="1" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Edit" FontSize="20"/>
+                            <Button Grid.Column="1" Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsernameView}">Edit</Button>
+
                         </Grid>
                       </StackPanel>
                   </Border>

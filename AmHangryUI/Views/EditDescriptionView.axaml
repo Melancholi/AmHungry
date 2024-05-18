@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AmHangryUI.Views.EditDescriptionView"
+             x:DataType="vm:EditDescriptionViewModel">
+  
+  <!-- Start your view with this panel for the main content-->
+  <!-- <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+    
+
+  </StackPanel> -->
+  <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
+            <TextBox Width="200" Height="30" Watermark="Edit your username here" Text="{Binding Username}" />
+            <Submit Text="Edit Username" FontSize="28" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Cancel Edit</Button>
+    </StackPanel>
+</UserControl>

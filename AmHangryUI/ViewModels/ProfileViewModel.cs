@@ -19,6 +19,8 @@ namespace AmHangryUI.ViewModels
         private bool _isEditDialogOpen;
         public string NewValue { get; set; }
 
+        private ViewModelBase _contentViewModel;
+
         public ProfileViewModel(MemberController memberControler, User currentUser)
         {
             LoggedUser = currentUser;
@@ -28,68 +30,60 @@ namespace AmHangryUI.ViewModels
             UserDescription = ((Member)LoggedUser).UserDescription;
             MemberData = LoggedUser.ToString();
         }
-        public string UserDescription
-        {
-            get => _userDescription;
-            set => this.RaiseAndSetIfChanged(ref _userDescription, value);
-        }
-
-        public string ProfilePicture
-        {
-            get => _profilePicture;
-            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
-        }
-        public string UserName
-        {
-            get => _userName;
-            set => this.RaiseAndSetIfChanged(ref _userName, value);
-        }
-        public string MemberData
-        {
-            get => _memberData;
-            set => this.RaiseAndSetIfChanged(ref _memberData, value);
-        }
-
-
-
-        public User LoggedUser
-        {
-            get
-            {
-                return _loggedUser;
-            }
-            set
-            {
-                _loggedUser = value;
-            }
-        }
-        public MemberController MemberController
-        {
-            get
-            {
-                return _memberController;
-            }
-            set
-            {
-                _memberController = value;
-            }
-        }
-        public void UpdateUserName(string newUserName)
-        {
-            MemberController.UpdateUserName(newUserName, (Member)LoggedUser);
-        }
-
-        public void UpdateProfilePicture(string newProfilePicture)
-        {
-           Title = "Edit Username";
-           ContentViewModel = new EditUsernameViewModel(MemberController, LoggedUser);                   
-        }
-
-        public void UpdateUserDescription(string newUserDescription)
-        {
-            MemberController.UpdateUserDescription(newUserDescription, (Member)LoggedUser);
-        }
-
-
+    
+    public ViewModelBase ContentViewModel
+    {
+        get => _contentViewModel;
+        set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
     }
+       
+    public string UserDescription
+    {
+        get => _userDescription;
+        set => this.RaiseAndSetIfChanged(ref _userDescription, value);
+    }
+
+    public string ProfilePicture
+    {
+        get => _profilePicture;
+        set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
+    }
+    public string UserName
+    {
+        get => _userName;
+        set => this.RaiseAndSetIfChanged(ref _userName, value);
+    }
+    public string MemberData
+    {
+        get => _memberData;
+        set => this.RaiseAndSetIfChanged(ref _memberData, value);
+    }
+
+
+
+    public User LoggedUser
+    {
+        get
+        {
+            return _loggedUser;
+        }
+        set
+        {
+            _loggedUser = value;
+        }
+    }
+    public MemberController MemberController
+    {
+        get
+        {
+            return _memberController;
+        }
+        set
+        {
+            _memberController = value;
+        }
+    }
+
+
+}
 }
