@@ -46,9 +46,10 @@ public class MainWindowViewModel : ViewModelBase
 
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
         Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
-        IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
+        if(loggedUser.Username == "member1"){
+            IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
+        }
         ShowLogin();
-
     }
     private void ShowLogin()
     {
