@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
+             x:Class="AmHangryUI.Views.SearchView"
+             x:DataType="vm:SearchViewModel">
+
+	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+      <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
+      <Button Command="{Binding SearchCommand}">Search</Button>
+
+     <ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding}" />
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox> 
+    </StackPanel>
+
+<ItemsControl ItemsSource="{Binding RecipeList}" HorizontalAlignment="Center">
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe name"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Description"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Description}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Preparation time"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding PreparationTime}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Cooking time"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding CookingTime}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Recipe Servings"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding}"/>
+                </StackPanel>
+
+                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.Test}" CommandParameter="{Binding}">Recipe detail</Button>
+            </StackPanel>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</ItemsControl>
+  </StackPanel>
+</UserControl>

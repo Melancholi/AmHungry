@@ -6,6 +6,9 @@
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.UserHomeView"
              x:DataType="vm:UserHomeViewModel">
+  
+  <!-- Start your view with this panel for the main content-->
+  <!-- <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 
 
  <Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
