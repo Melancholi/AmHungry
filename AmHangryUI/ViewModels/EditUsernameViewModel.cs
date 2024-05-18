@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ReactiveUI;
 using UserNameSpace;
 
@@ -27,14 +28,13 @@ namespace AmHangryUI.ViewModels
             _memberController = memberController;
             _loggedUser = loggedUser;
 
-             
             var isValidObservable = this.WhenAnyValue(x => x.Username, x => !string.IsNullOrEmpty(x));
-            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { updateandshowprofile(); }, isValidObservable );
+            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { updateandshowprofile(); }, isValidObservable);
         }
 
         public void updateandshowprofile()
         {
-        MemberController.UpdateUserName(Username, (Member)LoggedUser);
+            MemberController.UpdateUserName(Username, (Member)LoggedUser);
         }
 
         public User LoggedUser

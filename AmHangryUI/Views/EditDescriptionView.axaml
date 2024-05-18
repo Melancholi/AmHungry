@@ -8,7 +8,7 @@
              x:DataType="vm:EditDescriptionViewModel">
   
         <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
-            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Cancel Edit</Button>
+            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>
             <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsername}">Submit</Button>
             <TextBox FontSize="25" Watermark="Edit your description here" Text="{Binding Description}" AcceptsReturn="True" />
         </DockPanel>

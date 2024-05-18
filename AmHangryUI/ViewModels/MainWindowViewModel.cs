@@ -3,6 +3,7 @@ using ReactiveUI;
 using System;
 using UserNameSpace;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -54,21 +55,6 @@ public class MainWindowViewModel : ViewModelBase
         ShowLogin();
          
     }
-
-    public void EditUsername()
-    {
-        EditUsernameViewModel editUsernameViewModel = new EditUsernameViewModel(MemberController, loggedUser);
-
-        editUsernameViewModel.ExcecuteUpdateUsername.Subscribe(_ =>
-        {
-                 ProfileView();
-        });
-
-        ProfileView();
-    }
-
-
-    
 
     private void ShowLogin()
     {
