@@ -109,6 +109,14 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
+    /// <summary>
+    /// Changes views to display the current user's recipes.
+    /// </summary>
+    public void OwnedRecipesView(){
+        Title="My Recipes";
+        var vm = new OwnedRecipesDisplayViewModel(MemberController, (Member) loggedUser);
+        ContentViewModel = vm;
+    }
 
     public void SearchView()
     {
