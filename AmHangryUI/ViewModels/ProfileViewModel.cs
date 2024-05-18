@@ -1,9 +1,10 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System;
+using System.Windows.Input;
+using System.Reactive;
+using System.ComponentModel;
+using Avalonia.Controls;
+using Avalonia;
 
 namespace AmHangryUI.ViewModels
 {
@@ -12,7 +13,37 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
         private string _memberData;
+        private string _userName;
+        private string _profilePicture;
+        private string _userDescription;
+        private bool _isEditDialogOpen;
+        public string NewValue { get; set; }
 
+        public ProfileViewModel(MemberController memberControler, User currentUser)
+        {
+            LoggedUser = currentUser;
+            MemberController = memberControler;
+            UserName = LoggedUser.Username;
+            ProfilePicture = ((Member)LoggedUser).ProfilePicture;
+            UserDescription = ((Member)LoggedUser).UserDescription;
+            MemberData = LoggedUser.ToString();
+        }
+        public string UserDescription
+        {
+            get => _userDescription;
+            set => this.RaiseAndSetIfChanged(ref _userDescription, value);
+        }
+
+        public string ProfilePicture
+        {
+            get => _profilePicture;
+            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
+        }
+        public string UserName
+        {
+            get => _userName;
+            set => this.RaiseAndSetIfChanged(ref _userName, value);
+        }
         public string MemberData
         {
             get => _memberData;
@@ -43,11 +74,20 @@ namespace AmHangryUI.ViewModels
                 _memberController = value;
             }
         }
-        public ProfileViewModel(MemberController memberControler, User currentUser)
+        public void UpdateUserName(string newUserName)
         {
-            LoggedUser = currentUser;
-            MemberController = memberControler;
-            MemberData = currentUser.ToString();
+            MemberController.UpdateUserName(newUserName, (Member)LoggedUser);
+        }
+
+        public void UpdateProfilePicture(string newProfilePicture)
+        {
+           Title = "Edit Username";
+           ContentViewModel = new EditUsernameViewModel(MemberController, LoggedUser);                   
+        }
+
+        public void UpdateUserDescription(string newUserDescription)
+        {
+            MemberController.UpdateUserDescription(newUserDescription, (Member)LoggedUser);
         }
 
 
