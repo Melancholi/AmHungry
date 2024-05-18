@@ -113,7 +113,7 @@ public class MainWindowViewModel : ViewModelBase
     public void SearchView()
     {
         Title="Search View";
-        var vm = new SearchViewModel(RecipeController);
+        var vm = new SearchViewModel(RecipeController, IngredientController);
         ContentViewModel = vm;
     }
 
