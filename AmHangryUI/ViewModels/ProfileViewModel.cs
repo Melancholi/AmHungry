@@ -5,6 +5,8 @@ using System.Reactive;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia;
+using System.Collections.Generic;
+using System;
 
 namespace AmHangryUI.ViewModels
 {
@@ -16,9 +18,11 @@ namespace AmHangryUI.ViewModels
         private string _userName;
         private string _profilePicture;
         private string _userDescription;
-        private bool _isEditDialogOpen;
+
         public string NewValue { get; set; }
 
+        private string _myRecipes;
+   
         private ViewModelBase _contentViewModel;
 
         public ProfileViewModel(MemberController memberControler, User currentUser)
@@ -29,6 +33,7 @@ namespace AmHangryUI.ViewModels
             ProfilePicture = ((Member)LoggedUser).ProfilePicture;
             UserDescription = ((Member)LoggedUser).UserDescription;
             MemberData = LoggedUser.ToString();
+            MyRecipes = ((Member)LoggedUser).ListOwnedRecipe();   
         }
     
     public ViewModelBase ContentViewModel
@@ -36,7 +41,12 @@ namespace AmHangryUI.ViewModels
         get => _contentViewModel;
         set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
     }
-       
+    
+    public string MyRecipes
+    {
+        get => _myRecipes;
+        set => this.RaiseAndSetIfChanged(ref _myRecipes, value);
+    }
     public string UserDescription
     {
         get => _userDescription;

@@ -44,5 +44,7 @@
                   </Border>
               </Grid>
         </Border>
+        <TextBlock Text="My Recipes" FontSize="35"  HorizontalAlignment="Left"/>
+        <TextBlock Text="{Binding MyRecipes}" FontSize="28"  HorizontalAlignment="Left"/>
       </StackPanel>
 </UserControl>
