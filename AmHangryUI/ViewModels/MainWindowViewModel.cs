@@ -130,4 +130,10 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    public void IngredientsView()
+    {
+        Title = "Ingredients View";
+        var vm = new IngredientsViewModel(IngredientController);
+        ContentViewModel = vm;
+    }
 }
