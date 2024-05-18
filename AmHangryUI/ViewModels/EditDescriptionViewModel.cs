@@ -9,15 +9,27 @@ namespace AmHangryUI.ViewModels
         private User _loggedUser;
 
         private string _description;
+
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ExcecuteUpdateUsername { get; }
+
         public string Description
         {
             get => _description;
             set => this.RaiseAndSetIfChanged(ref _description, value);
         }
+        
         public EditDescriptionViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
             _loggedUser = loggedUser;
+
+            var isValidObservable = this.WhenAnyValue(x => x.Description, x => !string.IsNullOrEmpty(x));
+            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { UpdateDescription(); }, isValidObservable);
+        }
+
+        public void UpdateDescription()
+        {
+            MemberController.UpdateUserDescription(Description, (Member)LoggedUser);
         }
 
 

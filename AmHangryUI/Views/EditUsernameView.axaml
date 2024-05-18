@@ -9,8 +9,8 @@
 
     <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
        
-        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Cancel Edit</Button>
-        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding updateandshowprofile}">Submit</Button>
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding UpdateUsername}">Submit</Button>
         <TextBox FontSize="25" Watermark="Edit your username here" Text="{Binding Username}" AcceptsReturn="True" />
     </DockPanel>
 </UserControl>

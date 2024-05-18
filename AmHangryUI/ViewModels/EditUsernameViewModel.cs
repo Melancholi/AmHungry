@@ -29,10 +29,10 @@ namespace AmHangryUI.ViewModels
             _loggedUser = loggedUser;
 
             var isValidObservable = this.WhenAnyValue(x => x.Username, x => !string.IsNullOrEmpty(x));
-            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { updateandshowprofile(); }, isValidObservable);
+            ExcecuteUpdateUsername = ReactiveCommand.Create(() => { UpdateUsername(); }, isValidObservable);
         }
 
-        public void updateandshowprofile()
+        public void UpdateUsername()
         {
             MemberController.UpdateUserName(Username, (Member)LoggedUser);
         }
