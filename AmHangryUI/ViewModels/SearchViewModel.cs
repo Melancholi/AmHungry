@@ -18,6 +18,12 @@ namespace AmHangryUI.ViewModels
         //     get => _searchOptions;
         //     set => this.RaiseAndSetIfChanged(ref _searchOptions, value);
         // }
+        public string _errorMessage = string.Empty;
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+        }
 
         public ObservableCollection<string> SearchOptions { get; set; }
 
@@ -113,6 +119,7 @@ namespace AmHangryUI.ViewModels
                         {
                             validIngredients = false;
                             //print error to the search view
+                            ShowError(e.Message);
                             break;
                         }
                     }
@@ -136,6 +143,8 @@ namespace AmHangryUI.ViewModels
                         {
                             validIngredientsList = false;
                             //print error to the search view
+                            ShowError(e.Message);
+                            RecipeList = new ObservableCollection<Recipe>();
                             break;
                         }
                     }
@@ -151,6 +160,11 @@ namespace AmHangryUI.ViewModels
 
                     break;
             }
+        }
+
+        public void ShowError(string errorMsg)
+        {
+            ErrorMessage = errorMsg;
         }
 
     }
