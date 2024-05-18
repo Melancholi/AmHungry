@@ -23,8 +23,8 @@ namespace AmHangryUI.ViewModels
         public ObservableCollection<Recipe> _recipesList;
         public ObservableCollection<Recipe> RecipeList
         {
-            get =>_recipesList;
-            set =>this.RaiseAndSetIfChanged(ref _recipesList,value);
+            get => _recipesList;
+            set => this.RaiseAndSetIfChanged(ref _recipesList, value);
         }
 
         public string SelectedOption { get; set; }
@@ -58,10 +58,10 @@ namespace AmHangryUI.ViewModels
 
                 case "By Exact Name":
                     Recipe resultRecipe = recipeController.SearchByExactName(Input);
-                    if(resultRecipe != null)
+                    if (resultRecipe != null)
                         RecipeList.Add(resultRecipe);
                     break;
-            
+
                 case "By User":
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByUser(Input));
                     break;
@@ -70,30 +70,33 @@ namespace AmHangryUI.ViewModels
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByDescription(Input));
                     break;
 
-                // case "By Time":
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTime(Input));
-                //     break;
+                case "By Time":
+                    if (int.TryParse(Input, out int time))
+                    {
+                        RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTime(time));
+                    }
+                    break;
 
-                // case "By Tag":
-                //     List<Tag> tags = new List<Tag>{new Tag(Input)};
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTag(tags));
-                //     break;
+                    // case "By Tag":
+                    //     List<Tag> tags = new List<Tag>{new Tag(Input)};
+                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTag(tags));
+                    //     break;
 
-                // case "By Servings":
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                //     break;
+                    // case "By Servings":
+                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                    //     break;
 
-                // case "By Ingredient":
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                //     break;
+                    // case "By Ingredient":
+                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                    //     break;
 
-                // case "By Exact Ingredient":
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                //     break;
+                    // case "By Exact Ingredient":
+                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                    //     break;
 
-                // case "By Ratings":
-                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                //     break;
+                    // case "By Ratings":
+                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                    //     break;
             }
         }
 
