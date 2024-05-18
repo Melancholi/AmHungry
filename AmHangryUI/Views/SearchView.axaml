@@ -47,7 +47,7 @@
 
                 <StackPanel Orientation="Horizontal" Spacing="10">
                 <TextBlock Text="Recipe Servings"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding}"/>
+                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Servings}"/>
                 </StackPanel>
 
                 <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.Test}" CommandParameter="{Binding}">Recipe detail</Button>

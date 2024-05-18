@@ -77,26 +77,33 @@ namespace AmHangryUI.ViewModels
                     }
                     break;
 
-                    // case "By Tag":
-                    //     List<Tag> tags = new List<Tag>{new Tag(Input)};
-                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTag(tags));
-                    //     break;
+                // case "By Tag":
+                //     List<Tag> tags = new List<Tag>{new Tag(Input)};
+                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTag(tags));
+                //     break;
 
-                    // case "By Servings":
-                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                    //     break;
+                case "By Servings":
+                    if (int.TryParse(Input, out int serving))
+                    {
+                        RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByServings(serving));
+                    }
 
-                    // case "By Ingredient":
-                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                    //     break;
+                    break;
 
-                    // case "By Exact Ingredient":
-                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                    //     break;
+                // case "By Ingredient":
+                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                //     break;
 
-                    // case "By Ratings":
-                    //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
-                    //     break;
+                // case "By Exact Ingredient":
+                //     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
+                //     break;
+
+                case "By Ratings":
+                    if (int.TryParse(Input, out int rate)){
+                        RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByRating(rate));
+                    }
+                    
+                    break;
             }
         }
 
