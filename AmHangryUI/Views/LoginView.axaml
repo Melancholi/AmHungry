@@ -7,7 +7,7 @@
              x:Class="AmHangryUI.Views.LoginView"
              x:DataType="vm:LoginViewModel">
 
-  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="500">
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="500" Margin="0,0,150,50">
 
 		<Grid ColumnDefinitions="1*,4*">
 			<TextBlock Text="Username:" Grid.Column="0" Margin="0,0,10,0"/>
