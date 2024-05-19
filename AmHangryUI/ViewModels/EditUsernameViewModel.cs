@@ -9,6 +9,17 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
+        private string _message;
+
+        public string Message
+        {
+            get { return _message; }
+            set
+            {
+                _message = value;
+            }
+        }
+
         private string _username;
         public string Username
         {
@@ -34,7 +45,16 @@ namespace AmHangryUI.ViewModels
 
         public void UpdateUsername()
         {
-            MemberController.UpdateUserName(Username, (Member)LoggedUser);
+            Message = "";
+            try
+            {
+                MemberController.UpdateUserName(Username, (Member)LoggedUser);
+                Message = "Username updated";
+            }
+            catch (ArgumentException)
+            {
+                Message = "Invalid username";
+            }
         }
 
         public User LoggedUser
@@ -64,6 +84,8 @@ namespace AmHangryUI.ViewModels
         public void UpdateUsername(string newUsername)
         {
             MemberController.UpdateUserName(newUsername, (Member)LoggedUser);
+
+
         }
     }
 }
