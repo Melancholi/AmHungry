@@ -144,6 +144,13 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    public void FavouriteRecipesView()
+    {
+        Title = "🔥🔥Favourite Recipes🔥🔥";
+        var vm = new FavouriteRecipesViewModel(loggedUser, MemberController, RecipeController);
+        ContentViewModel = vm;
+    }
+
 
 
 }

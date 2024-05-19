@@ -10,6 +10,9 @@
   <!-- Start your view with this panel for the main content-->
   <!-- <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 
-
+  
   </StackPanel> -->
+  <DockPanel>
+    <TextBlock Text="Welcome to AmHangry!" FontSize="35" HorizontalAlignment="Center"/>
+  </DockPanel>
 </UserControl>
