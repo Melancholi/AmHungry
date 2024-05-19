@@ -132,7 +132,6 @@
 	<Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding UnitConversionCommand}">Unit conversion</Button>
 
 	<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
-	<TextBlock Text="{Binding Recipe.RecipeIngredients[0].Ingredient.Amount}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
 
 </UserControl>
