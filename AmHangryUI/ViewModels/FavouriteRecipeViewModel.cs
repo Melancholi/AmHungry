@@ -26,7 +26,7 @@ namespace AmHangryUI.ViewModels
         private ObservableCollection<Recipe> _myFavRecipes;
         private ViewModelBase _contentViewModel;
 
-        private RecipeController _recipeController; 
+        private RecipeController _recipeController;
 
         private IngredientController _ingredientController;
 
@@ -124,13 +124,18 @@ namespace AmHangryUI.ViewModels
                     {
                         ShowError("");
                         RecipeList = new ObservableCollection<Recipe>(MyFavRecipe);
-                        break; // Add break statement here
+                        break; 
                     }
-                    catch (ArgumentNullException e)
+                    catch (ArgumentNullException )
                     {
                         ShowError("No recipes found for you");
+                        break;
                     }
-                    break;
+                    catch (Exception )
+                    {
+                        ShowError("No recipes found for you");
+                        break;
+                    }
                 case "By Name":
                     ShowError("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
@@ -254,7 +259,7 @@ namespace AmHangryUI.ViewModels
                     break;
             }
         }
-             public void ShowError(string errorMsg)
+        public void ShowError(string errorMsg)
         {
             ErrorMessage = errorMsg;
         }
