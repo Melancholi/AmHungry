@@ -399,6 +399,9 @@ public class Recipe
         }
     }
 
+
+    public double Calories => GetTotalCalories();
+
     //Methods
 
     /// <summary>
