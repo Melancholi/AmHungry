@@ -51,12 +51,11 @@ namespace AmHangryUI.ViewModels
                 foreach (FavoriteRecipe item in currentUser.FavoriteRecipes)
                 {
                     FavoriteRecipe.Add(item.Recipe);
-                    Console.WriteLine(item.Recipe);
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                Console.WriteLine(e.Message);
+
             }
 
         }
