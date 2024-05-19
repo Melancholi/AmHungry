@@ -36,12 +36,14 @@ namespace AmHangryUI.ViewModels
             }
         }
         private ViewModelBase _contentViewModel;
+        public ReactiveCommand<Recipe,System.Reactive.Unit> RemoveFavoriteRecipeCommand { get; }
 
         public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser, RecipeController recipeController)
         {
             LoggedUser = currentUser;
             MemberController = memberControler;
             RecipeController = recipeController;
+            RemoveFavoriteRecipeCommand = ReactiveCommand.Create<Recipe>(RemoveFavoriteRecipe);  
             try
             {
                 foreach (FavoriteRecipe item in currentUser.FavoriteRecipes)
@@ -90,7 +92,10 @@ namespace AmHangryUI.ViewModels
                 _memberController = value;
             }
         }
-
-
+        public void RemoveFavoriteRecipe(Recipe recipe)
+        {
+            MemberController.DeleteAFavRecipe(recipe, _loggedUser);
+        }   
+                
     }
 }
