@@ -28,4 +28,10 @@
   <ItemGroup>
     <ProjectReference Include="..\AmHangry\amhangry.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+  <None Update="Assets\Default.jpg">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
 </Project>

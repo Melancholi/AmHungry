@@ -7,24 +7,47 @@
              x:Class="AmHangryUI.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
   
- <Grid RowDefinitions="150, *" ColumnDefinitions="250, *" ShowGridLines="true">
+    <DockPanel>
+            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding DeleteMyAccount}">Delete Account</Button>
+      <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
+        <Border Background="Black" Padding="10">
+           <Grid>
+              <Grid.RowDefinitions>
+                  <RowDefinition/>
+                  <RowDefinition/>
+                  <RowDefinition/>
+                  <RowDefinition/>
+              </Grid.RowDefinitions>
+                  <Panel  HorizontalAlignment="Left">
+                    <Rectangle Height="300" Width="300" Fill="LightGray"/>
+                    <Image Margin="20" Height="200" Width="200" Source="../Assets/Default.jpg"/>
+                    </Panel>
+                  <Border Grid.Row="2" Background="Black" CornerRadius="10" BorderThickness="1" BorderBrush="Black" HorizontalAlignment="Left">
+                      <StackPanel>
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="*"/>
+                              <ColumnDefinition Width="Auto"/>
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="{Binding UserName, StringFormat='Username: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
+                           <Button Grid.Column="1"  HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsernameView}">Edit</Button>
+                        </Grid>
 
-    <TextBlock Text="AmHangry" FontSize="28" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-    
-    <TextBlock Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="HomePage" FontSize="28"/>
 
-      <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1">
-        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">Homepage</Button>
-        <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.MyProfile}">My Profile</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Favorite list</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">My Recent list</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">Create Recipe</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Search Recipe</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Update Recipe</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">Account modification</Button>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding UserDescription, StringFormat='Description: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
+                            <Button Grid.Column="1" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditDescriptionView}">Edit</Button>
+                        </Grid>
+                      </StackPanel>
+                  </Border>
+              </Grid>
+        </Border>
+        <TextBlock Text="My Recipes" FontSize="35"  HorizontalAlignment="Left"/>
+        <TextBlock Text="{Binding MyRecipes}" FontSize="28"  HorizontalAlignment="Left"/>
       </StackPanel>
-      <StackPanel Background="Purple" Grid.Column="1" Grid.Row="1">
-        <TextBlock Text="{Binding MemberData}" FontSize="28" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>   
-      </StackPanel>
-  </Grid>
+    </DockPanel>
 </UserControl>
