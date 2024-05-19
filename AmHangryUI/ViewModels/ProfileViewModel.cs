@@ -1,8 +1,11 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
+using System.Windows.Input;
+using System.Reactive;
+using System.ComponentModel;
+using Avalonia.Controls;
+using Avalonia;
+using System.Collections.Generic;
 using System;
 
 namespace AmHangryUI.ViewModels
@@ -12,7 +15,54 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
         private string _memberData;
+        private string _userName;
+        private string _profilePicture;
+        private string _userDescription;
 
+        public string NewValue;
+
+        private string _myRecipes;
+        private ViewModelBase _contentViewModel;
+
+        public ProfileViewModel(MemberController memberControler, User currentUser)
+        {
+            LoggedUser = currentUser;
+            MemberController = memberControler;
+            UserName = LoggedUser.Username;
+            ProfilePicture = ((Member)LoggedUser).ProfilePicture;
+            UserDescription = ((Member)LoggedUser).UserDescription;
+            MemberData = LoggedUser.ToString();
+            MyRecipes = ((Member)LoggedUser).ListOwnedRecipe();
+        }
+
+        public string MyRecipes
+        {
+            get => _myRecipes;
+            set => this.RaiseAndSetIfChanged(ref _myRecipes, value);
+        }
+
+        public ViewModelBase ContentViewModel
+        {
+            get => _contentViewModel;
+            set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
+        }
+
+        public string UserDescription
+        {
+            get => _userDescription;
+            set => this.RaiseAndSetIfChanged(ref _userDescription, value);
+        }
+
+        public string ProfilePicture
+        {
+            get => _profilePicture;
+            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
+        }
+        public string UserName
+        {
+            get => _userName;
+            set => this.RaiseAndSetIfChanged(ref _userName, value);
+        }
         public string MemberData
         {
             get => _memberData;
@@ -43,11 +93,11 @@ namespace AmHangryUI.ViewModels
                 _memberController = value;
             }
         }
-        public ProfileViewModel(MemberController memberControler, User currentUser)
+
+        public void DeleteMyAccount()
         {
-            LoggedUser = currentUser;
-            MemberController = memberControler;
-            MemberData = currentUser.ToString();
+            MemberController.DeleteMyAccount((Member)LoggedUser);
+             
         }
 
 

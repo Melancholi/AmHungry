@@ -4,6 +4,7 @@ using System;
 using UserNameSpace;
 using System.Collections.Generic;
 using AmHangryUI.Views;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -17,10 +18,19 @@ public class MainWindowViewModel : ViewModelBase
     public bool _visibleNavigation;
 
     public string _title = null!;
+
+    private string _username;
+    
+    public string Username
+    {
+        get => _username;
+        set => this.RaiseAndSetIfChanged(ref _username, value);
+    }
+
     public string Title
     {
         get => _title;
-        private set => this.RaiseAndSetIfChanged(ref _title, value);
+        set => this.RaiseAndSetIfChanged(ref _title, value);
     }
 
     public ViewModelBase ContentViewModel
@@ -41,15 +51,15 @@ public class MainWindowViewModel : ViewModelBase
         get => _visibleNavigation;
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
+    
     public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
-
     public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
-
     public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng {get; }
-
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> LogOut { get; }
-
     public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient {get; }
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -62,8 +72,10 @@ public class MainWindowViewModel : ViewModelBase
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
+
         ShowLogin();
     }
+
     private void ShowLogin()
     {
         VisibleNavigation = false;
@@ -104,7 +116,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void UserHomeView()
     {
-        Title="Home Page";
+        Title = "🔥🔥Home Page🔥🔥";
         ContentViewModel = new UserHomeViewModel(loggedUser);
     }
 
@@ -112,7 +124,7 @@ public class MainWindowViewModel : ViewModelBase
     //Navigate to create recipe view from userHomeView
     public void CreateRecipe()
     {
-        Title="Create Recipe";
+        Title = "🔥🔥Create Recipe🔥🔥";
         var vm = new CreateRecipeViewModel(RecipeController, IngredientController, loggedUser);
         ContentViewModel = vm;
     }
@@ -122,7 +134,7 @@ public class MainWindowViewModel : ViewModelBase
         //List<Recipe> test = RecipeController.getAllRecipesDB(); //test
         //Recipe recipe = test[test.Count - 1]; //test
 
-        Title="Recipe Details";
+        Title = "🔥🔥Recipe Details🔥🔥";
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
@@ -136,10 +148,30 @@ public class MainWindowViewModel : ViewModelBase
 
     public void SearchView()
     {
-        Title="Search View";
-        var vm = new SearchViewModel(RecipeController);
+        Title = "🔥🔥Search View🔥🔥";
+        var vm = new SearchViewModel(RecipeController, IngredientController);
         ContentViewModel = vm;
     }
+    public void ProfileView()
+    {
+        Title = "🔥🔥My Profile🔥🔥";
+        var vm = new ProfileViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+    public void EditUsernameView()
+    {
+        Title = "🔥🔥Edit Username🔥🔥";
+        var vm = new EditUsernameViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+    public void EditDescriptionView()
+    {
+        Title = "🔥🔥Edit Description🔥🔥";
+        var vm = new EditDescriptionViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+
+
 
     public void ExecuteLogOut()
     {

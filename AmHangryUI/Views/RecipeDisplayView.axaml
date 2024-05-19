@@ -20,7 +20,7 @@
 			<TextBlock Text="{Binding Recipe.Name}" Grid.Column="1" Margin="5" />
 			<TextBlock Text="Description:" Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
 			<TextBlock Text="{Binding Recipe.Description}" Grid.Column="3" Margin="5"/>
-		</Grid>
+	</Grid>
 
     <Grid>
 			<Grid.ColumnDefinitions>
@@ -58,7 +58,7 @@
 			<TextBlock Text="Total Time:" Grid.Column="0" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
 			<TextBlock Text="{Binding Recipe.TotalTime}" Grid.Column="1" Margin="5" />
 			<TextBlock Text="Calories:" Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
-			<TextBlock Text="{Binding Recipe.GetTotalCalories}" Grid.Column="3" Margin="5"/>
+			<TextBlock Text="{Binding Recipe.Calories}" Grid.Column="3" Margin="5"/>
 		</Grid>
 
     <Grid>
@@ -69,40 +69,59 @@
 				<ColumnDefinition Width="25*"/>
 			</Grid.ColumnDefinitions>
 			<TextBlock Text="Rating:" Grid.Column="0" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
-			<TextBlock Text="t" Grid.Column="1" Margin="5" />
+			<TextBlock Text="{Binding Recipe.Ratings}" Grid.Column="1" Margin="5" />
+			<TextBlock Text="Tags" Grid.Column="2" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
+
+	<ItemsControl ItemsSource="{Binding Recipe.Tags}" Grid.Column="3" >
+    <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal"/>
+        </ItemsPanelTemplate>
+    </ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <Border Margin="10,0,0,0" Padding="2">
+                <TextBlock Text="{Binding Name}"/>
+            </Border>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</ItemsControl>
 		</Grid>
 
+
+	<Grid RowDefinitions="auto, *" ColumnDefinitions="*, *" >
+		<Border BorderBrush="White" BorderThickness="1" Grid.Row="0" Grid.Column="0">
     <TextBlock Text="Instructions" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
+		</Border>
+
+	<Border BorderBrush="White" BorderThickness="1"  Grid.Row="1" Grid.Column="0">
     <ItemsControl ItemsSource="{Binding Recipe.Instructions}" HorizontalAlignment="Center">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                <Border Margin="10,0,0,0" Padding="2">
-                  <TextBlock Text="{Binding Step}"/>
-                  </Border>
+                  <TextBlock Text="{Binding Step}" Margin="10" TextWrapping="Wrap"/>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-    <TextBlock Text="Tags" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
-    <ItemsControl ItemsSource="{Binding Recipe.Tags}" HorizontalAlignment="Center">
+	</Border>
+	<Border BorderBrush="White" BorderThickness="1"  Grid.Row="0" Grid.Column="1"> 
+	<TextBlock Text="Ingredients" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
+    </Border>
+	<Border BorderBrush="White" BorderThickness="1"  Grid.Row="1" Grid.Column="1">
+	<ItemsControl ItemsSource="{Binding Recipe.RecipeIngredients}" HorizontalAlignment="Center">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                 <Border Margin="10,0,0,0" Padding="2">
-                  <TextBlock Text="{Binding Name}"/>
+					<StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Ingredient.Name}" Margin="10"/>
+				  <TextBlock Text="{Binding Quantity, StringFormat=' ({0}'}" Margin="10"/>
+				  <TextBlock Text="{Binding Ingredient.UnitEntity.Unit, StringFormat=' {0}s)'}" Margin="10"/>
+				  </StackPanel>
                   </Border>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-
-    <TextBlock Text="Ingredients" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
-    <ItemsControl ItemsSource="{Binding Recipe.RecipeIngredients}" HorizontalAlignment="Center">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                <Border Margin="10,0,0,0" Padding="2">
-                  <TextBlock Text="{Binding Ingredient.Name}"/>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+			</Border>
+	</Grid>
 
   <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}">Add to my favorite list</Button>
     <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Rate the recipe</Button>
