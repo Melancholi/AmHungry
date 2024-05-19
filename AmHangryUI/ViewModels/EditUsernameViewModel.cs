@@ -13,11 +13,8 @@ namespace AmHangryUI.ViewModels
 
         public string Message
         {
-            get { return _message; }
-            set
-            {
-                _message = value;
-            }
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
         private string _username;
