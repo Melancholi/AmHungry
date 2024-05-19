@@ -38,6 +38,11 @@ namespace AmHangryUI.ViewModels
         private ViewModelBase _contentViewModel;
         public ReactiveCommand<Recipe,System.Reactive.Unit> RemoveFavoriteRecipeCommand { get; }
 
+          public void RemoveFavoriteRecipe(Recipe recipe)
+        {
+            MemberController.DeleteAFavRecipe(recipe, _loggedUser);
+        }   
+
         public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser, RecipeController recipeController)
         {
             LoggedUser = currentUser;
@@ -92,10 +97,7 @@ namespace AmHangryUI.ViewModels
                 _memberController = value;
             }
         }
-        public void RemoveFavoriteRecipe(Recipe recipe)
-        {
-            MemberController.DeleteAFavRecipe(recipe, _loggedUser);
-        }   
-                
+      
+
     }
 }

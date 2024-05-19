@@ -25,8 +25,8 @@
                             <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0}'} minutes" Padding="2" />
                             <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
                             <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
-                            <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
-                            <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RemoveFavoriteRecipeCommand}" CommandParameter={"{Binding}"}>Delete</Button>
+                            <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{ Binding}">Recipe detail</Button>
+                            <Button x:CompileBindings="False" Command="{ Binding $parent[ItemsControl].DataContext.RemoveFavoriteRecipeCommand }" CommandParameter="{ Binding }">Delete</Button>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
