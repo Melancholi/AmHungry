@@ -1,6 +1,4 @@
-using AmHangryUI.ViewModels;
-
-namespace AmHangryUI;
+namespace AmHangryUI.ViewModels;
 
 public class UpdateIngredientViewModel : ViewModelBase
 {
