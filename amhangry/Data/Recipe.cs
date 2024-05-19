@@ -375,13 +375,13 @@ public class Recipe
             }
             else
             {
-                throw new ArgumentNullException("The recipe ingreidents are null!");
+                throw new ArgumentNullException("The recipe ingredients are null!");
             }
 
         }
         set
         {
-            if (value != null)
+            if (value != null && value.Count > 0)
             {
                 foreach (RecipeIngredient ingredient in value)
                 {
@@ -389,19 +389,23 @@ public class Recipe
                     {
                         throw new ArgumentException("The list contains a null ingredient");
                     }
+                    if (ingredient.Quantity <= 0)
+                    {
+                        throw new ArgumentException("One of the ingredient's quantity cannot be below 1!");
+                    }
                 }
                 _recipeIngredients = value;
             }
             else
             {
-                throw new ArgumentNullException("You tried to recipe the recipe ingredients as a null value");
+                throw new ArgumentNullException("The recipe ingredient list must contain an ingredient!");
             }
         }
     }
 
 
     public double Calories => GetTotalCalories();
-
+    public double Cost => GetTotalCost();
     //Methods
 
     /// <summary>
@@ -628,7 +632,7 @@ public class Recipe
         {
             ingredients += i.Ingredient.Name + " ";
         }
-        if(Instructions == null)
+        if (Instructions == null)
         {
             throw new ArgumentNullException("The instructions field is null!");
         }
