@@ -72,6 +72,7 @@ public class MainWindowViewModel : ViewModelBase
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
+        ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
 
         ShowLogin();
     }
