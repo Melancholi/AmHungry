@@ -7,15 +7,14 @@
              x:Class="AmHangryUI.Views.FavouriteRecipeView"
              x:DataType="vm:FavouriteRecipeViewModel">
 
-    <ItemsControl ItemsSource="{Binding FavoriteRecipe}" HorizontalAlignment="Center">
-        <TextBlock Text="Favorite Recipes" FontSize="24" Margin="0,0,0,20" />
+    <ItemsControl ItemsSource="{Binding FavoriteRecipe}" HorizontalAlignment="Center"> 
     <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
+     <ItemsPanelTemplate>
             <WrapPanel Orientation="Horizontal" Margin="20"/>
         </ItemsPanelTemplate>
-    </ItemsControl.ItemsPanel>
+    </ItemsControl.ItemsPanel> 
 
-    <ItemsControl.ItemTemplate>
+     <ItemsControl.ItemTemplate>
         <DataTemplate>
             <Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
                 <StackPanel Margin="10">
@@ -27,6 +26,6 @@
                 </StackPanel>
             </Border>
         </DataTemplate>
-    </ItemsControl.ItemTemplate>
-</ItemsControl>
+    </ItemsControl.ItemTemplate> 
+</ItemsControl> 
 </UserControl>

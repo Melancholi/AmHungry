@@ -43,10 +43,19 @@ namespace AmHangryUI.ViewModels
             LoggedUser = currentUser;
             MemberController = memberControler;
             RecipeController = recipeController;
-            foreach (var item in currentUser.FavoriteRecipes)
+            try
             {
-                FavoriteRecipe.Add(item.Recipe);
+                foreach (FavoriteRecipe item in currentUser.FavoriteRecipes)
+                {
+                    FavoriteRecipe.Add(item.Recipe);
+                    Console.WriteLine(item.Recipe.Name);
+                }
             }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+            }
+
         }
 
 
