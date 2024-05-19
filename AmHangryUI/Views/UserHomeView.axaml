@@ -3,13 +3,13 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:AmHangryUI.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
+              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.UserHomeView"
              x:DataType="vm:UserHomeViewModel">
-  
-  <!-- Start your view with this panel for the main content-->
-  <!-- <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-
-
-  </StackPanel> -->
+  <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+    <TextBlock FontSize="24" Foreground="White" Background="Transparent"  HorizontalAlignment="Center">
+      <Run Text="Welcome to AmHangry, "/>
+      <Run Text="{Binding Username}"/>
+    </TextBlock>
+  </StackPanel>
 </UserControl>

@@ -3,19 +3,22 @@ using ReactiveUI;
 using System;
 using UserNameSpace;
 using System.Collections.Generic;
+using AmHangryUI.Views;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
-    private ViewModelBase _contentViewModel;
+    private ViewModelBase _contentViewModel = null!;
     public RecipeContext RecipeContext { get; set; }
     public MemberController MemberController { get; set; }
     public RecipeController RecipeController { get; set; }
     public IngredientController IngredientController { get; set; }
-    public User? loggedUser;
+    public User loggedUser = null!;
     public bool _visibleNavigation;
-    
+
+    public string _title = null!;
+
     private string _username;
     
     public string Username
@@ -23,7 +26,7 @@ public class MainWindowViewModel : ViewModelBase
         get => _username;
         set => this.RaiseAndSetIfChanged(ref _username, value);
     }
-    public string _title;
+
     public string Title
     {
         get => _title;
@@ -33,7 +36,14 @@ public class MainWindowViewModel : ViewModelBase
     public ViewModelBase ContentViewModel
     {
         get => _contentViewModel;
-        private set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
+        set
+        {
+            if (_contentViewModel != value)
+            {
+                _contentViewModel = value;
+                this.RaisePropertyChanged(nameof(ContentViewModel));
+            }
+        }
     }
 
     public bool VisibleNavigation
@@ -41,25 +51,37 @@ public class MainWindowViewModel : ViewModelBase
         get => _visibleNavigation;
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
+    
+    public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng {get; }
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> LogOut { get; }
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient {get; }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
         MemberController = new MemberController(RecipeContext);
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
-        Logout = ReactiveCommand.Create(() => { ShowLogin(); });
+
+        LogOut = ReactiveCommand.Create(ExecuteLogOut);
+        Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
+        DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
+        UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
 
         ShowLogin();
-         
     }
 
     private void ShowLogin()
     {
         VisibleNavigation = false;
         LoginViewModel vm = new(MemberController);
+        ContentViewModel = vm;
 
         vm.Register.Subscribe(_ =>
         {
@@ -84,7 +106,6 @@ public class MainWindowViewModel : ViewModelBase
                 ContentViewModel = vm;
             }
         });
-        ContentViewModel = vm;
     }
 
     public void HomePage(User currentUser)
@@ -119,6 +140,13 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    public void IngredientDetails(Ingredient ingredient)
+    {
+        Title = "Ingredient Details";
+        var vm = new IngredientDisplayViewModel(ingredient);
+        ContentViewModel = vm;
+    }
+
     public void SearchView()
     {
         Title = "🔥🔥Search View🔥🔥";
@@ -146,4 +174,50 @@ public class MainWindowViewModel : ViewModelBase
 
 
 
+    public void ExecuteLogOut()
+    {
+        loggedUser = new Member();
+        ShowLogin();
+    }
+
+    public void RecentRecipeView()
+    {
+        Title = "Recent Recipe View";
+        var vm = new RecentRecipeViewModel((Member)loggedUser);
+        ContentViewModel = vm;
+    }
+
+    public void IngredientsView()
+    {
+        Title = "Ingredients View";
+        var vm = new IngredientsViewModel(IngredientController);
+        ContentViewModel = vm;
+    }
+
+    public void DeleteIngredientView(Ingredient ingredient)
+    {
+        Title = "Delete Ingredient View";
+        var vm = new DeleteIngredientViewModel(ingredient, IngredientController);
+        ContentViewModel = vm;
+        vm.Confirm.Subscribe(_ => 
+        {
+            vm.DeleteIngredient(ingredient);
+            var ingVm = new IngredientsViewModel(IngredientController);
+            ingVm.SuccessMessage();
+            ContentViewModel = ingVm;
+        });
+        vm.Cancel.Subscribe(_ => 
+        {
+            var ingVm = new IngredientsViewModel(IngredientController);
+            ingVm.CancelMessage();
+            ContentViewModel = ingVm;
+        });
+    }
+
+    public void UpdateIngredientView(Ingredient ingredient)
+    {
+        Title = "Update Ingredient View";
+        var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
+        ContentViewModel = vm;
+    }
 }
