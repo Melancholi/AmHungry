@@ -26,7 +26,14 @@ public class MainWindowViewModel : ViewModelBase
     public ViewModelBase ContentViewModel
     {
         get => _contentViewModel;
-        private set => this.RaiseAndSetIfChanged(ref _contentViewModel, value);
+        set
+        {
+            if (_contentViewModel != value)
+            {
+                _contentViewModel = value;
+                this.RaisePropertyChanged(nameof(ContentViewModel));
+            }
+        }
     }
 
     public bool VisibleNavigation
@@ -34,13 +41,15 @@ public class MainWindowViewModel : ViewModelBase
         get => _visibleNavigation;
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
-    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
 
     public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
 
     public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng {get; }
 
+    public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> LogOut { get; }
+
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient {get; }
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -48,10 +57,11 @@ public class MainWindowViewModel : ViewModelBase
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
 
-        Logout = ReactiveCommand.Create(() => { ShowLogin(); });
+        LogOut = ReactiveCommand.Create(ExecuteLogOut);
         Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
+        UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowLogin();
     }
     private void ShowLogin()
@@ -131,7 +141,7 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    public void LogOut()
+    public void ExecuteLogOut()
     {
         loggedUser = new Member();
         ShowLogin();
@@ -169,5 +179,12 @@ public class MainWindowViewModel : ViewModelBase
             ingVm.CancelMessage();
             ContentViewModel = ingVm;
         });
+    }
+
+    public void UpdateIngredientView(Ingredient ingredient)
+    {
+        Title = "Update Ingredient View";
+        var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
+        ContentViewModel = vm;
     }
 }
