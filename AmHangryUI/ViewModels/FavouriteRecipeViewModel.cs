@@ -119,8 +119,17 @@ namespace AmHangryUI.ViewModels
             switch (SelectedOption)
             {
                 case "ALL":
-                    ShowError("");
-                    RecipeList = new ObservableCollection<Recipe>(MyFavRecipe);   
+
+                    try
+                    {
+                        ShowError("");
+                        RecipeList = new ObservableCollection<Recipe>(MyFavRecipe);
+                        break; // Add break statement here
+                    }
+                    catch (ArgumentNullException e)
+                    {
+                        ShowError("No recipes found for you");
+                    }
                     break;
                 case "By Name":
                     ShowError("");
