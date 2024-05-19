@@ -12,12 +12,6 @@ namespace AmHangryUI.ViewModels
     {
         public RecipeController recipeController;
         public IngredientController ingredientController;
-        // public List<string> _searchOptions;
-        // public List<string> SearchOptions
-        // {
-        //     get => _searchOptions;
-        //     set => this.RaiseAndSetIfChanged(ref _searchOptions, value);
-        // }
         public string _errorMessage = string.Empty;
         public string ErrorMessage
         {
@@ -25,25 +19,25 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
         }
 
-        public ObservableCollection<string> SearchOptions { get; set; }
+        public string SelectedOption { get; set; }
+        public string Input { get; set; }
 
+        public ObservableCollection<string> SearchOptions { get; set; }
         public ObservableCollection<Recipe> _recipesList;
         public ObservableCollection<Recipe> RecipeList
         {
             get => _recipesList;
             set => this.RaiseAndSetIfChanged(ref _recipesList, value);
         }
-
-        public string SelectedOption { get; set; }
-        public string Input { get; set; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SearchCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RecipeCommand { get; }
         public ObservableCollection<Instruction> _instructionsItems;
         public ObservableCollection<Instruction> InstructionsItems
         {
             get => _instructionsItems;
             set => this.RaiseAndSetIfChanged(ref _instructionsItems, value);
         }
+
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SearchCommand { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RecipeCommand { get; }
 
         public SearchViewModel(RecipeController rc, IngredientController ic)
         {
