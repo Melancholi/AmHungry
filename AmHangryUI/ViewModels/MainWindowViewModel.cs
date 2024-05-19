@@ -96,7 +96,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void UserHomeView()
     {
-        Title = "Home Page";
+        Title = "🔥🔥Home Page🔥🔥";
         ContentViewModel = new UserHomeViewModel(loggedUser);
     }
 
@@ -104,7 +104,7 @@ public class MainWindowViewModel : ViewModelBase
     //Navigate to create recipe view from userHomeView
     public void CreateRecipe()
     {
-        Title = "Create Recipe";
+        Title = "🔥🔥Create Recipe🔥🔥";
         var vm = new CreateRecipeViewModel(RecipeController, IngredientController, loggedUser);
         ContentViewModel = vm;
     }
@@ -114,32 +114,32 @@ public class MainWindowViewModel : ViewModelBase
         //List<Recipe> test = RecipeController.getAllRecipesDB(); //test
         //Recipe recipe = test[test.Count - 1]; //test
 
-        Title = "Recipe Details";
+        Title = "🔥🔥Recipe Details🔥🔥";
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
 
     public void SearchView()
     {
-        Title = "Search View";
+        Title = "🔥🔥Search View🔥🔥";
         var vm = new SearchViewModel(RecipeController);
         ContentViewModel = vm;
     }
     public void ProfileView()
     {
-        Title = "My Profile";
+        Title = "🔥🔥My Profile🔥🔥";
         var vm = new ProfileViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
     public void EditUsernameView()
     {
-        Title = "Edit Username";
+        Title = "🔥🔥Edit Username🔥🔥";
         var vm = new EditUsernameViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
     public void EditDescriptionView()
     {
-        Title = "Edit Description";
+        Title = "🔥🔥Edit Description🔥🔥";
         var vm = new EditDescriptionViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
