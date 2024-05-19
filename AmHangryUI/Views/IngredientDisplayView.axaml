@@ -20,7 +20,7 @@
 			<TextBlock Text="{Binding Ingredient.Name}" Grid.Column="1" Margin="5" />
 			<TextBlock Text="Category:" Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"/>
 			<TextBlock Text="{Binding Ingredient.Category}" Grid.Column="3" Margin="5"/>
-		</Grid>
+	</Grid>
 
     <Grid>
 			<Grid.ColumnDefinitions>
