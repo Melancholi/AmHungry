@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AmHangryUI.Views.IngredientsView"
+             x:DataType="vm:IngredientsViewModel">
+  <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+    <TextBlock Text="{Binding FlashMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+      <ItemsControl ItemsSource="{Binding IngredientList}" HorizontalAlignment="Center">
+          <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                  <Grid>
+                      <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="20*"/>
+                          <ColumnDefinition Width="20*"/>
+                          <ColumnDefinition Width="20*"/>
+                          <ColumnDefinition Width="20*"/>
+                          <ColumnDefinition Width="20*"/>
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="0" Text="Ingredient Name : " VerticalAlignment="Center"/>
+                      <TextBlock Grid.Column="1" Padding="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+                      <Button Grid.Column="2" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.IngDetails}" CommandParameter="{Binding}">Ingredient Details!</Button>
+                      <Button Grid.Column="3" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UpdateIngredient}" CommandParameter="{Binding}"> Update Ingredient!</Button>
+                      <Button Grid.Column="4" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteIng}" CommandParameter="{Binding}">Delete Ingredient!</Button>
+                  </Grid>
+              </DataTemplate>
+          </ItemsControl.ItemTemplate>
+      </ItemsControl>
+  </StackPanel>
+</UserControl>

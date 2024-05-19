@@ -14,15 +14,18 @@
         <TextBlock Text="AmHangry" FontSize="28" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding VisibleNavigation}"/>
         <TextBlock Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Title}" FontSize="28" IsVisible="{Binding VisibleNavigation}"/>
       <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1" IsVisible="{Binding VisibleNavigation}">
+
         <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">🛖Homepage🛖</Button>
         <Button Foreground="White" Background="Transparent"  HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">📄My Profile📄</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.OwnedRecipesView}">My Recipes</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">❤️My Favorite list❤️</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">👀My Recent list👀</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecentRecipeView}">👀My Recent list👀</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.IngredientsView}">Ingredients list</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">🔨Create Recipe🔨</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}">🛒Search Recipe🛒</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">🚧Update Recipe🚧</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">🪛Account modification🪛</Button>
+        <!-- <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.LogOut}">Log Out</Button> -->
       </StackPanel>
         <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding ContentViewModel}"/>
       </Grid>
