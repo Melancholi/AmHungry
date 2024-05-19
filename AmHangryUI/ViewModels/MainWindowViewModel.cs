@@ -60,6 +60,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating {get;}
 
     public MainWindowViewModel()
     {
@@ -74,6 +75,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         RateRecipe = ReactiveCommand.Create<Recipe>(UpdateRatingView);
+        DeleteRating = ReactiveCommand.Create<Recipe>(DeleteRatingView);
         ShowLogin();
     }
 
@@ -295,4 +297,40 @@ public class MainWindowViewModel : ViewModelBase
              ContentViewModel = vm2;
          });
     }
+
+
+    public void DeleteRatingView(Recipe recipe)
+    {
+        Title = "Recipe rating reset (Admin)";
+        var vm = new DeleteRatingViewModel(recipe);
+        ContentViewModel = vm;
+
+        var vm2 = new AdminSearchViewModel(RecipeController, IngredientController);
+        vm.Confirm.Subscribe(_ =>
+       {
+           if (vm.DeleteRating())
+           {
+               vm2.ShowError("The rating has successfully been reset!");
+               ContentViewModel = vm2;
+           }
+           else
+           {
+               ContentViewModel = vm;
+           }
+       });
+
+         vm.Cancel.Subscribe(_ =>
+         {
+             vm2.ShowError("You have cancelled deleting the ratings");
+             ContentViewModel = vm2;
+         });
+    }
+
+    public void AdminSearchView()
+    {
+        Title = "🔥🔥Search View (Admin)🔥🔥";
+        var vm = new AdminSearchViewModel(RecipeController, IngredientController);
+        ContentViewModel = vm;
+    }
+
 }
