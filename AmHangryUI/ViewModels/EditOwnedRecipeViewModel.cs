@@ -15,23 +15,44 @@ namespace AmHangryUI.ViewModels
         public IngredientController IngredientController;
 
         private Recipe _selectedRecipe;
-        public Recipe SelectedRecipe
-        {
-            get=> _selectedRecipe;
-            set=> this.RaiseAndSetIfChanged(ref _selectedRecipe, value);
-        }
+        
         private string _recipeName;
+        private int _servings;
+        private double? _cookingTime;
+        private double? _preparationTime;
+        private string _recipeDescription;
         public string RecipeName
         {
             get => _recipeName;
             set => this.RaiseAndSetIfChanged(ref _recipeName, value);
         }
 
-        private string _recipeDescription;
+        
         public string RecipeDescription
         {
             get => _recipeDescription;
             set => this.RaiseAndSetIfChanged(ref _recipeDescription, value);
+        }
+
+        
+        public double? RecipePrepTime
+        {
+            get => _preparationTime;
+            set => this.RaiseAndSetIfChanged(ref _preparationTime, value);
+        }
+
+        
+        public double? RecipeCookTime
+        {
+            get => _cookingTime;
+            set => this.RaiseAndSetIfChanged(ref _cookingTime, value);
+        }
+
+        
+        public int RecipeServings
+        {
+            get => _servings;
+            set => this.RaiseAndSetIfChanged(ref _servings, value);
         }
         private Ingredient _selectedIngredient;
         
@@ -41,6 +62,11 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _selectedIngredient, value);
         }
 
+        public Recipe SelectedRecipe
+        {
+            get=> _selectedRecipe;
+            set=> this.RaiseAndSetIfChanged(ref _selectedRecipe, value);
+        }
         private string _flashMessage;
         public string FlashMessage
         {
@@ -64,8 +90,13 @@ namespace AmHangryUI.ViewModels
             IngredientController = ig;
             SelectedRecipe = recipeToEdit;
 
+            //I'm doing it this way to make the data already be shown in the
+            //input fields, so you have the option to leave it as is or add something
             RecipeName = recipeToEdit.Name;
             RecipeDescription = recipeToEdit.Description;
+            RecipeCookTime = recipeToEdit.CookingTime;
+            RecipePrepTime = recipeToEdit.PreparationTime;
+            RecipeServings = recipeToEdit.Servings;
 
             ConfirmEdit = ReactiveCommand.Create(UpdateRecipe);
         }
@@ -73,7 +104,11 @@ namespace AmHangryUI.ViewModels
         public void UpdateRecipe(){
             RecipeController.UpdateRecipeDescriptionDB(RecipeDescription,SelectedRecipe);
             RecipeController.UpdateRecipeNameDB(RecipeName,SelectedRecipe);
-            FlashMessage = "Method was called!";
+            //Doesn't seem to be updating right, might have to do with casting
+            RecipeController.UpdateCookingTimeDB((double)RecipeCookTime,SelectedRecipe);
+            RecipeController.UpdatePreparationTimeDB((double)RecipePrepTime,SelectedRecipe);
+            RecipeController.UpdateRecipeServingDB(RecipeServings,SelectedRecipe);
+            FlashMessage = "Updated data!";
         }
     }
 }
