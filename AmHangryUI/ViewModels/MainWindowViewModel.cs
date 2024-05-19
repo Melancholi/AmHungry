@@ -68,12 +68,11 @@ public class MainWindowViewModel : ViewModelBase
         IngredientController = new IngredientController(RecipeContext);
 
         LogOut = ReactiveCommand.Create(ExecuteLogOut);
-        Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
-
         ShowLogin();
     }
 
@@ -138,6 +137,14 @@ public class MainWindowViewModel : ViewModelBase
         Title = "🔥🔥Recipe Details🔥🔥";
         MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        ContentViewModel = vm;
+    }
+    /// <summary>
+    /// Changes views to display the current user's recipes.
+    /// </summary>
+    public void OwnedRecipesView(){
+        Title="My Recipes";
+        var vm = new OwnedRecipesDisplayViewModel(MemberController, (Member) loggedUser);
         ContentViewModel = vm;
     }
 
