@@ -29,13 +29,13 @@ public class IngredientsViewModel : ViewModelBase
 
     public ObservableCollection<Ingredient> IngredientList => new ObservableCollection<Ingredient>(PopulateIngredients());
 
-        public void SuccessMessage()
+        public void SuccessMessage(string message)
     {
-        FlashMessage = "You have deleted this ingredient successfully!";
+        FlashMessage = message;
     }
 
-    public void CancelMessage()
+    public void CancelMessage(string message)
     {
-        FlashMessage = "You have cancelled deleting this ingredient!";
+        FlashMessage = message;
     }
 }

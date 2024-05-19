@@ -210,13 +210,14 @@ public class MainWindowViewModel : ViewModelBase
         {
             vm.DeleteIngredient(ingredient);
             var ingVm = new IngredientsViewModel(IngredientController);
-            ingVm.SuccessMessage();
+            ingVm.SuccessMessage("You have deleted this ingredient successfully!");
+            
             ContentViewModel = ingVm;
         });
         vm.Cancel.Subscribe(_ => 
         {
             var ingVm = new IngredientsViewModel(IngredientController);
-            ingVm.CancelMessage();
+            ingVm.CancelMessage("You have cancelled deleting this ingredient!");
             ContentViewModel = ingVm;
         });
     }
@@ -226,6 +227,24 @@ public class MainWindowViewModel : ViewModelBase
         Title = "Update Ingredient View";
         var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
+        var ingVm = new IngredientsViewModel(IngredientController);
+        vm.Confirm.Subscribe(_ => 
+        {
+            if(vm.UpdateIngredient())
+            {
+                ingVm.SuccessMessage("You have updated this ingredient successfully!");
+                ContentViewModel = ingVm;
+            }
+            else
+            {
+                ContentViewModel = vm;
+            }
+        });
+        vm.Cancel.Subscribe(_ => 
+        {
+            ingVm.CancelMessage("You have cancelled updating this ingredient!");
+            ContentViewModel = ingVm;
+        });
     }
     public void FavouriteRecipeView()
     {
