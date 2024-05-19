@@ -107,6 +107,7 @@
 	<TextBlock Text="Ingredients" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,10"/>
     </Border>
 	<Border BorderBrush="White" BorderThickness="1"  Grid.Row="1" Grid.Column="1">
+	<StackPanel>
 	<ItemsControl ItemsSource="{Binding Recipe.RecipeIngredients}" HorizontalAlignment="Center">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
@@ -115,16 +116,23 @@
                   <TextBlock Text="{Binding Ingredient.Name}" Margin="10"/>
 				  <TextBlock Text="{Binding Quantity, StringFormat=' ({0}'}" Margin="10"/>
 				  <TextBlock Text="{Binding Ingredient.UnitEntity.Unit, StringFormat=' {0}s)'}" Margin="10"/>
+				  <TextBlock Text="{Binding Price, StringFormat='  {0}$'}" Margin="10"/>
 				  </StackPanel>
                   </Border>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+		<TextBlock Text="{Binding Recipe.Cost, StringFormat='Total cost for this recipe: {0}$'}" HorizontalAlignment="Center" Background="Red" FontWeight="Bold"/>
+		</StackPanel>
 			</Border>
 	</Grid>
 
   <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}">Add to my favorite list</Button>
     <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Rate the recipe</Button>
+	<Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding UnitConversionCommand}">Unit conversion</Button>
+
+	<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+	<TextBlock Text="{Binding Recipe.RecipeIngredients[0].Ingredient.Amount}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
 
 </UserControl>
