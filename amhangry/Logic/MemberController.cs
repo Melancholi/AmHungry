@@ -95,7 +95,7 @@ public class MemberController : UserController
         // Console.Clear();
         if (memberToView != null)
         {
-            Console.WriteLine(string.Format("\n------ Favorites of {0} ------\n", memberToView.Username));
+            Console.WriteLine(String.Format("\n------ Favorite Recipes of {0} ------\n", memberToView.Username));
             Console.WriteLine(memberToView.ListFavorite());
         }
         else
@@ -103,6 +103,16 @@ public class MemberController : UserController
             throw new ArgumentNullException("The current member field cannot be null!");
         }
     }
+    //return all recipes that are favorited by the user into recipe list
+    public List<Recipe> GetFavoriteRecipes(Member member)
+    {
+        List<Recipe> favoriteRecipes = _context.Recipes
+            .Where(r => member.FavoriteRecipes.Any(fr => fr.MemberId == member.MemberId))
+            .ToList();
+        return favoriteRecipes;
+    }
+
+
 
     /// <summary>
     /// Display the Owned Recipe List.
@@ -303,7 +313,7 @@ public class MemberController : UserController
     /// <summary>
     /// Removes a recipe from the member's owned recipes list by index.
     /// </summary>
-     /// <param name="recipe">The recipe to remove.</param>
+    /// <param name="recipe">The recipe to remove.</param>
     public void DeleteOwnedRecipe(Recipe recipe, Member memberToUpdate)
     {
         if (memberToUpdate != null && memberToUpdate.OwnedRecipes != null)
