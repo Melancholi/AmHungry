@@ -7,6 +7,20 @@
              x:Class="AmHangryUI.Views.UpdateIngredientView"
              x:DataType="vm:UpdateIngredientViewModel">
   <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    <TextBlock FontSize="24" Foreground="White" Text="THIS IS TO UPDATE A RECIPE!" Background="Transparent"  HorizontalAlignment="Center"/>
+    <TextBlock FontSize="24" Foreground="White" Text="THIS IS TO UPDATE A RECIPE!" Background="Transparent" HorizontalAlignment="Center"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/> <!-- Adjusted width to Auto -->
+        <ColumnDefinition Width="*"/> <!-- Adjusted width to * -->
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Column="0" Text="Ingredient Name:" VerticalAlignment="Center"/>
+      <TextBox Grid.Column="1" AcceptsReturn="False" Text="{Binding Ingredient.Name}" Watermark="Ingredient Name"/>
+    </Grid>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+      <!-- Yes Button -->
+      <Button Content="Yes" Command="{Binding Confirm}" Width="75" Margin="5"/>
+      <!-- Cancel Button -->
+      <Button Content="Cancel" Command="{Binding Cancel}" Width="75" Margin="5"/>
+    </StackPanel>
   </StackPanel>
 </UserControl>
