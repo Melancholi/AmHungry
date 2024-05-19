@@ -50,10 +50,8 @@ public class MainWindowViewModel : ViewModelBase
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
         Logout = ReactiveCommand.Create(() => { ShowLogin(); });
-        Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
-
+        ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
         ShowLogin();
-         
     }
 
     private void ShowLogin()
@@ -130,7 +128,7 @@ public class MainWindowViewModel : ViewModelBase
     public void SearchView()
     {
         Title = "🔥🔥Search View🔥🔥";
-        var vm = new SearchViewModel(RecipeController);
+        var vm = new SearchViewModel(RecipeController,IngredientController);
         ContentViewModel = vm;
     }
     public void ProfileView()

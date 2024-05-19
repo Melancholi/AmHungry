@@ -39,14 +39,16 @@ namespace AmHangryUI.ViewModels
             DeleteCommand = ReactiveCommand.Create<Recipe>(DeleteRecipe);
         }
         
+        //I'll base the code off the recipe display
         public void ShowDetails(Recipe recipe){
-
+            
         }
         public void UpdateRecipe(Recipe recipe){
-
+            
         }
         public void DeleteRecipe(Recipe recipe){
            MemberController.DeleteOwnedRecipe(recipe,loggedUser);
+           OwnedRecipes.Remove(recipe);
         }
     }
 }
