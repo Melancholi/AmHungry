@@ -68,12 +68,11 @@ public class MainWindowViewModel : ViewModelBase
         IngredientController = new IngredientController(RecipeContext);
 
         LogOut = ReactiveCommand.Create(ExecuteLogOut);
-        Test = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
-
         ShowLogin();
     }
 
@@ -137,6 +136,14 @@ public class MainWindowViewModel : ViewModelBase
 
         Title = "🔥🔥Recipe Details🔥🔥";
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        ContentViewModel = vm;
+    }
+    /// <summary>
+    /// Changes views to display the current user's recipes.
+    /// </summary>
+    public void OwnedRecipesView(){
+        Title="My Recipes";
+        var vm = new OwnedRecipesDisplayViewModel(MemberController, (Member) loggedUser);
         ContentViewModel = vm;
     }
 
@@ -238,5 +245,11 @@ public class MainWindowViewModel : ViewModelBase
             ingVm.CancelMessage("You have cancelled updating this ingredient!");
             ContentViewModel = ingVm;
         });
+    }
+    public void FavouriteRecipeView()
+    {
+        Title = "Favourite Recipe View";
+        var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser, RecipeController);
+        ContentViewModel = vm;
     }
 }

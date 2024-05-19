@@ -6,10 +6,20 @@
               mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.UserHomeView"
              x:DataType="vm:UserHomeViewModel">
-  <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    <TextBlock FontSize="24" Foreground="White" Background="Transparent"  HorizontalAlignment="Center">
-      <Run Text="Welcome to AmHangry, "/>
-      <Run Text="{Binding Username}"/>
-    </TextBlock>
-  </StackPanel>
+    <ScrollViewer Grid.Row="1" Grid.Column="1">
+    <StackPanel>
+        <Panel HorizontalAlignment="Center">
+            <Rectangle Height="500" Width="500" Fill="LightGray"/>
+            <Image Margin="20" Height="500" Width="400" Stretch="UniformToFill" Source="../Assets/Thiha.jpg"/>
+        </Panel>
+        <TextBlock Text="Ceo and Founder of AmHamgry" FontSize="30"  HorizontalAlignment="Center"/>
+        <TextBlock FontSize="20" TextAlignment="Center" MaxWidth="700" TextWrapping="Wrap">
+    I, Thiha Mien, stand before you as the CEO of Amhamgry, with a burning desire to make a meaningful impact on the lives of Discord moderators worldwide. Our promise at Amhamgry is unwavering: to provide a transformative fitness experience tailored explicitly to the unique needs of those who tirelessly uphold the standards of online communities.&#x0a;
+    I understand the challenges you face, the sacrifices you make, and the relentless dedication you exhibit in your role as moderators. That's why my team and I are committed to offering you more than just a fitness app. We promise to be your partners in your journey toward better health and well-being.&#x0a;
+    Our desire at Amhamgry is simple yet profound: to empower you to prioritize self-care without sacrificing your commitment to your community. Through our innovative platform, you'll discover personalized workout plans, nutrition guidance, and a supportive community of like-minded individuals who understand your journey.&#x0a;
+    So, as Thiha Mien, I invite you to join us at Amhamgry. Together, let's redefine what it means to be a Discord moderator – not only as guardians of online spaces but also as champions of our own health and vitality.
+      </TextBlock>
+      <TextBlock Text="Our Mission" FontSize="30"  HorizontalAlignment="Center"/>
+    </StackPanel>
+    </ScrollViewer>
 </UserControl>
