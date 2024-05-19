@@ -55,14 +55,10 @@ namespace AmHangryUI.ViewModels
             }
             catch (Exception)
             {
-
+                
             }
 
         }
-
-
-
-
         public ViewModelBase ContentViewModel
         {
             get => _contentViewModel;
