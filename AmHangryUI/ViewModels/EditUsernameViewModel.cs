@@ -9,6 +9,14 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
+        private string _message;
+
+        public string Message
+        {
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
+        }
+
         private string _username;
         public string Username
         {
@@ -34,7 +42,16 @@ namespace AmHangryUI.ViewModels
 
         public void UpdateUsername()
         {
-            MemberController.UpdateUserName(Username, (Member)LoggedUser);
+            Message = "";
+            try
+            {
+                MemberController.UpdateUserName(Username, (Member)LoggedUser);
+                Message = "Username updated";
+            }
+            catch (ArgumentException e)
+            {
+                Message = e.Message;
+            }
         }
 
         public User LoggedUser
@@ -64,6 +81,8 @@ namespace AmHangryUI.ViewModels
         public void UpdateUsername(string newUsername)
         {
             MemberController.UpdateUserName(newUsername, (Member)LoggedUser);
+
+
         }
     }
 }
