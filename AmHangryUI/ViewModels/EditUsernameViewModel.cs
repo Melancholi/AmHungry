@@ -51,9 +51,9 @@ namespace AmHangryUI.ViewModels
                 MemberController.UpdateUserName(Username, (Member)LoggedUser);
                 Message = "Username updated";
             }
-            catch (ArgumentException)
+            catch (ArgumentException e)
             {
-                Message = "Invalid username";
+                Message = e.Message;
             }
         }
 
