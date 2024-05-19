@@ -1,13 +1,7 @@
 using ReactiveUI;
 using UserNameSpace;
-using System.Windows.Input;
-using System.Reactive;
-using System.ComponentModel;
-using Avalonia.Controls;
-using Avalonia;
-using System.Collections.Generic;
-using System;
 using System.Collections.ObjectModel;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AmHangryUI.ViewModels
 {
@@ -15,23 +9,22 @@ namespace AmHangryUI.ViewModels
     {
         private MemberController _memberController;
         private Member _loggedUser;
-        private string _memberData;
-        private string _userName;
-        private string _profilePicture;
-        private string _userDescription;
 
-        public string NewValue;
+        private RecipeController _recipeController;
 
-        private ObservableCollection<Recipe> _favoriteRecipe;
-        private ViewModelBase _contentViewModel;
-
-        public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser)
+        public RecipeController RecipeController
         {
-            LoggedUser = currentUser;
-            MemberController = memberControler;
-            FavoriteRecipe = new ObservableCollection<Recipe>(MemberController.);   
+            get
+            {
+                return _recipeController;
+            }
+            set
+            {
+                _recipeController = value;
+            }
         }
 
+        private ObservableCollection<Recipe> _favoriteRecipe;
         public ObservableCollection<Recipe> FavoriteRecipe
         {
             get
@@ -42,7 +35,21 @@ namespace AmHangryUI.ViewModels
             {
                 _favoriteRecipe = value;
             }
-        }   
+        }
+        private ViewModelBase _contentViewModel;
+
+        public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser, RecipeController recipeController)
+        {
+            LoggedUser = currentUser;
+            MemberController = memberControler;
+            RecipeController = recipeController;
+            foreach (var item in currentUser.FavoriteRecipes)
+            {
+                FavoriteRecipe.Add(item.Recipe);
+            }
+        }
+
+
 
 
         public ViewModelBase ContentViewModel

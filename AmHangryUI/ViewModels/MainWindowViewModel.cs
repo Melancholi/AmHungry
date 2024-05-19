@@ -230,7 +230,7 @@ public class MainWindowViewModel : ViewModelBase
     public void FavouriteRecipeView()
     {
         Title = "Favourite Recipe View";
-        var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser);
+        var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser, RecipeController);
         ContentViewModel = vm;
     }
 }

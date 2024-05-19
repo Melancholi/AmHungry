@@ -36,6 +36,14 @@ public class RecipeController
         return searchRecipesList;
     }
 
+    public List<Recipe> GetFavoriteRecipes(Member member)
+    {
+        List<Recipe> favoriteRecipes = _context.Recipes
+            .Where(r => member.FavoriteRecipes.Any(fr => fr.RecipeId == r.RecipeId))
+            .ToList();
+        return favoriteRecipes;
+    }
+
     /// <summary>
     /// Creates a new recipe with the provided details and adds it to the list of recipes.
     /// </summary>
