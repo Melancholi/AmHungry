@@ -13,13 +13,7 @@ namespace AmHangryUI.ViewModels
     public class RecipeRatingViewModel : ViewModelBase
     {
         public RecipeController RecipeController { get; set; }
-
-        private Recipe _recipe = null;
-        public Recipe Recipe
-        {
-            get => _recipe;
-            set => this.RaiseAndSetIfChanged(ref _recipe, value);
-        }
+        public Recipe Recipe{get;set;}
 
         private double _userRating;
 
@@ -38,8 +32,8 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Delete { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
-
 
         public RecipeRatingViewModel(RecipeController rc, Member userLogged, Recipe recipe)
         {
@@ -47,8 +41,10 @@ namespace AmHangryUI.ViewModels
             UserLogged = userLogged;
             Recipe = recipe;
 
-            Confirm = ReactiveCommand.Create(ExecuteConfirm);
-            Cancel = ReactiveCommand.Create(ExecuteCancel);
+            Confirm = ReactiveCommand.Create(()=>{});
+            Delete = ReactiveCommand.Create(()=>{});
+            Cancel = ReactiveCommand.Create(()=>{});
+      
 
             List<Rate> ratings = Recipe.Rates;
             foreach (Rate rate in ratings)
@@ -62,25 +58,26 @@ namespace AmHangryUI.ViewModels
 
         }
 
-        private void ExecuteConfirm()
-        {
-            // if (UpdateIngredient())
-            // {
-            //     Message = "Ingredient updated successfully!";
-            // }
-
-        }
-
-        private void ExecuteCancel()
-        {
-            // Logic for cancel operation, if needed
-        }
-
         public bool AddRating()
         {
             try
             {
-                RecipeController.RateRecipeDB(UserLogged.Username, 4, Recipe);
+                RecipeController.RateRecipeDB(UserLogged.Username, UserRating, Recipe);
+                return true;
+            }
+            catch (Exception e)
+            {
+
+                ShowErrorMessage(e.Message);
+                return false;
+            }
+        }
+
+        public bool DeleteRating()
+        {
+            try
+            {
+                RecipeController.DeleteRatingRecipeDB(UserLogged.Username, Recipe);
                 return true;
             }
             catch (Exception e)

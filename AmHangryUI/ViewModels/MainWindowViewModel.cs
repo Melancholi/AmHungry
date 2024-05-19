@@ -59,7 +59,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient { get; }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
-    public ReactiveCommand<Recipe,System.Reactive.Unit> RateRecipe{get;}
+    public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
 
     public MainWindowViewModel()
     {
@@ -267,7 +267,7 @@ public class MainWindowViewModel : ViewModelBase
        {
            if (vm.AddRating())
            {
-               vm2.ShowError("You have updated this ingredient successfully!");
+               vm2.ShowError("Your rating has been added and updated successfully!");
                ContentViewModel = vm2;
            }
            else
@@ -275,10 +275,24 @@ public class MainWindowViewModel : ViewModelBase
                ContentViewModel = vm;
            }
        });
-        vm.Cancel.Subscribe(_ =>
+        vm.Delete.Subscribe(_  =>
         {
-            vm2.ShowError("You have cancelled updating this ingredient!");
-            ContentViewModel = vm2;
+            if (vm.DeleteRating())
+            {
+                vm2.ShowError("Your rating has been deleted!");
+                ContentViewModel = vm2;
+            }
+            else
+            {
+                ContentViewModel = vm;
+            }
         });
+
+
+         vm.Cancel.Subscribe(_ =>
+         {
+             vm2.ShowError("You have cancelled updating your rating!");
+             ContentViewModel = vm2;
+         });
     }
 }
