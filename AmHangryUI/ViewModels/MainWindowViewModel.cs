@@ -227,4 +227,10 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
     }
+    public void FavouriteRecipeView()
+    {
+        Title = "Favourite Recipe View";
+        var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser, RecipeController);
+        ContentViewModel = vm;
+    }
 }
