@@ -300,6 +300,23 @@ public class MemberController : UserController
             throw new ArgumentNullException("The current member favoriteRecipes field cannot be null!");
         }
     }
+    /// <summary>
+    /// Removes a recipe from the member's owned recipes list by index.
+    /// </summary>
+     /// <param name="recipe">The recipe to remove.</param>
+    public void DeleteOwnedRecipe(Recipe recipe, Member memberToUpdate)
+    {
+        if (memberToUpdate != null && memberToUpdate.OwnedRecipes != null)
+        {
+            memberToUpdate.OwnedRecipes.Remove(recipe);
+            _context.SaveChanges();
+        }
+        else
+        {
+            throw new ArgumentNullException("The _ownedRecipes field is null!");
+        }
+
+    }
 
     /// <summary>
     /// Delete this Member Account.
