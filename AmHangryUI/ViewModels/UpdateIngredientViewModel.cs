@@ -132,29 +132,29 @@ namespace AmHangryUI.ViewModels
                 // Validate and convert protein
                 if (!int.TryParse(Protein, out int proteinValue))
                 {
-                    throw new ArgumentException("Invalid Protein value.");
+                    throw new ArgumentException("Invalid Protein value. Make sure it is not empty or a string!");
                 }
 
                 // Validate and convert fat
                 if (!int.TryParse(Fat, out int fatValue))
                 {
-                    throw new ArgumentException("Invalid Fat value.");
+                    throw new ArgumentException("Invalid Fat value. Make sure it is not empty or a string!");
                 }
 
                 // Validate and convert carbs
                 if (!int.TryParse(Carbs, out int carbsValue))
                 {
-                    throw new ArgumentException("Invalid Carbs value.");
+                    throw new ArgumentException("Invalid Carbs value. Make sure it is not empty or a string!");
                 }
 
                 if (!double.TryParse(Cost, out double costValue))
                 {
-                    throw new ArgumentException("Invalid Cost value.");
+                    throw new ArgumentException("Invalid Cost value. Make sure it is not empty or a string!");
                 }
 
                 if (!double.TryParse(Amount, out double amountValue))
                 {
-                    throw new ArgumentException("Invalid Amount value.");
+                    throw new ArgumentException("Invalid Amount value. Make sure it is not empty or a string!");
                 }
 
                 UnitEntity unit = new UnitEntity();
@@ -180,8 +180,10 @@ namespace AmHangryUI.ViewModels
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid Unit value.");
+                    throw new ArgumentException("Invalid Unit value, try 'Gram', 'Kilogram', 'Milliliter' or 'Liter'");
                 }
+
+                UnitEntity unitToUpdate = IngredientController.ReturnExistingEntitiyUnit(unit.Unit);
 
                 IngredientController.UpdateCurrentIngredientName(Name, Ingredient);
                 IngredientController.UpdateIngredientCategory(Category, Ingredient);
@@ -190,7 +192,7 @@ namespace AmHangryUI.ViewModels
                 IngredientController.UpdateIngredientCarbs(carbsValue, Ingredient);
                 IngredientController.UpdateIngredientCost(costValue, Ingredient);
                 IngredientController.UpdateIngredientAmount(amountValue, Ingredient);
-                IngredientController.UpdateIngredientUnit(unit, Ingredient);
+                IngredientController.UpdateIngredientUnit(unitToUpdate, Ingredient);
 
                 return true;
             }

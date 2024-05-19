@@ -208,6 +208,7 @@ public class IngredientController
             Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
         }
     }
+
     //Query by field methods
     public List<Ingredient> SearchByAmount(double amount)
     {
