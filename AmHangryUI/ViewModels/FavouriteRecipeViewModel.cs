@@ -26,21 +26,18 @@ namespace AmHangryUI.ViewModels
         private ObservableCollection<Recipe> _favoriteRecipe = new ObservableCollection<Recipe>();
         public ObservableCollection<Recipe> FavoriteRecipe
         {
-            get
-            {
-                return _favoriteRecipe;
-            }
-            set
-            {
-                _favoriteRecipe = value;
-            }
+            get => _favoriteRecipe;
+            set => this.RaiseAndSetIfChanged(ref _favoriteRecipe, value);
         }
         private ViewModelBase _contentViewModel;
         public ReactiveCommand<Recipe,System.Reactive.Unit> RemoveFavoriteRecipeCommand { get; }
 
           public void RemoveFavoriteRecipe(Recipe recipe)
         {
+
             MemberController.DeleteAFavRecipe(recipe, _loggedUser);
+            FavoriteRecipe.Remove(recipe);
+
         }   
 
         public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser, RecipeController recipeController)
