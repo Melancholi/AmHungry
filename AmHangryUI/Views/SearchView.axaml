@@ -6,7 +6,8 @@
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.SearchView"
              x:DataType="vm:SearchViewModel">
-
+             
+<ScrollViewer VerticalScrollBarVisibility="Auto">
 	<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
       <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
@@ -15,45 +16,37 @@
      <ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
 				<ComboBox.ItemTemplate>
 					<DataTemplate>
-						<TextBlock Text="{Binding}" />
+						<TextBlock Text="{Binding}"/>
 					</DataTemplate>
 				</ComboBox.ItemTemplate>
 			</ComboBox> 
     </StackPanel>
 
 <ItemsControl ItemsSource="{Binding RecipeList}" HorizontalAlignment="Center">
+    <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" Margin="20"/>
+        </ItemsPanelTemplate>
+    </ItemsControl.ItemsPanel>
+
     <ItemsControl.ItemTemplate>
         <DataTemplate>
-            <StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Recipe name"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+            <Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
+                <StackPanel Margin="10">
+                    <TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2" />
+                    <TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2" />
+                    <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0}'} minutes" Padding="2" />
+                    <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
+                    <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
+                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
                 </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Recipe Description"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding Description}"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Recipe Preparation time"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding PreparationTime}"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Recipe Cooking time"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding CookingTime}"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Recipe Servings"/>
-                <TextBlock Padding="2" VerticalAlignment="Center" Text="{Binding}"/>
-                </StackPanel>
-
-                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.Test}" CommandParameter="{Binding}">Recipe detail</Button>
-            </StackPanel>
+            </Border>
         </DataTemplate>
     </ItemsControl.ItemTemplate>
 </ItemsControl>
+
+  <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
+
+</ScrollViewer>
 </UserControl>

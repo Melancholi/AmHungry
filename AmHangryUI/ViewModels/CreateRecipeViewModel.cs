@@ -75,6 +75,7 @@ namespace AmHangryUI.ViewModels
             set
             {
                 this.RaiseAndSetIfChanged(ref _selectedIngredient, value);
+                
             }
         }
 
