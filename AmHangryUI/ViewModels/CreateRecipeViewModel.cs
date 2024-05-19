@@ -68,17 +68,24 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _quantity, value);
         }
 
-        public Ingredient _selectedIngredient;
+        public string _errorMessage = string.Empty;
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+        }
+
+        public Ingredient _selectedIngredient = null;
         public Ingredient SelectedIngredient
         {
             get { return _selectedIngredient; }
             set
             {
                 this.RaiseAndSetIfChanged(ref _selectedIngredient, value);
-                
             }
         }
 
+        // Add
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> CreateRecipeCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddInstructionCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddTagCommand { get; }
@@ -109,7 +116,6 @@ namespace AmHangryUI.ViewModels
             get => _recipeIngredientsItems;
             set => this.RaiseAndSetIfChanged(ref _recipeIngredientsItems, value);
         }
-
 
 
         public CreateRecipeViewModel(RecipeController rc, IngredientController ic, User lu)
@@ -172,7 +178,7 @@ namespace AmHangryUI.ViewModels
             ri.Ingredient = SelectedIngredient;
             SelectedIngredient = null;
             ri.Quantity = Quantity;
-            Quantity=0;
+            Quantity = 0;
             RecipeIngredientsItems.Add(ri);
         }
 
@@ -181,12 +187,25 @@ namespace AmHangryUI.ViewModels
             if (RecipeIngredientsItems.Count > 0)
             {
                 RecipeIngredientsItems.Remove(recipeIngredient);
-            }   
+            }
         }
 
         private void CreateRecipe()
         {
-            recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
+            try
+            {
+                ShowError("");
+                recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
+            }
+            catch (Exception e)
+            {
+                ShowError(e.Message);
+            }
+        }
+
+        public void ShowError(string errorMsg)
+        {
+            ErrorMessage = errorMsg;
         }
 
     }
