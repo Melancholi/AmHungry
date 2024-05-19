@@ -85,9 +85,9 @@ namespace AmHangryUI.ViewModels
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddRecipeIngredientCommand { get; }
 
         // Remove
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveInstructionCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveTagCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveRecipeIngredientCommand { get; }
+        public ReactiveCommand<Instruction, System.Reactive.Unit> RemoveInstructionCommand { get; }
+        public ReactiveCommand<Tag, System.Reactive.Unit> RemoveTagCommand { get; }
+        public ReactiveCommand<RecipeIngredient, System.Reactive.Unit> RemoveRecipeIngredientCommand { get; }
 
         public ObservableCollection<Instruction> _instructionsItems;
         public ObservableCollection<Instruction> InstructionsItems
@@ -121,10 +121,9 @@ namespace AmHangryUI.ViewModels
             AddInstructionCommand = ReactiveCommand.Create(AddInstruction);
             AddTagCommand = ReactiveCommand.Create(AddTag);
             AddRecipeIngredientCommand = ReactiveCommand.Create(AddRecipeIngredient);
-
-            RemoveInstructionCommand = ReactiveCommand.Create(RemoveInstruction);
-            RemoveTagCommand = ReactiveCommand.Create(RemoveTag);
-            RemoveRecipeIngredientCommand = ReactiveCommand.Create(RemoveRecipeIngredient);
+            RemoveInstructionCommand = ReactiveCommand.Create<Instruction>(RemoveInstruction);
+            RemoveTagCommand = ReactiveCommand.Create<Tag>(RemoveTag);
+            RemoveRecipeIngredientCommand = ReactiveCommand.Create<RecipeIngredient>(RemoveRecipeIngredient);
 
             CreateRecipeCommand = ReactiveCommand.Create(CreateRecipe);
             InstructionsItems = new ObservableCollection<Instruction>();
@@ -145,11 +144,11 @@ namespace AmHangryUI.ViewModels
             Instructions = "";
         }
 
-        private void RemoveInstruction()
+        private void RemoveInstruction(Instruction instruction)
         {
             if (InstructionsItems.Count > 0)
             {
-                InstructionsItems.RemoveAt(InstructionsItems.Count - 1);
+                InstructionsItems.Remove(instruction);
             }
         }
 
@@ -159,11 +158,11 @@ namespace AmHangryUI.ViewModels
             Tag = "";
         }
 
-        private void RemoveTag()
+        private void RemoveTag(Tag tag)
         {
             if (TagsItems.Count > 0)
             {
-                TagsItems.RemoveAt(TagsItems.Count - 1);
+                TagsItems.Remove(tag);
             }
         }
 
@@ -177,11 +176,11 @@ namespace AmHangryUI.ViewModels
             RecipeIngredientsItems.Add(ri);
         }
 
-        public void RemoveRecipeIngredient()
+        public void RemoveRecipeIngredient(RecipeIngredient recipeIngredient)
         {
             if (RecipeIngredientsItems.Count > 0)
             {
-                RecipeIngredientsItems.RemoveAt(RecipeIngredientsItems.Count  - 1);
+                RecipeIngredientsItems.Remove(recipeIngredient);
             }   
         }
 
