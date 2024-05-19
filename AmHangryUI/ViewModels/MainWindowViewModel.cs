@@ -60,6 +60,8 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
 
+    public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -73,6 +75,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ShowLogin();
     }
 
@@ -144,6 +147,11 @@ public class MainWindowViewModel : ViewModelBase
     public void OwnedRecipesView(){
         Title="My Recipes";
         var vm = new OwnedRecipesDisplayViewModel(MemberController, (Member) loggedUser);
+        ContentViewModel = vm;
+    }
+    public void EditRecipeView(Recipe recipe){
+        Title="Edit Recipe";
+        var vm = new EditOwnedRecipeViewModel(recipe,RecipeController,IngredientController);
         ContentViewModel = vm;
     }
 

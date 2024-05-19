@@ -52,7 +52,9 @@
                 <Button Grid.Column="0" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"
                         x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" 
                         CommandParameter="{Binding}">Details</Button>
-                <Button Grid.Column="1" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center">Update</Button>
+                <Button Grid.Column="1" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"
+                        x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditRecipe}"
+                        CommandParameter="{Binding}">Edit</Button>
                 <!-- had to search it up online, the button didn't work without this specific command -->
                 <Button Grid.Column="2" FontWeight="Bold" Margin="0,10" HorizontalAlignment="Center"
                         x:CompileBindings="False" Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
