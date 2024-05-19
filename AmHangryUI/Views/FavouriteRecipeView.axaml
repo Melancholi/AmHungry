@@ -7,25 +7,30 @@
              x:Class="AmHangryUI.Views.FavouriteRecipeView"
              x:DataType="vm:FavouriteRecipeViewModel">
 
-    <ItemsControl ItemsSource="{Binding FavoriteRecipe}" HorizontalAlignment="Center"> 
-    <ItemsControl.ItemsPanel>
-     <ItemsPanelTemplate>
-            <WrapPanel Orientation="Horizontal" Margin="20"/>
-        </ItemsPanelTemplate>
-    </ItemsControl.ItemsPanel> 
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+        <ItemsControl ItemsSource="{Binding FavoriteRecipe}" HorizontalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" Margin="20"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
 
-     <ItemsControl.ItemTemplate>
-        <DataTemplate>
-            <Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
-                <StackPanel Margin="10">
-                    <TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2" />
-                    <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0}'} minutes" Padding="2" />
-                    <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
-                    <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-    </ItemsControl.ItemTemplate> 
-</ItemsControl> 
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
+                        <StackPanel Margin="10">
+                            <TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2" />
+                            <TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2" />
+                            <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0}'} minutes" Padding="2" />
+                            <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
+                            <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
+                            <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+   </ScrollViewer>
 </UserControl>

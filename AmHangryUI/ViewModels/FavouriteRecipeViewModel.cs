@@ -9,7 +9,6 @@ namespace AmHangryUI.ViewModels
     {
         private MemberController _memberController;
         private Member _loggedUser;
-
         private RecipeController _recipeController;
 
         public RecipeController RecipeController
@@ -24,7 +23,7 @@ namespace AmHangryUI.ViewModels
             }
         }
 
-        private ObservableCollection<Recipe> _favoriteRecipe;
+        private ObservableCollection<Recipe> _favoriteRecipe = new ObservableCollection<Recipe>();
         public ObservableCollection<Recipe> FavoriteRecipe
         {
             get
@@ -48,12 +47,12 @@ namespace AmHangryUI.ViewModels
                 foreach (FavoriteRecipe item in currentUser.FavoriteRecipes)
                 {
                     FavoriteRecipe.Add(item.Recipe);
-                    Console.WriteLine(item.Recipe.Name);
+                    Console.WriteLine(item.Recipe);
                 }
             }
             catch (Exception e)
             {
-                Console.WriteLine(e);
+                Console.WriteLine(e.Message);
             }
 
         }
