@@ -109,10 +109,7 @@ namespace AmHangryUI.ViewModels
             {
                 Message = "Ingredient updated successfully!";
             }
-            else
-            {
-                // Error message is already set in the UpdateIngredient method
-            }
+
         }
 
         private void ExecuteCancel()
