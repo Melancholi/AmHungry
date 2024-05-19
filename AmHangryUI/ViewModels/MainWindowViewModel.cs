@@ -136,6 +136,7 @@ public class MainWindowViewModel : ViewModelBase
         //Recipe recipe = test[test.Count - 1]; //test
 
         Title = "🔥🔥Recipe Details🔥🔥";
+        MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
