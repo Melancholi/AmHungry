@@ -7,18 +7,15 @@ namespace AmHangryUI.ViewModels
 {
     public class DeleteRatingViewModel : ViewModelBase
     {
-        public RecipeController RecipeController { get; set; }
         public Recipe Recipe{get;set;}
-        public Member UserLogged { get; set; }
-        public string _errorMessage = string.Empty;
-        public string ErrorMessage
+        public string _message = string.Empty;
+        public string Message
         {
-            get => _errorMessage;
-            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Delete { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
 
         public DeleteRatingViewModel(Recipe recipe)
@@ -38,13 +35,13 @@ namespace AmHangryUI.ViewModels
             }
             catch (Exception e)
             {
-                ShowErrorMessage(e.Message);
+                ShowMessage(e.Message);
                 return false;
             }
         }
-        public void ShowErrorMessage(string errorMsg)
+        public void ShowMessage(string msg)
         {
-            ErrorMessage = errorMsg;
+            Message = msg;
         }
 
     }
