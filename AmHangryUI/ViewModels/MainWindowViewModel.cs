@@ -360,4 +360,13 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    public void EditPasswordView()
+    {
+        Title = "🔥🔥Edit Password🔥🔥";
+        var vm = new EditPasswordViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }   
+
+    
+
 }
