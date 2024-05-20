@@ -258,7 +258,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes owned by the member.
         /// </summary>
-        public List<Recipe>? OwnedRecipes
+        public List<Recipe> OwnedRecipes
         {
             get
             {

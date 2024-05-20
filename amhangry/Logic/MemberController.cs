@@ -509,5 +509,20 @@ public class MemberController : UserController
 
         return member;
     }
+    /// <summary>
+    /// Method to return all recipes made by user and related data
+    /// </summary>
+    /// <param name="member"></param>
+    /// <returns></returns>
+    public List<Recipe> GetOwnedRecipes(Member member){
+        return _context.Recipes
+        .Where(r => r.Owner.Username == member.Username)
+        .Include(r=> r.Rates)
+        .Include(r => r.Instructions)
+        .Include(r => r.Tags)
+        .Include(r => r.RecipeIngredients)
+            .ThenInclude(r => r.Ingredient)
+        .ToList();
+    }
 }
 
