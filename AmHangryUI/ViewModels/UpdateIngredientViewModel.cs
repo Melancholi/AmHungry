@@ -27,42 +27,42 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _category, value);
         }
 
-        private string _protein = string.Empty;
-        public string Protein
+        private int _protein;
+        public int Protein
         {
             get => _protein;
             set => this.RaiseAndSetIfChanged(ref _protein, value);
         }
 
-        private string _fat = string.Empty;
-        public string Fat
+        private int _fat;
+        public int Fat
         {
             get => _fat;
             set => this.RaiseAndSetIfChanged(ref _fat, value);
         }
 
-        private string _carbs = string.Empty;
-        public string Carbs
+        private int _carbs;
+        public int Carbs
         {
             get => _carbs;
             set => this.RaiseAndSetIfChanged(ref _carbs, value);
         }
 
-        private string _cost = string.Empty;
-        public string Cost
+        private double _cost;
+        public double Cost
         {
             get => _cost;
             set => this.RaiseAndSetIfChanged(ref _cost, value);
         }
 
-        private string _amount = string.Empty;
-        public string Amount
+        private double _amount;
+        public double Amount
         {
             get => _amount;
             set => this.RaiseAndSetIfChanged(ref _amount, value);
         }
 
-        private string _ingUnit = string.Empty;
+        private string _ingUnit = null!;
         public string IngUnit
         {
             get => _ingUnit;
@@ -92,68 +92,21 @@ namespace AmHangryUI.ViewModels
             IngredientController = ingredientController;
             Name = ingredient.Name;
             Category = ingredient.Category;
-            Protein = ingredient.Protein.ToString();
-            Fat = ingredient.Fat.ToString();
-            Carbs = ingredient.Carbs.ToString();
-            Cost = ingredient.Cost.ToString();
-            Amount = ingredient.Amount.ToString();
+            Protein = ingredient.Protein;
+            Fat = ingredient.Fat;
+            Carbs = ingredient.Carbs;
+            Cost = ingredient.Cost;
+            Amount = ingredient.Amount;
             IngUnit = ingredient.UnitEntity.ToString();
-
-            Confirm = ReactiveCommand.Create(ExecuteConfirm);
-            Cancel = ReactiveCommand.Create(ExecuteCancel);
-        }
-
-        private void ExecuteConfirm()
-        {
-            if (UpdateIngredient())
-            {
-                Message = "Ingredient updated successfully!";
-            }
-
-        }
-
-        private void ExecuteCancel()
-        {
-            // Logic for cancel operation, if needed
+            
+            Confirm = ReactiveCommand.Create(() => { });
+            Cancel = ReactiveCommand.Create(() => { });
         }
 
         public bool UpdateIngredient()
         {
             try
             {
-                if (string.IsNullOrEmpty(Name))
-                {
-                    throw new ArgumentException("Ingredient Name cannot be empty.");
-                }
-
-                // Validate and convert protein
-                if (!int.TryParse(Protein, out int proteinValue))
-                {
-                    throw new ArgumentException("Invalid Protein value. Make sure it is not empty or a string!");
-                }
-
-                // Validate and convert fat
-                if (!int.TryParse(Fat, out int fatValue))
-                {
-                    throw new ArgumentException("Invalid Fat value. Make sure it is not empty or a string!");
-                }
-
-                // Validate and convert carbs
-                if (!int.TryParse(Carbs, out int carbsValue))
-                {
-                    throw new ArgumentException("Invalid Carbs value. Make sure it is not empty or a string!");
-                }
-
-                if (!double.TryParse(Cost, out double costValue))
-                {
-                    throw new ArgumentException("Invalid Cost value. Make sure it is not empty or a string!");
-                }
-
-                if (!double.TryParse(Amount, out double amountValue))
-                {
-                    throw new ArgumentException("Invalid Amount value. Make sure it is not empty or a string!");
-                }
-
                 UnitEntity unit = new UnitEntity();
                 if (IngUnit == "Gram")
                 {
@@ -184,11 +137,11 @@ namespace AmHangryUI.ViewModels
 
                 IngredientController.UpdateCurrentIngredientName(Name, Ingredient);
                 IngredientController.UpdateIngredientCategory(Category, Ingredient);
-                IngredientController.UpdateIngredientProtein(proteinValue, Ingredient);
-                IngredientController.UpdateIngredientFat(fatValue, Ingredient);
-                IngredientController.UpdateIngredientCarbs(carbsValue, Ingredient);
-                IngredientController.UpdateIngredientCost(costValue, Ingredient);
-                IngredientController.UpdateIngredientAmount(amountValue, Ingredient);
+                IngredientController.UpdateIngredientProtein(Protein, Ingredient);
+                IngredientController.UpdateIngredientFat(Fat, Ingredient);
+                IngredientController.UpdateIngredientCarbs(Carbs, Ingredient);
+                IngredientController.UpdateIngredientCost(Cost, Ingredient);
+                IngredientController.UpdateIngredientAmount(Amount, Ingredient);
                 IngredientController.UpdateIngredientUnit(unitToUpdate, Ingredient);
 
                 return true;
