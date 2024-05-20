@@ -7,7 +7,7 @@
              x:Class="AmHangryUI.Views.UpdateIngredientView"
              x:DataType="vm:UpdateIngredientViewModel">
   <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    <TextBlock FontSize="24" Foreground="White" Text="THIS IS TO UPDATE A RECIPE!" Background="Transparent" HorizontalAlignment="Center"/>
+    <TextBlock FontSize="24" Foreground="White" Text="THIS IS TO UPDATE AN IGREDIENT!" Background="Transparent" HorizontalAlignment="Center"/>
     <Grid Margin="10">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto"/>

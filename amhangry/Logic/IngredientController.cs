@@ -153,16 +153,8 @@ public class IngredientController
 
     public void UpdateIngredientUnit(UnitEntity unit, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.UnitEntity = unit;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
-        // }
+        ingredient.UnitEntity = unit;
+        _context.SaveChanges();
     }
 
     //Query by field methods
