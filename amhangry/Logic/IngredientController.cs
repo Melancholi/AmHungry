@@ -86,128 +86,129 @@ public class IngredientController
 
     public void UpdateIngredientName(string name)
     {
-        try
-        {
+        // try
+        // {
             CurrentIngredient.Name = name;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
-        }
+       // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
+        // }
     }
     public void UpdateIngredientProtein(int protein, Ingredient ingredient)
     {
-        try
-        {
+        //try
+        //{
             ingredient.Protein = protein;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
-        }
+      //  }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
+        // }
     }
     public void UpdateIngredientFat(int fat, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Fat = fat;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's fat value isn't updated because the new value doesn't meet the criteria.");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's fat value isn't updated because the new value doesn't meet the criteria.");
+        // }
     }
 
     public void UpdateIngredientCarbs(int carbs, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Carbs = carbs;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's carbs value isn't updated because the new value doesn't meet the criteria.");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's carbs value isn't updated because the new value doesn't meet the criteria.");
+        // }
     }
 
     public void UpdateIngredientCost(double cost, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Cost = cost;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's cost isn't updated because the new cost doesn't meet the criteria.");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's cost isn't updated because the new cost doesn't meet the criteria.");
+        // }
     }
 
     public void UpdateIngredientAmount(double amount, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Amount = amount;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's amount isn't updated because the new amount doesn't meet the criteria.");
-        }
+       // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's amount isn't updated because the new amount doesn't meet the criteria.");
+        // }
     }
 
     public void UpdateIngredientCategory(string category, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Category = category;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
 
-        }
+        // }
     }
 
     public void UpdateCurrentIngredientName(string name, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.Name = name;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
+        // }
     }
 
     public void UpdateIngredientUnit(UnitEntity unit, Ingredient ingredient)
     {
-        try
-        {
+        // try
+        // {
             ingredient.UnitEntity = unit;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
+        // }
     }
+
     //Query by field methods
     public List<Ingredient> SearchByAmount(double amount)
     {

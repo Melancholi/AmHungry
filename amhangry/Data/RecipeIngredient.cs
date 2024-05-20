@@ -17,6 +17,9 @@ public class RecipeIngredient
     /// </summary>
     public Ingredient Ingredient { get; set; } = null!;
 
+    public double Price => GetTotalPrice();
+
+
     /// <summary>
     /// Calculates and returns the total calories contributed by the ingredient based on its quantity.
     /// </summary>
@@ -79,6 +82,6 @@ public class RecipeIngredient
         {
             throw new ArgumentException("Ingredient cannot be null.");
         }
-        return (int)Math.Round((Quantity / Ingredient.Amount) * Ingredient.Cost);
+        return Math.Round((Quantity / Ingredient.Amount) * Ingredient.Cost,2);
     }
 }

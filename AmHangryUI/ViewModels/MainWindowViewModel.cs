@@ -20,7 +20,7 @@ public class MainWindowViewModel : ViewModelBase
     public string _title = null!;
 
     private string _username;
-    
+
     public string Username
     {
         get => _username;
@@ -51,14 +51,16 @@ public class MainWindowViewModel : ViewModelBase
         get => _visibleNavigation;
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
     }
-    
+
     public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
     public ReactiveCommand<Ingredient, System.Reactive.Unit> IngDetails { get; }
-    public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng {get; }
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng { get; }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> LogOut { get; }
-    public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient {get; }
+    public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient { get; }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating {get;}
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
 
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
@@ -75,7 +77,8 @@ public class MainWindowViewModel : ViewModelBase
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
-        ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        RateRecipe = ReactiveCommand.Create<Recipe>(UpdateRatingView);
+        DeleteRating = ReactiveCommand.Create<Recipe>(DeleteRatingView);
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ShowLogin();
@@ -140,6 +143,7 @@ public class MainWindowViewModel : ViewModelBase
         //Recipe recipe = test[test.Count - 1]; //test
 
         Title = "🔥🔥Recipe Details🔥🔥";
+        MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
         var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
@@ -233,17 +237,18 @@ public class MainWindowViewModel : ViewModelBase
         Title = "Delete Ingredient View";
         var vm = new DeleteIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
-        vm.Confirm.Subscribe(_ => 
+        vm.Confirm.Subscribe(_ =>
         {
             vm.DeleteIngredient(ingredient);
             var ingVm = new IngredientsViewModel(IngredientController);
-            ingVm.SuccessMessage();
+            ingVm.SuccessMessage("You have deleted this ingredient successfully!");
+
             ContentViewModel = ingVm;
         });
-        vm.Cancel.Subscribe(_ => 
+        vm.Cancel.Subscribe(_ =>
         {
             var ingVm = new IngredientsViewModel(IngredientController);
-            ingVm.CancelMessage();
+            ingVm.CancelMessage("You have cancelled deleting this ingredient!");
             ContentViewModel = ingVm;
         });
     }
@@ -253,5 +258,105 @@ public class MainWindowViewModel : ViewModelBase
         Title = "Update Ingredient View";
         var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
+        var ingVm = new IngredientsViewModel(IngredientController);
+        vm.Confirm.Subscribe(_ =>
+        {
+            if (vm.UpdateIngredient())
+            {
+                ingVm.SuccessMessage("You have updated this ingredient successfully!");
+                ContentViewModel = ingVm;
+            }
+            else
+            {
+                ContentViewModel = vm;
+            }
+        });
+        vm.Cancel.Subscribe(_ =>
+        {
+            ingVm.CancelMessage("You have cancelled updating this ingredient!");
+            ContentViewModel = ingVm;
+        });
     }
+    public void FavouriteRecipeView()
+    {
+        Title = "Favourite Recipe View";
+        var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser, RecipeController);
+        ContentViewModel = vm;
+    }
+
+    public void UpdateRatingView(Recipe recipe)
+    {
+        Title = "Recipe rating";
+        var vm = new RecipeRatingViewModel(RecipeController, (Member)loggedUser, recipe);
+        ContentViewModel = vm;
+
+        var vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        vm.Confirm.Subscribe(_ =>
+       {
+           if (vm.AddRating())
+           {
+               vm2.ShowError("Your rating has been added and updated successfully!");
+               ContentViewModel = vm2;
+           }
+           else
+           {
+               ContentViewModel = vm;
+           }
+       });
+        vm.Delete.Subscribe(_  =>
+        {
+            if (vm.DeleteRating())
+            {
+                vm2.ShowError("Your rating has been deleted!");
+                ContentViewModel = vm2;
+            }
+            else
+            {
+                ContentViewModel = vm;
+            }
+        });
+
+
+         vm.Cancel.Subscribe(_ =>
+         {
+             vm2.ShowError("You have cancelled updating your rating!");
+             ContentViewModel = vm2;
+         });
+    }
+
+
+    public void DeleteRatingView(Recipe recipe)
+    {
+        Title = "Recipe rating reset (Admin)";
+        var vm = new DeleteRatingViewModel(recipe);
+        ContentViewModel = vm;
+
+        var vm2 = new AdminSearchViewModel(RecipeController, IngredientController);
+        vm.Confirm.Subscribe(_ =>
+       {
+           if (vm.DeleteRating())
+           {
+               vm2.ShowError("The rating has successfully been reset!");
+               ContentViewModel = vm2;
+           }
+           else
+           {
+               ContentViewModel = vm;
+           }
+       });
+
+         vm.Cancel.Subscribe(_ =>
+         {
+             vm2.ShowError("You have cancelled deleting the ratings");
+             ContentViewModel = vm2;
+         });
+    }
+
+    public void AdminSearchView()
+    {
+        Title = "🔥🔥Search View (Admin)🔥🔥";
+        var vm = new AdminSearchViewModel(RecipeController, IngredientController);
+        ContentViewModel = vm;
+    }
+
 }

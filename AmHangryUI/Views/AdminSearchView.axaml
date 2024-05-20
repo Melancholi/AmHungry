@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AmHangryUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AmHangryUI.Views.AdminSearchView"
+             x:DataType="vm:AdminSearchViewModel">
+
+<ScrollViewer VerticalScrollBarVisibility="Auto">
+
+		<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+				<TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
+				<Button Command="{Binding SearchCommand}">Search</Button>
+				<ComboBox  ItemsSource="{Binding SearchOptions}" SelectedItem="{Binding SelectedOption}" >
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+			</StackPanel>
+
+			<ItemsControl ItemsSource="{Binding RecipeList}" HorizontalAlignment="Center">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapPanel Orientation="Horizontal" Margin="20"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<Border BorderThickness="2,2,2,2" BorderBrush="#FF1333FF" Margin="0,0,20,20">
+							<StackPanel Margin="10">
+								<TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2" />
+								<TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2" />
+								<TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0} minutes'} " Padding="2" />
+								<TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
+								<TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
+								<Button>Edit Recipe details</Button>
+                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteRating}" CommandParameter="{Binding}">Reset Recipe Rating</Button>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+
+			<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+            
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>
