@@ -7,6 +7,9 @@ using Avalonia.Controls;
 using Avalonia;
 using System.Collections.Generic;
 using System;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Markup.Xaml;
 
 namespace AmHangryUI.ViewModels
 {
@@ -104,6 +107,7 @@ namespace AmHangryUI.ViewModels
             MemberController.RemoveProfilePicture((Member)LoggedUser);
             ProfilePicture = NewValue;
         }   
+      
         
 
 

@@ -226,6 +226,7 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+
     public void ExecuteLogOut()
     {
         loggedUser = new Member();
@@ -389,4 +390,13 @@ public class MainWindowViewModel : ViewModelBase
         MemberController.DeleteMyAccount((Member)loggedUser);
         ExecuteLogOut();
     }
+    public void EditPasswordView()
+    {
+        Title = "🔥🔥Edit Password🔥🔥";
+        var vm = new EditPasswordViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }   
+
+    
+
 }
