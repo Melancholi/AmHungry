@@ -86,127 +86,75 @@ public class IngredientController
 
     public void UpdateIngredientName(string name)
     {
-        // try
-        // {
-            CurrentIngredient.Name = name;
-            _context.SaveChanges();
-       // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
-        // }
+        CurrentIngredient.Name = name;
+        _context.SaveChanges();
     }
     public void UpdateIngredientProtein(int protein, Ingredient ingredient)
     {
-        //try
-        //{
-            ingredient.Protein = protein;
-            _context.SaveChanges();
-      //  }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's protein value isn't updated because the new value doesn't meet the criteria.");
-        // }
+        ingredient.Protein = protein;
+        _context.SaveChanges();
     }
     public void UpdateIngredientFat(int fat, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.Fat = fat;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's fat value isn't updated because the new value doesn't meet the criteria.");
-        // }
+        ingredient.Fat = fat;
+        _context.SaveChanges();
     }
 
     public void UpdateIngredientCarbs(int carbs, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.Carbs = carbs;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's carbs value isn't updated because the new value doesn't meet the criteria.");
-        // }
+        ingredient.Carbs = carbs;
+        _context.SaveChanges();
     }
 
     public void UpdateIngredientCost(double cost, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.Cost = cost;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's cost isn't updated because the new cost doesn't meet the criteria.");
-        // }
+        ingredient.Cost = cost;
+        _context.SaveChanges();
     }
 
     public void UpdateIngredientAmount(double amount, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.Amount = amount;
-            _context.SaveChanges();
-       // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's amount isn't updated because the new amount doesn't meet the criteria.");
-        // }
+        ingredient.Amount = amount;
+         _context.SaveChanges();
     }
 
     public void UpdateIngredientCategory(string category, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.Category = category;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient category isn't updated because the new category doesn't meet the criteria");
-
-        // }
+        ingredient.Category = category;
+        _context.SaveChanges();
     }
 
     public void UpdateCurrentIngredientName(string name, Ingredient ingredient)
     {
-        // try
-        // {
+        bool isExist = false;
+        if(ingredient.Name != name)
+        {
+            try
+            {
+                Ingredient ing = SearchByExactName(name);
+                isExist = true;
+            } 
+            catch (ArgumentException)
+            {
+                isExist = false;
+            }
+        }
+
+        if(isExist)
+        {
+            throw new ArgumentException("This Ingredient Name is already used!");
+        }
+        else
+        {
             ingredient.Name = name;
             _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient name isn't updated because the new name doesn't meet the criteria");
-        // }
+        }
     }
 
     public void UpdateIngredientUnit(UnitEntity unit, Ingredient ingredient)
     {
-        // try
-        // {
-            ingredient.UnitEntity = unit;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The ingredient's unit isn't updated because the new unit doesn't meet the criteria.");
-        // }
+        ingredient.UnitEntity = unit;
+        _context.SaveChanges();
     }
 
     //Query by field methods

@@ -9,23 +9,20 @@ namespace AmHangryUI.ViewModels
 {
     public class RecipeDisplayViewModel : ViewModelBase
     {
-
+        public MemberController MemberController { get; set; }
+        public Member? loggedUser;
         private Recipe _recipe;
-
         public Recipe Recipe
         {
             get => _recipe;
             set => this.RaiseAndSetIfChanged(ref _recipe, value);
         }
-        public MemberController MemberController { get; set; }
 
-        public Member? loggedUser;
-
-        public string _errorMessage = string.Empty;
-        public string ErrorMessage
+        public string _message = string.Empty;
+        public string Message
         {
-            get => _errorMessage;
-            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddToFavoriteCommand { get; }
@@ -35,6 +32,7 @@ namespace AmHangryUI.ViewModels
             Recipe = recipe;
             MemberController = mc;
             loggedUser = user;
+
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
             UnitConversionCommand = ReactiveCommand.Create(ConvertIngredients);
         }
@@ -43,12 +41,12 @@ namespace AmHangryUI.ViewModels
         {
             try
             {
-                ShowError("");
                 MemberController.AddFavRecipe(Recipe, loggedUser);
+                ShowMessage("You have successfully added the recipe to your favorite list!");
             }
             catch (Exception e)
             {
-                ShowError(e.Message);
+                ShowMessage(e.Message);
             }
         }
 
@@ -63,9 +61,9 @@ namespace AmHangryUI.ViewModels
             // }
         }
 
-        public void ShowError(string errorMsg)
+        public void ShowMessage(string msg)
         {
-            ErrorMessage = errorMsg;
+            Message = msg;
         }
     }
 }

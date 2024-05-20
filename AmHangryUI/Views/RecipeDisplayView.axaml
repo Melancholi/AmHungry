@@ -130,7 +130,7 @@
   <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}">Add to my favorite list</Button>
     <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RateRecipe}" CommandParameter="{Binding Recipe}">Rate the recipe</Button>
 	<Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding UnitConversionCommand}">Unit conversion</Button>
-	<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+	<TextBlock Text="{Binding Message}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
 
 </UserControl>

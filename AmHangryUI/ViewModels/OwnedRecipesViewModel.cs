@@ -36,8 +36,11 @@ namespace AmHangryUI.ViewModels
                 OwnedRecipes = new ObservableCollection<Recipe>();
             }
         }
-        public void SuccessMessage(){
+        public void SuccessDeleteMessage(){
             Message = "Recipe deleted successfuly!";
+        }
+        public void SuccessUpdateMessage(){
+            Message = "Recipe updated successfuly!";
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Reflection.Metadata;
 using ReactiveUI;
 using UserNameSpace;
 
@@ -8,7 +9,7 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
-        private string _description;
+        private string _description = string.Empty;
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ExcecuteUpdateUsername { get; }
 
