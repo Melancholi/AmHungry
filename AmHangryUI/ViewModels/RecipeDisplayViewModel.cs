@@ -9,16 +9,13 @@ namespace AmHangryUI.ViewModels
 {
     public class RecipeDisplayViewModel : ViewModelBase
     {
-
+        public MemberController MemberController { get; set; }
         private Recipe _recipe;
-
         public Recipe Recipe
         {
             get => _recipe;
             set => this.RaiseAndSetIfChanged(ref _recipe, value);
         }
-        public MemberController MemberController { get; set; }
-
         public Member? loggedUser;
 
         public string _errorMessage = string.Empty;

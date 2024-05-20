@@ -310,6 +310,7 @@ public class MainWindowViewModel : ViewModelBase
            if (vm.AddRating())
            {
                vm2.ShowError("Your rating has been added and updated successfully!");
+               Title = "🔥🔥Recipe Details🔥🔥";
                ContentViewModel = vm2;
            }
            else
@@ -322,6 +323,7 @@ public class MainWindowViewModel : ViewModelBase
             if (vm.DeleteRating())
             {
                 vm2.ShowError("Your rating has been deleted!");
+                Title = "🔥🔥Recipe Details🔥🔥";
                 ContentViewModel = vm2;
             }
             else
@@ -334,6 +336,7 @@ public class MainWindowViewModel : ViewModelBase
          vm.Cancel.Subscribe(_ =>
          {
              vm2.ShowError("You have cancelled updating your rating!");
+             Title = "🔥🔥Recipe Details🔥🔥";
              ContentViewModel = vm2;
          });
     }
