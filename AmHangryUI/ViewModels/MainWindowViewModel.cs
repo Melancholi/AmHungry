@@ -353,7 +353,7 @@ public class MainWindowViewModel : ViewModelBase
        {
            if (vm.DeleteRating())
            {
-               vm2.ShowError("The rating has successfully been reset!");
+               vm2.ShowMessage("The rating has successfully been reset!");
                ContentViewModel = vm2;
            }
            else
@@ -364,7 +364,7 @@ public class MainWindowViewModel : ViewModelBase
 
          vm.Cancel.Subscribe(_ =>
          {
-             vm2.ShowError("You have cancelled deleting the ratings");
+             vm2.ShowMessage("You have cancelled deleting the ratings");
              ContentViewModel = vm2;
          });
     }
