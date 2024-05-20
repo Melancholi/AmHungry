@@ -1,106 +1,106 @@
-using UserNameSpace;
+// using UserNameSpace;
 
-RecipeContext rc = new RecipeContext();
-MemberController memberController = new MemberController(rc);
-AdminController adminController = new AdminController(rc);
-IngredientController ingredientController = new IngredientController(rc);
-RecipeController recipeController = new RecipeController(rc);
-
-
-List<UnitEntity> unitEntities = new List<UnitEntity>{
-    new UnitEntity(Unit.Gram),
-    new UnitEntity(Unit.Kilogram),
-    new UnitEntity(Unit.Milliliter),
-    new UnitEntity(Unit.Liter),
-};
-
-foreach(UnitEntity singleUnit in unitEntities){
-    ingredientController.CreateUnit(singleUnit);
-}
-
-UnitEntity a = new UnitEntity();
-
-UnitEntity? gramUnit = rc.UnitEntities 
-   .SingleOrDefault(u => u.Unit == Unit.Gram);
-
-UnitEntity? kilogramUnit = rc.UnitEntities 
-   .SingleOrDefault(u => u.Unit == Unit.Kilogram);
-
-UnitEntity? milliliterUnit = rc.UnitEntities 
-   .SingleOrDefault(u => u.Unit == Unit.Milliliter);
-
-UnitEntity? literUnit = rc.UnitEntities 
-   .SingleOrDefault(u => u.Unit == Unit.Liter);
+// RecipeContext rc = new RecipeContext();
+// MemberController memberController = new MemberController(rc);
+// AdminController adminController = new AdminController(rc);
+// IngredientController ingredientController = new IngredientController(rc);
+// RecipeController recipeController = new RecipeController(rc);
 
 
-List<Ingredient> dbingredients = new List<Ingredient>{
-    new Ingredient("Flour", "Grains", 13, 1, 95, 2.00, 100, gramUnit),
-    new Ingredient("Eggs", "Dairy", 6, 5, 1, 3.97, 71, gramUnit),
-    new Ingredient("Tomatoes", "Vegetables", 1, 0, 5, 0.62, 125, gramUnit),
-    new Ingredient("Chicken Breast", "Meat", 31, 4, 0, 1.51, 100, gramUnit),
-    new Ingredient("Rice", "Grains", 3, 1, 28, 0.50, 100, gramUnit),
-    new Ingredient("Spinach", "Vegetables", 2, 0, 4, 4.22, 100, gramUnit),
-    new Ingredient("Milk", "Dairy", 4, 4, 5, 0.26, 100, milliliterUnit),
-    new Ingredient("Water", "Beverages", 0, 0, 0, 1.50, 100, literUnit),
-    new Ingredient("Melon", "Fruits", 24, 6, 244, 4.50, 3, kilogramUnit)
-};
-foreach(Ingredient ingredient in dbingredients){
-    ingredientController.CreateIngredient(ingredient);
-}
+// List<UnitEntity> unitEntities = new List<UnitEntity>{
+//     new UnitEntity(Unit.Gram),
+//     new UnitEntity(Unit.Kilogram),
+//     new UnitEntity(Unit.Milliliter),
+//     new UnitEntity(Unit.Liter),
+// };
 
-memberController.CreateMember("member1", "passwd1");
-memberController.CreateMember("member2", "passwd2");
-Member member1 = memberController.GetMember("member1");
-Member member2 = memberController.GetMember("member2");
-adminController.CreateAdmin("admin1", "passwd1");
-adminController.CreateAdmin("admin2", "passwd2");
+// foreach(UnitEntity singleUnit in unitEntities){
+//     ingredientController.CreateUnit(singleUnit);
+// }
 
-recipeController.CreateRecipeDB("Rice And Chicken!", 
-                                member1, 
-                                "Delicious Meal With Family",
-                                25,
-                                30,
-                                new List<Instruction>{new Instruction("Step 1: Cook Rice"), new Instruction("Step 2: Cook Chicken")},
-                                new List<Tag>{new Tag("Easy"), new Tag("Delicious")},
-                                12,
-                                new List<RecipeIngredient>{new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Rice"),
-                                    Quantity = 6
-                                }, new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Chicken Breast"),
-                                    Quantity = 2
-                                }});
+// UnitEntity a = new UnitEntity();
 
-recipeController.CreateRecipeDB("Tomato Soup",
-                                member2,
-                                "Delicious Soup",
-                                10,
-                                30,
-                                new List<Instruction>{new Instruction("Step 1: Cook Tomato"), new Instruction("Step 2: Cook Soup")},
-                                new List<Tag>{new Tag("Warm"), new Tag("Tasty")},
-                                2,
-                                new List<RecipeIngredient>{new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Tomatoes"),
-                                    Quantity = 2
-                                }, new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Water"),
-                                    Quantity = 4
-                                }});
+// UnitEntity? gramUnit = rc.UnitEntities 
+//    .SingleOrDefault(u => u.Unit == Unit.Gram);
 
-recipeController.CreateRecipeDB("Fruit Salad",
-                                member1,
-                                "Fruit Salad for everyone!",
-                                5,
-                                2,
-                                new List<Instruction>{new Instruction("Step 1: Cut Fruit"), new Instruction("Step 2: Mix!")},
-                                new List<Tag>{new Tag("Healthy"), new Tag("Cold")},
-                                1,
-                                new List<RecipeIngredient>{new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Melon"),
-                                    Quantity = 1
-                                }, new RecipeIngredient{
-                                    Ingredient = ingredientController.SearchByExactName("Tomatoes"),
-                                    Quantity = 3
-                                }});
+// UnitEntity? kilogramUnit = rc.UnitEntities 
+//    .SingleOrDefault(u => u.Unit == Unit.Kilogram);
+
+// UnitEntity? milliliterUnit = rc.UnitEntities 
+//    .SingleOrDefault(u => u.Unit == Unit.Milliliter);
+
+// UnitEntity? literUnit = rc.UnitEntities 
+//    .SingleOrDefault(u => u.Unit == Unit.Liter);
+
+
+// List<Ingredient> dbingredients = new List<Ingredient>{
+//     new Ingredient("Flour", "Grains", 13, 1, 95, 2.00, 100, gramUnit),
+//     new Ingredient("Eggs", "Dairy", 6, 5, 1, 3.97, 71, gramUnit),
+//     new Ingredient("Tomatoes", "Vegetables", 1, 0, 5, 0.62, 125, gramUnit),
+//     new Ingredient("Chicken Breast", "Meat", 31, 4, 0, 1.51, 100, gramUnit),
+//     new Ingredient("Rice", "Grains", 3, 1, 28, 0.50, 100, gramUnit),
+//     new Ingredient("Spinach", "Vegetables", 2, 0, 4, 4.22, 100, gramUnit),
+//     new Ingredient("Milk", "Dairy", 4, 4, 5, 0.26, 100, milliliterUnit),
+//     new Ingredient("Water", "Beverages", 0, 0, 0, 1.50, 100, literUnit),
+//     new Ingredient("Melon", "Fruits", 24, 6, 244, 4.50, 3, kilogramUnit)
+// };
+// foreach(Ingredient ingredient in dbingredients){
+//     ingredientController.CreateIngredient(ingredient);
+// }
+
+// memberController.CreateMember("member1", "passwd1");
+// memberController.CreateMember("member2", "passwd2");
+// Member member1 = memberController.GetMember("member1");
+// Member member2 = memberController.GetMember("member2");
+// adminController.CreateAdmin("admin1", "passwd1");
+// adminController.CreateAdmin("admin2", "passwd2");
+
+// recipeController.CreateRecipeDB("Rice And Chicken!", 
+//                                 member1, 
+//                                 "Delicious Meal With Family",
+//                                 25,
+//                                 30,
+//                                 new List<Instruction>{new Instruction("Step 1: Cook Rice"), new Instruction("Step 2: Cook Chicken")},
+//                                 new List<Tag>{new Tag("Easy"), new Tag("Delicious")},
+//                                 12,
+//                                 new List<RecipeIngredient>{new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Rice"),
+//                                     Quantity = 6
+//                                 }, new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Chicken Breast"),
+//                                     Quantity = 2
+//                                 }});
+
+// recipeController.CreateRecipeDB("Tomato Soup",
+//                                 member2,
+//                                 "Delicious Soup",
+//                                 10,
+//                                 30,
+//                                 new List<Instruction>{new Instruction("Step 1: Cook Tomato"), new Instruction("Step 2: Cook Soup")},
+//                                 new List<Tag>{new Tag("Warm"), new Tag("Tasty")},
+//                                 2,
+//                                 new List<RecipeIngredient>{new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Tomatoes"),
+//                                     Quantity = 2
+//                                 }, new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Water"),
+//                                     Quantity = 4
+//                                 }});
+
+// recipeController.CreateRecipeDB("Fruit Salad",
+//                                 member1,
+//                                 "Fruit Salad for everyone!",
+//                                 5,
+//                                 2,
+//                                 new List<Instruction>{new Instruction("Step 1: Cut Fruit"), new Instruction("Step 2: Mix!")},
+//                                 new List<Tag>{new Tag("Healthy"), new Tag("Cold")},
+//                                 1,
+//                                 new List<RecipeIngredient>{new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Melon"),
+//                                     Quantity = 1
+//                                 }, new RecipeIngredient{
+//                                     Ingredient = ingredientController.SearchByExactName("Tomatoes"),
+//                                     Quantity = 3
+//                                 }});
 
 
