@@ -64,7 +64,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
 
-    public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }    
+    public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
 
     public MainWindowViewModel()
     {
@@ -224,10 +224,11 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    public void ProfileViewAdmin(Member member){
-        Title = "🔥🔥Modding {member.Username} Profile🔥🔥";
+    public void ProfileViewAdmin(Member member)
+    {
+        Title = "🔥🔥Modding " + member.Username + " Profile🔥🔥";
         var vm = new ProfileViewModel(MemberController, member);
-        ContentViewModel = vm;  
+        ContentViewModel = vm;
     }
     public void EditUsernameView()
     {
@@ -411,8 +412,8 @@ public class MainWindowViewModel : ViewModelBase
         Title = "🔥🔥Edit Password🔥🔥";
         var vm = new EditPasswordViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
-    }   
+    }
 
-    
+
 
 }
