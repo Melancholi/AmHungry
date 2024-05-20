@@ -222,7 +222,7 @@ public class MainWindowViewModel : ViewModelBase
     }
 
     public void ProfileViewAdmin(Member member){
-        Title = "🔥🔥Admin Profile🔥🔥";
+        Title = "🔥🔥Modding {member.Username} Profile🔥🔥";
         var vm = new ProfileViewModel(MemberController, member);
         ContentViewModel = vm;  
     }
