@@ -64,6 +64,8 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
 
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe{ get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
 
     public MainWindowViewModel()
     {
@@ -160,6 +162,18 @@ public class MainWindowViewModel : ViewModelBase
         Title="🔥🔥 Edit Recipe 🔥🔥";
         var vm = new EditOwnedRecipeViewModel(recipe,RecipeController,IngredientController);
         ContentViewModel = vm;
+        vm.ConfirmEditRecipe.Subscribe(_ =>
+        {
+            vm.UpdateRecipe();
+            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            RecVm.SuccessUpdateMessage();
+            ContentViewModel = RecVm;
+        });
+        vm.CancelEditRecipe.Subscribe(_ => 
+        {
+            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            ContentViewModel = RecVm;
+        });
     }
     public void DeleteRecipeView(Recipe recipe)
     {
@@ -170,7 +184,7 @@ public class MainWindowViewModel : ViewModelBase
         {
             vm.DeleteRecipe(recipe);
             var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
-            RecVm.SuccessMessage();
+            RecVm.SuccessDeleteMessage();
             ContentViewModel = RecVm;
         });
         vm.Cancel.Subscribe(_ => 
