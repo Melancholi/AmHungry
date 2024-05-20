@@ -128,6 +128,7 @@ public class RecipeControllerMoq
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void RateRecipe_Add_InvalidRatingToRecipe()
     {
         //Arrange
@@ -157,15 +158,11 @@ public class RecipeControllerMoq
 
         //Act
         service.RateRecipeDB("Danny", 66, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void RateRecipe_OwnerRateOwnRecipe()
     {
         //Arrange
@@ -195,11 +192,6 @@ public class RecipeControllerMoq
 
         //Act
         service.RateRecipeDB("Tommy", 4, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Tommy"));
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
     }
 
     [TestMethod]
@@ -230,7 +222,7 @@ public class RecipeControllerMoq
 
         var service = new RecipeController(mockContext.Object);
 
-        service.RateRecipeDB("Danny", 66, recipe);
+        service.RateRecipeDB("Danny", 5, recipe);
 
         //Act
         service.DeleteRatingRecipeDB("Danny", recipe);
@@ -238,7 +230,7 @@ public class RecipeControllerMoq
         //Assert
         var updatedRecipe = mockSet.Object.FirstOrDefault();
         Assert.IsFalse(updatedRecipe?.Rates.Any(r => r.RatedBy == "Danny"));
-        mockContext.Verify(r => r.SaveChanges(), Times.Once());
+        mockContext.Verify(r => r.SaveChanges(), Times.Exactly(2));
     }
 
     [TestMethod]
@@ -279,7 +271,8 @@ public class RecipeControllerMoq
     }
 
     [TestMethod]
-    public void UpdateRecipeName_NoSaveNewName()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeName_InvalidNewName()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -309,10 +302,6 @@ public class RecipeControllerMoq
         //Act
         service.UpdateRecipeNameDB("ExistName", recipe);
 
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.AreEqual("cake", updatedRecipe?.Name);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
 
@@ -355,7 +344,8 @@ public class RecipeControllerMoq
     }
 
     [TestMethod]
-    public void UpdateRecipeDescription_NoSaveNewDescription()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeDescription_InvalidNewDescription()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -434,7 +424,8 @@ public class RecipeControllerMoq
 
 
     [TestMethod]
-    public void UpdateRecipePreparationTime_NoSaveNewPreparationTime()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipePreparationTime_InvalidNewPreparationTime()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -463,11 +454,6 @@ public class RecipeControllerMoq
 
         //Act
         service.UpdatePreparationTimeDB(-55, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.AreEqual(10, updatedRecipe?.PreparationTime);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
 
@@ -510,7 +496,8 @@ public class RecipeControllerMoq
     }
 
     [TestMethod]
-    public void UpdateRecipeCookingTime_NoSaveNewCookingTime()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeCookingTime_InvalidCookingTime()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -539,12 +526,6 @@ public class RecipeControllerMoq
 
         //Act
         service.UpdateCookingTimeDB(-55, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.AreEqual(10, updatedRecipe?.CookingTime);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
-
     }
 
 
@@ -589,7 +570,8 @@ public class RecipeControllerMoq
 
 
     [TestMethod]
-    public void UpdateRecipeInstructions_NoSaveNewInstructions()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeInstructions_InvalidInstructions()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -619,11 +601,6 @@ public class RecipeControllerMoq
         //Act
         List<Instruction> instructions2 = new List<Instruction> { null };
         service.UpdateRecipeInstructionsDB(instructions2, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        CollectionAssert.AreEqual(instructions, updatedRecipe?.Instructions);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
 
@@ -675,7 +652,8 @@ public class RecipeControllerMoq
 
 
     [TestMethod]
-    public void UpdateRecipeTags_NoSaveNewTags()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeTags_invalidNewTags()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -713,12 +691,6 @@ public class RecipeControllerMoq
         //Act
         List<Tag> newTags = new List<Tag> { new Tag("") };
         service.UpdateRecipeTagsDB(newTags, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        CollectionAssert.AreEqual(tags, updatedRecipe?.Tags);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
-
     }
 
     [TestMethod]
@@ -760,7 +732,8 @@ public class RecipeControllerMoq
     }
 
     [TestMethod]
-    public void UpdateRecipeServing_NoSaveNewServing()
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateRecipeServing_invalid_servings()
     {
         //Arrange
         Member member = new Member("Tommy", "123456");
@@ -789,11 +762,6 @@ public class RecipeControllerMoq
 
         //Act
         service.UpdateRecipeServingDB(-5, recipe);
-
-        //Assert
-        var updatedRecipe = mockSet.Object.FirstOrDefault();
-        Assert.AreEqual(3, updatedRecipe?.Servings);
-        mockContext.Verify(r => r.SaveChanges(), Times.Never());
 
     }
 
