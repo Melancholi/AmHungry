@@ -59,6 +59,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient {get; }
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
 
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
 
@@ -75,6 +76,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
         ShowRecipe  = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ShowLogin();
     }
@@ -145,16 +147,35 @@ public class MainWindowViewModel : ViewModelBase
     /// Changes views to display the current user's recipes.
     /// </summary>
     public void OwnedRecipesView(){
-        Title="My Recipes";
-        var vm = new OwnedRecipesDisplayViewModel(MemberController, (Member) loggedUser);
+        Title="🔥🔥 My Recipes 🔥🔥";
+        var vm = new OwnedRecipesViewModel(MemberController, (Member) loggedUser);
         ContentViewModel = vm;
     }
+    
     public void EditRecipeView(Recipe recipe){
-        Title="Edit Recipe";
+        Title="🔥🔥 Edit Recipe 🔥🔥";
         var vm = new EditOwnedRecipeViewModel(recipe,RecipeController,IngredientController);
         ContentViewModel = vm;
     }
-
+    public void DeleteRecipeView(Recipe recipe)
+    {
+        Title = "🔥🔥 Delete Recipe 🔥🔥";
+        var vm = new DeleteRecipeViewModel(recipe,MemberController,(Member) loggedUser);
+        ContentViewModel = vm;
+        vm.Confirm.Subscribe(_ => 
+        {
+            vm.DeleteRecipe(recipe);
+            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            RecVm.SuccessMessage();
+            ContentViewModel = RecVm;
+        });
+        vm.Cancel.Subscribe(_ => 
+        {
+            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            ContentViewModel = RecVm;
+        });
+    }
+    
     public void IngredientDetails(Ingredient ingredient)
     {
         Title = "Ingredient Details";
@@ -186,8 +207,6 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new EditDescriptionViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
-
-
 
     public void ExecuteLogOut()
     {

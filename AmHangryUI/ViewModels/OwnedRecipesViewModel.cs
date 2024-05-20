@@ -9,7 +9,7 @@ using DynamicData;
 
 namespace AmHangryUI.ViewModels
 {
-    public class OwnedRecipesDisplayViewModel : ViewModelBase
+    public class OwnedRecipesViewModel : ViewModelBase
     {
         public Member? _loggedUser;
         public Member LoggedUser
@@ -17,24 +17,27 @@ namespace AmHangryUI.ViewModels
             get => _loggedUser;
             set => _loggedUser =value;
         }
+        private string _message;
+        public string Message
+        {
+            get=> _message;
+            set=> this.RaiseAndSetIfChanged(ref _message, value);
+        }
         public MemberController MemberController { get; set; }
+        public RecipeController RecipeController {get; set;}
         public ObservableCollection<Recipe> OwnedRecipes { get; set; }
-        public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteCommand { get; }
-        public OwnedRecipesDisplayViewModel(MemberController mc, Member user)
+        public OwnedRecipesViewModel(MemberController mc, Member user)
         {
             MemberController = mc;
-            LoggedUser=user;
+            LoggedUser= user;
             if (LoggedUser.OwnedRecipes !=null){
-                OwnedRecipes = new ObservableCollection<Recipe>(LoggedUser.OwnedRecipes);
+                OwnedRecipes = new ObservableCollection<Recipe>(mc.GetOwnedRecipes(user));
             }else{
                 OwnedRecipes = new ObservableCollection<Recipe>();
             }
-            DeleteCommand = ReactiveCommand.Create<Recipe>(DeleteRecipe);
         }
-        
-        public void DeleteRecipe(Recipe recipe){
-           MemberController.DeleteOwnedRecipe(recipe,LoggedUser);
-           OwnedRecipes.Remove(recipe);
+        public void SuccessMessage(){
+            Message = "Recipe deleted successfuly!";
         }
     }
 }
