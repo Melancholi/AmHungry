@@ -284,10 +284,6 @@ public class MainWindowViewModel : ViewModelBase
                 ingVm.SuccessMessage("You have updated this ingredient successfully!");
                 ContentViewModel = ingVm;
             }
-            else
-            {
-                ContentViewModel = vm;
-            }
         });
         vm.Cancel.Subscribe(_ =>
         {
@@ -317,10 +313,6 @@ public class MainWindowViewModel : ViewModelBase
                Title = "🔥🔥Recipe Details🔥🔥";
                ContentViewModel = vm2;
            }
-           else
-           {
-               ContentViewModel = vm;
-           }
        });
         vm.Delete.Subscribe(_ =>
         {
@@ -330,12 +322,7 @@ public class MainWindowViewModel : ViewModelBase
                 Title = "🔥🔥Recipe Details🔥🔥";
                 ContentViewModel = vm2;
             }
-            else
-            {
-                ContentViewModel = vm;
-            }
         });
-
 
         vm.Cancel.Subscribe(_ =>
         {
@@ -358,17 +345,15 @@ public class MainWindowViewModel : ViewModelBase
            if (vm.DeleteRating())
            {
                vm2.ShowMessage("The rating has successfully been reset!");
+               Title = "🔥🔥Search View (Admin)🔥🔥";
                ContentViewModel = vm2;
-           }
-           else
-           {
-               ContentViewModel = vm;
            }
        });
 
         vm.Cancel.Subscribe(_ =>
         {
             vm2.ShowMessage("You have cancelled deleting the ratings");
+            Title = "🔥🔥Search View (Admin)🔥🔥";
             ContentViewModel = vm2;
         });
     }
