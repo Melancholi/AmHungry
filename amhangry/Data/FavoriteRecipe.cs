@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
 using UserNameSpace;
 public class FavoriteRecipe
 {
