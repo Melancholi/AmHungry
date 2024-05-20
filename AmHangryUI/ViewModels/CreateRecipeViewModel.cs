@@ -68,11 +68,11 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _quantity, value);
         }
 
-        public string _errorMessage = string.Empty;
-        public string ErrorMessage
+        public string _message = string.Empty;
+        public string Message
         {
-            get => _errorMessage;
-            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
         public Ingredient _selectedIngredient = null;
@@ -174,12 +174,13 @@ namespace AmHangryUI.ViewModels
 
         public void AddRecipeIngredient()
         {
-            RecipeIngredient ri = new RecipeIngredient();
-            ri.Ingredient = SelectedIngredient;
+            RecipeIngredient recipeIngredient = new RecipeIngredient();
+            recipeIngredient.Ingredient = SelectedIngredient;
             SelectedIngredient = null;
-            ri.Quantity = Quantity;
+            recipeIngredient.Quantity = Quantity;
             Quantity = 0;
-            RecipeIngredientsItems.Add(ri);
+        
+            RecipeIngredientsItems.Add(recipeIngredient);
         }
 
         public void RemoveRecipeIngredient(RecipeIngredient recipeIngredient)
@@ -194,18 +195,18 @@ namespace AmHangryUI.ViewModels
         {
             try
             {
-                ShowError("");
                 recipeController.CreateRecipeDB(RecipeName, (Member)loggedUser, RecipeDescription, PreparationTime, CookingTime, InstructionsItems.ToList(), TagsItems.ToList(), Servings, RecipeIngredientsItems.ToList());
+                ShowMessage("The Recipe has been created!");
             }
             catch (Exception e)
             {
-                ShowError(e.Message);
+                ShowMessage(e.Message);
             }
         }
 
-        public void ShowError(string errorMsg)
+        public void ShowMessage(string msg)
         {
-            ErrorMessage = errorMsg;
+            Message = msg;
         }
 
     }
