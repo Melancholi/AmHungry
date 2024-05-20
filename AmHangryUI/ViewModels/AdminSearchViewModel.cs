@@ -12,11 +12,11 @@ namespace AmHangryUI.ViewModels
     {
         public RecipeController recipeController;
         public IngredientController ingredientController;
-        public string _errorMessage = string.Empty;
-        public string ErrorMessage
+        public string _message = string.Empty;
+        public string Message
         {
-            get => _errorMessage;
-            set => this.RaiseAndSetIfChanged(ref _errorMessage, value);
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
         public string SelectedOption { get; set; }
@@ -58,16 +58,16 @@ namespace AmHangryUI.ViewModels
             switch (SelectedOption)
             {
                 case "ALL":
-                    ShowError("");
+                    ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.getAllRecipesDB());
                     break;
                 case "By Name":
-                    ShowError("");
+                    ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
                     break;
 
                 case "By Exact Name":
-                    ShowError("");
+                    ShowMessage("");
                     Recipe resultRecipe = recipeController.SearchByExactName(Input);
 
                     if (resultRecipe != null)
@@ -82,17 +82,17 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By User":
-                    ShowError("");
+                    ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByUser(Input));
                     break;
 
                 case "By Description":
-                    ShowError("");
+                    ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByDescription(Input));
                     break;
 
                 case "By Time":
-                    ShowError("");
+                    ShowMessage("");
                     if (int.TryParse(Input, out int time))
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTime(time));
@@ -100,7 +100,7 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Tag":
-                    ShowError("");
+                    ShowMessage("");
                     string[] strTags = Input.Split(' ');
                     List<Tag> tags = new List<Tag>();
                     foreach (string tag in strTags)
@@ -111,20 +111,20 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Servings":
-                    ShowError("");
+                    ShowMessage("");
                     if (int.TryParse(Input, out int serving))
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByServings(serving));
                     }
                     else
                     {
-                        ShowError("Enter a valid number for Servings");
+                        ShowMessage("Enter a valid number for Servings");
                     }
 
                     break;
 
                 case "By Ingredient":
-                    ShowError("");
+                    ShowMessage("");
                     string[] strIngredients = Input.Split(' ');
                     bool validIngredients = true;
                     List<string> ingredients = new List<string>();
@@ -139,8 +139,7 @@ namespace AmHangryUI.ViewModels
                         catch (Exception e)
                         {
                             validIngredients = false;
-                            //print error to the search view
-                            ShowError(e.Message);
+                            ShowMessage(e.Message);
                             break;
                         }
                     }
@@ -149,7 +148,7 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Exact Ingredient":
-                    ShowError("");
+                    ShowMessage("");
                     string[] ingredientsArray = Input.Split(' ');
                     bool validIngredientsList = true;
                     List<string> ingredientsList = new List<string>();
@@ -164,7 +163,7 @@ namespace AmHangryUI.ViewModels
                         catch (Exception e)
                         {
                             validIngredientsList = false;
-                            ShowError(e.Message);
+                            ShowMessage(e.Message);
                             RecipeList = new ObservableCollection<Recipe>();
                             break;
                         }
@@ -174,20 +173,18 @@ namespace AmHangryUI.ViewModels
                     break;
 
                 case "By Ratings":
-                    ShowError("");
+                    ShowMessage("");
                     if (int.TryParse(Input, out int rate))
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByRating(rate));
                     }
-
                     break;
             }
         }
 
-        public void ShowError(string errorMsg)
+        public void ShowMessage(string msg)
         {
-            ErrorMessage = errorMsg;
+            Message = msg;
         }
-
     }
 }

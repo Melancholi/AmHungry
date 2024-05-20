@@ -8,7 +8,7 @@
              x:DataType="vm:ProfileViewModel">
   
     <DockPanel>
-            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding DeleteMyAccount}">Delete Account</Button>
+            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteMyAccount}">Delete Account</Button>
       <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
         <Border Background="Black" Padding="10">
            <Grid>
