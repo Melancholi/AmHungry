@@ -365,4 +365,9 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    public void DeleteMyAccount()
+    {
+        MemberController.DeleteMyAccount((Member)loggedUser);
+        ExecuteLogOut();
+    }
 }
