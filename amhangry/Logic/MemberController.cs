@@ -425,17 +425,17 @@ public class MemberController : UserController
             throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
         }
 
-        try
-        {
+        // try
+        // {
             memberToUpdate.Password = newPassword;
             _context.SaveChanges();
-            Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine("Unable to update password");
-            Console.WriteLine(e.Message);
-        }
+            // Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine("Unable to update password");
+        //     Console.WriteLine(e.Message);
+        // }
     }
 
 
