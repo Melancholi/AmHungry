@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace AmHangryUI.Views;
 
-public partial class OwnedRecipesDisplayView : UserControl
+public partial class DeleteRecipeView : UserControl
 {
-    public OwnedRecipesDisplayView()
+    public DeleteRecipeView()
     {
         InitializeComponent();
     }
