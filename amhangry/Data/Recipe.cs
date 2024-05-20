@@ -273,11 +273,11 @@ public class Recipe
         get
         {
             double sum = 0;
-            int count = _ratings.Count; // to exclude the owner's rating
+            int count = _ratings.Count;
 
-            if (count == 0) // 
+            if (count == 0) 
             {
-                return 1; //return 1 as the default rating
+                return 1; //set to 1 as the default rating if there's no ratings
             }
 
             foreach (Rate rating in _ratings)
@@ -375,7 +375,7 @@ public class Recipe
             }
             else
             {
-                throw new ArgumentNullException("The recipe ingredients are null!");
+                throw new ArgumentNullException("The list of recipe ingredients is null!");
             }
 
         }
@@ -403,9 +403,9 @@ public class Recipe
         }
     }
 
-
     public double Calories => GetTotalCalories();
     public double Cost => GetTotalCost();
+
     //Methods
 
     /// <summary>
@@ -457,6 +457,7 @@ public class Recipe
     /// Delete the rating of a user
     /// </summary>
     /// <param name="username">The username of the user that's removing their rating.</param>
+    /// <exception cref="ArgumentException">Thrown when the user hasn't rated the recipe</exception>
     public void DeleteRating(string username)
     {
 
@@ -482,20 +483,12 @@ public class Recipe
     }
 
     /// <summary>
-    /// Clears all ratings except the owner's rating.
+    /// Clears all ratings
     /// </summary>
     public void ClearRatingList()
     {
         _ratings.Clear();
 
-        // if (_owner != null && _owner.Username != null)
-        // {
-        //     _ratings.Add(new Rate(_owner.Username, 0)); // Add owner's name back to the list
-        // }
-        // else
-        // {
-        //     throw new ArgumentNullException("The owner username field is null!");
-        // }
     }
 
     /// <summary>
