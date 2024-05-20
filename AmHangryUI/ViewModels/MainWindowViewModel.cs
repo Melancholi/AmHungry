@@ -213,6 +213,19 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new ProfileViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
+
+    public void AccountModificationView()
+    {
+        Title = "🔥🔥Admin Modification🔥🔥";
+        var vm = new AccountModificationViewModel(MemberController);
+        ContentViewModel = vm;
+    }
+
+    public void ProfileViewAdmin(Member member){
+        Title = "🔥🔥Admin Profile🔥🔥";
+        var vm = new ProfileViewModel(MemberController, member);
+        ContentViewModel = vm;  
+    }
     public void EditUsernameView()
     {
         Title = "🔥🔥Edit Username🔥🔥";
