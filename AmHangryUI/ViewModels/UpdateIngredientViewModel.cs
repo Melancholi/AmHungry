@@ -1,5 +1,5 @@
 using System;
-using Humanizer;
+
 using ReactiveUI;
 
 namespace AmHangryUI.ViewModels

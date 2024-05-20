@@ -93,23 +93,23 @@ public class RecipeController
     /// <param name="username">The username of the user providing the rating.</param>
     /// <param name="rating">The rating provided by the user.</param>
     /// <exception cref="ArgumentException">Thrown if the rating is invalid (Invalid int rating, owner rating their own recipe).</exception>
-    public void RateRecipeDB(string username, int rating, Recipe recipeToUpdate)
+    public void RateRecipeDB(string username, double rating, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
         {
             throw new ArgumentNullException("Recipe cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.RateRecipe(username, rating);
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The rating is invalid");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The rating is invalid");
+        // }
 
     }
 
@@ -142,21 +142,21 @@ public class RecipeController
         }
 
         bool nameExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
-        try
-        {
+        // try
+        // {
             if (nameExist)
             {
                 throw new ArgumentException("This new recipe name already exists in the database ");
             }
             recipeToUpdate.Name = name;
             _context.SaveChanges();
-        }
+        // }
 
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
-        }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
+        // }
 
 
     }
@@ -173,16 +173,16 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.Description = description;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
-        }
+        //}
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
+        // }
 
     }
 
@@ -199,17 +199,17 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.PreparationTime = preparationTime;
             _context.SaveChanges();
 
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        }
+        //}
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+        // }
 
     }
 
@@ -225,16 +225,16 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.CookingTime = cookingTime;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
+        // }
 
     }
 
@@ -250,16 +250,16 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.Instructions = instructions;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
+        // }
 
     }
 
@@ -302,16 +302,16 @@ public class RecipeController
             }
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.Tags = tagsToAdd;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
+        // }
 
     }
 
@@ -327,16 +327,16 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.Servings = servings;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
+        // }
 
     }
 
@@ -351,16 +351,16 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        try
-        {
+        // try
+        // {
             recipeToUpdate.RecipeIngredients = recipeIngredients;
             _context.SaveChanges();
-        }
-        catch (ArgumentException e)
-        {
-            Console.WriteLine(e.Message);
-            Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
-        }
+        // }
+        // catch (ArgumentException e)
+        // {
+        //     Console.WriteLine(e.Message);
+        //     Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
+        // }
 
     }
 
