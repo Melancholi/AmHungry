@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using ReactiveUI;
-using Avalonia.Threading;
 namespace AmHangryUI.ViewModels
 {
     public class EditOwnedRecipeViewModel : ViewModelBase
