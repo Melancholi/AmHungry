@@ -32,8 +32,9 @@
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}">🔨Create Recipe🔨</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}">🛒Search Recipe🛒</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AdminSearchView}">🛒(Admin) Search Recipe 🛒</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center">🪛(Admin) Account modification🪛</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ExecuteLogOut}">Log Out</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AdminUpdateRecipeView}" >🚧(Admin) Update Recipe🚧</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AccountModificationView}">🪛(Admin) Account modification🪛</Button>
+        <!-- <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.LogOut}">Log Out</Button> -->
       </StackPanel>
         <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding ContentViewModel}"/>
       </Grid>
