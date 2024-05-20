@@ -64,6 +64,8 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
 
+    public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }    
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -79,6 +81,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteRating = ReactiveCommand.Create<Recipe>(DeleteRatingView);
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
+        ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
         ShowLogin();
     }
 
