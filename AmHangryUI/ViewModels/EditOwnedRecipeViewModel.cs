@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 using ReactiveUI;
-
+using Avalonia.Threading;
 namespace AmHangryUI.ViewModels
 {
     public class EditOwnedRecipeViewModel : ViewModelBase
@@ -21,35 +21,6 @@ namespace AmHangryUI.ViewModels
         private ObservableCollection<RecipeIngredient> _recipeIngredients;
 
         private Ingredient _selectedIngredient;
-
-        public ObservableCollection<RecipeIngredient> _recipeIngredientsItems;        
-
-        public EditOwnedRecipeViewModel(Recipe recipeToEdit, RecipeController recipeController, IngredientController ingredientController)
-        {
-            RecipeController = recipeController;
-            IngredientController = ingredientController;
-            SelectedRecipe = recipeToEdit;
-
-            RecipeName = recipeToEdit.Name;
-            RecipeDescription = recipeToEdit.Description;
-            RecipePrepTime = (double)recipeToEdit.PreparationTime;
-            RecipeCookTime = (double)recipeToEdit.CookingTime;
-            RecipeServings = recipeToEdit.Servings;
-            RecipeInstructions = new ObservableCollection<Instruction>(recipeToEdit.Instructions);
-            RecipeTags = new ObservableCollection<Tag>(recipeToEdit.Tags);
-            RecipeIngredients = new ObservableCollection<RecipeIngredient>(recipeToEdit.RecipeIngredients);
-
-            ConfirmEditCommand = ReactiveCommand.Create(UpdateRecipe);
-            AddInstructionCommand = ReactiveCommand.Create(AddInstruction);
-            RemoveInstructionCommand = ReactiveCommand.Create(RemoveInstruction);
-
-            AddTagCommand = ReactiveCommand.Create(AddTag);
-            RemoveTagCommand = ReactiveCommand.Create(RemoveTag);
-
-            AddIngredientCommand = ReactiveCommand.Create(AddRecipeIngredient);
-            RemoveIngredientCommand = ReactiveCommand.Create(RemoveRecipeIngredient);
-        }
-
         public RecipeController RecipeController { get; }
         public IngredientController IngredientController { get; }
         public Recipe SelectedRecipe
@@ -130,39 +101,72 @@ namespace AmHangryUI.ViewModels
             return ingredientsList;
         }
         public List<Ingredient> IngredientsAvailable => PopulateIngredients();
-        public ObservableCollection<RecipeIngredient> RecipeIngredientsItems
-        {
-            get => _recipeIngredientsItems;
-            set => this.RaiseAndSetIfChanged(ref _recipeIngredientsItems, value);
-        }
         public string Message
         {
             get => _message;
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ConfirmEditCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddInstructionCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveInstructionCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddTagCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveTagCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddIngredientCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RemoveIngredientCommand { get; }
-        private void UpdateRecipe()
+
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ConfirmEditRecipe { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> CancelEditRecipe { get; }
+        public EditOwnedRecipeViewModel(Recipe recipeToEdit, RecipeController recipeController, IngredientController ingredientController)
         {
-            RecipeController.UpdateRecipeDescriptionDB(RecipeDescription, SelectedRecipe);
-            RecipeController.UpdateRecipeNameDB(RecipeName, SelectedRecipe);
-            RecipeController.UpdateCookingTimeDB(RecipeCookTime, SelectedRecipe);
-            RecipeController.UpdatePreparationTimeDB(RecipePrepTime, SelectedRecipe);
-            RecipeController.UpdateRecipeServingDB(RecipeServings, SelectedRecipe);
-            RecipeController.UpdateRecipeInstructionsDB(RecipeInstructions.ToList(), SelectedRecipe);
+            RecipeController = recipeController;
+            IngredientController = ingredientController;
+            SelectedRecipe = recipeToEdit;
+
+            RecipeName = recipeToEdit.Name;
+            RecipeDescription = recipeToEdit.Description;
+            RecipePrepTime = (double)recipeToEdit.PreparationTime;
+            RecipeCookTime = (double)recipeToEdit.CookingTime;
+            RecipeServings = recipeToEdit.Servings;
+            RecipeInstructions = new ObservableCollection<Instruction>(recipeToEdit.Instructions);
+            RecipeTags = new ObservableCollection<Tag>(recipeToEdit.Tags);
+            RecipeIngredients = new ObservableCollection<RecipeIngredient>(recipeToEdit.RecipeIngredients);
+
+            AddInstructionCommand = ReactiveCommand.Create(AddInstruction);
+            RemoveInstructionCommand = ReactiveCommand.Create(RemoveInstruction);
+
+            AddTagCommand = ReactiveCommand.Create(AddTag);
+            RemoveTagCommand = ReactiveCommand.Create(RemoveTag);
+
+            AddIngredientCommand = ReactiveCommand.Create(AddRecipeIngredient);
+            RemoveIngredientCommand = ReactiveCommand.Create(RemoveRecipeIngredient);
+            ConfirmEditRecipe = ReactiveCommand.Create(() => {});
+            CancelEditRecipe = ReactiveCommand.Create(() => {});
+        }
+        public void UpdateRecipe()
+        {   
+            if(SelectedRecipe.Description != RecipeDescription)
+                RecipeController.UpdateRecipeDescriptionDB(RecipeDescription, SelectedRecipe);
+            if(SelectedRecipe.Name != RecipeName)
+                RecipeController.UpdateRecipeNameDB(RecipeName, SelectedRecipe);
+            if(SelectedRecipe.CookingTime != RecipeCookTime)
+                RecipeController.UpdateCookingTimeDB(RecipeCookTime, SelectedRecipe);
+            if(SelectedRecipe.PreparationTime != RecipePrepTime)
+                RecipeController.UpdatePreparationTimeDB(RecipePrepTime, SelectedRecipe);
+            if(SelectedRecipe.Servings != RecipeServings)
+                RecipeController.UpdateRecipeServingDB(RecipeServings, SelectedRecipe);
+            RecipeController.UpdateRecipeInstructionsDB(RecipeInstructions.ToList(), SelectedRecipe);           
             RecipeController.UpdateRecipeTagsDB(RecipeTags.ToList(), SelectedRecipe);
-            RecipeController.UpdateRecipeIngredientsDB(RecipeIngredients.ToList(),SelectedRecipe);
-            Message = "Updated data!";
+            RecipeController.UpdateRecipeIngredientsDB(RecipeIngredients.ToList(),SelectedRecipe);             
         }
 
         private void AddInstruction()
-        {
+        {   
+            foreach(Instruction instruction in RecipeInstructions){
+                if(instruction.Step.ToLower() == RecipeInstruction.ToLower()){
+                    Message = "Cannot add an instruction already in the recipe!";
+                    return;  
+                }
+            }
             if (!string.IsNullOrWhiteSpace(RecipeInstruction))
             {
                 RecipeInstructions.Add(new Instruction(RecipeInstruction));
@@ -185,7 +189,13 @@ namespace AmHangryUI.ViewModels
         }
 
         private void AddTag()
-        {  
+        {   
+            foreach(Tag tag in RecipeTags){
+                if(RecipeTag.ToLower() == tag.Name.ToLower()){
+                    Message = "Cannot add a tag already in the recipe!";
+                    return;  
+                }
+            }
             if (!string.IsNullOrWhiteSpace(RecipeTag)){
                 RecipeTags.Add(new Tag(RecipeTag));
                 RecipeTag = "";
@@ -203,20 +213,29 @@ namespace AmHangryUI.ViewModels
         }
 
         public void AddRecipeIngredient()
-        {
-            RecipeIngredient ri = new RecipeIngredient();
-            ri.Ingredient = SelectedIngredient;
-            SelectedIngredient = null;
+        {   
+            foreach(RecipeIngredient RecipeIng in RecipeIngredients){
+                if(RecipeIng.Ingredient.Name.ToLower() == SelectedIngredient.Name.ToLower()){
+                    Message = "Cannot add an ingredient already in the recipe!";
+                    return;  
+                }
+            }
+            RecipeIngredient ri = new RecipeIngredient
+            {
+                Ingredient = SelectedIngredient
+            };
+            SelectedIngredient = new RecipeIngredient().Ingredient;
             ri.Quantity = Quantity;
             Quantity=0;
-            RecipeIngredientsItems.Add(ri);
+            RecipeIngredients.Add(ri);
+            Message="";
         }
 
         public void RemoveRecipeIngredient()
         {
-            if (RecipeIngredientsItems.Count > 0)
+            if (RecipeIngredients.Count > 0)
             {
-                RecipeIngredientsItems.RemoveAt(RecipeIngredientsItems.Count  - 1);
+                RecipeIngredients.RemoveAt(RecipeIngredients.Count  - 1);
             }   
         }
     }
