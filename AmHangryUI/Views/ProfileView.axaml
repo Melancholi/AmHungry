@@ -53,6 +53,8 @@
                             <TextBlock Grid.Column="0" Text="{Binding UserDescription, StringFormat='Description: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
                             <Button Grid.Column="1" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditDescriptionView}">Edit</Button>
                         </Grid>
+                                <Button HorizontalAlignment="Right" x:CompileBindings="False" >Change password</Button>
+
                       </StackPanel>
                   </Border>
               </Grid>
