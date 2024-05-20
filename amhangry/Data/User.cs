@@ -207,7 +207,7 @@ namespace UserNameSpace
             _ownedRecipes = new List<Recipe>();
             _favoriteRecipes = new List<FavoriteRecipe>();
             _recentRecipeSearches = new List<RecentRecipeSearch>();
-            _profilePicture = "placeholder, this will be a default pfp.";
+            _profilePicture = "../Assets/Default.jpg";
             _userDescription = "This user's description is empty. Update it to add information!";
 
         }
@@ -231,7 +231,7 @@ namespace UserNameSpace
                 _profilePicture = value;
             }
         }
-
+        
         /// <summary>
         /// Gets or sets the description of the member.
         /// </summary>
@@ -258,7 +258,7 @@ namespace UserNameSpace
         /// <summary>
         /// Gets or sets the list of recipes owned by the member.
         /// </summary>
-        public List<Recipe>? OwnedRecipes
+        public List<Recipe> OwnedRecipes
         {
             get
             {

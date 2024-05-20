@@ -46,17 +46,12 @@ namespace AmHangryUI.ViewModels
             MemberController = memberControler;
             RecipeController = recipeController;
             RemoveFavoriteRecipeCommand = ReactiveCommand.Create<Recipe>(RemoveFavoriteRecipe);  
-            try
-            {
+              
                 foreach (FavoriteRecipe item in currentUser.FavoriteRecipes)
                 {
                     FavoriteRecipe.Add(item.Recipe);
                 }
-            }
-            catch (Exception)
-            {
-                
-            }
+            
 
         }
         public ViewModelBase ContentViewModel

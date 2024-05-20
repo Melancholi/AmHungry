@@ -99,6 +99,12 @@ namespace AmHangryUI.ViewModels
             MemberController.DeleteMyAccount((Member)LoggedUser);
              
         }
+        public void NewImage()
+        {
+            MemberController.RemoveProfilePicture((Member)LoggedUser);
+            ProfilePicture = NewValue;
+        }   
+        
 
 
     }
