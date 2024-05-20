@@ -60,11 +60,11 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Logout { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating {get;}
+    public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
 
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe{ get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
 
     public MainWindowViewModel()
@@ -152,48 +152,52 @@ public class MainWindowViewModel : ViewModelBase
     /// <summary>
     /// Changes views to display the current user's recipes.
     /// </summary>
-    public void OwnedRecipesView(){
-        Title="🔥🔥 My Recipes 🔥🔥";
-        var vm = new OwnedRecipesViewModel(MemberController, (Member) loggedUser);
+    public void OwnedRecipesView()
+    {
+        Title = "🔥🔥 My Recipes 🔥🔥";
+        var vm = new OwnedRecipesViewModel(MemberController, (Member)loggedUser);
         ContentViewModel = vm;
     }
-    
-    public void EditRecipeView(Recipe recipe){
-        Title="🔥🔥 Edit Recipe 🔥🔥";
-        var vm = new EditOwnedRecipeViewModel(recipe,RecipeController,IngredientController);
+
+    public void EditRecipeView(Recipe recipe)
+    {
+        Title = "🔥🔥 Edit Recipe 🔥🔥";
+        var vm = new EditOwnedRecipeViewModel(recipe, RecipeController, IngredientController);
         ContentViewModel = vm;
         vm.ConfirmEditRecipe.Subscribe(_ =>
         {
-            vm.UpdateRecipe();
-            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
-            RecVm.SuccessUpdateMessage();
-            ContentViewModel = RecVm;
+            if (vm.UpdateRecipe())
+            {
+                var RecVm = new OwnedRecipesViewModel(MemberController, (Member)loggedUser);
+                RecVm.SuccessUpdateMessage();
+                ContentViewModel = RecVm;
+            }
         });
-        vm.CancelEditRecipe.Subscribe(_ => 
+        vm.CancelEditRecipe.Subscribe(_ =>
         {
-            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            var RecVm = new OwnedRecipesViewModel(MemberController, (Member)loggedUser);
             ContentViewModel = RecVm;
         });
     }
     public void DeleteRecipeView(Recipe recipe)
     {
         Title = "🔥🔥 Delete Recipe 🔥🔥";
-        var vm = new DeleteRecipeViewModel(recipe,MemberController,(Member) loggedUser);
+        var vm = new DeleteRecipeViewModel(recipe, MemberController, (Member)loggedUser);
         ContentViewModel = vm;
-        vm.Confirm.Subscribe(_ => 
+        vm.Confirm.Subscribe(_ =>
         {
             vm.DeleteRecipe(recipe);
-            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            var RecVm = new OwnedRecipesViewModel(MemberController, (Member)loggedUser);
             RecVm.SuccessDeleteMessage();
             ContentViewModel = RecVm;
         });
-        vm.Cancel.Subscribe(_ => 
+        vm.Cancel.Subscribe(_ =>
         {
-            var RecVm = new OwnedRecipesViewModel(MemberController,(Member)loggedUser);
+            var RecVm = new OwnedRecipesViewModel(MemberController, (Member)loggedUser);
             ContentViewModel = RecVm;
         });
     }
-    
+
     public void IngredientDetails(Ingredient ingredient)
     {
         Title = "Ingredient Details";
@@ -318,7 +322,7 @@ public class MainWindowViewModel : ViewModelBase
                ContentViewModel = vm;
            }
        });
-        vm.Delete.Subscribe(_  =>
+        vm.Delete.Subscribe(_ =>
         {
             if (vm.DeleteRating())
             {
@@ -333,12 +337,12 @@ public class MainWindowViewModel : ViewModelBase
         });
 
 
-         vm.Cancel.Subscribe(_ =>
-         {
-             vm2.ShowMessage("You have cancelled updating your rating!");
-             Title = "🔥🔥Recipe Details🔥🔥";
-             ContentViewModel = vm2;
-         });
+        vm.Cancel.Subscribe(_ =>
+        {
+            vm2.ShowMessage("You have cancelled updating your rating!");
+            Title = "🔥🔥Recipe Details🔥🔥";
+            ContentViewModel = vm2;
+        });
     }
 
 
@@ -362,11 +366,11 @@ public class MainWindowViewModel : ViewModelBase
            }
        });
 
-         vm.Cancel.Subscribe(_ =>
-         {
-             vm2.ShowMessage("You have cancelled deleting the ratings");
-             ContentViewModel = vm2;
-         });
+        vm.Cancel.Subscribe(_ =>
+        {
+            vm2.ShowMessage("You have cancelled deleting the ratings");
+            ContentViewModel = vm2;
+        });
     }
 
     public void AdminSearchView()
