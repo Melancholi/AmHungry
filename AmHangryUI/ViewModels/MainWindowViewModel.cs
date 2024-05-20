@@ -236,9 +236,15 @@ public class MainWindowViewModel : ViewModelBase
         var ingVm = new IngredientsViewModel(IngredientController);
         vm.Confirm.Subscribe(_ =>
         {
-            vm.AddIngredient();
-            ingVm.SuccessMessage("You added this ingredient successfully!");
-            ContentViewModel = ingVm;
+            if (vm.AddIngredient())
+            {
+                ingVm.SuccessMessage("You have Added this ingredient successfully!");
+                ContentViewModel = ingVm;
+            }
+            else
+            {
+                ContentViewModel = vm;
+            }
         });
         vm.Cancel.Subscribe(_ =>
         {

@@ -7,7 +7,7 @@
              x:Class="AmHangryUI.Views.IngredientsView"
              x:DataType="vm:IngredientsViewModel">
   <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
-    <TextBlock Text="{Binding FlashMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBlock Text="{Binding FlashMessage}" HorizontalAlignment="Center" Margin="0,0,10,0" Padding="10"/>
       <Button x:CompileBindings="False" HorizontalAlignment="Center" Command="{Binding $parent[Window].DataContext.AddIngredientView}" CommandParameter="{Binding}">Add An Ingredient!</Button>
       <ItemsControl ItemsSource="{Binding IngredientList}" HorizontalAlignment="Center">
           <ItemsControl.ItemTemplate>
