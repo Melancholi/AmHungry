@@ -475,6 +475,10 @@ public class Recipe
         {
             _ratings.RemoveAt(indexToRemove);
         }
+        else
+        {
+            throw new ArgumentException("This recipe doesn't have a rating from you");
+        }
     }
 
     /// <summary>
