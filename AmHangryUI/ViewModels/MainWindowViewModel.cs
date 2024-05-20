@@ -212,6 +212,7 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+
     public void ExecuteLogOut()
     {
         loggedUser = new Member();
