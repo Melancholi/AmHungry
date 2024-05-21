@@ -12,16 +12,16 @@
 //         RecipeController recipeController = new RecipeController(rc);
 
 
-//         // List<UnitEntity> unitEntities = new List<UnitEntity>{
-//         //     new UnitEntity(Unit.Gram),
-//         //     new UnitEntity(Unit.Kilogram),
-//         //     new UnitEntity(Unit.Milliliter),
-//         //     new UnitEntity(Unit.Liter),
-//         // };
+//         List<UnitEntity> unitEntities = new List<UnitEntity>{
+//             new UnitEntity(Unit.Gram),
+//             new UnitEntity(Unit.Kilogram),
+//             new UnitEntity(Unit.Milliliter),
+//             new UnitEntity(Unit.Liter),
+//         };
 
-//         // foreach(UnitEntity singleUnit in unitEntities){
-//         //     ingredientController.CreateUnit(singleUnit);
-//         // }
+//         foreach(UnitEntity singleUnit in unitEntities){
+//             ingredientController.CreateUnit(singleUnit);
+//         }
 
 //         UnitEntity a = new UnitEntity();
 
@@ -40,7 +40,7 @@
 
 //         List<Ingredient> dbingredients = new List<Ingredient>{
 //             new Ingredient("Flour", "Grains", 13, 1, 95, 2.00, 100, gramUnit),
-//             new Ingredient("Egg", "Dairy", 6, 5, 1, 0.33, 50, gramUnit)
+//             new Ingredient("Egg", "Dairy", 6, 5, 1, 0.33, 50, gramUnit),
 //             new Ingredient("Tomato", "Vegetables", 1, 0, 5, 0.62, 100, gramUnit),
 //             new Ingredient("Almond", "Nuts", 21, 50, 22, 7.50, 100, gramUnit),
 //             new Ingredient("Broccoli", "Vegetables", 3, 0, 7, 2.30, 500, gramUnit),
@@ -50,7 +50,6 @@
 //             new Ingredient("Chicken Breast", "Meat", 31, 4, 0, 1.51, 100, gramUnit),
 //             new Ingredient("Rice", "Grains", 3, 1, 28, 0.50, 100, gramUnit),
 //             new Ingredient("Spinach", "Vegetables", 2, 0, 4, 4.22, 100, gramUnit),
-//             new Ingredient("Milk", "Dairy", 4, 4, 5, 0.26, 100, milliliterUnit),
 //             new Ingredient("Water", "Beverages", 0, 0, 0, 1.50, 100, literUnit),
 //             new Ingredient("Melon", "Fruits", 24, 6, 190, 4.50, 1, kilogramUnit)
 //         };
