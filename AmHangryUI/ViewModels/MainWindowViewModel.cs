@@ -482,9 +482,13 @@ public class MainWindowViewModel : ViewModelBase
         Title = "🔥🔥Nutrients Details🔥🔥";
         var vm = new NutrientsDisplayViewModel(recipe);
         ContentViewModel = vm;
+        var vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+
+         vm.Back.Subscribe(_ =>
+        {
+            Title = "🔥🔥Recipe Details🔥🔥";
+            ContentViewModel = vm2;
+        });
     }
-
-
-
 
 }

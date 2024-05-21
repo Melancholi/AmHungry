@@ -15,39 +15,11 @@ namespace AmHangryUI.ViewModels
             get => _recipe;
             set => this.RaiseAndSetIfChanged(ref _recipe, value);
         }
-
-        public string _message = string.Empty;
-        public string Message
-        {
-            get => _message;
-            set => this.RaiseAndSetIfChanged(ref _message, value);
-        }
-
-          public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Back { get; }
         public NutrientsDisplayViewModel(Recipe recipe)
         {
             Recipe = recipe;
-
-            Confirm = ReactiveCommand.Create(()=>{});
-            Cancel = ReactiveCommand.Create(()=>{});
-        }
-
-
-        public void ConvertIngredients()
-        {
-            // if (Recipe != null)
-            // {
-            //     foreach (var recipeIngredient in Recipe.RecipeIngredients)
-            //     {
-            //         recipeIngredient.Ingredient.Amount = recipeIngredient.Ingredient.UnitConversion();
-            //     }
-            // }
-        }
-
-        public void ShowMessage(string msg)
-        {
-            Message = msg;
+            Back = ReactiveCommand.Create(()=>{});
         }
     }
 }
