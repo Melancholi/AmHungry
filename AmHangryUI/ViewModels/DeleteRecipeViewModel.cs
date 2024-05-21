@@ -11,29 +11,39 @@ namespace AmHangryUI.ViewModels
 {
     public class DeleteRecipeViewModel : ViewModelBase
     {
-        public Member? _loggedUser;
-        public Member LoggedUser
+        public User? _loggedUser = null!;
+        public User LoggedUser
         {
             get => _loggedUser;
             set => _loggedUser =value;
         }
         public Recipe Recipe{get;set;}
         public MemberController MemberController { get; set; }
+        public RecipeController RecipeController { get; set; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
-        public DeleteRecipeViewModel(Recipe recipeToDelete,MemberController mc, Member user)
+        public DeleteRecipeViewModel(Recipe recipeToDelete,MemberController mc, User user, RecipeController rc)
         {
             MemberController = mc;
-            LoggedUser=user;
-            Recipe =recipeToDelete;
+            LoggedUser = user;
+            Recipe = recipeToDelete;
+            RecipeController = rc;
 
             Confirm = ReactiveCommand.Create(() => {});
             Cancel = ReactiveCommand.Create(() => {});
         }
         
         public void DeleteRecipe(Recipe recipe){
-           MemberController.DeleteOwnedRecipe(recipe,LoggedUser);
-           LoggedUser.OwnedRecipes.Remove(recipe);
+            if(LoggedUser is Member)
+            {
+                Member member = (Member) LoggedUser;
+                MemberController.DeleteOwnedRecipe(recipe,member);
+                member.OwnedRecipes.Remove(recipe);
+            }
+            else
+            {
+                RecipeController.DeleteRecipeDB(Recipe);
+            }
         }
     }
 }

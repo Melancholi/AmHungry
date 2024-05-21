@@ -38,7 +38,6 @@
 								<TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0} minutes'} " Padding="2" />
 								<TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2" />
 								<TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2" />
-								<Button>Edit Recipe details</Button>
                 <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteRating}" CommandParameter="{Binding}">Reset Recipe Rating</Button>
 							</StackPanel>
 						</Border>
