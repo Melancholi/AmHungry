@@ -17,6 +17,8 @@ public class MainWindowViewModel : ViewModelBase
     public AdminController AdminController {get; set;}
     public User loggedUser = null!;
     public bool _visibleNavigation;
+    public bool _visibleAdmin;
+    public bool _visibleMember;
 
     public string _title = null!;
 
@@ -51,6 +53,18 @@ public class MainWindowViewModel : ViewModelBase
     {
         get => _visibleNavigation;
         private set => this.RaiseAndSetIfChanged(ref _visibleNavigation, value);
+    }
+
+    public bool VisibleAdmin
+    {
+        get => _visibleAdmin;
+        private set => this.RaiseAndSetIfChanged(ref _visibleAdmin, value);
+    }
+
+    public bool VisibleMember
+    {
+        get => _visibleMember;
+        private set => this.RaiseAndSetIfChanged(ref _visibleMember, value);
     }
 
     // public ReactiveCommand<Recipe, System.Reactive.Unit> Test { get; }
@@ -124,6 +138,16 @@ public class MainWindowViewModel : ViewModelBase
     public void HomePage(User currentUser)
     {
         VisibleNavigation = true;
+        if(currentUser is Admin)
+        {
+            VisibleAdmin = true;
+            VisibleMember = false;
+        }
+        else
+        {
+            VisibleAdmin = false;
+            VisibleMember = true;
+        }
         loggedUser = currentUser;
         UserHomeView();
     }
@@ -149,9 +173,12 @@ public class MainWindowViewModel : ViewModelBase
         //Recipe recipe = test[test.Count - 1]; //test
 
         Title = "🔥🔥Recipe Details🔥🔥";
-        MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
-        var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
-        ContentViewModel = vm;
+        if(loggedUser is not Admin)
+        {
+            MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
+            var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+            ContentViewModel = vm;
+        }
     }
     /// <summary>
     /// Changes views to display the current user's recipes.
