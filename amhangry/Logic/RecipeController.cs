@@ -56,7 +56,7 @@ public class RecipeController
         {
             if(tag.Name == null || tag.Name == "")
             {
-                throw new ArgumentException("The tag cannot be null or empty!")
+                throw new ArgumentException("The tag cannot be null or empty!");
             }
             bool dbTagExist = tags.Any(t => t.Name.Equals(tag.Name));
 
