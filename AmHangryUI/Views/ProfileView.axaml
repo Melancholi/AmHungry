@@ -7,60 +7,51 @@
              x:Class="AmHangryUI.Views.ProfileView"
              x:DataType="vm:ProfileViewModel">
   
-    <DockPanel>
-            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteMyAccount}">Delete Account</Button>
-      <StackPanel Background="Black" Grid.Column="1" Grid.Row="1">
-        <Border Background="Black" Padding="10">
-           <Grid>
-              <Grid.RowDefinitions>
-        <RowDefinition/>
-        <RowDefinition/>
-        <RowDefinition/>
-        <RowDefinition/>
-        </Grid.RowDefinitions>
+    <DockPanel MaxHeight="1000">
+        <ScrollViewer>
+        <StackPanel Background="#333" Spacing="10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-
                 <Panel Grid.Column="0" HorizontalAlignment="Left">
                     <Rectangle Height="400" Width="400" Fill="LightGray"/>
-                    <Image  Margin="20" Height="200" Width="200" Source="{Binding ProfilePicture}"/>
+                    <Image Margin="20" Height="200" Width="200" Source="{Binding ProfilePicture}"/>
                 </Panel>
                 <Panel Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                    <Button Margin="10,20,20,20" HorizontalAlignment="Left"  Content="Change Picture"/>
+                    <Button Margin="10,20,20,20" HorizontalAlignment="Left" Content="Change Picture"/>
                 </Panel>
             </Grid>
 
-                  <Border Grid.Row="2" Background="Black" CornerRadius="10" BorderThickness="1" BorderBrush="Black" HorizontalAlignment="Left">
-                      <StackPanel>
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                              <ColumnDefinition Width="*"/>
-                              <ColumnDefinition Width="Auto"/>
-                          </Grid.ColumnDefinitions>
-                          <TextBlock Grid.Column="0" Text="{Binding UserName, StringFormat='Username: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
-                           <Button Grid.Column="1"  HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsernameView}">Edit</Button>
-                        </Grid>
+            <Border Background="#444" Padding="10" CornerRadius="10" BorderThickness="1" BorderBrush="#555">
+                <StackPanel Spacing="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding UserName, StringFormat='Username: {0}'}" FontSize="20" Foreground="White"/>
+                        <Button Grid.Column="1" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditUsernameView}">Edit</Button>
+                    </Grid>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding UserDescription, StringFormat='Description: {0}'}" FontSize="20" Foreground="White"/>
+                        <Button Grid.Column="1" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditDescriptionView}">Edit</Button>
+                    </Grid>
+                    
+                    <Button HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditPasswordView}">Change password</Button>
+                </StackPanel>
+            </Border>
 
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{Binding UserDescription, StringFormat='Description: {0}'}" FontSize="28" HorizontalAlignment="Left"/>
-                            <Button Grid.Column="1" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditDescriptionView}">Edit</Button>
-                        </Grid>
-                                <Button HorizontalAlignment="Right"  x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditPasswordView}">Change password</Button>
-
-                      </StackPanel>
-                  </Border>
-              </Grid>
-        </Border>
-        <TextBlock Text="My Recipes" FontSize="35"  HorizontalAlignment="Left"/>
-        <TextBlock Text="{Binding MyRecipes}" FontSize="28"  HorizontalAlignment="Left"/>
-      </StackPanel>
+            <TextBlock Text="My Recipes" FontSize="24" Foreground="White"/>
+            <TextBlock Text="{Binding MyRecipes}" FontSize="20" Foreground="White"/>
+            <Button HorizontalContentAlignment="Right" HorizontalAlignment="Right" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteMyAccount}">Delete Account</Button>
+        </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </UserControl>
