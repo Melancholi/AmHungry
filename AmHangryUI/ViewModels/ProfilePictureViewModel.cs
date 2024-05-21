@@ -1,3 +1,5 @@
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ReactiveUI;
 using UserNameSpace;
@@ -17,24 +19,31 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private string _profilePicture;
+        private Bitmap _profilePicture;
 
-        public string ProfilePicture
+        public Bitmap ProfilePicture
         {
             get => _profilePicture;
             set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
         }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> UpdateProfilePictureCommand { get; }
+
+         public static Bitmap LoadFromResource(Uri resourceUri)
+        {
+            return new Bitmap(AssetLoader.Open(resourceUri));
+        }
+
+
+        public ReactiveCommand<string, System.Reactive.Unit> UpdateProfilePictureCommand { get; }
 
 
         public ProfilePictureViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
             _loggedUser = loggedUser;
-            var isValidObservable = this.WhenAnyValue(x => x.ProfilePicture, x => !string.IsNullOrEmpty(x));
-            UpdateProfilePictureCommand = ReactiveCommand.Create(()=>{UpdateProfilePicture();}, isValidObservable);
-
-            
+            var profilePicturePath = ((Member)loggedUser).ProfilePicture;
+            var absolutePath = Path.GetFullPath(profilePicturePath).Replace("\\", "/");
+            ProfilePicture = LoadFromResource(new Uri(absolutePath));
+            UpdateProfilePictureCommand = ReactiveCommand.Create<string>(UpdateProfilePicture);
         }
 
 
@@ -62,21 +71,17 @@ namespace AmHangryUI.ViewModels
             }
         }
 
-        public void UpdateProfilePicture()
+        public void UpdateProfilePicture(string picture)
         {
             try
             {
-                MemberController.UpdateProfilePicture(ProfilePicture, (Member)LoggedUser);
+                MemberController.UpdateProfilePicture(picture, (Member)LoggedUser);
                 Message = "Profile Picture Updated";
             }
             catch (Exception e)
             {
                 Message = e.Message;
-            } 
+            }
         }
-
-
     }
 }
-
-
