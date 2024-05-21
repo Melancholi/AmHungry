@@ -1,5 +1,6 @@
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using AvaloniaMiaDev.Helpers;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ReactiveUI;
 using UserNameSpace;
@@ -19,18 +20,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private string _profilePicture;
-
-        public string ProfilePicture
-        {
-            get => _profilePicture;
-            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
-        }
-
-        public static Bitmap LoadFromResource(Uri resourceUri)
-        {
-            return new Bitmap(AssetLoader.Open(resourceUri));
-        }
+ 
 
 
         public ReactiveCommand<string, System.Reactive.Unit> UpdateProfilePictureCommand { get; }
@@ -74,7 +64,6 @@ namespace AmHangryUI.ViewModels
             try
             {
                 MemberController.UpdateProfilePicture(picture, (Member)LoggedUser);
-                ProfilePicture = picture;
                 Message = "Profile Picture Updated";
             }
             catch (Exception e)

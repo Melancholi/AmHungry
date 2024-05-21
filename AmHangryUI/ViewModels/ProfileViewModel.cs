@@ -12,6 +12,7 @@ using System;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Markup.Xaml;
+using AvaloniaMiaDev.Helpers;
 
 namespace AmHangryUI.ViewModels
 {
@@ -29,7 +30,13 @@ namespace AmHangryUI.ViewModels
         private string _myRecipes;
         private ViewModelBase _contentViewModel;
 
-
+        private Bitmap _bitmapProfilePic;
+        
+        public Bitmap BitmapProfilePic
+        {
+            get => _bitmapProfilePic;
+            set => this.RaiseAndSetIfChanged(ref _bitmapProfilePic, value);
+        }
 
         public ProfileViewModel(MemberController memberControler, User currentUser)
         {
@@ -40,7 +47,7 @@ namespace AmHangryUI.ViewModels
             UserDescription = ((Member)SelectedUser).UserDescription;
             MemberData = SelectedUser.ToString();
             MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
-            
+            BitmapProfilePic = ImageHelper.LoadFromResource(ProfilePicture);
         }
 
         public string MyRecipes

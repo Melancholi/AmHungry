@@ -55,4 +55,7 @@
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
   </None>
 </ItemGroup>
+<ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+</ItemGroup>
 </Project>
