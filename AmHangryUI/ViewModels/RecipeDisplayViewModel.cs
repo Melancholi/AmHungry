@@ -35,15 +35,6 @@ namespace AmHangryUI.ViewModels
 
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
         }
-
-        public bool DecideVisiblityRating(){
-            if (Recipe.Owner.Username == loggedUser.Username){
-                return false;
-            }else{
-                return true;
-            }
-        }
-        public bool RatingFeatureVisibility => DecideVisiblityRating();
         public void AddFavorite()
         {
             try
