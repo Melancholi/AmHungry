@@ -7,6 +7,7 @@ namespace AmHangryUI.ViewModels
     public class LoginViewModel : ViewModelBase
     {
         public MemberController memberController;
+        public AdminController adminController;
         public string _username = string.Empty;
         public string _password = string.Empty;
         public string _errorMessage = string.Empty;
@@ -32,12 +33,14 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Login { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AdminLogin { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Register { get; }
 
         //Constructor
-        public LoginViewModel(MemberController mc)
+        public LoginViewModel(MemberController mc, AdminController ac)
         {
             memberController = mc;
+            adminController = ac;
 
             //Return a boolean, True when the username and password isn't empty
             var loginEnabled = this.WhenAnyValue(
@@ -47,6 +50,7 @@ namespace AmHangryUI.ViewModels
 
             Login = ReactiveCommand.Create(() => { }, loginEnabled);
             Register = ReactiveCommand.Create(() => { }, loginEnabled);
+            AdminLogin = ReactiveCommand.Create(() => { }, loginEnabled);
         }
 
         public User RegisterUser()
@@ -69,10 +73,22 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        public User LoginAdmin()
+        {
+            if(adminController.VerifyLogin(Username, Password))
+            {
+                User = adminController.GetAdmin(Username);
+                return User;
+            }
+            else
+            {
+                throw new ArgumentException("Incorrect Username or Password!");
+            }
+        }
+
         public void ShowError(string errorMsg)
         {
             ErrorMessage = errorMsg;
         }
     }
-
 }

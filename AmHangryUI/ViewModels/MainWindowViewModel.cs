@@ -14,6 +14,7 @@ public class MainWindowViewModel : ViewModelBase
     public MemberController MemberController { get; set; }
     public RecipeController RecipeController { get; set; }
     public IngredientController IngredientController { get; set; }
+    public AdminController AdminController {get; set;}
     public User loggedUser = null!;
     public bool _visibleNavigation;
 
@@ -63,7 +64,6 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
-
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
 
     public MainWindowViewModel()
@@ -72,6 +72,7 @@ public class MainWindowViewModel : ViewModelBase
         MemberController = new MemberController(RecipeContext);
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
+        AdminController = new AdminController(RecipeContext);
 
         ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
@@ -88,7 +89,7 @@ public class MainWindowViewModel : ViewModelBase
     private void ShowLogin()
     {
         VisibleNavigation = false;
-        LoginViewModel vm = new(MemberController);
+        LoginViewModel vm = new(MemberController, AdminController);
         ContentViewModel = vm;
 
         vm.Register.Subscribe(_ =>
@@ -113,6 +114,10 @@ public class MainWindowViewModel : ViewModelBase
                 vm.ShowError(e.Message);
                 ContentViewModel = vm;
             }
+        });
+        vm.AdminLogin.Subscribe(_ =>
+        {
+            HomePage(vm.LoginAdmin());
         });
     }
 
