@@ -32,7 +32,7 @@
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}" IsVisible="{Binding VisibleMember}">🔨Create Recipe🔨</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}" IsVisible="{Binding VisibleMember}">🛒Search Recipe🛒</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AdminSearchView}" IsVisible="{Binding VisibleAdmin}">🛒(Admin) Search Recipe 🛒</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.OwnedRecipesView}" IsVisible="{Binding VisibleAdmin}">🚧(Admin) Update Recipe🚧</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.OwnedRecipesView}" IsVisible="{Binding VisibleAdmin}">🚧(Admin) Recipe Modification🚧</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AccountModificationView}" IsVisible="{Binding VisibleAdmin}">🪛(Admin) Account modification🪛</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ExecuteLogOut}">Log Out</Button>
       </StackPanel>

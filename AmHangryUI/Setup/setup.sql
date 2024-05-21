@@ -20,6 +20,8 @@ Drop TABLE "A2245136"."__EFMigrationsHistory" CASCADE CONSTRAINTS;
 
 -- SECCOND go into the amHangry folder (Milestone 3), and then run 'dotnet ef migrations add InitialCreate'
 
+-- NOTE: You may want to delete the folder named 'Migrations' when faced the error "The name 'InitialCreate' is used by an existing migration."
+
 -- THIRD run 'dotnet ef database update'
 
 -- FOURTH go into AmHangryUI, comment out 'Program.cs' and uncomment out 'setup.cs'
