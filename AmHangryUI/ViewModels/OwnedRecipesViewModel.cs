@@ -11,8 +11,8 @@ namespace AmHangryUI.ViewModels
 {
     public class OwnedRecipesViewModel : ViewModelBase
     {
-        public Member? _loggedUser;
-        public Member LoggedUser
+        public User? _loggedUser;
+        public User LoggedUser
         {
             get => _loggedUser;
             set => _loggedUser =value;
@@ -23,19 +23,30 @@ namespace AmHangryUI.ViewModels
             get=> _message;
             set=> this.RaiseAndSetIfChanged(ref _message, value);
         }
-        public MemberController MemberController { get; set; }
+        public UserController UserController { get; set; }
         public RecipeController RecipeController {get; set;}
         public ObservableCollection<Recipe> OwnedRecipes { get; set; }
-        public OwnedRecipesViewModel(MemberController mc, Member user)
+        public OwnedRecipesViewModel(UserController uc, User user, RecipeController rc)
         {
-            MemberController = mc;
-            LoggedUser= user;
-            if (LoggedUser.OwnedRecipes !=null){
-                OwnedRecipes = new ObservableCollection<Recipe>(mc.GetOwnedRecipes(user));
-            }else{
-                OwnedRecipes = new ObservableCollection<Recipe>();
+            UserController = uc;
+            LoggedUser = user;
+            RecipeController = rc;
+            if(LoggedUser is Member)
+            {
+                MemberController mc = (MemberController) UserController;
+                Member member = (Member) LoggedUser;
+                if (member.OwnedRecipes != null){
+                    OwnedRecipes = new ObservableCollection<Recipe>(mc.GetOwnedRecipes((Member)user));
+                }else{
+                    OwnedRecipes = new ObservableCollection<Recipe>();
+                }
+            }
+            else
+            {
+                OwnedRecipes = new ObservableCollection<Recipe>(rc.getAllRecipesDB());
             }
         }
+
         public void SuccessDeleteMessage(){
             Message = "Recipe deleted successfuly!";
         }
