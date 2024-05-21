@@ -236,6 +236,13 @@ public class MemberController : UserController
                         throw new ArgumentException("Recipe already exists in favorite list");
                     }
                 }
+                // foreach (Recipe r in memberToUpdate.OwnedRecipes)
+                // {
+                //     if(r.Equals(recipe))
+                //     {
+                //         throw new ArgumentException("You cannot add your own recipe as a favourites")
+                //     }
+                // }
             }
             if (memberToUpdate.FavoriteRecipes != null)
             {
