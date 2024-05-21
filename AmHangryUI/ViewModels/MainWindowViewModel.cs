@@ -15,7 +15,7 @@ public class MainWindowViewModel : ViewModelBase
     public MemberController MemberController { get; set; }
     public RecipeController RecipeController { get; set; }
     public IngredientController IngredientController { get; set; }
-    public AdminController AdminController {get; set;}
+    public AdminController AdminController { get; set; }
     public User loggedUser = null!;
     public bool _visibleNavigation;
     public bool _visibleAdmin;
@@ -80,6 +80,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ShowNutrients { get; }
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -97,6 +98,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
+        ShowNutrients = ReactiveCommand.Create<Recipe>(NutrientsDetails);
         ShowLogin();
     }
 
@@ -140,14 +142,14 @@ public class MainWindowViewModel : ViewModelBase
                 vm.ShowError(e.Message);
                 ContentViewModel = vm;
             }
-            
+
         });
     }
 
     public void HomePage(User currentUser)
     {
         VisibleNavigation = true;
-        if(currentUser is Admin)
+        if (currentUser is Admin)
         {
             VisibleAdmin = true;
             VisibleMember = false;
@@ -182,7 +184,7 @@ public class MainWindowViewModel : ViewModelBase
         //Recipe recipe = test[test.Count - 1]; //test
 
         Title = "🔥🔥Recipe Details🔥🔥";
-        if(loggedUser is not Admin)
+        if (loggedUser is not Admin)
         {
             MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
             var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
@@ -200,7 +202,7 @@ public class MainWindowViewModel : ViewModelBase
     public void OwnedRecipesView()
     {
         Title = "🔥🔥 My Recipes 🔥🔥";
-        if(loggedUser is Member member)
+        if (loggedUser is Member member)
         {
             var vm = new OwnedRecipesViewModel(MemberController, member, RecipeController);
             ContentViewModel = vm;
@@ -475,8 +477,25 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-   
-
-
+    public void NutrientsDetails(Recipe recipe)
+    {
+        Title = "🔥🔥Nutrients Details🔥🔥";
+        var vm = new NutrientsDisplayViewModel(recipe);
+        ContentViewModel = vm;
+        var vm2 = new ViewModelBase();
+        if (loggedUser is not Admin)
+        {
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        }
+        else
+        {
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
+        }
+        vm.Back.Subscribe(_ =>
+       {
+           Title = "🔥🔥Recipe Details🔥🔥";
+           ContentViewModel = vm2;
+       });
+    }
 
 }

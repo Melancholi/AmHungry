@@ -1,0 +1,25 @@
+using System.Collections.Generic;
+using ReactiveUI;
+using UserNameSpace;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System;
+
+namespace AmHangryUI.ViewModels
+{
+    public class NutrientsDisplayViewModel : ViewModelBase
+    {
+        private Recipe _recipe;
+        public Recipe Recipe
+        {
+            get => _recipe;
+            set => this.RaiseAndSetIfChanged(ref _recipe, value);
+        }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Back { get; }
+        public NutrientsDisplayViewModel(Recipe recipe)
+        {
+            Recipe = recipe;
+            Back = ReactiveCommand.Create(()=>{});
+        }
+    }
+}

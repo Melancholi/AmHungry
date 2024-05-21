@@ -17,8 +17,30 @@ public class RecipeIngredient
     /// </summary>
     public Ingredient Ingredient { get; set; } = null!;
 
+    /// <summary>
+    /// Gets Price of the ingredient with specified quantity
+    /// </summary>
     public double Price => GetTotalPrice();
 
+    /// <summary>
+    /// Gets Proteins of the ingredient with specified quantity
+    /// </summary>
+    public double Proteins => GetTotalProteins();
+
+    /// <summary>
+    /// Gets Fats of the ingredient with specified quantity
+    /// </summary>
+    public double Fats => GetTotalFats();
+
+    /// <summary>
+    /// Gets Carbs of the ingredient with specified quantity
+    /// </summary>
+    public double Carbs => GetTotalCarbs();
+
+    /// <summary>
+    /// Gets Calories of the ingredient with specified quantity
+    /// </summary>
+    public double Calories => GetCalories();
 
     /// <summary>
     /// Calculates and returns the total calories contributed by the ingredient based on its quantity.
@@ -82,6 +104,6 @@ public class RecipeIngredient
         {
             throw new ArgumentException("Ingredient cannot be null.");
         }
-        return Math.Round((Quantity / Ingredient.Amount) * Ingredient.Cost,2);
+        return Math.Round((Quantity / Ingredient.Amount) * Ingredient.Cost, 2);
     }
 }
