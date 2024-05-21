@@ -355,7 +355,7 @@ public class IngredientController
     public Ingredient SearchByExactName(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
-            .Where(w => w.Name.Equals(name))
+            .Where(w => w.Name.ToLower().Equals(name.ToLower()))
             .FirstOrDefault();
 
         if (ingredientsWithExactName == null)
