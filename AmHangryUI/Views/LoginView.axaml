@@ -6,25 +6,61 @@
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="500"
              x:Class="AmHangryUI.Views.LoginView"
              x:DataType="vm:LoginViewModel">
+    <UserControl.Styles>
+            <Style Selector="Border">
+                <Setter Property="Background" Value="LightGray"/>
+            </Style>
 
-  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="500" Margin="0,0,150,50">
+            <Style Selector="TextBox">
+                <Setter Property="Foreground" Value="Black"/>
+            </Style>
 
-		<Grid ColumnDefinitions="1*,4*">
-			<TextBlock Text="Username:" Grid.Column="0" Margin="0,0,10,0"/>
-			<TextBox AcceptsReturn="False" Text="{Binding Username}" Watermark="Username" HorizontalAlignment="Stretch" Grid.Column="1"/>
-		</Grid>
+            <Style Selector="TextBox:focus">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="Black"/>
+            </Style>
 
-		<Grid ColumnDefinitions="1*,4*">
-			<TextBlock Text="Password:" Grid.Column="0" Margin="0,0,10,0"/>
-			<TextBox AcceptsReturn="False" PasswordChar="*" Text="{Binding Password}" Watermark="Password" HorizontalAlignment="Stretch" Grid.Column="1"/>
-		</Grid>
+            <Style Selector="TextBlock">
+                <Setter Property="Foreground" Value="Black"/>
+            </Style>
 
-		<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
-		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-			<Button Command="{Binding Register}">Register</Button>
-			<Button Command="{Binding Login}">Member Login</Button>
-			<Button Command="{Binding AdminLogin}">Admin Login</Button>
-		</StackPanel>
+            <Style Selector="Button">
+                <Setter Property="Background" Value="Gray"/>
+                <Setter Property="Foreground" Value="Black"/>
+            </Style>
+            
+    </UserControl.Styles>
 
-	</StackPanel>
+  <Border MaxHeight="400" MaxWidth="700" Background="WhiteSmoke" CornerRadius="10" Padding="20" Margin="0,0,150,50">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="500">
+            <TextBlock Text="Welcome to AmHangry!" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock  Text="Username:" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox  Grid.Column="1" Text="{Binding Username}" Watermark="Username" HorizontalAlignment="Stretch"/>
+            </Grid>
+
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock  Text="Password:" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox AcceptsReturn="False" Grid.Column="1" PasswordChar="*" Text="{Binding Password}" Watermark="Password" HorizontalAlignment="Stretch"/>
+            </Grid>
+
+            <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="Red"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="Register" Command="{Binding Register}" MinWidth="100" Margin="10"/>
+                <Button Content="Login" Command="{Binding Login}" MinWidth="100" Margin="10"/>
+                <Button Content="Admin Login" Command="{Binding AdminLogin}" MinWidth="100" Margin="10"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+	
 </UserControl>

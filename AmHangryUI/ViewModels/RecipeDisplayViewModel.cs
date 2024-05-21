@@ -35,7 +35,6 @@ namespace AmHangryUI.ViewModels
 
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
         }
-
         public void AddFavorite()
         {
             try

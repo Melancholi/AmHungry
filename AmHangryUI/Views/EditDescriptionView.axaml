@@ -7,10 +7,10 @@
              x:Class="AmHangryUI.Views.EditDescriptionView"
              x:DataType="vm:EditDescriptionViewModel">
   
-        <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
-            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>
-            <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding UpdateDescription}">Submit</Button>
-            <TextBox FontSize="25" Watermark="Edit your description here" Text="{Binding Description}" AcceptsReturn="True" />
-        </DockPanel>
+    <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>           
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding UpdateDescription}">Submit</Button>
+        <TextBox FontSize="25" Watermark="Edit your description here" Text="{Binding Description}" AcceptsReturn="True" />
+    </DockPanel>
   
 </UserControl>

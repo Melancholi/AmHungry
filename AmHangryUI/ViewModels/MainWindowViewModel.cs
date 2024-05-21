@@ -262,7 +262,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void IngredientDetails(Ingredient ingredient)
     {
-        Title = "Ingredient Details";
+        Title = "🔥🔥Ingredient Details🔥🔥";
         var vm = new IngredientDisplayViewModel(ingredient);
         ContentViewModel = vm;
     }
@@ -315,21 +315,21 @@ public class MainWindowViewModel : ViewModelBase
 
     public void RecentRecipeView()
     {
-        Title = "Recent Recipe View";
+        Title = "🔥🔥Recent Recipe View🔥🔥";
         var vm = new RecentRecipeViewModel((Member)loggedUser);
         ContentViewModel = vm;
     }
 
     public void IngredientsView()
     {
-        Title = "Ingredients View";
+        Title = "🔥🔥Ingredients View🔥🔥";
         var vm = new IngredientsViewModel(IngredientController);
         ContentViewModel = vm;
     }
 
     public void AddIngredientView()
     {
-        Title = "Add Ingredient View";
+        Title = "🔥🔥Add Ingredient View🔥🔥";
         var vm = new AddIngredientViewModel(IngredientController);
         ContentViewModel = vm;
         var ingVm = new IngredientsViewModel(IngredientController);
@@ -353,7 +353,7 @@ public class MainWindowViewModel : ViewModelBase
     }
     public void DeleteIngredientView(Ingredient ingredient)
     {
-        Title = "Delete Ingredient View";
+        Title = "🔥🔥Delete Ingredient View🔥🔥";
         var vm = new DeleteIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
         vm.Confirm.Subscribe(_ =>
@@ -373,7 +373,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void UpdateIngredientView(Ingredient ingredient)
     {
-        Title = "Update Ingredient View";
+        Title = "🔥🔥Update Ingredient View🔥🔥";
         var vm = new UpdateIngredientViewModel(ingredient, IngredientController);
         ContentViewModel = vm;
         var ingVm = new IngredientsViewModel(IngredientController);
@@ -393,14 +393,14 @@ public class MainWindowViewModel : ViewModelBase
     }
     public void FavouriteRecipeView()
     {
-        Title = "Favourite Recipe View";
+        Title = "🔥🔥Favourite Recipe View🔥🔥";
         var vm = new FavouriteRecipeViewModel(MemberController, (Member)loggedUser, RecipeController);
         ContentViewModel = vm;
     }
 
     public void UpdateRatingView(Recipe recipe)
     {
-        Title = "Recipe rating";
+        Title = "🔥🔥Recipe rating🔥🔥";
         var vm = new RecipeRatingViewModel(RecipeController, (Member)loggedUser, recipe);
         ContentViewModel = vm;
 
@@ -435,7 +435,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void DeleteRatingView(Recipe recipe)
     {
-        Title = "Recipe rating reset (Admin)";
+        Title = "🔥🔥Recipe rating reset (Admin)🔥🔥";
         var vm = new DeleteRatingViewModel(recipe);
         ContentViewModel = vm;
 
