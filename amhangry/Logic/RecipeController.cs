@@ -54,7 +54,7 @@ public class RecipeController
         //Add existing tags from database to the list
         foreach (Tag tag in dbTags)
         {
-            if(tag.Name == null || tag.Name == "")
+            if (tag.Name == null || tag.Name == "")
             {
                 throw new ArgumentException("The tag cannot be null or empty!");
             }
@@ -497,7 +497,7 @@ public class RecipeController
     /// Deletes the specified recipe from the list of recipes.
     /// </summary>
     /// <param name="recipe">The recipe to be deleted.</param>
-     /// <exception cref="ArgumentException">Thrown if the recipe doesn't exist in the db or is null .</exception>
+    /// <exception cref="ArgumentException">Thrown if the recipe doesn't exist in the db or is null .</exception>
     public void DeleteRecipeDB(Recipe recipe)
     {
         if (recipe == null)
