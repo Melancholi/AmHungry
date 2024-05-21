@@ -239,7 +239,7 @@ public class MemberControllerDBTests
     public void TestDeleteMyAccountMemberIsNull()
     {
         //Arrange
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -267,7 +267,7 @@ public class MemberControllerDBTests
     public void TestRemoveMemberDescriptionMemberIsNull()
     {
         //Arrange
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -297,7 +297,7 @@ public class MemberControllerDBTests
     public void TestRemoveProfilePictureMemberIsNull()
     {
         //Arrang
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -325,7 +325,7 @@ public class MemberControllerDBTests
     public void TestUpdatePasswordMemberIsNull()
     {
         //Arrange
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -369,7 +369,7 @@ public class MemberControllerDBTests
     public void TestUpdateProfilePictureMemberIsNull()
     {
         //Arrange
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -397,7 +397,7 @@ public class MemberControllerDBTests
     public void TestUpdateUserDescriptionMemberIsNull()
     {
         //Arrange
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);
@@ -496,7 +496,7 @@ public class MemberControllerDBTests
     {
         //Arrange
         //var existingMembers = new Member("Danny", "123456   ");
-        var dataSet = new List<Member> {  }.AsQueryable();
+        var dataSet = new List<Member> { }.AsQueryable();
         var mockSet = setUpMockSetMember(dataSet);
         IConsole mockWrite = new MockWriter();
         var mockContext = setUpMockContext(mockSet);

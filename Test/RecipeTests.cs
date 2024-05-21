@@ -13,7 +13,7 @@ public class RecipeTests
         Member Danny = new Member("danny", "no password");
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, unit);
+        Ingredient apple = new Ingredient("apple", "Fruit", 10, 10, 10, 10, 50, unit);
         RecipeIngredient applerecipe = new RecipeIngredient();
         applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
@@ -37,7 +37,7 @@ public class RecipeTests
         Member Danny = new Member("danny", "no password");
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, unit);
+        Ingredient apple = new Ingredient("apple", "Fruit", 10, 10, 10, 10, 50, unit);
         RecipeIngredient applerecipe = new RecipeIngredient();
         applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
@@ -108,7 +108,7 @@ public class RecipeTests
         Member Danny = new Member("danny", "no password");
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, unit);
+        Ingredient apple = new Ingredient("apple", "Fruit", 10, 10, 10, 10, 50, unit);
         RecipeIngredient applerecipe = new RecipeIngredient();
         applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
@@ -128,7 +128,7 @@ public class RecipeTests
         Member Danny = new Member("danny", "no password");
         List<RecipeIngredient> ingredientsList = new List<RecipeIngredient>();
         UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, unit);
+        Ingredient apple = new Ingredient("apple", "Fruit", 10, 10, 10, 10, 50, unit);
         RecipeIngredient applerecipe = new RecipeIngredient();
         applerecipe.Ingredient = apple;
         applerecipe.Quantity = 1;
@@ -331,7 +331,7 @@ public class RecipeTests
         Member Danny = new Member("danny", "no password");
         List<RecipeIngredient> ingredientsList = null;
         UnitEntity unit = new UnitEntity(Unit.Gram);
-        Ingredient apple = new Ingredient("apple", "Fruit", 221, 133, 1000, 1000, 50, unit);
+        Ingredient apple = new Ingredient("apple", "Fruit", 10, 10, 10, 10, 50, unit);
 
         List<Instruction> instructions = new List<Instruction> { new Instruction("put in the oven") };
         List<Tag> tags = new List<Tag> { new Tag("desert"), new Tag("hot") };

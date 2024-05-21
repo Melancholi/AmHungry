@@ -386,7 +386,6 @@ public class IngredientController
     /// <param name="ingredient">The ingredient to create.</param>
     public void CreateIngredient(Ingredient ingredient)
     {
-        // Query if ingredient already exists 
         var existingIngredient = _context.Ingredients
             .FirstOrDefault(i => i.Name == ingredient.Name);
         Console.WriteLine(existingIngredient);
@@ -404,8 +403,6 @@ public class IngredientController
     /// <param name="unit">The unit entity to create.</param>
     public void CreateUnit(UnitEntity unit)
     {
-
-        //query if it exist
         var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit.Unit);
 
         if (existingUnit != null)
@@ -424,7 +421,6 @@ public class IngredientController
     /// <param name="ingredient">The ingredient to delete.</param>
     public void DeleteIngredient(Ingredient ingredient)
     {
-        // Check if the ingredient already exists in the database
         var existingIngredient = _context.Ingredients
             .FirstOrDefault(i => i.Name == ingredient.Name);
 
