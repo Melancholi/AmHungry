@@ -32,15 +32,27 @@
         </Style>
 
         <Style Selector="TextBox">
+            <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="Padding" Value="10"/>
             <Setter Property="Margin" Value="5"/>
         </Style>
 
         <Style Selector="ComboBox">
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="Padding" Value="10"/>
             <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style Selector="ComboBoxItem">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="DataTemplate > TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="2"/>
         </Style>
     </UserControl.Styles>
 
@@ -60,7 +72,7 @@
 				<ComboBox  ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSortOption}" >
 					<ComboBox.ItemTemplate>
 						<DataTemplate>
-							<TextBlock Text="{Binding}"/>
+							<TextBlock Foreground="White" Text="{Binding}"/>
 						</DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
@@ -86,7 +98,7 @@
 								<TextBlock Text="{Binding Fats, StringFormat='Fats: {0}'}" Padding="2" />
 								<TextBlock Text="{Binding Carbs, StringFormat='Carbs: {0}'}" Padding="2" />
 								<TextBlock Text="{Binding Calories, StringFormat='Calories: {0} '}" Padding="2" />
-								<TextBlock Text="{Binding Cost, StringFormat='Cost: {0}$ '}" Padding="2" />
+								<TextBlock Text="{Binding Cost, StringFormat='Cost: {0:F2}$ '}" Padding="2" />
                                 <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
                             </StackPanel>
                         </Border>
