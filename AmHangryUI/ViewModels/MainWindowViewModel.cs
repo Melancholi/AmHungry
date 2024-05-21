@@ -98,7 +98,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
-        ShowNutrients = ReactiveCommand.Create<Recipe>(NurientsDetails);
+        ShowNutrients = ReactiveCommand.Create<Recipe>(NutrientsDetails);
         ShowLogin();
     }
 
@@ -477,18 +477,25 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    public void NurientsDetails(Recipe recipe)
+    public void NutrientsDetails(Recipe recipe)
     {
         Title = "🔥🔥Nutrients Details🔥🔥";
         var vm = new NutrientsDisplayViewModel(recipe);
         ContentViewModel = vm;
-        var vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
-
-         vm.Back.Subscribe(_ =>
+        var vm2 = new ViewModelBase();
+        if (loggedUser is not Admin)
         {
-            Title = "🔥🔥Recipe Details🔥🔥";
-            ContentViewModel = vm2;
-        });
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        }
+        else
+        {
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
+        }
+        vm.Back.Subscribe(_ =>
+       {
+           Title = "🔥🔥Recipe Details🔥🔥";
+           ContentViewModel = vm2;
+       });
     }
 
 }
