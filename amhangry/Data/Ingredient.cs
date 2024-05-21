@@ -8,10 +8,10 @@ public class Ingredient
     private int _carbs;
     private double _cost;
     private double _amount;
-    private const int CHARACTER_LIMIT = 50; //Subject to change
-    private const int MAX_PROTEIN = 200; //Subject to change
-    private const int MAX_FAT = 200; //Subject to change
-    private const int MAX_CARBS = 200; //Subject to change
+    private const int CHARACTER_LIMIT = 50;
+    private const int MAX_PROTEIN = 200;
+    private const int MAX_FAT = 200;
+    private const int MAX_CARBS = 200;
 
     public int IngredientId { get; set; }
 
@@ -34,17 +34,17 @@ public class Ingredient
             throw new ArgumentNullException("Error in the ingredient constructor. Either the fields are null or under 0!");
         }
 
-        if(amount <= 0)
+        if (amount <= 0)
         {
             throw new ArgumentException("The Amount field needs to be higher than 0!");
         }
-        _name = name;
-        _category = category;
-        _protein = protein;
-        _fat = fat;
-        _carbs = carbs;
-        _cost = cost;
-        _amount = amount;
+        Name = name;
+        Category = category;
+        Protein = protein;
+        Fat = fat;
+        Carbs = carbs;
+        Cost = cost;
+        Amount = amount;
         UnitEntity = unit;
     }
 
@@ -143,7 +143,10 @@ public class Ingredient
         get { return _amount; }
         set
         {
-            CheckIfNegativeNumberDouble(value, "amount");
+            if (value <= 0)
+            {
+                throw new ArgumentException("The amount field cannot be 0 or negative!");
+            }
             _amount = value;
         }
     }

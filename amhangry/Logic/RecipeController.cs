@@ -1,5 +1,3 @@
-using System.ComponentModel;
-using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
 using UserNameSpace;
 using System.Linq;
@@ -34,14 +32,6 @@ public class RecipeController
         .Include(r => r.Rates)
         .ToList();
         return searchRecipesList;
-    }
-
-    public List<Recipe> GetFavoriteRecipes(Member member)
-    {
-        List<Recipe> favoriteRecipes = _context.Recipes
-            .Where(r => member.FavoriteRecipes.Any(fr => fr.RecipeId == r.RecipeId))
-            .ToList();
-        return favoriteRecipes;
     }
 
     /// <summary>
@@ -92,7 +82,7 @@ public class RecipeController
     /// </summary>
     /// <param name="username">The username of the user providing the rating.</param>
     /// <param name="rating">The rating provided by the user.</param>
-    /// <exception cref="ArgumentException">Thrown if the rating is invalid (Invalid int rating, owner rating their own recipe).</exception>
+    /// <exception cref="ArgumentException">Thrown if the rating is invalid/null .</exception>
     public void RateRecipeDB(string username, double rating, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -100,16 +90,8 @@ public class RecipeController
             throw new ArgumentNullException("Recipe cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.RateRecipe(username, rating);
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The rating is invalid");
-        // }
+        recipeToUpdate.RateRecipe(username, rating);
+        _context.SaveChanges();
 
     }
 
@@ -117,6 +99,7 @@ public class RecipeController
     /// Deletes the rating provided by the specified user for the provided recipe.
     /// </summary>
     /// <param name="username">The username of the user whose rating is to be deleted.</param>
+    /// <exception cref="ArgumentException">Thrown if the Recipe is null or if the user hasn't rated the recipe .</exception>
     public void DeleteRatingRecipeDB(string username, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -142,22 +125,13 @@ public class RecipeController
         }
 
         bool nameExist = _context.Recipes.Any(recipe => recipe.Name.Equals(name));
-        // try
-        // {
-            if (nameExist)
-            {
-                throw new ArgumentException("This new recipe name already exists in the database ");
-            }
-            recipeToUpdate.Name = name;
-            _context.SaveChanges();
-        // }
 
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe name isn't updated because the new name doesn't meet the criteria");
-        // }
-
+        if (nameExist)
+        {
+            throw new ArgumentException("This new recipe name already exists in the database ");
+        }
+        recipeToUpdate.Name = name;
+        _context.SaveChanges();
 
     }
 
@@ -173,16 +147,8 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.Description = description;
-            _context.SaveChanges();
-        //}
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's description isn't updated because the new description doesn't meet the criteria");
-        // }
+        recipeToUpdate.Description = description;
+        _context.SaveChanges();
 
     }
 
@@ -191,7 +157,7 @@ public class RecipeController
     /// Updates the preparation time of the provided recipe.
     /// </summary>
     /// <param name="preparationTime">The new preparation time for the recipe.</param>
-    /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new preparation time doesn't meet the criteria or the recipe is null</exception>
     public void UpdatePreparationTimeDB(double preparationTime, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -199,17 +165,8 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.PreparationTime = preparationTime;
-            _context.SaveChanges();
-
-        //}
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        // }
+        recipeToUpdate.PreparationTime = preparationTime;
+        _context.SaveChanges();
 
     }
 
@@ -217,7 +174,7 @@ public class RecipeController
     /// Updates the cooking time of the provided recipe.
     /// </summary>
     /// <param name="cookingTime">The new cooking time for the recipe.</param>
-    /// <exception cref="ArgumentException">Thrown if the new cooking time doesn't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new cooking time doesn't meet the criteria or the recipe is null.</exception>
     public void UpdateCookingTimeDB(double cookingTime, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -225,16 +182,8 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.CookingTime = cookingTime;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's cooking time isn't updated because the new preration time doesn't meet the criteria");
-        // }
+        recipeToUpdate.CookingTime = cookingTime;
+        _context.SaveChanges();
 
     }
 
@@ -242,7 +191,7 @@ public class RecipeController
     /// Updates the instructions of the provided recipe.
     /// </summary>
     /// <param name="instructions">The new list of instructions for the recipe.</param>
-    /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new instructions don't meet the criteria or the recipe is null.</exception>
     public void UpdateRecipeInstructionsDB(List<Instruction> instructions, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -250,24 +199,15 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.Instructions = instructions;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's instructions isn't updated because the new instructions doesn't meet the criteria");
-        // }
-
+        recipeToUpdate.Instructions = instructions;
+        _context.SaveChanges();
     }
 
     /// <summary>
     /// Updates the tags of the provided recipe.
     /// </summary>
     /// <param name="tags">The new list of tags for the recipe.</param>
-    /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new tags don't meet the criteria or the recipe is null.</exception>
     public void UpdateRecipeTagsDB(List<Tag> tags, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -302,16 +242,8 @@ public class RecipeController
             }
         }
 
-        // try
-        // {
-            recipeToUpdate.Tags = tagsToAdd;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's tags isn't updated because the new tags doesn't meet the criteria");
-        // }
+        recipeToUpdate.Tags = tagsToAdd;
+        _context.SaveChanges();
 
     }
 
@@ -319,7 +251,7 @@ public class RecipeController
     /// Updates the servings of the provided recipe.
     /// </summary>
     /// <param name="servings">The new number of servings for the recipe.</param>
-    /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new serving size doesn't meet the criteria or the recipe is null.</exception>
     public void UpdateRecipeServingDB(int servings, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -327,23 +259,15 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.Servings = servings;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's preparation time isn't updated because the new preration time doesn't meet the criteria");
-        // }
+        recipeToUpdate.Servings = servings;
+        _context.SaveChanges();
 
     }
 
     /// <summary>
     /// Updates the recipe ingredients of the provided recipe.
     /// </summary>
-    /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria.</exception>
+    /// <exception cref="ArgumentException">Thrown if the new ingredients don't meet the criteria or the recipe is null.</exception>
     public void UpdateRecipeIngredientsDB(List<RecipeIngredient> recipeIngredients, Recipe recipeToUpdate)
     {
         if (recipeToUpdate == null)
@@ -351,16 +275,8 @@ public class RecipeController
             throw new ArgumentNullException("Recipe to be updated cannot be null");
         }
 
-        // try
-        // {
-            recipeToUpdate.RecipeIngredients = recipeIngredients;
-            _context.SaveChanges();
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        //     Console.WriteLine("The recipe's ingredients isn't updated because the new ingredients doesn't meet the criteria");
-        // }
+        recipeToUpdate.RecipeIngredients = recipeIngredients;
+        _context.SaveChanges();
 
     }
 
@@ -577,6 +493,7 @@ public class RecipeController
     /// Deletes the specified recipe from the list of recipes.
     /// </summary>
     /// <param name="recipe">The recipe to be deleted.</param>
+     /// <exception cref="ArgumentException">Thrown if the recipe doesn't exist in the db or is null .</exception>
     public void DeleteRecipeDB(Recipe recipe)
     {
         if (recipe == null)
@@ -594,7 +511,6 @@ public class RecipeController
         {
             throw new ArgumentException("Recipe to be deleted isn't in the database");
         }
-
 
     }
     /// <summary>
@@ -669,5 +585,16 @@ public class RecipeController
         return members;
     }
 
-    
+    /// <summary>
+    /// Gets all favorite recipes from a member
+    /// </summary>
+    /// <returns>List of favorite recipes of specific member from the database</returns>
+    public List<Recipe> GetFavoriteRecipes(Member member)
+    {
+        List<Recipe> favoriteRecipes = _context.Recipes
+            .Where(r => member.FavoriteRecipes.Any(fr => fr.RecipeId == r.RecipeId))
+            .ToList();
+        return favoriteRecipes;
+    }
+
 }
