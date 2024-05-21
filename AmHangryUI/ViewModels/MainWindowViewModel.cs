@@ -1,4 +1,4 @@
-﻿using System.Reactive.Linq;
+using System.Reactive.Linq;
 using ReactiveUI;
 using UserNameSpace;
 namespace AmHangryUI.ViewModels;
