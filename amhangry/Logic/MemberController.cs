@@ -180,7 +180,7 @@ public class MemberController : UserController
         }
         Member memberToAdd = new Member(username, password);
         _context.Members.Add(memberToAdd);
-        
+
         _context.SaveChanges();
     }
 
@@ -236,13 +236,6 @@ public class MemberController : UserController
                         throw new ArgumentException("Recipe already exists in favorite list");
                     }
                 }
-                // foreach (Recipe r in memberToUpdate.OwnedRecipes)
-                // {
-                //     if(r.Equals(recipe))
-                //     {
-                //         throw new ArgumentException("You cannot add your own recipe as a favourites")
-                //     }
-                // }
             }
             if (memberToUpdate.FavoriteRecipes != null)
             {
@@ -306,7 +299,7 @@ public class MemberController : UserController
     {
         if (memberToUpdate != null && memberToUpdate.FavoriteRecipes != null)
         {
-            FavoriteRecipe removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault( fr => fr.Recipe.RecipeId == recipe.RecipeId);
+            FavoriteRecipe removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault(fr => fr.Recipe.RecipeId == recipe.RecipeId);
             if (removeFavRecipe != null)
             {
                 memberToUpdate.FavoriteRecipes.Remove(removeFavRecipe);
@@ -432,17 +425,8 @@ public class MemberController : UserController
             throw new ArgumentNullException(nameof(newPassword), "The new password cannot be null or empty!");
         }
 
-        // try
-        // {
-            memberToUpdate.Password = newPassword;
-            _context.SaveChanges();
-            // Console.WriteLine("Password changed successfully! Do NOT share with anyone.");
-        // }
-        // catch (ArgumentException e)
-        // {
-        //     Console.WriteLine("Unable to update password");
-        //     Console.WriteLine(e.Message);
-        // }
+        memberToUpdate.Password = newPassword;
+        _context.SaveChanges();
     }
 
 
@@ -532,10 +516,11 @@ public class MemberController : UserController
     /// </summary>
     /// <param name="member"></param>
     /// <returns></returns>
-    public List<Recipe> GetOwnedRecipes(Member member){
+    public List<Recipe> GetOwnedRecipes(Member member)
+    {
         return _context.Recipes
         .Where(r => r.Owner.Username == member.Username)
-        .Include(r=> r.Rates)
+        .Include(r => r.Rates)
         .Include(r => r.Instructions)
         .Include(r => r.Tags)
         .Include(r => r.RecipeIngredients)
