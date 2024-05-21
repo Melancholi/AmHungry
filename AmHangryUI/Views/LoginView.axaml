@@ -22,7 +22,8 @@
 		<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 			<Button Command="{Binding Register}">Register</Button>
-			<Button Command="{Binding Login}">Login</Button>
+			<Button Command="{Binding Login}">Member Login</Button>
+			<Button Command="{Binding AdminLogin}">Admin Login</Button>
 		</StackPanel>
 
 	</StackPanel>

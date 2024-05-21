@@ -157,4 +157,11 @@ public class AdminController : UserController
         members.Remove(member);
         return members;
     }
+
+    public Admin GetAdmin(string username)
+    {
+        var admin = _context.Admins
+        .FirstOrDefault(m => m.Username == username);
+        return admin;
+    }
 }

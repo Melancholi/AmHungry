@@ -9,8 +9,8 @@ namespace AmHangryUI.ViewModels
 {
     public class RecipeDisplayViewModel : ViewModelBase
     {
-        public MemberController MemberController { get; set; }
-        public Member? loggedUser;
+        public UserController userController { get; set; }
+        public User? loggedUser;
         private Recipe _recipe;
         public Recipe Recipe
         {
@@ -27,10 +27,10 @@ namespace AmHangryUI.ViewModels
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddToFavoriteCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> UnitConversionCommand { get; }
-        public RecipeDisplayViewModel(Recipe recipe, MemberController mc, Member user)
+        public RecipeDisplayViewModel(Recipe recipe, UserController uc, User user)
         {
             Recipe = recipe;
-            MemberController = mc;
+            userController = uc;
             loggedUser = user;
 
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
@@ -41,7 +41,8 @@ namespace AmHangryUI.ViewModels
         {
             try
             {
-                MemberController.AddFavRecipe(Recipe, loggedUser);
+                MemberController mc = (MemberController) userController;
+                mc.AddFavRecipe(Recipe, (Member)loggedUser);
                 ShowMessage("You have successfully added the recipe to your favorite list!");
             }
             catch (Exception e)
