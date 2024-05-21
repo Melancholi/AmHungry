@@ -40,14 +40,19 @@
 
 //         List<Ingredient> dbingredients = new List<Ingredient>{
 //             new Ingredient("Flour", "Grains", 13, 1, 95, 2.00, 100, gramUnit),
-//             new Ingredient("Eggs", "Dairy", 6, 5, 1, 3.97, 71, gramUnit),
-//             new Ingredient("Tomatoes", "Vegetables", 1, 0, 5, 0.62, 125, gramUnit),
+//             new Ingredient("Egg", "Dairy", 6, 5, 1, 0.33, 50, gramUnit)
+//             new Ingredient("Tomato", "Vegetables", 1, 0, 5, 0.62, 100, gramUnit),
+//             new Ingredient("Almond", "Nuts", 21, 50, 22, 7.50, 100, gramUnit),
+//             new Ingredient("Broccoli", "Vegetables", 3, 0, 7, 2.30, 500, gramUnit),
+//             new Ingredient("Beef", "Meat", 26, 20, 0, 4.00, 300, gramUnit),
+//             new Ingredient("Banana", "Fruits", 1, 0, 23, 0.20, 120, gramUnit),
+//             new Ingredient("Milk", "Dairy", 4, 4, 5, 0.26, 1000, milliliterUnit),
 //             new Ingredient("Chicken Breast", "Meat", 31, 4, 0, 1.51, 100, gramUnit),
 //             new Ingredient("Rice", "Grains", 3, 1, 28, 0.50, 100, gramUnit),
 //             new Ingredient("Spinach", "Vegetables", 2, 0, 4, 4.22, 100, gramUnit),
 //             new Ingredient("Milk", "Dairy", 4, 4, 5, 0.26, 100, milliliterUnit),
 //             new Ingredient("Water", "Beverages", 0, 0, 0, 1.50, 100, literUnit),
-//             new Ingredient("Melon", "Fruits", 24, 6, 190, 4.50, 3, kilogramUnit)
+//             new Ingredient("Melon", "Fruits", 24, 6, 190, 4.50, 1, kilogramUnit)
 //         };
 //         foreach(Ingredient ingredient in dbingredients){
 //             ingredientController.CreateIngredient(ingredient);
@@ -85,7 +90,7 @@
 //                                         new List<Tag>{new Tag("Warm"), new Tag("Tasty")},
 //                                         2,
 //                                         new List<RecipeIngredient>{new RecipeIngredient{
-//                                             Ingredient = ingredientController.SearchByExactName("Tomatoes"),
+//                                             Ingredient = ingredientController.SearchByExactName("Tomato"),
 //                                             Quantity = 250
 //                                         }, new RecipeIngredient{
 //                                             Ingredient = ingredientController.SearchByExactName("Water"),
@@ -104,7 +109,7 @@
 //                                             Ingredient = ingredientController.SearchByExactName("Melon"),
 //                                             Quantity = 6
 //                                         }, new RecipeIngredient{
-//                                             Ingredient = ingredientController.SearchByExactName("Tomatoes"),
+//                                             Ingredient = ingredientController.SearchByExactName("Tomato"),
 //                                             Quantity = 375
 //                                         }});
 //     }
