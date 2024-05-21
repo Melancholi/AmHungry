@@ -50,12 +50,6 @@ public class IngredientController
         }
     }
 
-    // public IngredientController(List<Ingredient> ingredients)
-    // {
-    //     Ingredients = ingredients;
-    //     CurrentIngredient = ingredients[0];
-    // }
-
     public IngredientController()
     {
         _context = new RecipeContext();
@@ -157,7 +151,6 @@ public class IngredientController
         _context.SaveChanges();
     }
 
-    //Query by field methods
     public List<Ingredient> SearchByAmount(double amount)
     {
         var ingredientsList = _context.Ingredients
@@ -281,7 +274,6 @@ public class IngredientController
 
     public void CreateIngredient(Ingredient ingredient)
     {
-        // Query if ingredient already exists 
         var existingIngredient = _context.Ingredients
             .FirstOrDefault(i => i.Name == ingredient.Name);
         Console.WriteLine(existingIngredient);
@@ -296,8 +288,6 @@ public class IngredientController
 
     public void CreateUnit(UnitEntity unit)
     {
-
-        //query if it exist
         var existingUnit = _context.UnitEntities.FirstOrDefault(u => u.Unit == unit.Unit);
 
         if (existingUnit != null)
@@ -309,11 +299,8 @@ public class IngredientController
         _context.SaveChanges();
     }
 
-
-    //DELETE
     public void DeleteIngredient(Ingredient ingredient)
     {
-        // Check if the ingredient already exists in the database
         var existingIngredient = _context.Ingredients
             .FirstOrDefault(i => i.Name == ingredient.Name);
 
