@@ -54,6 +54,10 @@ public class RecipeController
         //Add existing tags from database to the list
         foreach (Tag tag in dbTags)
         {
+            if(tag.Name == null || tag.Name == "")
+            {
+                throw new ArgumentException("The tag cannot be null or empty!")
+            }
             bool dbTagExist = tags.Any(t => t.Name.Equals(tag.Name));
 
             if (dbTagExist)

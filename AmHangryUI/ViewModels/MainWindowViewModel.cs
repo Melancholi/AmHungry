@@ -1,11 +1,6 @@
-﻿using System.Reactive.Linq;
+using System.Reactive.Linq;
 using ReactiveUI;
-using System;
 using UserNameSpace;
-using System.Collections.Generic;
-using AmHangryUI.Views;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Linq.Expressions;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -73,12 +68,13 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng { get; }
     public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipeFromRecent { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
+    // public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
+    // public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowNutrients { get; }
     public MainWindowViewModel()
@@ -90,6 +86,7 @@ public class MainWindowViewModel : ViewModelBase
         AdminController = new AdminController(RecipeContext);
 
         ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        ShowRecipeFromRecent = ReactiveCommand.Create<Recipe>(RecipeDetailsFromRecent);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
@@ -107,11 +104,9 @@ public class MainWindowViewModel : ViewModelBase
         VisibleNavigation = false;
         LoginViewModel vm = new(MemberController, AdminController);
         ContentViewModel = vm;
-
         vm.Register.Subscribe(_ =>
         {
-            try
-            {
+            try{
                 HomePage(vm.RegisterUser());
             }
             catch (ArgumentException e)
@@ -180,14 +175,26 @@ public class MainWindowViewModel : ViewModelBase
 
     public void RecipeDetails(Recipe recipe)
     {
-        //List<Recipe> test = RecipeController.getAllRecipesDB(); //test
-        //Recipe recipe = test[test.Count - 1]; //test
-
         Title = "🔥🔥Recipe Details🔥🔥";
         if (loggedUser is not Admin)
         {
             MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
-            var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+            var vm = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
+            ContentViewModel = vm;
+        }
+        else
+        {
+            var vm = new RecipeDisplayViewModel(recipe, AdminController, loggedUser);
+            ContentViewModel = vm;
+        }
+    }
+
+    public void RecipeDetailsFromRecent(Recipe recipe)
+    {
+        Title = "🔥🔥Recipe Details🔥🔥";
+        if(loggedUser is not Admin)
+        {
+            var vm = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
             ContentViewModel = vm;
         }
         else
@@ -497,5 +504,4 @@ public class MainWindowViewModel : ViewModelBase
            ContentViewModel = vm2;
        });
     }
-
 }
