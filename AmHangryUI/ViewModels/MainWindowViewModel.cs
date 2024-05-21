@@ -64,6 +64,8 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
 
+    public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
+
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -79,6 +81,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteRating = ReactiveCommand.Create<Recipe>(DeleteRatingView);
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
+        ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
         ShowLogin();
     }
 
@@ -211,6 +214,20 @@ public class MainWindowViewModel : ViewModelBase
     {
         Title = "🔥🔥My Profile🔥🔥";
         var vm = new ProfileViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+
+    public void AccountModificationView()
+    {
+        Title = "🔥🔥Admin Modification🔥🔥";
+        var vm = new AccountModificationViewModel(MemberController);
+        ContentViewModel = vm;
+    }
+
+    public void ProfileViewAdmin(Member member)
+    {
+        Title = "🔥🔥Modding " + member.Username + " Profile🔥🔥";
+        var vm = new ProfileViewModel(MemberController, member);
         ContentViewModel = vm;
     }
     public void EditUsernameView()
@@ -395,8 +412,8 @@ public class MainWindowViewModel : ViewModelBase
         Title = "🔥🔥Edit Password🔥🔥";
         var vm = new EditPasswordViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
-    }   
+    }
 
-    
+
 
 }
