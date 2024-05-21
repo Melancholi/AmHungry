@@ -46,7 +46,7 @@ namespace AmHangryUI.ViewModels
         {
             recipeController = rc;
             ingredientController = ic;
-            List<string> options = new List<string> { "ALL", "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredient", "By Ingredient", "By Ratings" };
+            List<string> options = new List<string> { "ALL", "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredients", "By Ingredients", "By 1 Ingredient", "By Ratings" };
             SearchOptions = new ObservableCollection<string>(options);
 
             List<string> sortOptions = new List<string> { "name", "owner", "time", "rating", "serving", "calories", "proteins", "fats", "carbs", "cost" };
@@ -136,7 +136,7 @@ namespace AmHangryUI.ViewModels
 
                     break;
 
-                case "By Ingredient":
+                case "By Ingredients":
                     ShowError("");
                     string[] strIngredients = Input.Split(' ');
                     bool validIngredients = true;
@@ -160,7 +160,7 @@ namespace AmHangryUI.ViewModels
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByIngredients(ingredients));
                     break;
 
-                case "By Exact Ingredient":
+                case "By Exact Ingredients":
                     ShowError("");
                     string[] ingredientsArray = Input.Split(' ');
                     bool validIngredientsList = true;
@@ -184,6 +184,26 @@ namespace AmHangryUI.ViewModels
                     }
                     if (validIngredientsList)
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByExactIngredients(ingredientsList));
+                    break;
+                    
+                case "By 1 Ingredient":
+                    ShowError("");
+                    bool validIngredient = true;
+                    List<string> oneIngredientList = new List<string>();
+                    try
+                    {
+                        Ingredient i = ingredientController.SearchByExactName(Input);
+                        oneIngredientList.Add(Input);
+                    }
+                    catch (Exception e)
+                    {
+                        validIngredient = false;
+                        ShowError(e.Message);
+                        RecipeList = new ObservableCollection<Recipe>();
+                        break;
+                    }
+                    if (validIngredient)
+                        RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByIngredients(oneIngredientList));
                     break;
 
                 case "By Ratings":
