@@ -5,6 +5,7 @@ using UserNameSpace;
 using System.Collections.Generic;
 using AmHangryUI.Views;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using System.Linq.Expressions;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -63,9 +64,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
-
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
-
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -413,6 +412,15 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new EditPasswordViewModel(MemberController, loggedUser);
         ContentViewModel = vm;
     }
+
+    public void EditProfilePictureView()
+    {
+        Title = "🔥🔥Edit Profile Picture🔥🔥";
+        var vm = new ProfilePictureViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+
+   
 
 
 

@@ -1,5 +1,7 @@
 using ReactiveUI;
 using UserNameSpace;
+using System.IO;
+
 using System.Windows.Input;
 using System.Reactive;
 using System.ComponentModel;
@@ -27,6 +29,8 @@ namespace AmHangryUI.ViewModels
         private string _myRecipes;
         private ViewModelBase _contentViewModel;
 
+
+
         public ProfileViewModel(MemberController memberControler, User currentUser)
         {
             SelectedUser = currentUser;
@@ -36,6 +40,7 @@ namespace AmHangryUI.ViewModels
             UserDescription = ((Member)SelectedUser).UserDescription;
             MemberData = SelectedUser.ToString();
             MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
+            
         }
 
         public string MyRecipes
@@ -102,11 +107,7 @@ namespace AmHangryUI.ViewModels
             MemberController.DeleteMyAccount((Member)_selectedUser);
              
         }
-        public void NewImage()
-        {
-            MemberController.RemoveProfilePicture((Member)_selectedUser);
-            ProfilePicture = NewValue;
-        }   
+        
       
         
 
