@@ -7,13 +7,16 @@ using Avalonia.Controls;
 using Avalonia;
 using System.Collections.Generic;
 using System;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Markup.Xaml;
 
 namespace AmHangryUI.ViewModels
 {
     public class ProfileViewModel : ViewModelBase
     {
         private MemberController _memberController;
-        private User _loggedUser;
+        private User _selectedUser;
         private string _memberData;
         private string _userName;
         private string _profilePicture;
@@ -26,13 +29,13 @@ namespace AmHangryUI.ViewModels
 
         public ProfileViewModel(MemberController memberControler, User currentUser)
         {
-            LoggedUser = currentUser;
+            SelectedUser = currentUser;
             MemberController = memberControler;
-            UserName = LoggedUser.Username;
-            ProfilePicture = ((Member)LoggedUser).ProfilePicture;
-            UserDescription = ((Member)LoggedUser).UserDescription;
-            MemberData = LoggedUser.ToString();
-            MyRecipes = ((Member)LoggedUser).ListOwnedRecipe();
+            UserName = SelectedUser.Username;
+            ProfilePicture = ((Member)SelectedUser).ProfilePicture;
+            UserDescription = ((Member)SelectedUser).UserDescription;
+            MemberData = SelectedUser.ToString();
+            MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
         }
 
         public string MyRecipes
@@ -71,15 +74,15 @@ namespace AmHangryUI.ViewModels
 
 
 
-        public User LoggedUser
+        public User SelectedUser
         {
             get
             {
-                return _loggedUser;
+                return _selectedUser;
             }
             set
             {
-                _loggedUser = value;
+                _selectedUser = value;
             }
         }
         public MemberController MemberController
@@ -96,14 +99,15 @@ namespace AmHangryUI.ViewModels
 
         public void DeleteMyAccount()
         {
-            MemberController.DeleteMyAccount((Member)LoggedUser);
+            MemberController.DeleteMyAccount((Member)_selectedUser);
              
         }
         public void NewImage()
         {
-            MemberController.RemoveProfilePicture((Member)LoggedUser);
+            MemberController.RemoveProfilePicture((Member)_selectedUser);
             ProfilePicture = NewValue;
         }   
+      
         
 
 
