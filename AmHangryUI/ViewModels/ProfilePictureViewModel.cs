@@ -19,15 +19,15 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private Bitmap _profilePicture;
+        private string _profilePicture;
 
-        public Bitmap ProfilePicture
+        public string ProfilePicture
         {
             get => _profilePicture;
             set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
         }
 
-         public static Bitmap LoadFromResource(Uri resourceUri)
+        public static Bitmap LoadFromResource(Uri resourceUri)
         {
             return new Bitmap(AssetLoader.Open(resourceUri));
         }
@@ -41,8 +41,6 @@ namespace AmHangryUI.ViewModels
             _memberController = memberController;
             _loggedUser = loggedUser;
             var profilePicturePath = ((Member)loggedUser).ProfilePicture;
-            var absolutePath = Path.GetFullPath(profilePicturePath).Replace("\\", "/");
-            ProfilePicture = LoadFromResource(new Uri(absolutePath));
             UpdateProfilePictureCommand = ReactiveCommand.Create<string>(UpdateProfilePicture);
         }
 
@@ -76,6 +74,7 @@ namespace AmHangryUI.ViewModels
             try
             {
                 MemberController.UpdateProfilePicture(picture, (Member)LoggedUser);
+                ProfilePicture = picture;
                 Message = "Profile Picture Updated";
             }
             catch (Exception e)
