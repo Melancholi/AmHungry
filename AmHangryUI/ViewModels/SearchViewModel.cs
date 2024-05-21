@@ -195,7 +195,7 @@ namespace AmHangryUI.ViewModels
                     else
                     {
                         RecipeList = new ObservableCollection<Recipe>();
-                        ShowError("Enter a valid number for Rating");
+                        ShowError("Enter a valid number for Servings");
                     }
 
                     break;
