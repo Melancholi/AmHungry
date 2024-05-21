@@ -405,7 +405,9 @@ public class Recipe
 
     public double Calories => GetTotalCalories();
     public double Cost => GetTotalCost();
-
+    public double Fats => GetTotalFats();
+    public double Proteins => GetTotalProteins();
+    public double Carbs => GetTotalCarbs();
     //Methods
 
     /// <summary>

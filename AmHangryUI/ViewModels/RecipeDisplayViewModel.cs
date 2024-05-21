@@ -26,7 +26,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddToFavoriteCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> UnitConversionCommand { get; }
+        
         public RecipeDisplayViewModel(Recipe recipe, UserController uc, User user)
         {
             Recipe = recipe;
@@ -34,7 +34,6 @@ namespace AmHangryUI.ViewModels
             loggedUser = user;
 
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
-            UnitConversionCommand = ReactiveCommand.Create(ConvertIngredients);
         }
 
         public bool DecideVisiblityRating(){
@@ -57,17 +56,6 @@ namespace AmHangryUI.ViewModels
             {
                 ShowMessage(e.Message);
             }
-        }
-
-        public void ConvertIngredients()
-        {
-            // if (Recipe != null)
-            // {
-            //     foreach (var recipeIngredient in Recipe.RecipeIngredients)
-            //     {
-            //         recipeIngredient.Ingredient.Amount = recipeIngredient.Ingredient.UnitConversion();
-            //     }
-            // }
         }
 
         public void ShowMessage(string msg)

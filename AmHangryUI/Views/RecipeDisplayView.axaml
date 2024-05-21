@@ -128,8 +128,8 @@
 	</Grid>
 
   <Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding AddToFavoriteCommand}" x:CompileBindings="False" IsVisible="{Binding $parent[Window].DataContext.VisibleMember}">Add to my favorite list</Button>
-    <Button  IsVisible ="{Binding RatingFeatureVisibility}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RateRecipe}" CommandParameter="{Binding Recipe}">Rate the recipe</Button>
-	<Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding UnitConversionCommand}">Unit conversion</Button>
+    <Button  IsVisible ="{Binding $parent[Window].DataContext.VisibleMember}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RateRecipe}" CommandParameter="{Binding Recipe}">Rate the recipe</Button>
+	<Button  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowNutrients}" CommandParameter="{Binding Recipe}">Nutrients Breakdown</Button>
 	<TextBlock Text="{Binding Message}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
   </StackPanel>
 

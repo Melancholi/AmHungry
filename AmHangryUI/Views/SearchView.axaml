@@ -56,6 +56,14 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
+				<Button Command="{Binding SortCommand}">Sort</Button>
+				<ComboBox  ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSortOption}" >
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
             </StackPanel>
 
             <ItemsControl ItemsSource="{Binding RecipeList}" HorizontalAlignment="Center">
@@ -69,10 +77,16 @@
                         <Border BorderThickness="2" BorderBrush="#FF1333FF" Margin="20" CornerRadius="5">
                             <StackPanel Margin="10">
                                 <TextBlock Text="{Binding Name, StringFormat='Recipe name: {0}'}" Padding="2"/>
+								<TextBlock Text="{Binding Owner.Username, StringFormat='Owner: {0}'}" Padding="2"/>
                                 <TextBlock Text="{Binding PreparationTime, StringFormat='Preparation time: {0} minutes'}" Padding="2"/>
                                 <TextBlock Text="{Binding CookingTime, StringFormat='Cooking time: {0} minutes'}" Padding="2"/>
                                 <TextBlock Text="{Binding Servings, StringFormat='Servings: {0}'}" Padding="2"/>
                                 <TextBlock Text="{Binding Ratings, StringFormat='Rating: {0} stars'}" Padding="2"/>
+								<TextBlock Text="{Binding Proteins, StringFormat='Proteins: {0}'}" Padding="2" />
+								<TextBlock Text="{Binding Fats, StringFormat='Fats: {0}'}" Padding="2" />
+								<TextBlock Text="{Binding Carbs, StringFormat='Carbs: {0}'}" Padding="2" />
+								<TextBlock Text="{Binding Calories, StringFormat='Calories: {0} '}" Padding="2" />
+								<TextBlock Text="{Binding Cost, StringFormat='Cost: {0}$ '}" Padding="2" />
                                 <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
                             </StackPanel>
                         </Border>
@@ -80,7 +94,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="10"/>
-        </StackPanel>
-    </ScrollViewer>
+			<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+		</StackPanel>
+	</ScrollViewer>
 </UserControl>

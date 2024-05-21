@@ -1,11 +1,6 @@
-﻿using System.Reactive.Linq;
+using System.Reactive.Linq;
 using ReactiveUI;
-using System;
 using UserNameSpace;
-using System.Collections.Generic;
-using AmHangryUI.Views;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Linq.Expressions;
 namespace AmHangryUI.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
@@ -15,7 +10,7 @@ public class MainWindowViewModel : ViewModelBase
     public MemberController MemberController { get; set; }
     public RecipeController RecipeController { get; set; }
     public IngredientController IngredientController { get; set; }
-    public AdminController AdminController {get; set;}
+    public AdminController AdminController { get; set; }
     public User loggedUser = null!;
     public bool _visibleNavigation;
     public bool _visibleAdmin;
@@ -73,13 +68,15 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Ingredient, System.Reactive.Unit> DeleteIng { get; }
     public ReactiveCommand<Ingredient, System.Reactive.Unit> UpdateIngredient { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipe { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ShowRecipeFromRecent { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> RateRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRating { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> DeleteRecipe { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
-    public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
+    // public ReactiveCommand<Recipe, System.Reactive.Unit> ConfirmEditRecipe { get; }
+    // public ReactiveCommand<Recipe, System.Reactive.Unit> CancelEditRecipe { get; }
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
+    public ReactiveCommand<Recipe, System.Reactive.Unit> ShowNutrients { get; }
     public MainWindowViewModel()
     {
         RecipeContext = new RecipeContext();
@@ -89,6 +86,7 @@ public class MainWindowViewModel : ViewModelBase
         AdminController = new AdminController(RecipeContext);
 
         ShowRecipe = ReactiveCommand.Create<Recipe>(RecipeDetails);
+        ShowRecipeFromRecent = ReactiveCommand.Create<Recipe>(RecipeDetailsFromRecent);
         IngDetails = ReactiveCommand.Create<Ingredient>(IngredientDetails);
         DeleteIng = ReactiveCommand.Create<Ingredient>(DeleteIngredientView);
         UpdateIngredient = ReactiveCommand.Create<Ingredient>(UpdateIngredientView);
@@ -97,6 +95,7 @@ public class MainWindowViewModel : ViewModelBase
         DeleteRecipe = ReactiveCommand.Create<Recipe>(DeleteRecipeView);
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
+        ShowNutrients = ReactiveCommand.Create<Recipe>(NutrientsDetails);
         ShowLogin();
     }
 
@@ -105,11 +104,9 @@ public class MainWindowViewModel : ViewModelBase
         VisibleNavigation = false;
         LoginViewModel vm = new(MemberController, AdminController);
         ContentViewModel = vm;
-
         vm.Register.Subscribe(_ =>
         {
-            try
-            {
+            try{
                 HomePage(vm.RegisterUser());
             }
             catch (ArgumentException e)
@@ -140,14 +137,14 @@ public class MainWindowViewModel : ViewModelBase
                 vm.ShowError(e.Message);
                 ContentViewModel = vm;
             }
-            
+
         });
     }
 
     public void HomePage(User currentUser)
     {
         VisibleNavigation = true;
-        if(currentUser is Admin)
+        if (currentUser is Admin)
         {
             VisibleAdmin = true;
             VisibleMember = false;
@@ -178,14 +175,26 @@ public class MainWindowViewModel : ViewModelBase
 
     public void RecipeDetails(Recipe recipe)
     {
-        //List<Recipe> test = RecipeController.getAllRecipesDB(); //test
-        //Recipe recipe = test[test.Count - 1]; //test
+        Title = "🔥🔥Recipe Details🔥🔥";
+        if (loggedUser is not Admin)
+        {
+            MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
+            var vm = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
+            ContentViewModel = vm;
+        }
+        else
+        {
+            var vm = new RecipeDisplayViewModel(recipe, AdminController, loggedUser);
+            ContentViewModel = vm;
+        }
+    }
 
+    public void RecipeDetailsFromRecent(Recipe recipe)
+    {
         Title = "🔥🔥Recipe Details🔥🔥";
         if(loggedUser is not Admin)
         {
-            MemberController.AddSearchRecipe(recipe, (Member)loggedUser);
-            var vm = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+            var vm = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
             ContentViewModel = vm;
         }
         else
@@ -200,7 +209,7 @@ public class MainWindowViewModel : ViewModelBase
     public void OwnedRecipesView()
     {
         Title = "🔥🔥 My Recipes 🔥🔥";
-        if(loggedUser is Member member)
+        if (loggedUser is Member member)
         {
             var vm = new OwnedRecipesViewModel(MemberController, member, RecipeController);
             ContentViewModel = vm;
@@ -475,8 +484,24 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-   
-
-
-
+    public void NutrientsDetails(Recipe recipe)
+    {
+        Title = "🔥🔥Nutrients Details🔥🔥";
+        var vm = new NutrientsDisplayViewModel(recipe);
+        ContentViewModel = vm;
+        var vm2 = new ViewModelBase();
+        if (loggedUser is not Admin)
+        {
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, (Member)loggedUser);
+        }
+        else
+        {
+            vm2 = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
+        }
+        vm.Back.Subscribe(_ =>
+       {
+           Title = "🔥🔥Recipe Details🔥🔥";
+           ContentViewModel = vm2;
+       });
+    }
 }
