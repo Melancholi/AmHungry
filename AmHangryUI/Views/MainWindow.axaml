@@ -24,13 +24,13 @@
 
       <StackPanel Background="Blue" Grid.Column="0" Grid.Row="1" IsVisible="{Binding VisibleNavigation}">
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.UserHomeView}">🛖Homepage🛖</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">📄My Profile📄</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}" IsVisible="{Binding VisibleMember}">📄My Profile📄</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.OwnedRecipesView}" IsVisible="{Binding VisibleMember}">🍝My Recipes🍕</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.FavouriteRecipeView}" IsVisible="{Binding VisibleMember}">❤️My Favorite list❤️</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.RecentRecipeView}" IsVisible="{Binding VisibleMember}">👀My Recent list👀</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.IngredientsView}">🍒Ingredients list🍑</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.CreateRecipe}" IsVisible="{Binding VisibleMember}">🔨Create Recipe🔨</Button>
-        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}">🛒Search Recipe🛒</Button>
+        <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.SearchView}" IsVisible="{Binding VisibleMember}">🛒Search Recipe🛒</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AdminSearchView}" IsVisible="{Binding VisibleAdmin}">🛒(Admin) Search Recipe 🛒</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.OwnedRecipesView}" IsVisible="{Binding VisibleAdmin}">🚧(Admin) Update Recipe🚧</Button>
         <Button Foreground="White" Background="Transparent" HorizontalAlignment="Center" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.AccountModificationView}" IsVisible="{Binding VisibleAdmin}">🪛(Admin) Account modification🪛</Button>

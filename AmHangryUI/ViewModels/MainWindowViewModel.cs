@@ -131,7 +131,16 @@ public class MainWindowViewModel : ViewModelBase
         });
         vm.AdminLogin.Subscribe(_ =>
         {
-            HomePage(vm.LoginAdmin());
+            try
+            {
+                HomePage(vm.LoginAdmin());
+            }
+            catch (ArgumentException e)
+            {
+                vm.ShowError(e.Message);
+                ContentViewModel = vm;
+            }
+            
         });
     }
 
