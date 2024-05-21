@@ -7,7 +7,7 @@ public class ProgramDB
     {
         Console.WriteLine("Welcome to AmHangry!");
 
-        RecipeContext db = new RecipeContext();
+        RecipeContext db = RecipeContext.GetInstance();
         ConsoleWriter writer = new ConsoleWriter();
         MemberController memberService = new MemberController(db);
         IngredientController ingredientService = new IngredientController(db);

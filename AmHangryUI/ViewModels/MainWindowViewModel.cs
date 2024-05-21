@@ -1,4 +1,4 @@
-using System.Reactive.Linq;
+﻿using System.Reactive.Linq;
 using ReactiveUI;
 using UserNameSpace;
 namespace AmHangryUI.ViewModels;
@@ -79,7 +79,7 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowNutrients { get; }
     public MainWindowViewModel()
     {
-        RecipeContext = new RecipeContext();
+        RecipeContext = RecipeContext.GetInstance();
         MemberController = new MemberController(RecipeContext);
         RecipeController = new RecipeController(RecipeContext);
         IngredientController = new IngredientController(RecipeContext);
