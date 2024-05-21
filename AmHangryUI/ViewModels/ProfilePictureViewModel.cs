@@ -17,30 +17,24 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private string _username;
-        public string Username
+        private string _profilePicture;
+
+        public string ProfilePicture
         {
-            get => _username;
-            set => this.RaiseAndSetIfChanged(ref _username, value);
+            get => _profilePicture;
+            set => this.RaiseAndSetIfChanged(ref _profilePicture, value);
         }
-        public List<string> ProfilePictureNames { get; set; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> UpdateProfilePictureCommand { get; }
 
 
-        private string description;
-        public string Description
-        {
-            get => description;
-            set => this.RaiseAndSetIfChanged(ref description, value);
-        }
         public ProfilePictureViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
             _loggedUser = loggedUser;
+            var isValidObservable = this.WhenAnyValue(x => x.ProfilePicture, x => !string.IsNullOrEmpty(x));
+            UpdateProfilePictureCommand = ReactiveCommand.Create(()=>{UpdateProfilePicture();}, isValidObservable);
 
-            var assetsPath = Path.Combine(Directory.GetCurrentDirectory(), "Assets/profilepics/");
-            ProfilePictureNames = Directory.GetFiles(assetsPath, "*")
-                                           .Select(Path.GetFileName)
-                                           .ToList();
+            
         }
 
 
@@ -66,6 +60,19 @@ namespace AmHangryUI.ViewModels
             {
                 _memberController = value;
             }
+        }
+
+        public void UpdateProfilePicture()
+        {
+            try
+            {
+                MemberController.UpdateProfilePicture(ProfilePicture, (Member)LoggedUser);
+                Message = "Profile Picture Updated";
+            }
+            catch (Exception e)
+            {
+                Message = e.Message;
+            } 
         }
 
 

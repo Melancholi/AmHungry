@@ -10,23 +10,32 @@
    
     <DockPanel Background="Black" Grid.Column="1" Grid.Row="1">
         <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>
-        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding UpdateUsername}">Submit</Button>
-        <ItemsControl ItemsSource="{Binding ProfilePictureNames}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <StackPanel Orientation="Horizontal"/>
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Orientation="Vertical">
-                        <Image Source="{Binding}" Width="100" Height="100"/>
-                        <Button Command="{Binding $parent[ItemsControl].DataContext.SelectImageCommand}" CommandParameter="{Binding}">Select Image</Button>
-                        <Button Command="{Binding $parent[ItemsControl].DataContext.ProfileView}" CommandParameter="{Binding}">Done</Button>
-                    </StackPanel>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+        <TextBlock FontSize="25" Text="{Binding Message}" HorizontalAlignment="Center" />
+        <Grid VerticalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+                <Image Source="../Assets/Default.jpg" Width="200" Height="200"/>
+                <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding UpdateProfilePictureCommand}" CommandParameter="../Assets/Default.jpg">Select Image 1</Button>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+                <Image Source="../Assets/Default2.jpg" Width="200" Height="200"/>
+                <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding UpdateProfilePictureCommand}" CommandParameter="../Assets/Default2.jpg">Select Image 2</Button>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Vertical">
+                <Image Source="../Assets/Default3.png" Width="200" Height="200"/>
+                <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding UpdateProfilePictureCommand}" CommandParameter="../Assets/Default3.png">Select Image 3</Button>
+            </StackPanel>
+            <StackPanel Grid.Column="3" Orientation="Vertical">
+                <Image Source="../Assets/Default4.png" Width="200" Height="200"/>
+                <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding UpdateProfilePictureCommand}" CommandParameter="../Assets/Default4.png">Select Image 4</Button>
+            </StackPanel>
+        </Grid>
     </DockPanel>
 
 </UserControl>

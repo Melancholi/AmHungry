@@ -29,7 +29,7 @@
                     <Image  Margin="20" Height="200" Width="200" Source="{Binding ProfilePicture}"/>
                 </Panel>
                 <Panel Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                    <Button Margin="10,20,20,20" HorizontalAlignment="Left" x:CompileBindings="False" Command={"Binding $parent[Window].DataContext.EditProfilePictureView"} Content="Change Picture"/>
+                    <Button Margin="10,20,20,20" HorizontalAlignment="Left" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.EditProfilePictureView}" Content="Change Picture"/>
                 </Panel>
             </Grid>
 
