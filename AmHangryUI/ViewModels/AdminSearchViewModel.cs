@@ -20,9 +20,11 @@ namespace AmHangryUI.ViewModels
         }
 
         public string SelectedOption { get; set; }
+        public string SelectedSortOption { get; set; }
         public string Input { get; set; }
 
         public ObservableCollection<string> SearchOptions { get; set; }
+        public ObservableCollection<string> SortOptions { get; set; }
         public ObservableCollection<Recipe> _recipesList;
         public ObservableCollection<Recipe> RecipeList
         {
@@ -37,7 +39,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SearchCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RecipeCommand { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SortCommand { get; }
 
         public AdminSearchViewModel(RecipeController rc, IngredientController ic)
         {
@@ -46,7 +48,11 @@ namespace AmHangryUI.ViewModels
             List<string> options = new List<string> { "ALL", "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredient", "By Ingredient", "By Ratings" };
             SearchOptions = new ObservableCollection<string>(options);
 
+            List<string> sortOptions = new List<string> { "name", "owner", "time", "rating", "serving", "calories", "proteins", "fats", "carbs", "cost" };
+            SortOptions = new ObservableCollection<string>(sortOptions);
+
             SearchCommand = ReactiveCommand.Create(SearchRecipe);
+            SortCommand = ReactiveCommand.Create(SortBy);
             RecipeList = new ObservableCollection<Recipe>();
 
             SelectedOption = "ALL";
@@ -180,6 +186,12 @@ namespace AmHangryUI.ViewModels
                     }
                     break;
             }
+        }
+
+        public void SortBy()
+        {
+            if (RecipeList != null && RecipeList.Count > 0 && SelectedSortOption != null)
+                RecipeList = new ObservableCollection<Recipe>(recipeController.SortByCriteria(RecipeList.ToList(), SelectedSortOption));
         }
 
         public void ShowMessage(string msg)

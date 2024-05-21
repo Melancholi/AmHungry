@@ -16,7 +16,7 @@
 
 		<Grid ColumnDefinitions="1*,4*">
 			<TextBlock Text="Password:" Grid.Column="0" Margin="0,0,10,0"/>
-			<TextBox AcceptsReturn="False" Text="{Binding Password}" Watermark="Password" HorizontalAlignment="Stretch" Grid.Column="1"/>
+			<TextBox AcceptsReturn="False" PasswordChar="*" Text="{Binding Password}" Watermark="Password" HorizontalAlignment="Stretch" Grid.Column="1"/>
 		</Grid>
 
 		<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>

@@ -20,9 +20,12 @@ namespace AmHangryUI.ViewModels
         }
 
         public string SelectedOption { get; set; }
+        public string SelectedSortOption { get; set; }
         public string Input { get; set; }
 
+
         public ObservableCollection<string> SearchOptions { get; set; }
+        public ObservableCollection<string> SortOptions { get; set; }
         public ObservableCollection<Recipe> _recipesList;
         public ObservableCollection<Recipe> RecipeList
         {
@@ -37,7 +40,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SearchCommand { get; }
-        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> RecipeCommand { get; }
+        public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> SortCommand { get; }
 
         public SearchViewModel(RecipeController rc, IngredientController ic)
         {
@@ -46,7 +49,11 @@ namespace AmHangryUI.ViewModels
             List<string> options = new List<string> { "ALL", "By Name", "By Exact Name", "By User", "By Description", "By Time", "By Tag", "By Servings", "By Exact Ingredient", "By Ingredient", "By Ratings" };
             SearchOptions = new ObservableCollection<string>(options);
 
+            List<string> sortOptions = new List<string> { "name", "owner", "time", "rating", "serving", "calories", "proteins", "fats", "carbs", "cost" };
+            SortOptions = new ObservableCollection<string>(sortOptions);
+
             SearchCommand = ReactiveCommand.Create(SearchRecipe);
+            SortCommand = ReactiveCommand.Create(SortBy);
             RecipeList = new ObservableCollection<Recipe>();
 
             SelectedOption = "ALL";
@@ -97,6 +104,11 @@ namespace AmHangryUI.ViewModels
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByTime(time));
                     }
+                    else
+                    {
+                        RecipeList = new ObservableCollection<Recipe>();
+                        ShowError("Enter a valid number for Time");
+                    }
                     break;
 
                 case "By Tag":
@@ -118,6 +130,7 @@ namespace AmHangryUI.ViewModels
                     }
                     else
                     {
+                        RecipeList = new ObservableCollection<Recipe>();
                         ShowError("Enter a valid number for Servings");
                     }
 
@@ -139,7 +152,6 @@ namespace AmHangryUI.ViewModels
                         catch (Exception e)
                         {
                             validIngredients = false;
-                            //print error to the search view
                             ShowError(e.Message);
                             break;
                         }
@@ -180,9 +192,20 @@ namespace AmHangryUI.ViewModels
                     {
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByRating(rate));
                     }
+                    else
+                    {
+                        RecipeList = new ObservableCollection<Recipe>();
+                        ShowError("Enter a valid number for Servings");
+                    }
 
                     break;
             }
+        }
+
+        public void SortBy()
+        {
+            if (RecipeList != null && RecipeList.Count > 0 && SelectedSortOption != null)
+                RecipeList = new ObservableCollection<Recipe>(recipeController.SortByCriteria(RecipeList.ToList(), SelectedSortOption));
         }
 
         public void ShowError(string errorMsg)
