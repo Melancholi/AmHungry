@@ -8,7 +8,7 @@ namespace AmHangryUI.ViewModels
         /// <summary>
         /// The logged-in user.
         /// </summary>
-        public User? _loggedUser = null;
+        public User _loggedUser = null!;
 
         /// <summary>
         /// Gets or sets the logged-in user.

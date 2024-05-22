@@ -15,11 +15,11 @@ namespace UserNameSpace
         /// <summary>
         /// The username of the user.
         /// </summary>
-        private string? _username;
+        private string _username = string.Empty;
         /// <summary>
         /// The hashed password of the user.
         /// </summary>
-        private string? _password;
+        private string? _password = string.Empty;
         /// <summary>
         /// The salt used for password hashing.
         /// </summary>
@@ -120,12 +120,17 @@ namespace UserNameSpace
         private string GetPasswordHash(string password)
         {
             byte[] salt = new byte[16];
+            //I put pragma because the class is outdated
+            #pragma warning disable SYSLIB0023
             using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
             {
+            
                 rng.GetBytes(salt);
                 Salt = salt;
             }
             int iterations = 100;
+            #pragma warning disable SYSLIB0041
+            //I put pragma because the class is outdated
             Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt, iterations);
             byte[] hash = key.GetBytes(32);
             return Convert.ToBase64String(hash);
@@ -175,27 +180,27 @@ namespace UserNameSpace
         /// <summary>
         /// The profile picture URL of the member.
         /// </summary>
-        private string? _profilePicture;
+        private string _profilePicture =null!;
 
         /// <summary>
         /// The description of the member.
         /// </summary>
-        private string? _userDescription;
+        private string _userDescription =null!;
 
         /// <summary>
         /// The list of recipes owned by the member.
         /// </summary>
-        private List<Recipe>? _ownedRecipes;
+        private List<Recipe> _ownedRecipes =null!;
 
         /// <summary>
         /// The list of recipes favorited by the member.
         /// </summary>
-        private List<FavoriteRecipe>? _favoriteRecipes;
+        private List<FavoriteRecipe> _favoriteRecipes =null!;
 
         /// <summary>
         /// The list of recipes recently searched by the member.
         /// </summary>
-        private List<RecentRecipeSearch>? _recentRecipeSearches;
+        private List<RecentRecipeSearch> _recentRecipeSearches =null!;
 
         /// <summary>
         /// Initializes a new instance of the Member class with the username and password given.

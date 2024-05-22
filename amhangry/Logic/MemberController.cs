@@ -5,8 +5,8 @@ using UserNameSpace;
 
 public class MemberController : UserController
 {
-    private List<Member>? _members;
-    private Member? _currentMember;
+    private List<Member> _members = null!;
+    private Member _currentMember = null!;
     private RecipeContext _context;
 
 
