@@ -13,6 +13,9 @@ namespace AmHangryUI.ViewModels
         public RecipeController recipeController;
         public IngredientController ingredientController;
         public string _message = string.Empty;
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string Message
         {
             get => _message;
@@ -20,7 +23,14 @@ namespace AmHangryUI.ViewModels
         }
 
         public string SelectedOption { get; set; }
+        /// <summary>
+        /// Selected search option from the user.
+        /// </summary>
         public string SelectedSortOption { get; set; }
+
+        /// <summary>
+        /// Input for search criteria.
+        /// </summary>
         public string Input { get; set; }
 
 
@@ -60,6 +70,9 @@ namespace AmHangryUI.ViewModels
             SearchRecipe();
         }
 
+        /// <summary>
+        /// Executes the search based on selected search option.
+        /// </summary>
         public void SearchRecipe()
         {
             switch (SelectedOption)
@@ -68,11 +81,13 @@ namespace AmHangryUI.ViewModels
                     ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.getAllRecipesDB());
                     break;
+
                 case "By Name":
                     ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByName(Input));
                     break;
 
+                // Search recipes by exact name only
                 case "By Exact Name":
                     ShowMessage("");
                     Recipe resultRecipe = recipeController.SearchByExactName(Input);
@@ -97,7 +112,8 @@ namespace AmHangryUI.ViewModels
                     ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByDescription(Input));
                     break;
-
+                
+                // Search recipes by time equal or less than the user's input 
                 case "By Time":
                     ShowMessage("");
                     if (int.TryParse(Input, out int time))
@@ -160,6 +176,7 @@ namespace AmHangryUI.ViewModels
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByIngredients(ingredients));
                     break;
 
+                // Search recipes by exact ingredients only in the recipe
                 case "By Exact Ingredients":
                     ShowMessage("");
                     string[] ingredientsArray = Input.Split(' ');
@@ -176,7 +193,6 @@ namespace AmHangryUI.ViewModels
                         catch (Exception e)
                         {
                             validIngredientsList = false;
-                            //print error to the search view
                             ShowMessage(e.Message);
                             RecipeList = new ObservableCollection<Recipe>();
                             break;
@@ -185,7 +201,7 @@ namespace AmHangryUI.ViewModels
                     if (validIngredientsList)
                         RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByExactIngredients(ingredientsList));
                     break;
-                    
+
                 case "By 1 Ingredient":
                     ShowMessage("");
                     bool validIngredient = true;
@@ -217,17 +233,22 @@ namespace AmHangryUI.ViewModels
                         RecipeList = new ObservableCollection<Recipe>();
                         ShowMessage("Enter a valid number for Servings");
                     }
-
                     break;
             }
         }
 
+        /// <summary>
+        /// Sorts the recipe list based on selected sort option.
+        /// </summary>
         public void SortBy()
         {
             if (RecipeList != null && RecipeList.Count > 0 && SelectedSortOption != null)
                 RecipeList = new ObservableCollection<Recipe>(recipeController.SortByCriteria(RecipeList.ToList(), SelectedSortOption));
         }
 
+        /// <summary>
+        /// Displays a message in the UI.
+        /// </summary>
         public void ShowMessage(string msg)
         {
             Message = msg;
