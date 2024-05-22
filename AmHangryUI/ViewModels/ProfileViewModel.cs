@@ -31,7 +31,7 @@ namespace AmHangryUI.ViewModels
         private ViewModelBase _contentViewModel;
 
         private Bitmap _bitmapProfilePic;
-        
+
         public Bitmap BitmapProfilePic
         {
             get => _bitmapProfilePic;
@@ -48,6 +48,8 @@ namespace AmHangryUI.ViewModels
             MemberData = SelectedUser.ToString();
             MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
             BitmapProfilePic = ImageHelper.LoadFromResource(ProfilePicture);
+
+            
         }
 
         public string MyRecipes
@@ -112,11 +114,11 @@ namespace AmHangryUI.ViewModels
         public void DeleteMyAccount()
         {
             MemberController.DeleteMyAccount((Member)_selectedUser);
-             
+
         }
-        
-      
-        
+
+
+
 
 
     }
