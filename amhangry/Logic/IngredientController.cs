@@ -49,13 +49,6 @@ public class IngredientController
             _currentIngredient = value;
         }
     }
-     /// <summary>
-    /// Initializes a new instance of the <see cref="IngredientController"/> class.
-    /// </summary>
-    public IngredientController()
-    {
-        _context = new RecipeContext();
-    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="IngredientController"/> class with a specified context.
