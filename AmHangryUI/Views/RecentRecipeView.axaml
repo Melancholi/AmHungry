@@ -31,7 +31,7 @@
         </Style>
     </UserControl.Styles>
   <ScrollViewer>
-    <StackPanel Grid.Row="1" Grid.Column="1" Margin="20" MaxHeight="1200">
+    <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
       <TextBlock Text="{Binding Message}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
         <ItemsRepeater ItemsSource="{Binding RecentRecipeList}">
           <ItemsRepeater.ItemTemplate>

@@ -10,15 +10,15 @@ namespace AmHangryUI.ViewModels
 {
     public class AccountModificationViewModel : ViewModelBase
     {
-        private MemberController _memberController ;
+        private MemberController _memberController;
 
         public MemberController MemberController
         {
             get => _memberController;
             set => this.RaiseAndSetIfChanged(ref _memberController, value);
-        }   
+        }
 
-        private ObservableCollection<Member> _members;   
+        private ObservableCollection<Member> _members;
 
         public ObservableCollection<Member> Members
         {
@@ -53,8 +53,8 @@ namespace AmHangryUI.ViewModels
         public AccountModificationViewModel(MemberController memberController)
         {
             _memberController = memberController;
-            Members = new ObservableCollection<Member>(MemberController.GetAllMembersDB()); 
+            Members = new ObservableCollection<Member>(MemberController.GetAllMembersDB());
         }
-        
+
     }
 }

@@ -57,7 +57,7 @@
     </UserControl.Styles>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxHeight="1000" Grid.Row="1" Grid.Column="1" Margin="20">
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                 <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
                 <Button Command="{Binding SearchCommand}">Search</Button>
@@ -99,6 +99,8 @@
 								<TextBlock Text="{Binding Carbs, StringFormat='Carbs: {0}'}" Padding="2" />
 								<TextBlock Text="{Binding Calories, StringFormat='Calories: {0} '}" Padding="2" />
 								<TextBlock Text="{Binding Cost, StringFormat='Cost: {0:F2}$ '}" Padding="2" />
+
+                                <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.DeleteRating}" CommandParameter="{Binding}" IsVisible="{Binding $parent[Window].DataContext.VisibleAdmin}" >Reset Recipe Rating</Button>
                                 <Button x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ShowRecipe}" CommandParameter="{Binding}">Recipe detail</Button>
                             </StackPanel>
                         </Border>
@@ -106,7 +108,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-			<TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
+			<TextBlock Text="{Binding ShowMessage}" HorizontalAlignment="Center" Margin="0,0,10,0"/>
 		</StackPanel>
 	</ScrollViewer>
 </UserControl>
