@@ -1,10 +1,5 @@
-using System.Collections.Generic;
 using ReactiveUI;
-using UserNameSpace;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System;
-using System.Diagnostics.Tracing;
 
 namespace AmHangryUI.ViewModels
 {
@@ -19,19 +14,37 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public string SelectedOption { get; set; }
-        public string SelectedSortOption { get; set; }
-        public string Input { get; set; }
+        private string _selectedOption = null!;
+        public string SelectedOption
+        {
+            get => _selectedOption;
+            set => _selectedOption = value;
+
+        }
+
+        private string _selectedSortOption = null!;
+        public string SelectedSortOption
+        {
+            get => _selectedSortOption;
+            set => _selectedSortOption = value;
+        }
+
+        private string _input = null!;
+        public string Input
+        {
+            get => _input;
+            set => _input = value;
+        }
 
         public ObservableCollection<string> SearchOptions { get; set; }
         public ObservableCollection<string> SortOptions { get; set; }
-        public ObservableCollection<Recipe> _recipesList;
+        private ObservableCollection<Recipe> _recipesList = null!;
         public ObservableCollection<Recipe> RecipeList
         {
             get => _recipesList;
             set => this.RaiseAndSetIfChanged(ref _recipesList, value);
         }
-        public ObservableCollection<Instruction> _instructionsItems;
+        private ObservableCollection<Instruction> _instructionsItems = null!;
         public ObservableCollection<Instruction> InstructionsItems
         {
             get => _instructionsItems;
@@ -74,16 +87,18 @@ namespace AmHangryUI.ViewModels
 
                 case "By Exact Name":
                     ShowMessage("");
-                    Recipe resultRecipe = recipeController.SearchByExactName(Input);
-
-                    if (resultRecipe != null)
+                    if (Input is not null)
                     {
-                        List<Recipe> recipe = new List<Recipe> { resultRecipe };
-                        RecipeList = new ObservableCollection<Recipe>(recipe);
-                    }
-                    else
-                    {
-                        RecipeList = new ObservableCollection<Recipe>();
+                        Recipe? resultRecipe = recipeController.SearchByExactName(Input);
+                        if (resultRecipe != null)
+                        {
+                            List<Recipe> recipe = new List<Recipe> { resultRecipe };
+                            RecipeList = new ObservableCollection<Recipe>(recipe);
+                        }
+                        else
+                        {
+                            RecipeList = new ObservableCollection<Recipe>();
+                        }
                     }
                     break;
 

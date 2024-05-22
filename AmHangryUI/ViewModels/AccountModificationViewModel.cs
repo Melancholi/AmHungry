@@ -10,15 +10,15 @@ namespace AmHangryUI.ViewModels
 {
     public class AccountModificationViewModel : ViewModelBase
     {
-        private MemberController _memberController ;
+        private MemberController _memberController;
 
         public MemberController MemberController
         {
             get => _memberController;
             set => this.RaiseAndSetIfChanged(ref _memberController, value);
-        }   
+        }
 
-        private ObservableCollection<Member> _members;   
+        private ObservableCollection<Member> _members = null!;
 
         public ObservableCollection<Member> Members
         {
@@ -26,7 +26,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _members, value);
         }
 
-        public string _userName;
+        private string _userName = null!;
 
         public string UserName
         {
@@ -34,7 +34,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _userName, value);
         }
 
-        public string _password;
+        private string _password = null!;
 
         public string Password
         {
@@ -42,7 +42,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _password, value);
         }
 
-        private string _userDescription;
+        private string _userDescription = null!;
 
         public string UserDescription
         {
@@ -53,8 +53,8 @@ namespace AmHangryUI.ViewModels
         public AccountModificationViewModel(MemberController memberController)
         {
             _memberController = memberController;
-            Members = new ObservableCollection<Member>(MemberController.GetAllMembersDB()); 
+            Members = new ObservableCollection<Member>(MemberController.GetAllMembersDB());
         }
-        
+
     }
 }

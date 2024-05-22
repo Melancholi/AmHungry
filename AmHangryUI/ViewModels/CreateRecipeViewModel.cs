@@ -75,7 +75,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public Ingredient _selectedIngredient = null;
+        public Ingredient _selectedIngredient = null!;
         public Ingredient SelectedIngredient
         {
             get { return _selectedIngredient; }
@@ -176,10 +176,10 @@ namespace AmHangryUI.ViewModels
         {
             RecipeIngredient recipeIngredient = new RecipeIngredient();
             recipeIngredient.Ingredient = SelectedIngredient;
-            SelectedIngredient = null;
+            SelectedIngredient = null!;
             recipeIngredient.Quantity = Quantity;
             Quantity = 0;
-        
+
             RecipeIngredientsItems.Add(recipeIngredient);
         }
 
