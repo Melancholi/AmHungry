@@ -123,6 +123,7 @@ namespace AmHangryUI.ViewModels
 
             RecipeName = recipeToEdit.Name;
             RecipeDescription = recipeToEdit.Description;
+            
             RecipePrepTime = (double)recipeToEdit.PreparationTime;
             RecipeCookTime = (double)recipeToEdit.CookingTime;
             RecipeServings = recipeToEdit.Servings;
