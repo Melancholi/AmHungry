@@ -10,22 +10,50 @@ using DynamicData;
 namespace AmHangryUI.ViewModels
 {
     public class OwnedRecipesViewModel : ViewModelBase
-    {
+    {   
+        /// <summary>
+        /// Backing field for the user currently logged into the application
+        /// </summary>
         public User? _loggedUser;
+        /// <summary>
+        /// Property field for the user currently logged into the application
+        /// </summary>
         public User LoggedUser
         {
             get => _loggedUser;
             set => _loggedUser =value;
         }
+        /// <summary>
+        /// Backing field for the message to display status of operations
+        /// </summary>
         private string _message;
+        /// <summary>
+        /// Property field for the message to display status of operations
+        /// </summary>
         public string Message
         {
             get=> _message;
             set=> this.RaiseAndSetIfChanged(ref _message, value);
         }
+        /// <summary>
+        /// Controller for the users, interface as to allow to be used by admins or members
+        /// </summary>
         public UserController UserController { get; set; }
+        /// <summary>
+        /// Controller for the recipes, manipulates all data related to recipes
+        /// </summary>
         public RecipeController RecipeController {get; set;}
+        /// <summary>
+        /// Observable list for the owned recipes from the user
+        /// </summary>
         public ObservableCollection<Recipe> OwnedRecipes { get; set; }
+
+        /// <summary>
+        /// Sets up the view to display the recipes made by the user or display all the recipes as to allow the admin to modify
+        /// </summary>
+        /// <param name="uc"> UserController </param>
+        /// <param name="user">current user, admin or member</param>
+        /// <param name="rc">RecipeController </param>
         public OwnedRecipesViewModel(UserController uc, User user, RecipeController rc)
         {
             UserController = uc;
@@ -46,12 +74,21 @@ namespace AmHangryUI.ViewModels
                 OwnedRecipes = new ObservableCollection<Recipe>(rc.getAllRecipesDB());
             }
         }
-
-        public void SuccessDeleteMessage(){
-            Message = "Recipe deleted successfuly!";
+        
+        /// <summary>
+        /// Sets a success message indicating that a recipe has been successfully deleted.
+        /// </summary>
+        public void SuccessDeleteMessage()
+        {
+            Message = "Recipe deleted successfully!";
         }
-        public void SuccessUpdateMessage(){
-            Message = "Recipe updated successfuly!";
+
+        /// <summary>
+        /// Sets a success message indicating that a recipe has been successfully updated.
+        /// </summary>
+        public void SuccessUpdateMessage()
+        {
+            Message = "Recipe updated successfully!";
         }
     }
 }
