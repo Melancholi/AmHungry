@@ -169,11 +169,14 @@ public class MemberControllerDBTests
         recipeIngredients.Add(recipeIngredient);
         var existingMembers = new Member("Danny", "123456");
         var existingRecipe = new Recipe("ApplePie", existingMembers, "A hot apple pie", 20, 20, instructions, tags, 5, recipeIngredients);
-
-        var dataSet = new List<Member> { existingMembers }.AsQueryable();
+        var favoriteRecipe = new FavoriteRecipe { Recipe = existingRecipe, Member = existingMembers };
+        existingMembers.FavoriteRecipes.Add(favoriteRecipe);
+        
+        var membersDataset = new List<Member> { existingMembers }.AsQueryable();
         IConsole mockWrite = new MockWriter();
-        var mockSet = setUpMockSetMember(dataSet);
-        var mockContext = setUpMockContext(mockSet);
+        var mockMemberSet = setUpMockSetMember(membersDataset);
+        var mockContext = new Mock<RecipeContext>();
+        mockContext.Setup(c => c.Members).Returns(mockMemberSet.Object);
         var mockService = new MemberController(mockContext.Object);
 
         //Act
@@ -206,7 +209,6 @@ public class MemberControllerDBTests
 
         var membersDataset = new List<Member> { member }.AsQueryable();
         var favoriteRecipes = new List<FavoriteRecipe> { favoriteRecipe }.AsQueryable();
-
 
         IConsole mockWrite = new MockWriter();
         var mockMemberSet = setUpMockSetMember(membersDataset);

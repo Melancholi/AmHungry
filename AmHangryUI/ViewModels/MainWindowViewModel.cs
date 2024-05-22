@@ -216,6 +216,7 @@ public class MainWindowViewModel : ViewModelBase
         }
         else
         {
+            Title = "🔥🔥 Recipe Modification 🔥🔥";
             var vm = new OwnedRecipesViewModel(AdminController, loggedUser, RecipeController);
             ContentViewModel = vm;
         }
@@ -282,7 +283,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void AccountModificationView()
     {
-        Title = "🔥🔥Admin Modification🔥🔥";
+        Title = "🔥🔥Members Modification🔥🔥";
         var vm = new AccountModificationViewModel(MemberController);
         ContentViewModel = vm;
     }
