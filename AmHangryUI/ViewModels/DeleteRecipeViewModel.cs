@@ -1,11 +1,5 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System;
-using System.Reactive.Linq;
-using DynamicData;
 
 namespace AmHangryUI.ViewModels
 {
@@ -22,6 +16,7 @@ namespace AmHangryUI.ViewModels
         public User LoggedUser
         {
             get => _loggedUser;
+            set => _loggedUser = value;
             set => _loggedUser = value;
         }
 
@@ -64,8 +59,8 @@ namespace AmHangryUI.ViewModels
             Recipe = recipeToDelete;
             RecipeController = rc;
 
-            Confirm = ReactiveCommand.Create(() => {});
-            Cancel = ReactiveCommand.Create(() => {});
+            Confirm = ReactiveCommand.Create(() => { });
+            Cancel = ReactiveCommand.Create(() => { });
         }
 
         /// <summary>
@@ -76,6 +71,8 @@ namespace AmHangryUI.ViewModels
         {
             if (LoggedUser is Member)
             {
+                Member member = (Member)LoggedUser;
+                MemberController.DeleteOwnedRecipe(recipe, member);
                 Member member = (Member)LoggedUser;
                 MemberController.DeleteOwnedRecipe(recipe, member);
                 member.OwnedRecipes.Remove(recipe);

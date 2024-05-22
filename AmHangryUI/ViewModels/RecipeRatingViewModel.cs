@@ -8,15 +8,23 @@ namespace AmHangryUI.ViewModels
     public class RecipeRatingViewModel : ViewModelBase
     {
         public RecipeController RecipeController { get; set; }
-        public Recipe Recipe{get;set;}
+        public Recipe Recipe { get; set; }
         public Member UserLogged { get; set; }
         private double _userRating;
+
+        /// <summary>
+        /// Property to get and set User's rating for the recipe.
+        /// </summary>
         public double UserRating
         {
             get => _userRating;
             set => this.RaiseAndSetIfChanged(ref _userRating, value);
         }
         public string _message = string.Empty;
+
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string Message
         {
             get => _message;
@@ -33,10 +41,10 @@ namespace AmHangryUI.ViewModels
             UserLogged = userLogged;
             Recipe = recipe;
 
-            Confirm = ReactiveCommand.Create(()=>{});
-            Delete = ReactiveCommand.Create(()=>{});
-            Cancel = ReactiveCommand.Create(()=>{});
-      
+            Confirm = ReactiveCommand.Create(() => { });
+            Delete = ReactiveCommand.Create(() => { });
+            Cancel = ReactiveCommand.Create(() => { });
+
             List<Rate> ratings = Recipe.Rates;
             foreach (Rate rate in ratings)
             {
@@ -48,6 +56,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Adds the user's rating for the recipe.
+        /// </summary>
         public bool AddRating()
         {
             try
@@ -62,6 +73,10 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Deletes the user's rating for the recipe.
+        /// </summary>
+        /// <returns>True if the rating was deleted successfully, otherwise false.</returns>
         public bool DeleteRating()
         {
             try
@@ -76,6 +91,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Displays a message in the UI.
+        /// </summary>
         public void ShowMessage(string msg)
         {
             Message = msg;

@@ -12,12 +12,12 @@ namespace AmHangryUI.ViewModels
         public IngredientController ingredientController;
 
         public User loggedUser;
-        private string _recipeName;
-        private string _recipeDescription;
+        private string _recipeName = null!;
+        private string _recipeDescription = null!;
         private int _preparationTime;
         private int _cookingTime;
-        private string _instructions;
-        private string _tag;
+        private string _instructions = null!;
+        private string _tag = null!;
         private int _servings;
         private int _quantity;
 
@@ -68,6 +68,9 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _quantity, value);
         }
 
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string _message = string.Empty;
         public string Message
         {
@@ -75,7 +78,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public Ingredient _selectedIngredient = null;
+        public Ingredient _selectedIngredient = null!;
         public Ingredient SelectedIngredient
         {
             get { return _selectedIngredient; }
@@ -85,32 +88,37 @@ namespace AmHangryUI.ViewModels
             }
         }
 
-        // Add
+        // Command for adding a recipe
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> CreateRecipeCommand { get; }
+
+        // Commands for adding and removing recipe components
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddInstructionCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddTagCommand { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddRecipeIngredientCommand { get; }
 
-        // Remove
+        // Commands for removing recipe components
         public ReactiveCommand<Instruction, System.Reactive.Unit> RemoveInstructionCommand { get; }
         public ReactiveCommand<Tag, System.Reactive.Unit> RemoveTagCommand { get; }
         public ReactiveCommand<RecipeIngredient, System.Reactive.Unit> RemoveRecipeIngredientCommand { get; }
 
-        public ObservableCollection<Instruction> _instructionsItems;
+        // Collection for holding instructions
+        private ObservableCollection<Instruction> _instructionsItems = null!;
         public ObservableCollection<Instruction> InstructionsItems
         {
             get => _instructionsItems;
             set => this.RaiseAndSetIfChanged(ref _instructionsItems, value);
         }
 
-        public ObservableCollection<Tag> _tagsItems;
+        // Collection for holding tags
+        private ObservableCollection<Tag> _tagsItems = null!;
         public ObservableCollection<Tag> TagsItems
         {
             get => _tagsItems;
             set => this.RaiseAndSetIfChanged(ref _tagsItems, value);
         }
 
-        public ObservableCollection<RecipeIngredient> _recipeIngredientsItems;
+        // Collection for holding recipeIngredients
+        private ObservableCollection<RecipeIngredient> _recipeIngredientsItems = null!;
         public ObservableCollection<RecipeIngredient> RecipeIngredientsItems
         {
             get => _recipeIngredientsItems;
@@ -136,6 +144,10 @@ namespace AmHangryUI.ViewModels
             TagsItems = new ObservableCollection<Tag>();
             RecipeIngredientsItems = new ObservableCollection<RecipeIngredient>();
         }
+
+        /// <summary>
+        /// Populates the list of ingredients from the database.
+        /// </summary>
         private List<Ingredient> PopulateIngredients()
         {
             List<Ingredient> ingredientsList = ingredientController.GetAllIngredientsDB();
@@ -144,12 +156,19 @@ namespace AmHangryUI.ViewModels
 
         public List<Ingredient> Ingredients => PopulateIngredients();
 
+        // <summary>
+        /// Adds an instruction to the collection that's holding instructions
+        /// </summary>
         private void AddInstruction()
         {
             InstructionsItems.Add(new Instruction(Instructions));
             Instructions = "";
         }
 
+        // <summary>
+        /// Remove an instruction from the collection that's holding instructions
+        /// </summary>
+        /// <param name="instruction">Instruction to be removed.</param>
         private void RemoveInstruction(Instruction instruction)
         {
             if (InstructionsItems.Count > 0)
@@ -158,12 +177,19 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        // <summary>
+        /// Adds a tag to the collection that's holding tags
+        /// </summary>
         private void AddTag()
         {
             TagsItems.Add(new Tag(Tag));
             Tag = "";
         }
 
+        // <summary>
+        /// Remove a tag from the collection that's holding tags
+        /// </summary>
+        /// <param name="tag">Tag to be removed.</param>
         private void RemoveTag(Tag tag)
         {
             if (TagsItems.Count > 0)
@@ -172,17 +198,24 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        // <summary>
+        /// Adds a recipeIngredient to the collection that's holding recipeIngredients
+        /// </summary>
         public void AddRecipeIngredient()
         {
             RecipeIngredient recipeIngredient = new RecipeIngredient();
             recipeIngredient.Ingredient = SelectedIngredient;
-            SelectedIngredient = null;
+            SelectedIngredient = null!;
             recipeIngredient.Quantity = Quantity;
             Quantity = 0;
-        
+
             RecipeIngredientsItems.Add(recipeIngredient);
         }
 
+        // <summary>
+        /// Removes a recipeIngredient from the collection that's holding recipeIngredients
+        /// </summary>
+        /// <param name="recipeIngredient">RecipeIngredient to be removed.</param>
         public void RemoveRecipeIngredient(RecipeIngredient recipeIngredient)
         {
             if (RecipeIngredientsItems.Count > 0)
@@ -191,6 +224,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Creates a new recipe with the specified details.
+        /// </summary>
         private void CreateRecipe()
         {
             try
@@ -204,6 +240,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Displays a message in the UI.
+        /// </summary>
         public void ShowMessage(string msg)
         {
             Message = msg;

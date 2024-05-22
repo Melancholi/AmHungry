@@ -11,7 +11,7 @@ public class DeleteIngredientViewModel : ViewModelBase
         get => _ingredient;
         set => _ingredient = value;
     }
-    
+
     private IngredientController _ingredientController = null!;
 
     public IngredientController IngredientController

@@ -49,13 +49,6 @@ public class IngredientController
             _currentIngredient = value;
         }
     }
-     /// <summary>
-    /// Initializes a new instance of the <see cref="IngredientController"/> class.
-    /// </summary>
-    public IngredientController()
-    {
-        _context = new RecipeContext();
-    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="IngredientController"/> class with a specified context.
@@ -355,7 +348,7 @@ public class IngredientController
     public Ingredient SearchByExactName(string name)
     {
         var ingredientsWithExactName = _context.Ingredients
-            .Where(w => w.Name.Equals(name))
+            .Where(w => w.Name.ToLower().Equals(name.ToLower()))
             .FirstOrDefault();
 
         if (ingredientsWithExactName == null)

@@ -4,22 +4,22 @@ namespace AmHangryUI.ViewModels
 {
     public class EditOwnedRecipeViewModel : ViewModelBase
     {
-        private Recipe _selectedRecipe;
-        private string _recipeName;
-        private string _recipeDescription;
+        private Recipe _selectedRecipe = null!;
+        private string _recipeName = null!;
+        private string _recipeDescription = null!;
         private double _preparationTime;
         private double _cookingTime;
         private int _servings;
-        private string _recipeInstruction;
-        private string _recipeTag;
+        private string _recipeInstruction = null!;
+        private string _recipeTag = null!;
         private int _quantity;
-        private string _message;
-        private ObservableCollection<Instruction> _recipeInstructions;
+        private string _message = null!;
+        private ObservableCollection<Instruction> _recipeInstructions = null!;
 
-        private ObservableCollection<Tag> _recipeTags;
-        private ObservableCollection<RecipeIngredient> _recipeIngredients;
+        private ObservableCollection<Tag> _recipeTags = null!;
+        private ObservableCollection<RecipeIngredient> _recipeIngredients = null!;
 
-        private Ingredient _selectedIngredient;
+        private Ingredient _selectedIngredient = null!;
         public RecipeController RecipeController { get; }
         public IngredientController IngredientController { get; }
 
@@ -217,6 +217,7 @@ namespace AmHangryUI.ViewModels
 
             RecipeName = recipeToEdit.Name;
             RecipeDescription = recipeToEdit.Description;
+            
             RecipePrepTime = (double)recipeToEdit.PreparationTime;
             RecipeCookTime = (double)recipeToEdit.CookingTime;
             RecipeServings = recipeToEdit.Servings;

@@ -7,7 +7,11 @@ namespace AmHangryUI.ViewModels
 {
     public class DeleteRatingViewModel : ViewModelBase
     {
-        public Recipe Recipe{get;set;}
+        public Recipe Recipe { get; set; }
+
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string _message = string.Empty;
         public string Message
         {
@@ -22,10 +26,13 @@ namespace AmHangryUI.ViewModels
         {
             Recipe = recipe;
 
-            Confirm = ReactiveCommand.Create(()=>{});
-            Cancel = ReactiveCommand.Create(()=>{});
+            Confirm = ReactiveCommand.Create(() => { });
+            Cancel = ReactiveCommand.Create(() => { });
         }
 
+        /// <summary>
+        /// Deletes all ratings for the recipe.
+        /// </summary>        
         public bool DeleteRating()
         {
             try
@@ -39,6 +46,10 @@ namespace AmHangryUI.ViewModels
                 return false;
             }
         }
+
+        /// <summary>
+        /// Displays a message in the UI.
+        /// </summary>
         public void ShowMessage(string msg)
         {
             Message = msg;
