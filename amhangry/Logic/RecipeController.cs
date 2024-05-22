@@ -299,7 +299,7 @@ public class RecipeController
         .Include(recipe => recipe.RecipeIngredients)
         .ThenInclude(ri => ri.Ingredient)
         .Include(recipe => recipe.Rates)
-        .Where(recipe => recipe.Name.Contains(name)).ToList<Recipe>();
+        .Where(recipe => recipe.Name.ToLower().Contains(name.ToLower())).ToList<Recipe>();
         return recipesByName;
     }
 
@@ -319,7 +319,7 @@ public class RecipeController
         .Include(recipe => recipe.RecipeIngredients)
         .ThenInclude(ri => ri.Ingredient)
         .Include(recipe => recipe.Rates)
-        .FirstOrDefault(recipe => recipe.Name.Equals(name));
+        .FirstOrDefault(recipe => recipe.Name.ToLower().Equals(name.ToLower()));
 
         return recipeByExactName;
     }
@@ -340,7 +340,7 @@ public class RecipeController
         .Include(recipe => recipe.RecipeIngredients)
         .ThenInclude(ri => ri.Ingredient)
         .Include(recipe => recipe.Rates)
-        .Where(recipe => recipe.Owner.Username.Equals(username)).ToList<Recipe>();
+        .Where(recipe => recipe.Owner.Username.ToLower().Equals(username.ToLower())).ToList<Recipe>();
         return searchRecipes;
     }
 
@@ -358,7 +358,7 @@ public class RecipeController
         .Include(recipe => recipe.RecipeIngredients)
         .ThenInclude(ri => ri.Ingredient)
         .Include(recipe => recipe.Rates)
-        .Where(recipe => recipe.Description.Contains(keyword)).ToList<Recipe>();
+        .Where(recipe => recipe.Description.ToLower().Contains(keyword.ToLower())).ToList<Recipe>();
         return searchRecipesList;
     }
 

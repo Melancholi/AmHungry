@@ -117,7 +117,8 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
         vm.Register.Subscribe(_ =>
         {
-            try{
+            try
+            {
                 HomePage(vm.RegisterUser());
             }
             catch (ArgumentException e)
@@ -203,7 +204,7 @@ public class MainWindowViewModel : ViewModelBase
     public void RecipeDetailsFromRecent(Recipe recipe)
     {
         Title = "🔥🔥Recipe Details🔥🔥";
-        if(loggedUser is not Admin)
+        if (loggedUser is not Admin)
         {
             var vm = new RecipeDisplayViewModel(recipe, MemberController, loggedUser);
             ContentViewModel = vm;
@@ -281,7 +282,12 @@ public class MainWindowViewModel : ViewModelBase
 
     public void SearchView()
     {
-        Title = "🔥🔥Search View🔥🔥";
+        if (VisibleMember)
+            Title = "🔥🔥Search View🔥🔥";
+        else
+        {
+            Title = "🔥🔥Search View (Admin)🔥🔥";
+        }
         var vm = new SearchViewModel(RecipeController, IngredientController);
         ContentViewModel = vm;
     }
@@ -466,7 +472,7 @@ public class MainWindowViewModel : ViewModelBase
         var vm = new DeleteRatingViewModel(recipe);
         ContentViewModel = vm;
 
-        var vm2 = new AdminSearchViewModel(RecipeController, IngredientController);
+        var vm2 = new SearchViewModel(RecipeController, IngredientController);
         vm.Confirm.Subscribe(_ =>
        {
            if (vm.DeleteRating())
@@ -483,13 +489,6 @@ public class MainWindowViewModel : ViewModelBase
             Title = "🔥🔥Search View (Admin)🔥🔥";
             ContentViewModel = vm2;
         });
-    }
-
-    public void AdminSearchView()
-    {
-        Title = "🔥🔥Search View (Admin)🔥🔥";
-        var vm = new AdminSearchViewModel(RecipeController, IngredientController);
-        ContentViewModel = vm;
     }
 
     public void DeleteMyAccount()
