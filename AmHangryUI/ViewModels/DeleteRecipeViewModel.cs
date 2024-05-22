@@ -17,7 +17,6 @@ namespace AmHangryUI.ViewModels
         {
             get => _loggedUser;
             set => _loggedUser = value;
-            set => _loggedUser = value;
         }
 
         /// <summary>
@@ -71,8 +70,6 @@ namespace AmHangryUI.ViewModels
         {
             if (LoggedUser is Member)
             {
-                Member member = (Member)LoggedUser;
-                MemberController.DeleteOwnedRecipe(recipe, member);
                 Member member = (Member)LoggedUser;
                 MemberController.DeleteOwnedRecipe(recipe, member);
                 member.OwnedRecipes.Remove(recipe);
