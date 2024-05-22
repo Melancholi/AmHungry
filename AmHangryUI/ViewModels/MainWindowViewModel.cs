@@ -464,13 +464,6 @@ public class MainWindowViewModel : ViewModelBase
         });
     }
 
-    public void AdminSearchView()
-    {
-        Title = "🔥🔥Search View (Admin)🔥🔥";
-        var vm = new AdminSearchViewModel(RecipeController, IngredientController);
-        ContentViewModel = vm;
-    }
-
     public void DeleteMyAccount()
     {
         MemberController.DeleteMyAccount((Member)loggedUser);
