@@ -18,6 +18,9 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _recipe, value);
         }
 
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string _message = string.Empty;
         public string Message
         {
@@ -26,7 +29,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> AddToFavoriteCommand { get; }
-        
+
         public RecipeDisplayViewModel(Recipe recipe, UserController uc, User user)
         {
             Recipe = recipe;
@@ -35,11 +38,15 @@ namespace AmHangryUI.ViewModels
 
             AddToFavoriteCommand = ReactiveCommand.Create(AddFavorite);
         }
+
+        /// <summary>
+        /// Adds the recipe to the user's favorites.
+        /// </summary>
         public void AddFavorite()
         {
             try
             {
-                MemberController mc = (MemberController) userController;
+                MemberController mc = (MemberController)userController;
                 mc.AddFavRecipe(Recipe, (Member)loggedUser);
                 ShowMessage("You have successfully added the recipe to your favorite list!");
             }
@@ -49,6 +56,9 @@ namespace AmHangryUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Displays a message in the UI.
+        /// </summary>
         public void ShowMessage(string msg)
         {
             Message = msg;
