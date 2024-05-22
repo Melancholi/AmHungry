@@ -8,7 +8,7 @@
              x:DataType="vm:RecentRecipeViewModel">
   <UserControl.Styles>
         <Style Selector="Border">
-            <Setter Property="Background" Value="Blue"/>
+            <Setter Property="Background" Value="#FFB9BABC"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="10"/>
             <Setter Property="Margin" Value="10"/>
