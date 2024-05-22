@@ -1,4 +1,3 @@
-using AmHangryUI.ViewModels;
 using ReactiveUI;
 
 namespace AmHangryUI.ViewModels;
@@ -119,7 +118,7 @@ public class AddIngredientViewModel : ViewModelBase
             IngredientController.CreateIngredient(ingredientToAdd);
             return true;
         }
-        catch(ArgumentException e)
+        catch (ArgumentException e)
         {
             Message = e.Message;
             return false;
