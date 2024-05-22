@@ -74,7 +74,11 @@ public class MainWindowViewModel : ViewModelBase
     public ReactiveCommand<Recipe, System.Reactive.Unit> EditRecipe { get; }
     public ReactiveCommand<Member, System.Reactive.Unit> ProfileDetails { get; }
     public ReactiveCommand<Recipe, System.Reactive.Unit> ShowNutrients { get; }
-
+    public ReactiveCommand<User, System.Reactive.Unit> EditProfilePictureAdmin { get; }
+    public ReactiveCommand<User, System.Reactive.Unit> EditUsernameAdmin { get; }
+    public ReactiveCommand<User, System.Reactive.Unit> EditDescriptionAdmin { get; }
+    public ReactiveCommand<User, System.Reactive.Unit> EditPasswordAdmin { get; }
+    public ReactiveCommand<User, System.Reactive.Unit> DeleteThisAccount { get; }
     public MainWindowViewModel()
     {
         RecipeContext = RecipeContext.GetInstance();
@@ -94,6 +98,12 @@ public class MainWindowViewModel : ViewModelBase
         EditRecipe = ReactiveCommand.Create<Recipe>(EditRecipeView);
         ProfileDetails = ReactiveCommand.Create<Member>(ProfileViewAdmin);
         ShowNutrients = ReactiveCommand.Create<Recipe>(NutrientsDetails);
+        EditProfilePictureAdmin = ReactiveCommand.Create<User>(EditProfilePictureViewAdmin);
+        EditDescriptionAdmin = ReactiveCommand.Create<User>(EditDescriptionViewAdmin);
+        EditUsernameAdmin = ReactiveCommand.Create<User>(EditUsernameViewAdmin);
+        EditPasswordAdmin = ReactiveCommand.Create<User>(EditPasswordViewAdmin);
+        DeleteThisAccount = ReactiveCommand.Create<User>(DeleteUserAccount);
+
         ShowLogin();
     }
 
@@ -232,6 +242,7 @@ public class MainWindowViewModel : ViewModelBase
         }
         else
         {
+            Title = "🔥🔥 Recipe Modification 🔥🔥";
             var vm = new OwnedRecipesViewModel(AdminController, loggedUser, RecipeController);
             ContentViewModel = vm;
         }
@@ -326,7 +337,7 @@ public class MainWindowViewModel : ViewModelBase
     /// </summary>
     public void AccountModificationView()
     {
-        Title = "🔥🔥Admin Modification🔥🔥";
+        Title = "🔥🔥Members Modification🔥🔥";
         var vm = new AccountModificationViewModel(MemberController);
         ContentViewModel = vm;
     }
@@ -352,9 +363,13 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    /// <summary>
-    /// Displays the edit description view.
-    /// </summary>
+    public void EditUsernameViewAdmin(User member)
+    {
+        Title = "🔥🔥Edit " + member.Username + "'s Username🔥🔥";
+        var vm = new EditUsernameViewModel(MemberController, member);
+        ContentViewModel = vm;
+    }
+
     public void EditDescriptionView()
     {
         Title = "🔥🔥Edit Description🔥🔥";
@@ -362,9 +377,14 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-    /// <summary>
-    /// Logs out the current user and displays the login view.
-    /// </summary>
+    public void EditDescriptionViewAdmin(User member)
+    {
+        Title = "🔥🔥Edit " + member.Username + "'s Description🔥🔥";
+        var vm = new EditDescriptionViewModel(MemberController, member);
+        ContentViewModel = vm;
+    }
+
+
     public void ExecuteLogOut()
     {
         loggedUser = new Member();
@@ -547,12 +567,22 @@ public class MainWindowViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Deletes the user's account and logs them out.
+    /// Deletes the current logged-in user's account and logs them out.
     /// </summary>
     public void DeleteMyAccount()
     {
         MemberController.DeleteMyAccount((Member)loggedUser);
         ExecuteLogOut();
+    }
+
+    /// <summary>
+    /// Deletes a specified user's account (admin functionality).
+    /// </summary>
+    /// <param name="member">The user whose account to delete.</param>
+    public void DeleteUserAccount(User member)
+    {
+        MemberController.DeleteMyAccount((Member)member);
+        ContentViewModel = new AccountModificationViewModel(MemberController);
     }
 
     /// <summary>
@@ -562,6 +592,17 @@ public class MainWindowViewModel : ViewModelBase
     {
         Title = "🔥🔥Edit Password🔥🔥";
         var vm = new EditPasswordViewModel(MemberController, loggedUser);
+        ContentViewModel = vm;
+    }
+
+    /// <summary>
+    /// Displays the edit password view for a specified user (admin functionality).
+    /// </summary>
+    /// <param name="member">The user whose password to edit.</param>
+    public void EditPasswordViewAdmin(User member)
+    {
+        Title = "🔥🔥Edit " + member.Username + "'s Password🔥🔥";
+        var vm = new EditPasswordViewModel(MemberController, member);
         ContentViewModel = vm;
     }
 
@@ -576,9 +617,20 @@ public class MainWindowViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Displays the nutrients details view for a recipe.
+    /// Displays the edit profile picture view for a specified user (admin functionality).
     /// </summary>
-    /// <param name="recipe">The recipe to display nutrients for.</param>
+    /// <param name="member">The user whose profile picture to edit.</param>
+    public void EditProfilePictureViewAdmin(User member)
+    {
+        Title = "🔥🔥Edit " + member.Username + "'s Profile Picture🔥🔥";
+        var vm = new ProfilePictureViewModel(MemberController, member);
+        ContentViewModel = vm;
+    }
+
+    /// <summary>
+    /// Displays the nutrients details view for a specified recipe.
+    /// </summary>
+    /// <param name="recipe">The recipe whose nutrient details to display.</param>
     public void NutrientsDetails(Recipe recipe)
     {
         Title = "🔥🔥Nutrients Details🔥🔥";

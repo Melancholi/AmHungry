@@ -12,7 +12,7 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
-        private string _message;
+        private string _message = null!;
 
         public string Message
         {

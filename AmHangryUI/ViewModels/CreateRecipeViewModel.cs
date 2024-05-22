@@ -12,12 +12,12 @@ namespace AmHangryUI.ViewModels
         public IngredientController ingredientController;
 
         public User loggedUser;
-        private string _recipeName;
-        private string _recipeDescription;
+        private string _recipeName = null!;
+        private string _recipeDescription = null!;
         private int _preparationTime;
         private int _cookingTime;
-        private string _instructions;
-        private string _tag;
+        private string _instructions = null!;
+        private string _tag = null!;
         private int _servings;
         private int _quantity;
 
@@ -78,7 +78,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public Ingredient _selectedIngredient = null;
+        public Ingredient _selectedIngredient = null!;
         public Ingredient SelectedIngredient
         {
             get { return _selectedIngredient; }
@@ -102,7 +102,7 @@ namespace AmHangryUI.ViewModels
         public ReactiveCommand<RecipeIngredient, System.Reactive.Unit> RemoveRecipeIngredientCommand { get; }
 
         // Collection for holding instructions
-        public ObservableCollection<Instruction> _instructionsItems;
+        private ObservableCollection<Instruction> _instructionsItems = null!;
         public ObservableCollection<Instruction> InstructionsItems
         {
             get => _instructionsItems;
@@ -110,7 +110,7 @@ namespace AmHangryUI.ViewModels
         }
 
         // Collection for holding tags
-        public ObservableCollection<Tag> _tagsItems;
+        private ObservableCollection<Tag> _tagsItems = null!;
         public ObservableCollection<Tag> TagsItems
         {
             get => _tagsItems;
@@ -118,7 +118,7 @@ namespace AmHangryUI.ViewModels
         }
 
         // Collection for holding recipeIngredients
-        public ObservableCollection<RecipeIngredient> _recipeIngredientsItems;
+        private ObservableCollection<RecipeIngredient> _recipeIngredientsItems = null!;
         public ObservableCollection<RecipeIngredient> RecipeIngredientsItems
         {
             get => _recipeIngredientsItems;
@@ -205,7 +205,7 @@ namespace AmHangryUI.ViewModels
         {
             RecipeIngredient recipeIngredient = new RecipeIngredient();
             recipeIngredient.Ingredient = SelectedIngredient;
-            SelectedIngredient = null;
+            SelectedIngredient = null!;
             recipeIngredient.Quantity = Quantity;
             Quantity = 0;
 

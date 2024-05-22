@@ -38,7 +38,8 @@
             <Button HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding UpdateProfilePictureCommand}" CommandParameter="../Assets/Thiha2.jpg">Select Image 5</Button>
         </StackPanel>
     </Grid>
-        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}">Done</Button>
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileView}" IsVisible="{Binding $parent[Window].DataContext.VisibleMember}">Done</Button>
+        <Button DockPanel.Dock="Bottom" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" x:CompileBindings="False" Command="{Binding $parent[Window].DataContext.ProfileDetails}" CommandParameter="{Binding LoggedUser}" IsVisible="{Binding $parent[Window].DataContext.VisibleAdmin}">Done</Button>
 
     <TextBlock DockPanel.Dock="Bottom" FontSize="25" Text="{Binding Message}" HorizontalAlignment="Center" />
 
