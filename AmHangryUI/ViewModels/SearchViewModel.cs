@@ -112,7 +112,7 @@ namespace AmHangryUI.ViewModels
                     ShowMessage("");
                     RecipeList = new ObservableCollection<Recipe>(recipeController.SearchByDescription(Input));
                     break;
-                
+
                 // Search recipes by time equal or less than the user's input 
                 case "By Time":
                     ShowMessage("");
