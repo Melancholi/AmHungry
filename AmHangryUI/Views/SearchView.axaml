@@ -57,7 +57,7 @@
     </UserControl.Styles>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxHeight="1000" Grid.Row="1" Grid.Column="1" Margin="20">
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                 <TextBox AcceptsReturn="False" Width="400" Text="{Binding Input}" Watermark="Enter recipe"/>
                 <Button Command="{Binding SearchCommand}">Search</Button>

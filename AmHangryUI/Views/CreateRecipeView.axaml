@@ -8,7 +8,7 @@
              x:DataType="vm:CreateRecipeViewModel">
 
 	<ScrollViewer>
-			<StackPanel MaxHeight="1000" Grid.Row="1" Grid.Column="1" Margin="20">
+			<StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
 				<Grid>
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="25*"/>
