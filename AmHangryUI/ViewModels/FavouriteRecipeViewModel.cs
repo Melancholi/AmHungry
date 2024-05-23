@@ -7,9 +7,9 @@ namespace AmHangryUI.ViewModels
 {
     public class FavouriteRecipeViewModel : ViewModelBase
     {
-        private MemberController _memberController;
-        private Member _loggedUser;
-        private RecipeController _recipeController;
+        private MemberController _memberController = null!;
+        private Member _loggedUser = null!;
+        private RecipeController _recipeController = null!;
 
         public RecipeController RecipeController
         {
@@ -29,7 +29,7 @@ namespace AmHangryUI.ViewModels
             get => _favoriteRecipe;
             set => this.RaiseAndSetIfChanged(ref _favoriteRecipe, value);
         }
-        private ViewModelBase _contentViewModel;
+        private ViewModelBase _contentViewModel = null!;
         public ReactiveCommand<Recipe,System.Reactive.Unit> RemoveFavoriteRecipeCommand { get; }
 
           public void RemoveFavoriteRecipe(Recipe recipe)

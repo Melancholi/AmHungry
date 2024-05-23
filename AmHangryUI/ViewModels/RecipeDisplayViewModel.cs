@@ -10,8 +10,8 @@ namespace AmHangryUI.ViewModels
     public class RecipeDisplayViewModel : ViewModelBase
     {
         public UserController userController { get; set; }
-        public User? loggedUser;
-        private Recipe _recipe;
+        public User loggedUser;
+        private Recipe _recipe = null!;
         public Recipe Recipe
         {
             get => _recipe;

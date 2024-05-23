@@ -7,9 +7,9 @@ namespace AmHangryUI.ViewModels
     public class EditUsernameViewModel : ViewModelBase
     {
         private MemberController _memberController;
-        private User _loggedUser;
+        private User _loggedUser ;
 
-        private string _message;
+        private string _message = string.Empty;
 
         public string Message
         {
@@ -17,7 +17,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private string _username;
+        private string _username = string.Empty;
         public string Username
         {
             get => _username;
@@ -25,7 +25,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ExcecuteUpdateUsername { get; }
-        private string description;
+        private string description = string.Empty;
         public string Description
         {
             get => description;

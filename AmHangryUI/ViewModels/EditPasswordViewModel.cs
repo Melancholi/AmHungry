@@ -9,7 +9,7 @@ namespace AmHangryUI.ViewModels
         private MemberController _memberController;
         private User _loggedUser;
 
-        private string _message;
+        private string _message = string.Empty;
 
         public string Message
         {
@@ -17,7 +17,7 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        private string _password;
+        private string _password = string.Empty;
         public string Password
         {
             get => _password;
@@ -25,7 +25,7 @@ namespace AmHangryUI.ViewModels
         }
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> ExcecuteUpdatePassword { get; }
-        private string description;
+        private string description = string.Empty;
         public string Description
         {
             get => description;

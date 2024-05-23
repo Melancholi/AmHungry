@@ -18,19 +18,19 @@ namespace AmHangryUI.ViewModels
 {
     public class ProfileViewModel : ViewModelBase
     {
-        private MemberController _memberController;
-        private User _selectedUser;
-        private string _memberData;
-        private string _userName;
-        private string _profilePicture;
-        private string _userDescription;
+        private MemberController _memberController = null!;
+        private User _selectedUser = null!;
+        private string _memberData = string.Empty;
+        private string _userName = string.Empty;
+        private string _profilePicture = string.Empty;
+        private string _userDescription = string.Empty;
 
-        public string NewValue;
+        public string NewValue = string.Empty;
 
-        private string _myRecipes;
-        private ViewModelBase _contentViewModel;
+        private string _myRecipes = string.Empty;
+        private ViewModelBase _contentViewModel = null!;
 
-        private Bitmap _bitmapProfilePic;
+        private Bitmap _bitmapProfilePic =null!;
 
         public Bitmap BitmapProfilePic
         {
@@ -48,8 +48,6 @@ namespace AmHangryUI.ViewModels
             MemberData = SelectedUser.ToString();
             MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
             BitmapProfilePic = ImageHelper.LoadFromResource(ProfilePicture);
-
-            
         }
 
         public string MyRecipes

@@ -9,7 +9,7 @@ namespace AmHangryUI.ViewModels
 {
     public class NutrientsDisplayViewModel : ViewModelBase
     {
-        private Recipe _recipe;
+        private Recipe _recipe = null!;
         public Recipe Recipe
         {
             get => _recipe;
