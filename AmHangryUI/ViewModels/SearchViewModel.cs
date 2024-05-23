@@ -22,27 +22,27 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-        public string SelectedOption { get; set; }
+        public string SelectedOption { get; set; } = string.Empty;
         /// <summary>
         /// Selected search option from the user.
         /// </summary>
-        public string SelectedSortOption { get; set; }
+        public string SelectedSortOption { get; set; }  = string.Empty;
 
         /// <summary>
         /// Input for search criteria.
         /// </summary>
-        public string Input { get; set; }
+        public string Input { get; set; }  = string.Empty;
 
 
         public ObservableCollection<string> SearchOptions { get; set; }
         public ObservableCollection<string> SortOptions { get; set; }
-        public ObservableCollection<Recipe> _recipesList;
+        public ObservableCollection<Recipe> _recipesList =null!;
         public ObservableCollection<Recipe> RecipeList
         {
             get => _recipesList;
             set => this.RaiseAndSetIfChanged(ref _recipesList, value);
         }
-        public ObservableCollection<Instruction> _instructionsItems;
+        public ObservableCollection<Instruction> _instructionsItems = null!;
         public ObservableCollection<Instruction> InstructionsItems
         {
             get => _instructionsItems;
@@ -90,7 +90,7 @@ namespace AmHangryUI.ViewModels
                 // Search recipes by exact name only
                 case "By Exact Name":
                     ShowMessage("");
-                    Recipe resultRecipe = recipeController.SearchByExactName(Input);
+                    Recipe? resultRecipe = recipeController.SearchByExactName(Input);
 
                     if (resultRecipe != null)
                     {

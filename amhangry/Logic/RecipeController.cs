@@ -311,7 +311,7 @@ public class RecipeController
     public Recipe? SearchByExactName(string name)
     {
 
-        Recipe? recipeByExactName = null;
+        Recipe? recipeByExactName;
         recipeByExactName = _context.Recipes
         .Include(recipe => recipe.Owner)
         .Include(recipe => recipe.Instructions)
