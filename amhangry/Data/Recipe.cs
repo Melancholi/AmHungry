@@ -26,16 +26,16 @@ public class Recipe
     }
 
     //fields
-    private string? _name;
-    private Member? _owner;
-    private string? _description;
-    private double? _preparationTime;
-    private double? _cookingTime;
-    private List<Instruction>? _instructions;
-    private List<Tag>? _tags;
-    private int _servings;
-    private List<RecipeIngredient>? _recipeIngredients;
-    private List<Rate> _ratings;
+    private string _name = string.Empty;
+    private Member _owner =null!;
+    private string _description= string.Empty;
+    private double _preparationTime = 0;
+    private double _cookingTime = 0;
+    private List<Instruction> _instructions =null!;
+    private List<Tag> _tags =null!;
+    private int _servings = 0;
+    private List<RecipeIngredient> _recipeIngredients =null!;
+    private List<Rate> _ratings =null!;
 
     public Recipe(string name, Member owner, string description, double preparationTime, double cookingTime, List<Instruction> instructions, List<Tag> tags, int servings, List<RecipeIngredient> recipeIngredients)
     {
@@ -176,7 +176,7 @@ public class Recipe
     /// Gets or sets the time required for preparing the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the preparation time is zero or negative, or exceeds 60 minutes.</exception>
-    public double? PreparationTime
+    public double PreparationTime
     {
         get { return _preparationTime; }
         set
@@ -198,7 +198,7 @@ public class Recipe
     /// Gets or sets the time required for cooking the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the cooking time is negative or exceeds 90 minutes.</exception>
-    public double? CookingTime
+    public double CookingTime
     {
         get { return _cookingTime; }
         set
@@ -230,9 +230,15 @@ public class Recipe
     /// Gets or sets the list of instructions for preparing the recipe.
     /// </summary>
     /// <exception cref="ArgumentException">Thrown when the instructions list is null, empty, or contains steps that are null, shorter than 4 characters, or longer than 300 characters.</exception>
-    public List<Instruction>? Instructions
+    public List<Instruction> Instructions
     {
-        get { return _instructions; }
+        get { 
+            if (_instructions == null){
+                return new List<Instruction>();
+            }else{
+                return _instructions;
+            }
+         }
         set
         {
             if (value == null || value.Count == 0)
