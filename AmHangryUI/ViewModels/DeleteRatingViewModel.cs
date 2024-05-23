@@ -21,7 +21,7 @@ namespace AmHangryUI.ViewModels
 
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
-
+        
         public DeleteRatingViewModel(Recipe recipe)
         {
             Recipe = recipe;
