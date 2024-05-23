@@ -19,7 +19,7 @@ namespace UserNameSpace
         /// <summary>
         /// The hashed password of the user.
         /// </summary>
-        private string? _password = string.Empty;
+        private string _password = string.Empty;
         /// <summary>
         /// The salt used for password hashing.
         /// </summary>
@@ -89,7 +89,7 @@ namespace UserNameSpace
         /// <remarks>
         /// The password must be more than 5 characters and less than 20 characters.
         /// </remarks>
-        public string? Password
+        public string Password
         {
             get { return _password; }
             set
@@ -159,7 +159,7 @@ namespace UserNameSpace
         /// </summary>
         /// <param name="username">Username of user</param>
         /// <param name="password">Password of user</param>
-        public User(string? username, string? password)
+        public User(string username, string password)
         {
             if (username != null)
             {
@@ -207,7 +207,7 @@ namespace UserNameSpace
         /// </summary>
         /// <param name="username">The username of the member.</param>
         /// <param name="password">The password of the member.</param>
-        public Member(string? username, string? password) : base(username, password)
+        public Member(string username, string password) : base(username, password)
         {
             _ownedRecipes = new List<Recipe>();
             _favoriteRecipes = new List<FavoriteRecipe>();
@@ -223,7 +223,7 @@ namespace UserNameSpace
         /// <remarks>
         /// The URL must not be empty or null.
         /// </remarks>
-        public string? ProfilePicture
+        public string ProfilePicture
         {
             get { return _profilePicture; }
             set
@@ -243,7 +243,7 @@ namespace UserNameSpace
         /// <remarks>
         /// The description must not be empty or null and must not exceed 100 characters.
         /// </remarks>
-        public string? UserDescription
+        public string UserDescription
         {
             get { return _userDescription; }
             set
@@ -373,7 +373,7 @@ namespace UserNameSpace
         /// Lists the member's owned recipes in a formatted string.
         /// </summary>
         /// <returns>A formatted string of the member's owned recipes.</returns>
-        public string? ListOwnedRecipe()
+        public string ListOwnedRecipe()
         {
             if (_ownedRecipes == null)
             {
@@ -530,7 +530,7 @@ namespace UserNameSpace
         //  public int AdmintId { get; set; }
         public int AdminId { get; set; }
         public Admin() { }
-        public Admin(string? username, string? password) : base(username, password)
+        public Admin(string username, string password) : base(username, password)
         {
 
         }
