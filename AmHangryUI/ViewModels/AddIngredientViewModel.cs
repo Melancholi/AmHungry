@@ -2,15 +2,25 @@ using ReactiveUI;
 
 namespace AmHangryUI.ViewModels;
 
+/// <summary>
+/// ViewModel for the AddIngredient View.
+/// </summary>
 public class AddIngredientViewModel : ViewModelBase
 {
     private IngredientController _ingredientController = null!;
+    /// <summary>
+    /// The IngredientController used to interact with the Ingredient data.
+    /// </summary>
     public IngredientController IngredientController
     {
         get => _ingredientController;
         set => _ingredientController = value;
     }
+
     private string _name = string.Empty;
+    /// <summary>
+    /// The name of the ingredient.
+    /// </summary>
     public string Name
     {
         get => _name;
@@ -18,6 +28,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private string _category = string.Empty;
+    /// <summary>
+    /// The category of the ingredient.
+    /// </summary>
     public string Category
     {
         get => _category;
@@ -25,6 +38,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private int _protein;
+    /// <summary>
+    /// The amount of protein in the ingredient.
+    /// </summary>
     public int Protein
     {
         get => _protein;
@@ -32,6 +48,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private int _fat;
+    /// <summary>
+    /// The amount of fat in the ingredient.
+    /// </summary>
     public int Fat
     {
         get => _fat;
@@ -39,6 +58,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private int _carbs;
+    /// <summary>
+    /// The amount of carbs in the ingredient.
+    /// </summary>
     public int Carbs
     {
         get => _carbs;
@@ -46,6 +68,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private double _cost;
+    /// <summary>
+    /// The cost of the ingredient.
+    /// </summary>
     public double Cost
     {
         get => _cost;
@@ -53,6 +78,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private double _amount;
+    /// <summary>
+    /// The amount of the ingredient.
+    /// </summary>
     public double Amount
     {
         get => _amount;
@@ -60,6 +88,9 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private string _ingUnit = null!;
+    /// <summary>
+    /// The unit of the ingredient.
+    /// </summary>
     public string IngUnit
     {
         get => _ingUnit;
@@ -67,14 +98,29 @@ public class AddIngredientViewModel : ViewModelBase
     }
 
     private string _message = string.Empty;
+    /// <summary>
+    /// The message to display to the user.
+    /// </summary>
     public string Message
     {
         get => _message;
         set => this.RaiseAndSetIfChanged(ref _message, value);
     }
 
+    /// <summary>
+    /// The command to confirm the addition of the ingredient.
+    /// </summary>
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Confirm { get; }
+
+    /// <summary>
+    /// The command to cancel the addition of the ingredient.
+    /// </summary>
     public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
+
+    /// <summary>
+    /// Initializes a new instance of the AddIngredientViewModel class.
+    /// </summary>
+    /// <param name="ingredientController">The IngredientController is used to interact with the Ingredient data.</param>
     public AddIngredientViewModel(IngredientController ingredientController)
     {
         IngredientController = ingredientController;
@@ -82,6 +128,10 @@ public class AddIngredientViewModel : ViewModelBase
         Cancel = ReactiveCommand.Create(() => { });
     }
 
+    /// <summary>
+    /// Adds the ingredient to the database.
+    /// </summary>
+    /// <returns>True if the ingredient was added successfully, false otherwise.</returns>
     public bool AddIngredient()
     {
         try

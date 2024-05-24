@@ -5,8 +5,8 @@ using UserNameSpace;
 
 public class MemberController : UserController
 {
-    private List<Member>? _members;
-    private Member? _currentMember;
+    private List<Member> _members = null!;
+    private Member _currentMember = null!;
     private RecipeContext _context;
 
 
@@ -299,7 +299,7 @@ public class MemberController : UserController
     {
         if (memberToUpdate != null && memberToUpdate.FavoriteRecipes != null)
         {
-            FavoriteRecipe removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault(fr => fr.Recipe.RecipeId == recipe.RecipeId);
+            FavoriteRecipe? removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault(fr => fr.Recipe.RecipeId == recipe.RecipeId);
             if (removeFavRecipe != null)
             {
                 memberToUpdate.FavoriteRecipes.Remove(removeFavRecipe);

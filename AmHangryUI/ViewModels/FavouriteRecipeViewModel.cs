@@ -1,16 +1,17 @@
 using ReactiveUI;
 using UserNameSpace;
 using System.Collections.ObjectModel;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AmHangryUI.ViewModels
 {
     public class FavouriteRecipeViewModel : ViewModelBase
     {
-        private MemberController _memberController;
-        private Member _loggedUser;
-        private RecipeController _recipeController;
-
+        private MemberController _memberController = null!;
+        private Member _loggedUser = null!;
+        private RecipeController _recipeController = null!;
+        /// <summary>
+        /// Property to get or set the recipe controller.
+        /// </summary>
         public RecipeController RecipeController
         {
             get
@@ -22,16 +23,22 @@ namespace AmHangryUI.ViewModels
                 _recipeController = value;
             }
         }
-
         private ObservableCollection<Recipe> _favoriteRecipe = new ObservableCollection<Recipe>();
+
+        /// <summary>
+        /// Property to get or set the favorite recipe to be displayed.
+        /// </summary>
         public ObservableCollection<Recipe> FavoriteRecipe
         {
             get => _favoriteRecipe;
             set => this.RaiseAndSetIfChanged(ref _favoriteRecipe, value);
         }
-        private ViewModelBase _contentViewModel;
+        private ViewModelBase _contentViewModel = null!;
         public ReactiveCommand<Recipe,System.Reactive.Unit> RemoveFavoriteRecipeCommand { get; }
 
+        /// <summary>
+        /// Removes a recipe from the user's favorite list
+        /// </summary>
           public void RemoveFavoriteRecipe(Recipe recipe)
         {
 
@@ -39,6 +46,9 @@ namespace AmHangryUI.ViewModels
             FavoriteRecipe.Remove(recipe);
 
         }   
+        /// <summary>
+        /// Constructor for FavouriteRecipeViewModel
+        /// </summary>
 
         public FavouriteRecipeViewModel(MemberController memberControler, Member currentUser, RecipeController recipeController)
         {
@@ -54,6 +64,9 @@ namespace AmHangryUI.ViewModels
             
 
         }
+        /// <summary>
+        /// Property to get or set the content view model.
+        /// </summary>
         public ViewModelBase ContentViewModel
         {
             get => _contentViewModel;
@@ -61,7 +74,9 @@ namespace AmHangryUI.ViewModels
         }
 
 
-
+        /// <summary>
+        /// get and set the logged user
+        /// </summary>
         public Member LoggedUser
         {
             get
@@ -73,6 +88,9 @@ namespace AmHangryUI.ViewModels
                 _loggedUser = value;
             }
         }
+        /// <summary>
+        /// get and set the member controller
+        /// </summary>
         public MemberController MemberController
         {
             get

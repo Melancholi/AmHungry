@@ -1,15 +1,10 @@
-using System.Collections.Generic;
 using ReactiveUI;
-using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System;
 
 namespace AmHangryUI.ViewModels
 {
     public class NutrientsDisplayViewModel : ViewModelBase
     {
-        private Recipe _recipe;
+        private Recipe _recipe = null!;
         public Recipe Recipe
         {
             get => _recipe;

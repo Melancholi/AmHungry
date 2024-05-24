@@ -2,9 +2,9 @@ using UserNameSpace;
 
 public class AdminController : UserController
 {
-    private List<Admin>? _admins;
-    private Admin? _currentAdmin;
-    private RecipeContext? _context;
+    private List<Admin> _admins = null!;
+    private Admin _currentAdmin = null!;
+    private RecipeContext _context = null!;
     public AdminController(List<Admin> admins)
     {
         _admins = admins;
@@ -162,6 +162,13 @@ public class AdminController : UserController
     {
         var admin = _context.Admins
         .FirstOrDefault(m => m.Username == username);
-        return admin;
+        if (admin == null)
+        {
+            throw new ArgumentNullException("Admin should not be null");
+        }
+        else
+        {
+            return admin;
+        }
     }
 }

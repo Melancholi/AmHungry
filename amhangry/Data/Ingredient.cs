@@ -1,8 +1,8 @@
 public class Ingredient
 {
     //fields 
-    private string _name;
-    private string _category;
+    private string _name= string.Empty;
+    private string _category =string.Empty;
     private int _protein;
     private int _fat;
     private int _carbs;

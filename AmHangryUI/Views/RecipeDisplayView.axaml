@@ -122,7 +122,7 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-		<TextBlock Text="{Binding Recipe.Cost, StringFormat='Total cost for this recipe: {0}$'}" HorizontalAlignment="Center" Background="Red" FontWeight="Bold"/>
+		<TextBlock Text="{Binding Recipe.Cost, StringFormat='Total cost for this recipe: {0:F2}$'}" HorizontalAlignment="Center" Background="Red" FontWeight="Bold"/>
 		</StackPanel>
 			</Border>
 	</Grid>

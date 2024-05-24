@@ -7,7 +7,7 @@
         x:Class="AmHangryUI.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="AmHangry ---- Login or Register!"
+        Title="{Binding Title}"
         x:Name="mainWindow">
   <Window.Styles>
     <Style Selector="Border.mw-Border">

@@ -1,7 +1,3 @@
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using AvaloniaMiaDev.Helpers;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ReactiveUI;
 using UserNameSpace;
 
@@ -14,6 +10,9 @@ namespace AmHangryUI.ViewModels
 
         private string _message = null!;
 
+        /// <summary>
+        /// Property to get or set the message to be displayed.
+        /// </summary>
         public string Message
         {
             get => _message;
@@ -22,10 +21,14 @@ namespace AmHangryUI.ViewModels
 
  
 
-
+        /// <summary>
+        /// A  reactive command to update the profile picture of the logged user.
+        /// </summary>
         public ReactiveCommand<string, System.Reactive.Unit> UpdateProfilePictureCommand { get; }
 
-
+        /// <summary>
+        /// Constructor for ProfilePictureViewModel
+        /// </summary>
         public ProfilePictureViewModel(MemberController memberController, User loggedUser)
         {
             _memberController = memberController;
@@ -34,7 +37,9 @@ namespace AmHangryUI.ViewModels
             UpdateProfilePictureCommand = ReactiveCommand.Create<string>(UpdateProfilePicture);
         }
 
-
+        /// <summary>
+        /// get and set the logged user
+        /// </summary>0
         public User LoggedUser
         {
             get
@@ -46,7 +51,9 @@ namespace AmHangryUI.ViewModels
                 _loggedUser = value;
             }
         }
-
+        /// <summary>
+        /// get and set the member controller
+        /// </summary>
         public MemberController MemberController
         {
             get
@@ -58,7 +65,9 @@ namespace AmHangryUI.ViewModels
                 _memberController = value;
             }
         }
-
+        /// <summary>
+        /// Updates the profile picture of the logged in user
+        /// </summary>
         public void UpdateProfilePicture(string picture)
         {
             try

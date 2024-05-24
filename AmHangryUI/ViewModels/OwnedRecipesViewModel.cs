@@ -1,11 +1,6 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System;
-using System.Reactive.Linq;
-using DynamicData;
 
 namespace AmHangryUI.ViewModels
 {
@@ -14,7 +9,7 @@ namespace AmHangryUI.ViewModels
         /// <summary>
         /// Backing field for the user currently logged into the application
         /// </summary>
-        public User? _loggedUser;
+        public User _loggedUser = null!;
         /// <summary>
         /// Property field for the user currently logged into the application
         /// </summary>
@@ -26,7 +21,7 @@ namespace AmHangryUI.ViewModels
         /// <summary>
         /// Backing field for the message to display status of operations
         /// </summary>
-        private string _message;
+        private string _message = string.Empty;
         /// <summary>
         /// Property field for the message to display status of operations
         /// </summary>

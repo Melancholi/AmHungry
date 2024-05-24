@@ -1,12 +1,16 @@
-using System;
-
 using ReactiveUI;
 
 namespace AmHangryUI.ViewModels
 {
+    /// <summary>
+    /// ViewModel for updating an ingredient.
+    /// </summary>
     public class UpdateIngredientViewModel : ViewModelBase
     {
         private Ingredient _ingredient = null!;
+        /// <summary>
+        /// The ingredient to be updated.
+        /// </summary>
         public Ingredient Ingredient
         {
             get => _ingredient;
@@ -14,6 +18,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private string _name = string.Empty;
+        /// <summary>
+        /// The name of the ingredient.
+        /// </summary>
         public string Name
         {
             get => _name;
@@ -21,6 +28,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private string _category = string.Empty;
+        /// <summary>
+        /// The category of the ingredient.
+        /// </summary>
         public string Category
         {
             get => _category;
@@ -28,6 +38,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private int _protein;
+        /// <summary>
+        /// The amount of protein in the ingredient.
+        /// </summary>
         public int Protein
         {
             get => _protein;
@@ -35,6 +48,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private int _fat;
+        /// <summary>
+        /// The amount of fat in the ingredient.
+        /// </summary>
         public int Fat
         {
             get => _fat;
@@ -42,6 +58,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private int _carbs;
+        /// <summary>
+        /// The amount of carbs in the ingredient.
+        /// </summary>
         public int Carbs
         {
             get => _carbs;
@@ -49,6 +68,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private double _cost;
+        /// <summary>
+        /// The cost of the ingredient.
+        /// </summary>
         public double Cost
         {
             get => _cost;
@@ -56,6 +78,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private double _amount;
+        /// <summary>
+        /// The amount of the ingredient.
+        /// </summary>
         public double Amount
         {
             get => _amount;
@@ -63,6 +88,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private string _ingUnit = null!;
+        /// <summary>
+        /// The unit of the ingredient.
+        /// </summary>
         public string IngUnit
         {
             get => _ingUnit;
@@ -70,6 +98,9 @@ namespace AmHangryUI.ViewModels
         }
 
         private string _message = string.Empty;
+        /// <summary>
+        /// The message to display to the user.
+        /// </summary>
         public string Message
         {
             get => _message;
@@ -80,12 +111,20 @@ namespace AmHangryUI.ViewModels
         public ReactiveCommand<System.Reactive.Unit, System.Reactive.Unit> Cancel { get; }
 
         private IngredientController _ingredientController = null!;
+        /// <summary>
+        /// The IngredientController used to interact with the Ingredient data.
+        /// </summary>
         public IngredientController IngredientController
         {
             get => _ingredientController;
             set => _ingredientController = value;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the UpdateIngredientViewModel class.
+        /// </summary>
+        /// <param name="ingredient">The ingredient to be updated.</param>
+        /// <param name="ingredientController">The IngredientController used to interact with the Ingredient data.</param>
         public UpdateIngredientViewModel(Ingredient ingredient, IngredientController ingredientController)
         {
             Ingredient = ingredient;
@@ -98,11 +137,15 @@ namespace AmHangryUI.ViewModels
             Cost = ingredient.Cost;
             Amount = ingredient.Amount;
             IngUnit = ingredient.UnitEntity.ToString();
-            
+
             Confirm = ReactiveCommand.Create(() => { });
             Cancel = ReactiveCommand.Create(() => { });
         }
 
+        /// <summary>
+        /// Updates the ingredient in the database.
+        /// </summary>
+        /// <returns>True if the ingredient was updated successfully, false otherwise.</returns>
         public bool UpdateIngredient()
         {
             try

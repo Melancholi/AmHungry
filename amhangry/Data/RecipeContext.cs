@@ -4,24 +4,24 @@ using UserNameSpace;
 
 public class RecipeContext : DbContext
 {
-    private static RecipeContext instance;
+    private static RecipeContext instance = null!;
 
     //parameterless constructor is left Public for Moq unit tests to work. 
     //Enable singleton behavior by uncomment the private parameterless constructor.
     
     //private RecipeContext() { }
 
-    public virtual DbSet<Recipe> Recipes { get; set; }
-    public virtual DbSet<Ingredient> Ingredients { get; set; }
-    public virtual DbSet<Member> Members { get; set; }
-    public virtual DbSet<Admin> Admins { get; set; }
-    public virtual DbSet<Instruction> Instructions { get; set; }
-    public virtual DbSet<Tag> Tags { get; set; }
-    public virtual DbSet<RecipeIngredient> RecipeIngredients { get; set; }
-    public virtual DbSet<Rate> Rates { get; set; }
-    public virtual DbSet<FavoriteRecipe> FavoriteRecipes { get; set; }
-    public virtual DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; }
-    public virtual DbSet<UnitEntity> UnitEntities { get; set; }
+    public virtual DbSet<Recipe> Recipes { get; set; } = null!;
+    public virtual DbSet<Ingredient> Ingredients { get; set; } = null!;
+    public virtual DbSet<Member> Members { get; set; } = null!;
+    public virtual DbSet<Admin> Admins { get; set; } = null!;
+    public virtual DbSet<Instruction> Instructions { get; set; } = null!;
+    public virtual DbSet<Tag> Tags { get; set; } = null!;
+    public virtual DbSet<RecipeIngredient> RecipeIngredients { get; set; } = null!;
+    public virtual DbSet<Rate> Rates { get; set; } = null!;
+    public virtual DbSet<FavoriteRecipe> FavoriteRecipes { get; set; } = null!;
+    public virtual DbSet<RecentRecipeSearch> RecentRecipeSearches { get; set; } = null!;
+    public virtual DbSet<UnitEntity> UnitEntities { get; set; } = null!;
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         string? oracleUser = Environment.GetEnvironmentVariable("ORA_USER");

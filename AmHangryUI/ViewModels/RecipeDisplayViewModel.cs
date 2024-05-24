@@ -1,17 +1,13 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System;
 
 namespace AmHangryUI.ViewModels
 {
     public class RecipeDisplayViewModel : ViewModelBase
     {
         public UserController userController { get; set; }
-        public User? loggedUser;
-        private Recipe _recipe;
+        public User loggedUser;
+        private Recipe _recipe = null!;
         public Recipe Recipe
         {
             get => _recipe;
