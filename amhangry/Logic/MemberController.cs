@@ -299,7 +299,7 @@ public class MemberController : UserController
     {
         if (memberToUpdate != null && memberToUpdate.FavoriteRecipes != null)
         {
-            FavoriteRecipe removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault(fr => fr.Recipe.RecipeId == recipe.RecipeId);
+            FavoriteRecipe? removeFavRecipe = memberToUpdate.FavoriteRecipes.FirstOrDefault(fr => fr.Recipe.RecipeId == recipe.RecipeId);
             if (removeFavRecipe != null)
             {
                 memberToUpdate.FavoriteRecipes.Remove(removeFavRecipe);
