@@ -1,17 +1,6 @@
 using ReactiveUI;
 using UserNameSpace;
-using System.IO;
-
-using System.Windows.Input;
-using System.Reactive;
-using System.ComponentModel;
-using Avalonia.Controls;
-using Avalonia;
-using System.Collections.Generic;
-using System;
-using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
-using Avalonia.Markup.Xaml;
 using AvaloniaMiaDev.Helpers;
 
 namespace AmHangryUI.ViewModels
@@ -38,15 +27,16 @@ namespace AmHangryUI.ViewModels
             set => this.RaiseAndSetIfChanged(ref _bitmapProfilePic, value);
         }
 
-        public ProfileViewModel(MemberController memberControler, User currentUser)
+        public ProfileViewModel(MemberController memberController, User currentUser)
         {
             SelectedUser = currentUser;
-            MemberController = memberControler;
+            MemberController = memberController;
             UserName = SelectedUser.Username;
             ProfilePicture = ((Member)SelectedUser).ProfilePicture;
             UserDescription = ((Member)SelectedUser).UserDescription;
-            MemberData = SelectedUser.ToString();
-            MyRecipes = ((Member)SelectedUser).ListOwnedRecipe();
+            MemberData = ((Member)SelectedUser).ToString();
+            
+            
             BitmapProfilePic = ImageHelper.LoadFromResource(ProfilePicture);
         }
 

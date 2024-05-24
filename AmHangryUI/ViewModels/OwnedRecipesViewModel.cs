@@ -1,11 +1,6 @@
-using System.Collections.Generic;
 using ReactiveUI;
 using UserNameSpace;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System;
-using System.Reactive.Linq;
-using DynamicData;
 
 namespace AmHangryUI.ViewModels
 {

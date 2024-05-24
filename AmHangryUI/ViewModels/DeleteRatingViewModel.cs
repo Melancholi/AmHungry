@@ -1,7 +1,4 @@
-
 using ReactiveUI;
-using UserNameSpace;
-
 
 namespace AmHangryUI.ViewModels
 {

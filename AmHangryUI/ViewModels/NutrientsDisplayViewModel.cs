@@ -1,9 +1,4 @@
-using System.Collections.Generic;
 using ReactiveUI;
-using UserNameSpace;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System;
 
 namespace AmHangryUI.ViewModels
 {

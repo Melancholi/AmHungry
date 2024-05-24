@@ -1,17 +1,29 @@
 using UserNameSpace;
 
 namespace AmHangryUI.ViewModels;
+
+/// <summary>
+/// ViewModel for the UserHome view.
+/// </summary>
 public class UserHomeViewModel : ViewModelBase
-{   
+{
     private string _username = null!;
 
-    public string Username 
+    /// <summary>
+    /// The username of the user.
+    /// </summary>
+    public string Username
     {
         get => _username;
         set => _username = value;
     }
 
-    public UserHomeViewModel(User user){
+    /// <summary>
+    /// Initializes a new instance of the UserHomeViewModel class.
+    /// </summary>
+    /// <param name="user">The user object.</param>
+    public UserHomeViewModel(User user)
+    {
         Username = user.Username;
     }
 }

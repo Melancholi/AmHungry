@@ -1,7 +1,3 @@
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using AvaloniaMiaDev.Helpers;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ReactiveUI;
 using UserNameSpace;
 

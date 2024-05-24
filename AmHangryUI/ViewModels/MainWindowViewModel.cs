@@ -213,7 +213,10 @@ public class MainWindowViewModel : ViewModelBase
             ContentViewModel = vm;
         }
     }
-
+    /// <summary>
+    /// Displays the recipe details view when clicked from the Recent Tab.
+    /// </summary>
+    /// <param name="recipe">The recipe to display.</param>
     public void RecipeDetailsFromRecent(Recipe recipe)
     {
         Title = "🔥🔥Recipe Details🔥🔥";
@@ -363,6 +366,9 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    /// <summary>
+    /// Displays the edit username view for the admin side.
+    /// </summary>
     public void EditUsernameViewAdmin(User member)
     {
         Title = "🔥🔥Edit " + member.Username + "'s Username🔥🔥";
@@ -370,6 +376,9 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    /// <summary>
+    /// Displays the edit description view.
+    /// </summary>
     public void EditDescriptionView()
     {
         Title = "🔥🔥Edit Description🔥🔥";
@@ -377,6 +386,9 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
+    /// <summary>
+    /// Displays the edit description view for the admin side.
+    /// </summary>
     public void EditDescriptionViewAdmin(User member)
     {
         Title = "🔥🔥Edit " + member.Username + "'s Description🔥🔥";
@@ -384,7 +396,9 @@ public class MainWindowViewModel : ViewModelBase
         ContentViewModel = vm;
     }
 
-
+    /// <summary>
+    /// Clears the loggedUser field and goes to Log In View.
+    /// </summary>
     public void ExecuteLogOut()
     {
         loggedUser = new Member();
